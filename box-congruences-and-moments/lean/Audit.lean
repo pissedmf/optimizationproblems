@@ -47,10 +47,65 @@ theorem hyperbola_check {n q : ℕ} {ε A : ℝ}
   rw [Fintype.card_fin] at ht
   exact ht
 
+/-- All moduli with an unnormalized frequency sum. -/
+theorem repeated_check {k : ℕ} (hk : 0 < k)
+    (input : Leading.StrictRanges (fun _ : Fin k => 1)) (ε : ℝ) (he : 0 < ε) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) [NeZero q], 1 < q →
+      ∀ (a : ℤ) (H : ℕ), 0 < H → ∀ s ⊆ units q a H, ∀ c : ZMod q, IsUnit c →
+      ∀ w : ℤ → ℂ, (∑ u : ZMod q, ‖∑ x ∈ s, w x *
+        ZMod.stdAddChar (c * (x : ZMod q)⁻¹ * u)‖ ^ (2*k)) ≤
+        K * ((q : ℝ) + (H : ℝ)^k) * (H : ℝ)^ε * (∑ x ∈ s, ‖w x‖^2)^k := by
+  obtain ⟨K, hK, h⟩ := Repeated.all_moduli hk he input
+  exact ⟨K, hK, fun _ _ hq _ _ hh _ hs _ hc w => Repeated.unnormalized hK h hq hh hs hc w⟩
+
+/-- Independent expansion of the normalization, both extrema and local powers. -/
+theorem adelic_check (n : ℕ) [NeZero n]
+    (input : Leading.StrictRanges (fun _ : Fin n => 1)) (ε : ℝ) (he : 0 < ε) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) [NeZero q], 1 < q →
+    ∀ (c : Fin n → ZMod q) (b : Fin n → ℤ) (H : Fin n → ℕ) (s : Fin n → Finset ℤ)
+      (w : Fin n → ℤ → ℂ), (∀ i, 0 < H i) → (∀ i, s i ⊆ units q (b i) (H i)) →
+    (∑ u : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
+      ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * u)‖ ^ 2) / (q : ℝ) ≤
+      K * (∏ i, (H i : ℝ)) ^ ε *
+      (Adelic.forests c).inf' (Adelic.forests_nonempty c) (fun F =>
+        univ.sup' univ_nonempty (fun J : Finset (Fin n) =>
+          (∏ i ∈ J, (H i : ℝ)) / ((J.lcm (fun i => ∏ p ∈ q.primeFactors,
+            p^(if p ∈ F then (addOrderOf (c i)).factorization p
+               else Adelic.keep (fun j => (addOrderOf (c j)).factorization p)
+                 ((addOrderOf (c i)).factorization p))) : ℕ) : ℝ))) *
+      ∏ i, ∑ x ∈ s i, ‖w i x‖ ^ 2 := by
+  obtain ⟨K, hk, h⟩ := Adelic.arbitrary_conductors input he
+  refine ⟨K, hk, ?_⟩
+  intro q inst hq c b H s w hh hs
+  have ht := h q hq c b H s w hh hs
+  rw [mixed_eq] at ht
+  exact ht
+
+/-- Equation (7.3), with both square norms and the character product expanded. -/
+theorem bilinear_check {r s : ℕ} (hr : 0 < r) (hs : 0 < s) {ε : ℝ} (he : 0 < ε)
+    (h1 : Leading.StrictRanges (fun _ : Fin r => 1))
+    (h2 : Leading.StrictRanges (fun _ : Fin s => 1)) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (q : ℕ) [NeZero q], 1 < q → ∀ c : ZMod q, IsUnit c →
+      ∀ (a b : ℤ) (H K : ℕ), 0 < H → 0 < K → ∀ X ⊆ units q a H, ∀ Y ⊆ units q b K,
+      ∀ w v : ℤ → ℂ, ‖∑ y ∈ Y, v y * ∑ x ∈ X, w x *
+        ZMod.stdAddChar ((x : ZMod q)⁻¹ * (c * (y : ZMod q)⁻¹))‖ /
+        (√((H : ℝ)*K) * √(∑ x ∈ X, ‖w x‖^2) * √(∑ y ∈ Y, ‖v y‖^2)) ≤
+        A * ((H : ℝ)*K)^ε * ((q : ℝ) * (((H : ℝ)^r)⁻¹ + (q : ℝ)⁻¹) *
+          (((K : ℝ)^s)⁻¹ + (q : ℝ)⁻¹)) ^ (((r*s*2 : ℕ) : ℝ)⁻¹) := by
+  obtain ⟨A, hA, ha⟩ := Bilinear.inverse_product hr hs he h1 h2
+  refine ⟨A, hA, ?_⟩
+  intro q inst hq c hc a b H K hh hk X hx Y hy w v
+  have ht := ha q hq c hc a b H K hh hk X hx Y hy w v
+  simp only [Bilinear.inverseSum, bilinear, wave, reciprocal, one_mul] at ht
+  exact ht
+
 end Audit
 
 #print axioms Audit.power_check
 #print axioms Audit.hyperbola_check
+#print axioms Audit.repeated_check
+#print axioms Audit.adelic_check
+#print axioms Audit.bilinear_check
 
 open Lean in
 set_option maxHeartbeats 0 in

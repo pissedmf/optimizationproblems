@@ -6,7 +6,16 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [46-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. Its principal checked implications currently derive both counting endpoints, the monic-product corollary and the prime-power moment estimate from strict counting estimates. Several finite results are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. The checked implications derive both counting endpoints, the monic-product corollary, the repeated and prime-power moment bounds, the bilinear estimate and the arbitrary-conductor estimate of Theorem 8.1 from strict counting estimates. The finite harmonic analysis, record polynomials and graph argument are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+
+## Reading the proofs
+
+| Start here | What it gives |
+| --- | --- |
+| [Counting endpoints](lean/BoxMoments/Counting) | The strict hypotheses and their consequences for shifted integer boxes. |
+| [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
+| [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
+| [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
 
 ## Reproduce the results
 

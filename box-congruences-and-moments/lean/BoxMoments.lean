@@ -1,7 +1,6 @@
-import BoxMoments.Analysis.Profile
-import BoxMoments.Arithmetic.Retained
 import BoxMoments.Counting.Products
-import BoxMoments.Moments.PrimePower
+import BoxMoments.Moments.Adelic
+import BoxMoments.Moments.Bilinear
 
 /-!
 # Box congruences and reciprocal moments

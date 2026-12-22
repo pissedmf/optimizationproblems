@@ -1,4 +1,4 @@
-"""Run the build, check two independent target statements and replay all modules."""
+"""Run the build, check independent target statements and replay all modules."""
 from pathlib import Path
 import os
 import re
@@ -35,7 +35,9 @@ def main():
     if f"TOTAL {total}" not in audit or total == 0:
         raise SystemExit("Missing audit summary")
     reports = re.findall(r"(?m)^'Audit\.([\w]+)' depends on axioms: \[([^\]]*)\]", audit)
-    if {name for name, _ in reports} != {"power_check", "hyperbola_check"}:
+    if {name for name, _ in reports} != {
+        "power_check", "hyperbola_check", "repeated_check", "adelic_check", "bilinear_check"
+    }:
         raise SystemExit(f"Missing independent checks\n{audit}")
     for name, axioms in reports:
         deps = {a.strip() for a in axioms.split(",") if a.strip()}
