@@ -1,0 +1,11 @@
+name = "ModularHyperbolas"
+version = "0.1.0"
+defaultTargets = ["ModularHyperbolas"]
+
+[[lean_lib]]
+name = "ModularHyperbolas"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"

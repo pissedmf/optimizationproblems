@@ -1,0 +1,67 @@
+version: "v0.4"
+project:
+  name: "Modular hyperbolas in translated boxes"
+  description: "Lean proofs of local and combinatorial results and a conditional reduction of two counting bounds."
+  authors: ["OpenAI Codex (automated formalization)"]
+  license: "Apache-2.0 (existing repository license)"
+sources:
+  - title: "Modular hyperbolas in translated boxes at arbitrary moduli"
+    type: "anonymous manuscript"
+    location: "22 December 2026 revision, Sections 1–13"
+    relationship: "formalizes"
+    note: "Partial coverage. See PROOF_MAP.md for hypotheses and scope."
+  - title: "Diophantine problems. Formalization scope for family 383"
+    id: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+    type: "formalization documentation"
+    relationship: "background"
+classification:
+  arxiv: ["math.NT", "math.AG"]
+  msc2020: ["11D79", "11G50", "14G40", "14J26"]
+status:
+  scope: "Partial. The counting implications require the numerical height inequality and additional geometric inputs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ModularHyperbolas.uniform_unit_products"
+      file: "ModularHyperbolas/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "ModularHyperbolas.local_polynomial_bound"
+      file: "ModularHyperbolas/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "ModularHyperbolas.Contact.contact_matrix"
+      file: "ModularHyperbolas/GaussContact.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "ModularHyperbolas.Threefold.supremum_ratio"
+      file: "ModularHyperbolas/Threefold.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: "Parallel proof development with Lean 4.33.0, mathlib, Lake and leanchecker."
+fidelity:
+  divergences: "The explicit Geometry premise is additional to (V). Surface and model constructions remain open. The partition and auxiliary prime arguments use alternative proofs."
+review:
+  status: "agent-reviewed"
+  notes: "Agent review of the main interfaces, local build, axiom audit and kernel replay. No independent human review is claimed."
+alignment:
+  namespace: "ModularHyperbolas"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "ModularHyperbolas.uniform_unit_products"
+      status: "conditional on additional hypotheses"
+    - source: "Theorem 1.3"
+      lean: "ModularHyperbolas.local_polynomial_bound"
+      status: "conditional on additional hypotheses"
+    - source: "Lemma 8.1"
+      lean: "ModularHyperbolas.Contact.contact_matrix"
+      status: "proved in normalized absolute-value formulation"
+    - source: "Proposition 13.1"
+      lean: "ModularHyperbolas.Threefold.supremum_ratio"
+      status: "interpolation part proved"
+      note: "The threshold calculation still requires numerical divisor hypotheses."
