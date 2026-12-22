@@ -6,15 +6,17 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [46-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. The checked implications derive both counting endpoints, the monic-product corollary, the repeated and prime-power moment bounds, the bilinear estimate and the arbitrary-conductor estimate of Theorem 8.1 from strict counting estimates. The finite harmonic analysis, record polynomials and graph argument are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors. Starting from rational parametrizations, it also constructs integral patches and proves the subpower bound on distinct rational quotients. The finite harmonic analysis, interpolation, record polynomials and graph argument are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
 | Start here | What it gives |
 | --- | --- |
 | [Counting endpoints](lean/BoxMoments/Counting) | The strict hypotheses and their consequences for shifted integer boxes. |
+| [Polynomial methods](lean/BoxMoments/Polynomial) | Specialization to large primes, path rigidity, partial coefficients and finite extensions. |
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
 | [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
+| [Parametrizations](lean/BoxMoments/Patches) | A common interpolation argument for the real and finite places, integral patches and rational values. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
 
 ## Reproduce the results
@@ -27,7 +29,7 @@ lake exe cache get
 python3 scripts/verify.py
 ```
 
-The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself.
+The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself. Kernel replay uses one worker by default to limit memory use. Set `BOX_REPLAY_THREADS` to change it.
 
 For the numerical tables and the two explicit off-diagonal examples, run the following from this directory.
 

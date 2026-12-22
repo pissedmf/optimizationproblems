@@ -10,7 +10,7 @@ The references below use the numbering in the consolidated paper. The namespace 
 * `Grid.top d c J x` extracts the indicated partial coefficient and evaluates the remaining variables. The empty extraction evaluates the polynomial. `atSite` also casts the integer inputs.
 * `mixed s z w` averages over every frequency including zero. `weightMass` is the product of the sums of squared absolute values. Signs conjugate both weights and characters.
 * `joint m J` is the real cast of the least common multiple. `scale H m` is the maximum over subsets, including the empty set. The error exponent and the implicit constant are independent arguments.
-* `Audit.hyperbola_check`, `Audit.power_check`, `Audit.repeated_check`, `Audit.bilinear_check` and `Audit.adelic_check` expand the end results using explicit integer tuples, sums and extrema.
+* `Audit.hyperbola_check`, `Audit.power_check`, `Audit.repeated_check`, `Audit.bilinear_check`, `Audit.adelic_check`, `Audit.field_check` and `Audit.values_check` expand the end results using explicit integer tuples, sums and extrema.
 
 ## Counting
 
@@ -21,6 +21,18 @@ The references below use the numbering in the consolidated paper. The namespace 
 | 1.2 | [`products_of_paths`, `products_of_leading`, `modular_hyperbola`, `distinct_products`](lean/BoxMoments/Counting/Products.lean) | Either corresponding tiled estimate. The bound uses the stronger maximum version of the volume factor. |
 | 1.3 and (5.8) | [`Leading.endpoint`, `Leading.tiled_endpoint`](lean/BoxMoments/Counting/Endpoint.lean), [`cut_strong`](lean/BoxMoments/Counting/Freeze.lean) | `Leading.StrictRanges d` on the nonempty restrictions of the degree vector. The empty restriction is proved separately. |
 | (1.3), §7 | [`Grid.poly_coeff`, `Grid.degree_poly`, `Grid.eval_poly`](lean/BoxMoments/Polynomial/Grid.lean), [`Grid.top_specialize`](lean/BoxMoments/Polynomial/Specialize.lean), [`RationalData.order_top`](lean/BoxMoments/Polynomial/Clearing.lean) | Unconditional algebra, with the unit and degree hypotheses in the statements. |
+
+### Integral zeros and systems in §6
+
+| Paper | Main declarations | Inputs that remain |
+| --- | --- | --- |
+| §6.1, specialization | [`Specialization.certificate`, `Specialization.transfer`](lean/BoxMoments/Polynomial/Specialization.lean), [`Path.specialize_path`](lean/BoxMoments/Polynomial/Incidence.lean) | Unconditional. The Nullstellensatz over the algebraic closure of the rationals and clearing denominators give a finite set of exceptional primes. |
+| §6.1, integral consequence | [`Path.good_box`, `integral`, `path_of_many`](lean/BoxMoments/Counting/Integral.lean), [`Path.rational_zeros`](lean/BoxMoments/Counting/RationalZeros.lean) | `Path.Short`. The prime is chosen after fixing the finite box and the system. |
+| §6.1, mixed affine coordinates | [`Path.system_good`](lean/BoxMoments/Polynomial/Systems.lean), [`AffinePairs.count`](lean/BoxMoments/Counting/AffinePairs.lean) | `Path.Tiled` on the degree-two simplex. The increase in dimension is included in the exponent. |
+| §6.1, extension fields | [`Blocks.detect`, `recover`, `rigid`](lean/BoxMoments/Polynomial/Embedding.lean), [`Blocks.count`](lean/BoxMoments/Counting/Extensions.lean) | `Path.Tiled` on the [block support](lean/BoxMoments/Polynomial/Blocks.lean). A trace-dual basis recovers the coordinates from all embeddings. |
+| 6.1, rational functions | [`Fraction.prime_field`](lean/BoxMoments/Moments/PrimeField.lean) | `Path.Strict` for the rectangular support. Holds for every feasible real length vector. For a reduced presentation the denominator zeros are exactly the poles. |
+
+For Theorem 6.1 the proof follows the second argument on page 19. First [subtract the value at infinity](lean/BoxMoments/Polynomial/Normalize.lean) and [discard zero weights](lean/BoxMoments/Analysis/Translations.lean). Split off [singleton zeros of the numerator](lean/BoxMoments/Moments/PrimeZeros.lean). On a signed piece, the [highest coefficient of a moving substitution](lean/BoxMoments/Polynomial/Moving.lean) excludes a nonconstant polynomial path. The [reduced count](lean/BoxMoments/Counting/Reduced.lean) permits a smaller degree in each coordinate. [Small primes](lean/BoxMoments/Moments/PrimePieces.lean) use the full box bound.
 
 ## Moments
 
@@ -47,8 +59,17 @@ All modules below are in `BoxMoments.Adelic` unless otherwise indicated. The dep
 4. [Lift](lean/BoxMoments/Adelic/Lift.lean) and [combine](lean/BoxMoments/Adelic/Choice.lean) the tests. Consecutive scalar choices form a finite alphabet. On each line of choices at most one value fails a given test after a bounded loss. [Double counting](lean/BoxMoments/Adelic/Selection.lean) and [the global fibre estimate](lean/BoxMoments/Adelic/Global.lean) give the input to [`energy_bound`](lean/BoxMoments/Adelic/Energy.lean).
 5. [Align the signs](lean/BoxMoments/Combinatorics/Forest.lean) using mathlib's `SimpleGraph.IsAcyclic`. [Restore lower levels](lean/BoxMoments/Adelic/Alignment.lean) after a common reversal at each prime. [Allocate the lengths](lean/BoxMoments/Adelic/Construction.lean) and apply the energy bound on every occupied piece. The [final theorem](lean/BoxMoments/Moments/Adelic.lean) minimizes over the finite set of admissible forests.
 
+## Integral patches and rational values in §9
+
+[`Patch.ChartSupply`](lean/BoxMoments/Patches/Chart.lean) is the explicit geometric input from Lemma 9.1. On every sufficiently large admissible instance it provides at least the half-exponent number of distinct rational parameters. The coordinate polynomials have bounded degree, a common denominator of polynomial size and one nonconstant leading numerator of polynomial size. No parameter height bound is used. The [problem data](lean/BoxMoments/Patches/Setup.lean) allow translated boxes, a smooth equation modulo each prime and boundedly many extra integral polynomial congruences at each prime divisor, with arbitrary exponents.
+
+1. [`Chart.model`](lean/BoxMoments/Patches/Chart.lean) clears the parameters by the [rational root theorem](lean/BoxMoments/Patches/Roots.lean). The two new polynomials share a denominator of polynomial size.
+2. [`interpolate_bound`](lean/BoxMoments/Patches/Interpolation.lean) controls the coefficients in a disc using a node minimizing the product of distances. [`separated_small`](lean/BoxMoments/Patches/Discs.lean) bounds the number of classes. [`Model.common`](lean/BoxMoments/Patches/Model.lean) keeps a common set for all the [substituted tests](lean/BoxMoments/Patches/Tests.lean).
+3. The [gcd of node differences](lean/BoxMoments/Patches/Step.lean) works at every prime. [`integral_change`](lean/BoxMoments/Patches/Integral.lean) and [`centre_small`](lean/BoxMoments/Patches/Real.lean) give integral coefficients and their size bounds. [`Model.produce`](lean/BoxMoments/Patches/Assemble.lean) preserves injectivity and the parameter zero. [`integral_of_model`](lean/BoxMoments/Patches/Supply.lean) accounts for the full loss in the number of nodes. Together these prove [`integral_patches`](lean/BoxMoments/Patches/Chart.lean), the form of Lemma 9.2 for the integral tests above. The paper also allows arbitrary local coefficients.
+4. For Lemma 9.3, [`power_smooth`](lean/BoxMoments/Patches/PowerCurve.lean) checks the input equation. [McCoy’s theorem and the Wronskian](lean/BoxMoments/Patches/Differential.lean) handle cancellation in the residue ring and constancy in characteristic zero. For coefficient bounds U and V the explicit lifting condition is `(b+c)(2D+1)DUV < N` in [`bracket_vanishes`](lean/BoxMoments/Patches/Small.lean). The [single-patch identity](lean/BoxMoments/Patches/Ratio.lean) and [representative selection](lean/BoxMoments/Patches/Distinct.lean) give [`rational_values`](lean/BoxMoments/Patches/Values.lean). [`values_of_charts`](lean/BoxMoments/Patches/Chart.lean) puts the chain together.
+
 ## Remaining proof boundary
 
-The geometric derivation of the strict estimates in §§2–5, the integral-curve and patch arguments, and the sharper two-list, three-list and obstruction results in §§9–13 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
+The geometric derivation of the strict estimates in §§2–5, the four-variable surface comparison, the geometric construction of the rational parametrizations in Lemma 9.1 and the sharper two-list, three-list and obstruction results in §§10–13 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
 
 The [verification script](lean/scripts/verify.py) compares the set of library files with both the axiom audit and the kernel replay. The audit examines every imported project declaration, rejects project axioms and accepts dependencies only on `propext`, `Classical.choice` and `Quot.sound`. The number of declarations in Lean includes generated lemmas. The script reports the source count separately.

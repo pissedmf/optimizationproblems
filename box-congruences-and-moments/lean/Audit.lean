@@ -99,6 +99,31 @@ theorem bilinear_check {r s : ℕ} (hr : 0 < r) (hs : 0 < s) {ε : ℝ} (he : 0 
   simp only [Bilinear.inverseSum, bilinear, wave, reciprocal, one_mul] at ht
   exact ht
 
+/-- Nonconstant fractions, vanishing weights at poles and an unnormalized sum. -/
+theorem field_check (n : ℕ) [NeZero n] (d : Fin n → ℕ) (ε A : ℝ)
+    (he : 0 < ε) (he' : ε ≤ 1)
+    (input : Path.Strict (Grid.rect d) (Path.cutoff (Grid.rect d) ε) (ε/2) (ε/4) A) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℕ) [Fact p.Prime] (f : Fraction.Data p d)
+      (a : Fin n → ℤ) (H : Fin n → ℕ) (s : Fin n → Finset ℤ) (w : Fin n → ℤ → ℂ),
+      (∀ i, s i ⊆ interval (a i) (H i)) → (∀ i, H i ≤ p) →
+      (∀ i, ∀ x ∈ s i, (f.Q i).eval (x : ZMod p) = 0 → w i x = 0) →
+      ∀ L : Fin n → ℝ, (∀ i, 1 ≤ L i) → (∀ i, L i ≤ H i) → (∏ i, L i ^ d i) ≤ p →
+      (∑ u : ZMod p, ∏ i, ‖∑ x ∈ s i, w i x *
+        ZMod.stdAddChar ((f.P i).eval (x : ZMod p) / (f.Q i).eval (x : ZMod p) * u)‖^2) ≤
+        p * C * (∏ i, (H i : ℝ))^ε * (∏ i, ∑ x ∈ s i, ‖w i x‖^2) * ∏ i, H i / L i :=
+  Fraction.prime_field he he' input
+
+/-- Distinct rational values in a signed box. A single representative per
+quotient is needed. No multiplicity bound on the pairs is asserted. -/
+theorem values_check (b c : ℕ) (hbc : b.Coprime c) (input : Patch.ChartSupply (max b c)) :
+    ∀ η ε : ℝ, 0 < η → 0 < ε → ∃ M : ℕ, ∀ N U V : ℕ, M ≤ N →
+      (U : ℝ) * V ≤ (N : ℝ)^(1-η) → ∀ u : ℤ, IsUnit (u : ZMod N) →
+      ∀ s : Finset (ℤ × ℤ), (∀ z ∈ s, z.1.natAbs ≤ U ∧ z.2.natAbs ≤ V ∧
+        IsUnit (z.1 : ZMod N) ∧ IsUnit (z.2 : ZMod N) ∧
+        (z.1 : ZMod N)^b = (u : ZMod N) * (z.2 : ZMod N)^c) →
+      ((s.image (fun z => (z.1 : ℚ)^b / (z.2 : ℚ)^c)).card : ℝ) < (N : ℝ)^ε :=
+  Patch.values_of_charts hbc input
+
 end Audit
 
 #print axioms Audit.power_check
@@ -106,6 +131,8 @@ end Audit
 #print axioms Audit.repeated_check
 #print axioms Audit.adelic_check
 #print axioms Audit.bilinear_check
+#print axioms Audit.field_check
+#print axioms Audit.values_check
 
 open Lean in
 set_option maxHeartbeats 0 in

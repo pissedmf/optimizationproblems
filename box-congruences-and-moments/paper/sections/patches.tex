@@ -105,40 +105,49 @@ Translate first. It suffices to construct such a piece on a subsequence
 of every sequence. Otherwise choose failures with the allowed degree and
 coefficient constants tending to infinity. Apply Lemma~\ref{lem:rational}.
 
-For a substituted test $v_p(F(\tau))\ge b$ group the finite set of
-parameters by a closest root over $\overline{\Q}_p$, breaking ties
-consistently. A constant needs no partition. In a class choose the
-parameter farthest from that root. The distance to the root dominates
-the diameter by ultrametricity, and all other roots are at least as far.
-On the disc of this diameter about the chosen point, rescaled to a unit
-disc, every linear factor has coefficient norm at most its value norm
-there. Multiplication gives the required coefficient valuation, preserved
-on every smaller disc. Singletons may be left alone.
+Clear both coordinate denominators with $M\le N^{O(1)}$. Let $a$ be
+the absolute leading coefficient of a nonconstant cleared coordinate.
+For each retained integer value $z$ the corresponding rational parameter
+is a root of this integral polynomial minus $Mz$. The rational root
+theorem shows that $a\tau$ is integral. With these new nodes the common
+denominator divides $Ma^D\le N^{O(1)}$. This uses only the coefficient
+heights. Write $P,R$ for the reparametrized coordinates.
 
-Use this partition for every substituted test, the congruence and
-integrality of $P,R$ at $p\mid N$. Also impose integrality at all other
-primes dividing a coefficient denominator or nonzero leading numerator
-of a nonconstant coordinate. The product of selected primes is $N^{O(1)}$
-by the height bounds. At the other primes a nonconstant coordinate has
-unit leading coefficient and integral coefficients, so integral values
-force integral parameters by dominance outside the unit disc. Intersect
-the partitions and take a largest piece. The cost is $N^{o(1)}$ by the
-divisor bound. Partition the real parameter line at critical points of
-the nonconstant polynomials. On a largest remaining interval both
-coordinates stay in their boxes between the extreme retained parameters.
+\lead{A common interpolation estimate}
+For $d+1$ distinct nodes $S$ choose $x$ minimizing
+$\Delta_x=\prod_{j\in S\setminus\{x\}}|x-j|$, using either the ordinary
+or a finite absolute value. Let $r$ be the least distance from $x$ to
+another node. For $F$ of degree $\le d$ with $|F(j)|\le B$ on $S$,
+consider $F(b+uT)$ where $|b-x|,|u|\le r$ at a finite place, or
+$b=x$, $|u|\le r$ at the real place. In the Lagrange term at $i$ the
+numerator factors are $b-j+uT$ for $j\ne i$. Their coefficient maxima
+have product at most $\Delta_x$. Indeed each costs at most $|x-j|$
+when $j\ne x$, and if $i\ne x$ the factor at $x$ costs at most
+$r\le|x-i|$. The denominator is $\Delta_i\ge\Delta_x$ in absolute value.
+Every coefficient is thus at most $B$ at a finite place by ultrametricity,
+and at most $(d+1)2^d B$ at the real place by expansion.
 
-Choose one parameter $\tau_0$ and put
-\[
- e_p=\min_{\tau\ne\tau'}v_p(\tau-\tau'),\qquad
- \lambda=\prod_p p^{e_p},\qquad \tau=\tau_0+\lambda T .
-\]
-The product is finite since at least two points remain. All retained $T$
-are integral and the substitutions lie inside the required local discs.
-The coordinate changes are integral coefficientwise at every prime and
-thus over $\Z$. The interval of real parameters contains $[0,1]$ or
-$[-1,0]$ in the new variable. Ordinary interpolation at equally spaced
-points bounds all coefficients by constants times the respective widths.
-Translating back changes only the base point.
+\lead{Finite places}
+For each substituted test $|F|\le B$ of degree at most $d\ge1$,
+join two nodes if the coefficient bound $B$ holds for every such
+rescaling inside their smallest closed $p$-adic disc. This is an
+equivalence relation by nesting of intersecting discs. More than $d$
+classes would give $d+1$ representatives. The minimizing node and its
+nearest neighbour are joined by the interpolation estimate, a contradiction.
+Apply this to the congruence and the extra tests at $p\mid N$, and to
+integrality of both coordinates at $p\mid Ma$. Keep a largest class at
+each step. The total loss is $N^{o(1)}$ by the divisor bound.
+
+\lead{One step for all places}
+Choose a real minimizing node $x$ on any $D+1$ remaining nodes and put
+$\lambda=\gcd_j(j-x)$ over the whole retained set. Write $j=x+\lambda T$.
+All $T$ are integral and include zero. At each selected prime $|\lambda|_p$
+is the largest distance from $x$ to a retained node. Hence all local
+tests hold coefficientwise. The other primes already have integral
+coefficients, so the changes from the base point are integral polynomials.
+At the real place $\lambda$ is at most the least nonzero distance from
+$x$ to another node. Apply the estimate to $P-P(x)$ and $R-R(x)$ with
+$B=L,K$ respectively. Translating back changes only the base point.
 \end{proof}
 
 \begin{lemma}[Rational values]\label{lem:ratios}

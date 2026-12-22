@@ -12,6 +12,8 @@ def run(*args):
     print("+", " ".join(args), flush=True)
     env = os.environ.copy()
     env.setdefault("LEAN_NUM_THREADS", "3")
+    if "leanchecker" in args:
+        env["LEAN_NUM_THREADS"] = os.environ.get("BOX_REPLAY_THREADS", "1")
     result = subprocess.run(args, cwd=ROOT, env=env, encoding="utf-8",
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     issues = re.search(r"(?mi)^.*(?:warning|error)(?:\([^)]*\))?:", result.stdout)
@@ -36,7 +38,8 @@ def main():
         raise SystemExit("Missing audit summary")
     reports = re.findall(r"(?m)^'Audit\.([\w]+)' depends on axioms: \[([^\]]*)\]", audit)
     if {name for name, _ in reports} != {
-        "power_check", "hyperbola_check", "repeated_check", "adelic_check", "bilinear_check"
+        "power_check", "hyperbola_check", "repeated_check", "adelic_check", "bilinear_check",
+        "field_check", "values_check"
     }:
         raise SystemExit(f"Missing independent checks\n{audit}")
     for name, axioms in reports:

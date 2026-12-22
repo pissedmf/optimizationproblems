@@ -111,6 +111,29 @@ one of finitely many disjoint block partitions and a reduced remainder.
 The triangle inequality multiplies the displayed bounds, and orthogonality
 gives $p$ times the squared norm. This proves the result.
 \end{proof}
+
+\lead{A second proof using signs}
+The following version also gives a direct route to the formal statement.
+Write $f_j-f_j(\infty)=P_j/Q_j$ with $Q_j$ monic and
+$0\le\deg P_j<\deg Q_j\le d_j$. Discard the poles. Since $H_j\le p$,
+the inputs in each interval have distinct reductions. Give each zero of
+$P_j$ its own singleton class and leave the other inputs together. There
+are at most $d_j$ classes. On a singleton replace $P_j$ by $1$. The
+change in the phase is constant there, so the modulus of the sum is
+unchanged. All numerators and denominators now evaluate to units.
+
+Apply Lemma~\ref{lem:orient} with $q=p$. For $p$ larger than the fixed
+cutoff its signs ensure that every nonempty signed subsum is nonzero
+on each product piece. Conjugate both the weight and the character on a
+negated list. This preserves the modulus at every frequency. The reduced
+fibre estimate above now applies to the entire signed piece. Cauchy on
+each fibre and orthogonality give the desired bound with the weight mass
+of the piece. Cauchy across pieces costs their bounded number, since the
+masses add. For the finitely many smaller primes the entire box has
+bounded size. This proof uses just the rectangular support of multidegree
+$d$, with unused coefficients set to zero.
+
+\lead{Examples and limitations}
 For all $d_j=1$ the scale is $\max(p,M)$. For $k$ repeated unit intervals
 of length $H$ and $f=1/X$, the unweighted count of equal sums is
 $\ll_{k,\ep}H^\ep(H^k+H^{2k}/p)$ and the sumset has size
