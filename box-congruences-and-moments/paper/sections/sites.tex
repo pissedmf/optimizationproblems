@@ -1,0 +1,309 @@
+\nextsection
+\section{Selecting one integral tuple}\label{sec:sites}
+We prove Theorems~\ref{th:path} and \ref{th:plc} together. Translate to
+$1\le x_j\le H_j$. Downward closure preserves the support, and translation
+carries a polynomial path to a path of the same degree. In the partial
+coefficient case specialize and translate the unextracted variables.
+
+\subsection{Strict ranges and a small modulus}
+For the path test take
+\begin{equation}\label{eq:parameters}
+ \alpha=\ep/2,\quad\gamma=\ep/4,\quad\sigma=\alpha/(2n^2),\quad
+ \delta=3/K\le \sigma/(16nC_*),\quad 0<\rho<\gamma
+\end{equation}
+with $\rho$ rational, and use $U\le q^{1-\gamma}$. Take $N$ as in
+Lemma~\ref{lem:cluster}. For the partial coefficient test take any fixed
+$0<\alpha\le1$, $\gamma>0$, the same $\sigma$ and require
+\begin{equation}\label{eq:strictPLC}
+ \cond_q(G_J(x))\ge M^\gamma U_J \quad(J\ne\varnothing).
+\end{equation}
+Suppose there are at least $M^\alpha$ sites in the respective strict
+range along a sequence with $M\to\infty$. We pass to subsequences freely.
+
+\begin{lemma}[Changing the equation]\label{lem:modulus}
+In \eqref{eq:strictPLC} one may replace $G,q$ preserving all selected sites
+and their inequalities, with $\log q\le C_q\log M$ for $C_q$ depending
+only on $d,\gamma$.
+\end{lemma}
+\begin{proof}
+Let $u$ be an integral coefficient column divided by $q$. Write $A$ for
+the matrix evaluating all allowed monomials at the sites and $\mathcal B$
+for the rows evaluating all their nonempty partial coefficients. Then
+$Au$ is integral and the conductors are the reduced denominators of $Bu$,
+$B\in\mathcal B$. Choose a maximal nonsingular minor of $A$ of determinant
+$\Delta$. Solve $Aw=Au$ on its pivot rows using only its pivot columns.
+This works on all rows and $\Delta w$ is integral. Also $Bw=Bu$ for $B$
+in the rational row span.
+
+Take a prime $r_0$ above $2^n M$, all $M^\gamma U_J$ and the absolute
+values of all minors of the stacked matrices. Fixed column count and the
+entry bounds allow $r_0=M^{O_{d,\gamma}(1)}$ by Bertrand's postulate.
+Every row outside the rational span cuts out a proper hyperplane on
+$\ker(A\bmod r_0)$. Fewer than $r_0$ such hyperplanes cannot cover the
+kernel. Lift a vector avoiding all of them to $v$. Then
+$A(w+v/r_0)$ is integral. In the span the denominators are unchanged,
+since $Bv=0\bmod r_0$. Outside the span they contain $r_0$ because
+$r_0\nmid\Delta$. Use modulus $|\Delta|r_0$ and multiply $w+v/r_0$ by
+it. Only the chosen sites need be preserved.
+\end{proof}
+
+\subsection{A family of supports of bounded degree}
+Put $\alpha_j=j\alpha/n$. Minimize $d_0\in[1,n]$ so that, on a subsequence,
+irreducible affine varieties $V_s$ over $\overline{\Q}$ of dimension
+$d_0$ and uniformly bounded degree carry sets $S_s$ of at least
+$M_s^{\alpha_{d_0}}$ selected sites. Affine space is a candidate.
+Uniformly for each fixed degree bound $b$,
+\begin{equation}\label{eq:sparse}
+ \sup_{\deg P\le b,\ P|_{V_s}\ne0}
+ |\{x\in S_s:P(x)=0\}|\le M_s^{\alpha_{d_0-1}+o(1)} .
+\end{equation}
+Otherwise a fixed power saving in the opposite direction survives on
+a component of a proper intersection, by the degree sum bound of
+Bézout. A zero-dimensional component cannot carry that growing set.
+A smaller-dimensional component would contradict minimality.
+
+Choose $b_0$ at least the common degree bound and the largest total degree
+in the test. Such a variety is cut out set-theoretically at this degree.
+Indeed for a point outside its projective closure project to $\PP^{d_0+1}$
+from a general linear space of dimension $n-d_0-2$ disjoint from the join
+with the point. The join has dimension at most $d_0+1$. The projection
+on the variety is finite by ampleness of the pulled-back hyperplane
+bundle. The image hypersurface has degree at most the original degree
+and misses the projected point. Pull back its equation. Codimensions
+zero and one are immediate.
+
+By \eqref{eq:sparse} the kernel of degree-$b_0$ evaluation on $S_s$ is
+eventually exactly the kernel of restriction to $V_s$. Fix the rank and
+pivot columns on a subsequence. With rows taken from witness sites,
+Cramer's rule yields an integral basis over $\Q$ for the kernel, of size
+$M_s^{O(1)}$, by setting each free entry in turn to the pivot determinant
+and the others to zero. The reduced common zero set descends to $\Q$.
+The parameter $b_s$ comprising these entries and witnesses satisfies
+\begin{equation}\label{eq:bheight}
+ \sum_l h(b_{sl})\le C_0\log M_s+O(1)
+\end{equation}
+before any tuple power is chosen.
+
+Choose a minimal closed subset $T$ over $\Q$ containing infinitely many
+of these terms. It is irreducible and every proper closed subset now
+contains only finitely many retained terms. Rational points remain dense
+after scalar extension by expansion of coefficients in a rational basis.
+Geometric reducibility would put all rational points in the intersection
+of conjugate components. Thus $T$ is geometrically integral.
+Impose the basis equations and take the reduced total space. Remove vertical
+components, apply generic flatness and shrink to a smooth principal open
+$T^0$ with a flat family $V\to T^0$ of geometrically integral fibres
+of dimension $d_0$. Here the generic fibre is geometrically reduced in
+characteristic zero. After shrinking, reducedness, component count and
+dimension persist by constructibility \cite{Stacks}, and the retained
+fibres give the stated values. Choose a nonempty principal chart
+$W\subset V$ smooth over $T^0$ meeting the generic fibre.
+
+\begin{lemma}[Tensor evaluation]\label{lem:tensor}
+For fixed $r,k$ the space $X_r=V^r_{/T^0}\times\A^k$ is geometrically
+integral. Given a nonempty open over $\Q$ there is $b$ so that eventually
+it contains a tuple over $b_s$ from any prescribed subsets of $S_s$ of
+sizes at least $M_s^{\alpha_{d_0-1}+\tau}$ in its $r$ blocks and any
+grid of $b+1$ distinct rational choices per extra coordinate. Here
+$\tau>0$ is fixed.
+\end{lemma}
+\begin{proof}
+Use flatness and geometric integrality of the base and generic fibre.
+Take a nonempty principal open inside the given open, clear denominators
+and bound all block degrees by $b$. Its polynomial remains nonzero on
+the retained fibres eventually, since its open image contains an open
+of the base by constructibility. Evaluation on the restricted degree
+spaces is injective by \eqref{eq:sparse}, and ordinary interpolation
+gives the same for each grid. Tensoring these injective maps over the
+field stays injective. The coordinate ring of the product fibre is the
+tensor product, proving the assertion.
+\end{proof}
+
+\subsection{Large moduli in the path test}
+For the matrix of rows $v(x)=(x^\nu)_{\nu\in\Lambda}$ on $S_s$ let
+$\Delta_s$ be a nonzero maximal-rank minor. Its absolute value is at most
+$l!U_s^l$. There are two cases on a further subsequence.
+
+\lead{Congruence}
+If $q_s\le|\Delta_s|$ then $\log q_s\le C_*\log M_s$ eventually.
+Replace each local system by $l$ rows spanning the same submodule, padding
+with zeros. This is possible over $\Z/p^a\Z$ by lifting a generator of the
+first-coordinate ideal and using induction on the kernel in the remaining
+coordinates. The common equations modulo $p^a$ and their geometric tests
+modulo $p$ are unchanged. Combine the $l^2$ entries by the Chinese
+remainder theorem.
+
+\lead{Identities}
+If $q_s>|\Delta_s|$ then some $p^a\parallel q_s$ has $a>v_p(\Delta_s)$.
+A nonconstant degree-$\le K$ path through a chosen site in $V_s$ would
+give one over $\overline{\Q}_p$. Replace $T$ by $cT$ with
+$v_p(c)=\max(-v_p(b)/h)$ over nonzero positive-degree coefficients
+$bT^h$. The path now has integral coefficients and a unit nonconstant
+coefficient. Every column relation vanishes on $V_s$ by
+\eqref{eq:sparse}. Thus $v(x(T))$ belongs to the span of the pivot
+rows, and the adjugate gives
+\[
+ \Delta_s v(x(T))=\sum_m c_m(T)v(x^{(m)}),\qquad
+ c_m(T)\in\cO_{\overline{\Q}_p}[T].
+\]
+Pairing with each local equation forces strictly positive valuation of
+every coefficient after division by $\Delta_s$. Reduction gives a forbidden
+path. Consequently the family equations satisfy the path exclusion on an
+open containing the retained sites. Intersect with $W$ and shrink to a
+nonempty principal chart. There is now no parameter of height depending
+on $q_s$.
+
+\subsection{The model and the auxiliary prime}
+Fix $r\ge3$, to be made large. On $X_r$ take $k=0$ for identities,
+$k=l^2$ for path congruences or $k=\prod_j(d_j+1)$ for partial
+coefficients. The extra coordinates are free coefficient lifts.
+Retain the smooth chart where every site lies in $W$ and all the
+relevant evaluations $G_h$ or $G_J$ are nonzero, including $G_\varnothing$
+when applicable. This chart contains a nonempty open of the small diagonal.
+At a fixed site the required evaluations are nonzero linear forms in
+the free coefficients, each having a coefficient one.
+
+Using Section~\ref{sec:height}, compactify with all the graphs in
+Section~\ref{sec:comparison}, resolve and principalize in the displayed
+order, retaining this chart. The ideals there are unit ideals. In
+particular a nonzero equation at a point precludes all the path
+witnesses vanishing there. Denote the model by $Y$. Its small diagonal
+on the chart is smooth of codimension $a=d_0(r-1)$. Blow up its closure
+and resolve, preserving the ordinary blowup over the chart, to obtain
+$\pi:Y'\to Y$ with reduced inverse boundary $D'$ simple normal crossings.
+For the closure $J_\Delta$ of the exceptional divisor on the chart,
+Lemma~\ref{lem:log} gives
+\begin{equation}\label{eq:diagonal}
+ K_{Y'}+D'\ge\pi^*(K_Y+D)+(d_0(r-1)-1)J_\Delta.
+\end{equation}
+
+\lead{Selecting the prime}
+We can meet any fixed dense open of this construction with distinct
+sites all equal modulo a prime $\ell\in[M^\sigma,2M^\sigma]$ on the
+retained chart. Omit finitely many bad primes, and in the congruence cases
+require $\ell\nmid q$. Each nonzero integral parameter test and the
+controlled modulus are $M^{O(1)}$ in size and exclude $O_\sigma(1)$
+primes there. The complement of $W$ costs at most
+$M^{\alpha_{d_0-1}+o(1)}$ sites in characteristic zero by
+\eqref{eq:sparse}. Each remaining site fails its integral open condition
+at only $O_\sigma(1)$ of the primes. By the prime number theorem and
+averaging, some prime retains at least half the sites. A single class
+among at most $\ell^n$ classes then has
+\[
+ \gg M^{\alpha_{d_0}-n\sigma}=M^{\alpha_{d_0-1}+n\sigma}
+\]
+sites.
+
+\lead{Selecting lifts after the open}
+For $b$ from Lemma~\ref{lem:tensor}, prepare $b+1$ choices of lift per
+coefficient. At the common reduction the product of the required linear
+forms over every grid tuple is a nonzero polynomial in the $k(b+1)$
+independent choice variables. Include all within-coordinate pairwise
+differences. Its degree $D_0'$ is fixed. Each variable can take
+$D_0'+1$ distinct residues at $\ell$ by adding $0,q,\ldots,D_0'q$
+to a least representative. Successive interpolation gives a nonzero
+choice. Every lift now has absolute value at most $C_rq$ for a fixed
+$C_r$. Split the retained class into $r$ disjoint subsets of size at least
+$M^{\alpha_{d_0-1}+n\sigma/2}$ and apply Lemma~\ref{lem:tensor}. For
+identities omit the grid. On the common inverse chart, at the resulting
+$y'\mapsto y$ the differences of site coordinates vanish at $\ell$.
+The pulled-back diagonal ideal gives
+\begin{equation}\label{eq:gain}
+ h_{J_\Delta}(y')\ge\log\ell-O_r(1)\ge\sigma\log M-O_r(1).
+\end{equation}
+
+\subsection{Height signs on the same point}
+We suppress bounded additive errors, which can depend on fixed models
+and lift multipliers. The integral coordinates and \eqref{eq:bheight}
+give
+\[
+ \sum_{i,j} h_{H_{ij}}\le r\log M+O_r(1),\qquad
+ h_B\le C_0\log M+k\log q+O_{r,C_r}(1).
+\]
+In the path congruence case
+\[
+ h_{W_{i\nu}}\le\log U+O_r(1),\qquad
+ h_E\ge\log q-O_r(1),\qquad h_F\le \log q+\log U+O_{r,C_r}(1).
+\]
+Indeed on the finite coordinate open where each site has some nonvanishing
+witness the correction $A$ has empty support, and the ideal of $E$ is
+generated by the $G_h(a,x_i)$. At primes dividing $q$, admissibility puts
+the integral coordinates in that open on reduction. Apply
+Lemma~\ref{lem:local}. For the upper bound use $F\le Z_{11}$ off the
+effective remainder and the absolute evaluation bound $l C_rqU$.
+
+In the partial coefficient case $h_{W_{iJ}}\le\log U_J+O_r(1)$,
+$h_F\le\log q+(\max d_j)\log M+O_{r,C_r}(1)$ by the same evaluation.
+On the finite chart the polynomial formulas hold by separatedness.
+At $p^a\parallel q$ put $f_p=\min_i v_p(G(x_i))\ge a$ for the integral
+lifts. Apply Lemma~\ref{lem:local} to both generators of the difference
+of divisors defining $E_{iJ}$. Up to summable errors the local contribution is
+\[
+ \big(f_p-\min(f_p,v_p(G_J(x_i)))\big)\log p
+ \ \ge\ \big(a-v_{p,a}(G_J(x_i))\big)\log p .
+\]
+Effectivity elsewhere gives $h_{E_{iJ}}\ge\log\cond_q(G_J(x_i))-O_r(1)$.
+In particular excess divisibility of the chosen lifts causes no loss.
+
+Take fixed ample divisors $P,P'$ on the two models. Rational inverse maps
+on dense opens and the modulus controls give
+$h_P(y),h_{P'}(y')\le C_2(r)\log M+O_{r,C_r}(1)$ with $C_2(r)\ge1$
+independent of the multiplier $C_r$. Choose a rational error in \V\ with
+$\eta C_2(r)<1$. Apply \V\ to $Y'$ and use Lemma~\ref{lem:integral},
+\eqref{eq:diagonal} and \eqref{eq:gain}. The result is
+\begin{equation}\label{eq:negative}
+ h_{K_Y+D}(y)\le [1-(d_0(r-1)-1)\sigma]\log M+O_{r,C_r}(1).
+\end{equation}
+
+\lead{The contradiction}
+The height of $2B+F$ (omit $F$ for identities) is at most
+$C_3\log M+O_{r,C_r}(1)$ with $C_3$ independent of $r$. In the path
+case use $C_3=2C_0+(2+2k)C_*$, and in the partial coefficient case
+$2C_0+(2k+1)C_q+\max d_j$. The extra $rn\delta h_F$ is at most
+$2rn\delta C_*\log M+O_{r,C_r}(1)$ and the identity correction at most
+$(rn/K)\log M+O_r(1)$. Each coefficient is $\le r\sigma/8$.
+Choose $r$ so large that
+$(d_0(r-1)-1)\sigma>C_3+r\sigma/8+3$. The first height on each list is
+then at most $-2\log M+O_{r,C_r}(1)$. The others are bounded by
+$-(\gamma-\rho)\log q+O_r(1)$ for paths and $-\gamma\log M+O_r(1)$
+for partial coefficients. Since $M\le U^n$ in the path case, all are at
+most $-\xi\log M+O_{r,C_r}(1)$ for fixed $\xi>0$.
+
+By Theorem~\ref{th:sim} a convex combination of these classes is
+pseudo-effective over $\C$. Add $\kappa P$ for a positive rational
+$\kappa$ with $\kappa C_2(r)<\xi/2$. The resulting class is big.
+By openness \cite{Laz} approximate the weights by nonnegative rational
+ones summing to one while remaining big. A divisible multiple has a
+nonzero section over $\C$, hence one over $\Q$ by flat base change.
+Off its zero set its height is bounded below. For the chosen point the
+upper bound is $-(\xi/2)\log M+O_{r,C_r}(1)$, a contradiction.
+
+The order of choices is important. Fix the family, case and constants
+independent of $r$, then $r$, the models, ample divisors and error in
+\V. Choose the height exceptions, rational combination, section and
+charts. These impose one fixed dense open before selecting $\ell$, the
+grid and the tuple. Thus the lower bound from the section and the upper
+bounds occur at the same point. We have the strict estimates
+$O(M^\alpha)$, since bounded $M$ costs at most $M$.
+
+\subsection{Restoring the endpoints}
+For paths with $U\le q$ cut each side into intervals of length at most
+$\floor{H_j^{1-\gamma}}$. At most $3^n M^\gamma$ boxes result. Their
+monomial budgets are at most $q^{1-\gamma}$, so the strict estimate costs
+$O(M^{\alpha+\gamma})$ and $\alpha+\gamma=3\ep/4$. For general $U$ use
+$\floor{L_j}$ in \eqref{eq:tiling}. The number of boxes is at most
+$4^n\prod H_j/L_j$. This proves Theorem~\ref{th:path}.
+
+For \eqref{eq:plc} take $0<\ep\le1$, $\tau=\ep/(4n)$. Freeze sides with
+$H_j\le M^\tau$ at cost $M^{n\tau}$ and cut all other sides to length at
+most $\floor{H_j^{1-\tau}}$, with at most $3^n M^\tau$ boxes per choice.
+For a remaining nonempty $J$, specialization commutes with extraction and
+$U'_J\le U_J^{1-\tau}$. Thus
+$U_J/C\ge M^{\tau^2}U'_J/C$. For large $M$ this gives \eqref{eq:strictPLC}
+with $\gamma=\tau^2/2$ and new volume $M'\le M$. Use $\alpha=\ep/2$,
+or count one point if no sides remain. Since $n\tau+\tau+\ep/2\le\ep$,
+Theorem~\ref{th:plc} follows. More generally, requiring the orders only
+at real lengths $1\le L_j\le H_j$ gives by tiling the bound
+\begin{equation}\label{eq:tileplc}
+ O_{d,C,\ep}\left(M^\ep\prod_j H_j/L_j\right).
+\end{equation}

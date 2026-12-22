@@ -1,0 +1,388 @@
+\nextsection
+\section{Conductor triangles and periods}\label{sec:triangle}
+\begin{theorem}[Three edges]\label{th:triangle}
+Assume \V. For distinct primes $p,r,s$ and any
+$d_p,d_r,d_s\in\{3,4\}$ suppose
+\[
+ m_1=p^{d_p}s^{d_s},\qquad m_2=p^{d_p}r^{d_r},\qquad
+ m_3=r^{d_r}s^{d_s}.
+\]
+Then $\cM\ll_\ep M^\ep W\max(1,H_1/m_1,H_2/m_2,H_3/m_3,M/Q)$.
+The three lengths are independent.
+\end{theorem}
+Label edges $12,23,31$ by $p,r,s$. Each pair order is $Q$.
+Tile with $L=1$ as in \eqref{eq:tripletile}. The large-modulus argument
+handles $Q>M^3$. Otherwise tile further at cost $O(Q^\gamma)$, with
+$\gamma>0$ arbitrarily small, to obtain
+\begin{equation}\label{eq:tristrict}
+ M\le Q^{1-\gamma},\qquad H_i\le m_i .
+\end{equation}
+Here $Q\le M^3$ refers to volume before the final tiling. It suffices to
+prove a $Q^{o(1)}$ bound times $W$ on these tiles.
+
+\subsection{Six copies and three equations}
+Use the partitions of Section~\ref{sec:triples}. At each edge only the
+two endpoints contribute. At an odd prime at most one relative sign
+allows positive depth, and at levels three and four only depth one can
+lose a digit. If an edge has no loss or its prime is bounded, avoid losses
+on the other two edges. Otherwise the three relative signs must multiply
+to $+1$, and this is sufficient. If they cannot simultaneously avoid
+all forbidden choices, we can place the single forbidden choice at any
+edge. We now work with odd primes, positive depth one available on every
+edge, and choose the cancellation at $p$ as specified below.
+
+Each cancellation matches the two copies at its endpoints in parallel
+or across by bijections modulo the edge prime. Fix all matched classes
+at once. The graph on the six copies has degree two at every vertex,
+hence is a union of cycles. Each vertex contributes a matrix of restricted
+weight norms indexed by the two incident classes, after relabelling.
+Summing around a cycle gives the trace of a product of matrices with
+possible transposes. Its absolute value is at most the product of the
+Frobenius norms by Cauchy--Schwarz and submultiplicativity. These are
+the full norms by disjointness. Thus estimates by products of the six
+restricted norms recombine without any power of a prime.
+
+Both profiles now have targets of depth one at $p$ and unit targets
+at $r,s$. Drop the other conditions using nonnegativity. Set
+\[
+ n_\ell=d_\ell-1,\quad R_\ell=\ell^{n_\ell},\quad G_\ell=R_\ell/\ell,
+ \qquad D_1=ps,\quad D_2=pr,\quad D_3=rs .
+\]
+If $H_i\le D_i$ the fixed class determines that input and
+Theorem~\ref{th:pair} suffices. Otherwise
+\[
+ L_i=H_i/D_i>1,\qquad V=L_1L_2L_3\le G_pG_rG_s Q^{-\gamma}.
+\]
+At a target and base solution $x^0$ write $x_i=x_i^0+D_iX_i$,
+$|X_i|\le L_i$. On edge $\ell=ij$ absorb signs into the coefficients.
+Subtract the cleared equation at the base and divide by $\ell$. This gives
+\begin{equation}\label{eq:edge}
+ F_\ell=A_\ell X_i+B_\ell X_j-\ell^{\nu_\ell}C_\ell X_iX_j
+ =0\bmod R_\ell,\qquad \nu_p=2,\quad\nu_r=\nu_s=1 .
+\end{equation}
+The partial derivatives before rescaling are $-c_i x_j^0/x_i^0$ and
+$-c_jx_i^0/x_j^0$. The mixed coefficient comes from $-tD_iD_j/\ell$.
+All displayed coefficients are units at their edge prime. In fixed input
+classes $A_\ell,B_\ell\bmod\ell$ are independent of the target. The same
+holds for $C_\ell$ at the two unit edges.
+
+\subsection{What a polynomial piece would imply}
+A set has power size if it contains at least $Q^\alpha$ sites on a sequence,
+for fixed $\alpha>0$. We may pass to a smaller positive power a bounded
+number of times. A polynomial piece is an integral parametrization in
+one integer parameter of bounded degree, satisfying \eqref{eq:edge}
+coefficientwise, with nonconstant coefficients $O(L_i)$.
+Rational polynomials of bounded degree and coefficient heights $O(\log Q)$
+at distinct integer parameters of size $Q^{O(1)}$ suffice to produce such
+a piece. Apply the nearest-root refinement of Lemma~\ref{lem:patch}
+at denominator and edge primes with all the desired tests. Take a common
+real monotonicity interval, subtract a retained parameter and divide
+the parameter differences by their gcd. This preserves power size.
+For new span $B\ge1$, interpolation on the real interval bounds the
+coefficient of degree $j>0$ by $O(L_i/B^j)$, since zero is in the interval.
+In particular the span is $O(L_i)$ for any moving integral coordinate.
+All later applications of Lemma~\ref{lem:patch} have modulus $Q^{O(1)}$
+and area at most a constant times that modulus times a fixed negative
+power of $Q$. A nonempty box then forces a modulus of power size,
+so all exponent requirements in the lemma are met.
+
+When both ends of an edge move, the leading coefficients $u_i,u_j$
+satisfy
+\begin{equation}\label{eq:edgelead}
+ v_\ell(u_i u_j)\ge n_\ell-\nu_\ell
+\end{equation}
+by the top mixed term. If some exponent is four, put the cancellation
+at a fourth power. At $p$ the lower bound improves to two. The equation
+is linear modulo $p^2$. Unequal degrees force $p^2$ into the higher
+leading coefficient. Equal degrees force their valuations to agree below
+two, while \eqref{eq:edgelead} excludes two units. Consequently if all
+three move, $G_pG_rG_s\mid u_1u_2u_3$, impossible since
+$0<|u_1u_2u_3|\ll V$ on a strict tile.
+
+If one input is fixed on a power-sized set, each remaining coordinate
+is fixed modulo $R_u,R_v$ at its respective edge to the fixed input.
+Two fixed inputs determine all by the singleton widths. Otherwise rescale
+the two classes. The remaining smooth equation at edge $\ell$ has area
+$\ll V/(R_uR_v)\le G_\ell Q^{-\gamma}/(uv)$ in the new variables.
+Lemma~\ref{lem:patch} gives a piece. Its moving coefficients are divisible
+by $R_u,R_v$ and satisfy \eqref{eq:edgelead} with the stated improvement.
+This contradicts the volume bound in the fourth-power case.
+For three cubes put the cancellation at the smallest prime $p$. At a
+remaining $p$ edge the required product is at least $(rs)^2\ge prs$,
+and at a remaining unit edge it is at least $\ell(uv)^2\ge prs$.
+Thus a fixed coordinate on a power-sized set is impossible in either case.
+
+\subsection{Three cubes}
+Suppose $d_p=d_r=d_s=3$, $p\le r,s$. By multiplying the three pair
+widths some edge $\ell=ij$ has $L_iL_j\le\ell^2 Q^{-2\gamma/3}$.
+Projection to this pair is injective since the two incident equations
+determine the omitted input modulo its order. Apply Lemma~\ref{lem:patch}
+to that pair modulo $\ell^2$. Both coordinates move. For parameter span
+$B$ and the other primes $u,v$, interpolation and \eqref{eq:edgelead} give
+\[
+ B^2\ll L_iL_j/\ell^{2-\nu_\ell},\qquad
+ (BL_k)^2\ll prs\, Q^{-\gamma}L_k/\ell^{2-\nu_\ell}
+ \ll(uv)^4Q^{-\gamma}.
+\]
+Here $L_k\le(uv)^2$, and on the cancelling edge $p\le rs$.
+The other two equations on the parameter and $X_k$ combine to a smooth
+congruence modulo $(uv)^2$ by the unit derivative in $X_k$. Apply the
+patch lemma again, compose and normalize. This gives a polynomial piece
+inside any prescribed power-sized subset of the fibre.
+
+We have $rs\mid u_1u_2u_3$ and $|u_1u_2u_3|\ll prsQ^{-\gamma}$.
+No further factor $p,r,s$ occurs because $p$ is smallest. Linearity at
+$p$ forces equal degrees of inputs one and two. At either unit edge
+$\ell$ the valuation sum is exactly one, so the linear relation modulo
+$\ell$ forces unequal degrees, with the higher leading coefficient divisible
+by $\ell$ and the lower a unit. Recenter at a retained point. With
+lower and higher changes $U,W$ write $AU+BW-\ell CUW=0\bmod\ell^2$.
+Then
+\begin{equation}\label{eq:double}
+ W=-\frac AB U-\ell\frac{AC}{B^2}U^2\bmod\ell^2 .
+\end{equation}
+The coefficient at twice the lower degree has valuation exactly one,
+and every higher coefficient vanishes modulo $\ell^2$. Thus the higher
+degree is exactly twice the lower. List three is on the same side of both
+degree comparisons.
+
+Remove the compulsory factors $r,s$, writing $u_i=D'_iv_i$,
+$\prod D'_i=rs$. Then $|v_i|\le Z_i=C L_i/D'_i$ and
+$\prod Z_i\ll pQ^{-\gamma}$, with $Z_i\ge1$ for a nonempty group.
+On each unit edge \eqref{eq:double} fixes the higher $v$ divided by
+the square of the lower $v$ modulo the prime, independently of the target.
+Lemma~\ref{lem:ratios} gives $Q^{o(1)}$ rational values for each ratio.
+The quotient of the two ratios gives $v_2/v_1$ or its square up to
+inversion. Thus $u_2/u_1$ has $Q^{o(1)}$ possibilities across all targets.
+
+At $p$, linearity modulo $p^2$ at every recentered site gives
+\[
+ \frac{D_2u_2}{D_1u_1}=-\frac{c_1}{c_2}(x_2/x_1)^2\bmod p^2 ,
+\]
+cancelling the common $p$ first. For each rational ratio there are at
+most two roots since $p$ is odd. Fix a root and matching input classes
+modulo $p^2$. A power-sized subset at a fixed target would again yield
+a piece with the new classes preserved coefficientwise. Now both changes
+of $X_1,X_2$ are divisible by $p$, contradicting their unit leading terms.
+
+To pass from these statements to profiles, remove pieces in each target
+until fewer than $Q^\alpha$ sites remain, for arbitrarily small fixed
+$\alpha>0$. The remainder costs $Q^{\alpha/2}$ times the product of norms.
+All pieces together have $Q^{o(1)}$ root choices. For each, sum over the
+matched classes by Cauchy--Schwarz on lists one and two, using the
+subpower bound on refined fibres. Let $\alpha$ decrease and recombine
+the six classes. This proves the cube case.
+
+\subsection{The period lattice at fourth powers}
+If at least one exponent is four, choose a fourth-power cancelling edge
+$p$ opposite a vertex with $L_3\le rs$ if possible. If all powers are
+four this is possible by $V\le(prs)^2Q^{-\gamma}$. If no such choice
+exists, take the largest fourth-power prime $p$. At most one other edge
+is a fourth power, at a smaller prime. Then
+$L_1L_2<p^2G_rG_s Q^{-\gamma}/(rs)\le p^3Q^{-\gamma}$.
+
+\lead{Two elementary lattice facts}
+In dimensions at most three a Euclidean lattice has a basis with length
+product bounded by a dimensional constant times its covolume. Project
+along a shortest primitive vector and lift a reduced basis of the quotient,
+adjusting each component in the shortest direction to at most half its
+length. The quotient covolume is divided by that length and nonzero
+projected lengths are at least $\sqrt3/2$ times it by minimality. This
+proves the assertion recursively. In rank two the angle sine is bounded
+below, so points in a unit ball have basis coordinates $O(1/|b_i|)$.
+
+Put $\lambda(w)=\max_i |w_i|/L_i$. For a primitive integer vector $v$,
+the integral linear forms annihilating it have a basis $l_1,l_2$ with
+\begin{equation}\label{eq:forms}
+ \prod_{j=1}^2\left(\sum_i |l_{ji}| L_i\right)\ll V\lambda(v).
+\end{equation}
+The cross product of an unscaled basis is $\pm v$ by unimodular completion.
+After scaling by $\operatorname{diag}(L_i)$ its norm is
+$V\norm{\operatorname{diag}(L_i^{-1})v}_2$. Use the rank-two bound
+and equivalence of norms. The two forms give coordinates on
+$\Z^3/\Z v$. A third solving $l_3\cdot v=1$ completes a unimodular
+matrix. If the data have polynomial size in $Q$, so do the matrix and
+inverse, by \eqref{eq:forms}, $L_i\ge1$ and the extended Euclidean algorithm.
+
+Set $N=R_pR_rR_s=p^3R_rR_s$. The translations preserving
+\eqref{eq:edge} coefficientwise are exactly the lattice $\mathcal L$
+defined at each edge by
+\begin{equation}\label{eq:period}
+ \ell^{n_\ell-\nu_\ell}\mid w_i,w_j,\qquad
+ A_\ell w_i+B_\ell w_j=0\bmod R_\ell .
+\end{equation}
+The linear coefficients of the translated difference force the two
+divisibilities. They kill the mixed constant term, leaving the displayed
+linear condition. The local index is $\ell^{2(n_\ell-\nu_\ell)+\nu_\ell}$,
+thus $\det\mathcal L=NpG_rG_s$. The successive minima in $\lambda$
+satisfy
+\[
+ \lambda_1\lambda_2\lambda_3\ll NpG_rG_s/V .
+\]
+Call a direction usable if it has a nonzero period with
+$\lambda(w)\le(N/V)Q^{-\eta}$, $\eta=\gamma/10$.
+
+\begin{lemma}[Projection along a period]\label{lem:period}
+A power-sized set at one target has a power-sized subset on a line or
+projecting along a usable direction to a bounded-degree integral
+parametrized plane curve, with distinct projected points and integer
+parameters of size $Q^{O(1)}$.
+\end{lemma}
+\begin{proof}
+Write the shortest period on the ray as $w=gv$ with $v$ primitive.
+Since $N\Z^3\subset\mathcal L$, $g\mid N$. Use the forms
+\eqref{eq:forms}. Either a fibre or the projection has at least the
+square root of the set size. In the latter case select one preimage
+per projected point. For $f=v_\ell(g)$, in the new unimodular coordinates
+the equation modulo $\ell^{n_\ell-f}$ is independent of the coordinate
+along $v$ by \eqref{eq:period}. Its other gradient is nonzero modulo
+$\ell$ when $f<n_\ell$ by unimodularity and the original unit derivatives.
+The projected area is $O(V\lambda(w)/g)$ since both form widths are
+at least one. The modulus is $N/g$. Apply Lemma~\ref{lem:patch} using
+usability, then restrict to a monotonicity interval for the parameter
+bound. A line also gives a polynomial piece by a primitive lattice
+direction and normalization.
+\end{proof}
+
+\lead{Two usable directions}
+If $\lambda_2\le(N/V)Q^{-\eta}$, apply the lemma successively to two
+independent directions, retaining original points above the projections.
+Exclude lines and temporarily exclude a power-sized planar subset.
+The combined quotient map has rank three and one relation between its
+four linear coordinates, nonzero on both pairs. The two parametrizations
+therefore satisfy $f(T)=g(U)$ with integer polynomials of bounded degree
+and polynomial size after clearing fixed-size minors. If either is constant
+a nonzero common linear functional is constant, giving a plane. Otherwise
+remove the bounded number with $f'(T)=0$. The parameters in each
+projection are distinct. By Bertrand choose a prime of polynomial size
+above all nonzero $|f'(T)|$ and above $Q$ times the square of the parameter
+box area. Apply Lemma~\ref{lem:patch} to the reduced equation. Rational
+linear recovery by the rank-three map and normalization give a polynomial
+piece, already excluded.
+
+\subsection{Recovering the missing coordinate}
+If a coordinate pair on an edge $\ell=ij$ has a bounded-degree integral
+polynomial parametrization on a power-sized subset with polynomial heights
+and parameters, normalize that pair with its edge equation. Both move.
+For the span $B$ and other primes $u,v$, leading divisibility gives
+\[
+ B^2\ll L_iL_j/G_\ell,\qquad
+ (BL_k)^2\ll V L_k/G_\ell\le(R_uR_v)^2(uv)^{-1}Q^{-\gamma}.
+\]
+Here $L_k\le R_uR_v$. The two remaining equations combine to a smooth
+congruence on the parameter and $X_k$ modulo $R_uR_v$ by the derivative
+in $X_k$. The patch lemma and normalization give a contradiction.
+This applies to any collinear pair projection, and also when
+$L_iL_j\le R_\ell Q^{-\eta}$ by the patch lemma on the injective
+projection. Therefore we may suppose
+\begin{equation}\label{eq:wide}
+ L_1L_2>p^3Q^{-\eta},\qquad L_2L_3>R_r Q^{-\eta},\qquad
+ L_3L_1>R_s Q^{-\eta}.
+\end{equation}
+In particular the choice of the edge ensures $L_3\le rs$.
+
+Suppose now $\lambda_2>(N/V)Q^{-\eta}$. The minima estimate implies
+\[
+ \lambda_1\ll (VpG_rG_s/N)Q^{2\eta}
+ \le (G_rG_s/(rs))Q^{2\eta-\gamma}.
+\]
+The first direction is usable. Its last entry is divisible by $G_rG_s$
+and strictly smaller in absolute value for large $Q$, hence zero.
+Write $w=g(a,b,0)$ with $(a,b)=1$. If $ab\ne0$ then $pR_s\mid w_1$,
+$pR_r\mid w_2$ and
+$\lambda_1\ge\sqrt{p^2R_sR_r/(L_1L_2)}
+ \ge\sqrt{rsL_3}\,Q^{\gamma/2}\ge L_3Q^{\gamma/2}$.
+If $b=0$, then $p^3R_s\mid w_1$ and
+$\lambda_1\ge p^3R_s/L_1\ge ps L_2L_3 Q^\gamma/G_r
+>prsQ^{\gamma-\eta}$ by \eqref{eq:wide}. The other case is symmetric.
+Exchange endpoints so that $\lambda_1=|a|g/L_1$. Thus
+\begin{equation}\label{eq:liftarea}
+ L_1L_3\le |a|g Q^{-\gamma/2}.
+\end{equation}
+
+Apply Lemma~\ref{lem:period} and unimodular completion. Excluding a line
+we have on a power-sized subset
+\[
+ X_1=P_1(T)+az,\qquad X_2=P_2(T)+bz,\qquad X_3=P_3(T),\qquad z\in\Z .
+\]
+The polynomials are integral of bounded degree and polynomial size.
+The parameters are distinct. Restrict to a monotonicity interval of the
+nonconstant $P_3$, giving span $O(L_3)$. We need the full modulus
+$|a|g$, including the part of $a$ supported on primes of $g$.
+
+For $f_\ell=v_\ell(g)$ minimality on the ray in \eqref{eq:period} gives
+\begin{align*}
+ n_s-f_s&=\min(n_s,v_s(a)),\qquad n_r-f_r=\min(n_r,v_r(b)),\\
+ 3-f_p&=\min(2,v_p(A_pa+B_pb)).
+\end{align*}
+In the last line at least one of $a,b$ is a unit at $p$.
+In the substituted equations the positive powers of $z$ have coefficients
+divisible by $\ell^{n_\ell-f_\ell}$. The constant terms have the same
+divisibility at every chosen parameter. Apply the nearest-root refinement
+to the three constant terms and make an integral affine change of $T$.
+This retains power size, preserves the span bound and gives those
+divisibilities coefficientwise. Divide by these powers at primes with
+$f_\ell>0$.
+
+At $s$ the original $z$ coefficient is $a$ times a unit at each site,
+and at $r$ it is $b$ times a unit. Thus after division the derivatives
+in $z$ are units. At $p$ the original coefficients of $z,z^2$ are
+\[
+ A_pa+B_pb-p^2C_p(aP_2+bP_1),\qquad -p^2 C_p ab.
+\]
+If $3-f_p<2$ the divided derivative is a unit. Otherwise $f_p=1$,
+both $a,b$ are units at $p$ and the divided quadratic has unit leading
+coefficient. Split according to vanishing of its derivative. Where the
+derivative vanishes use the derivative itself as the new test, whose
+derivative is a unit since $p$ is odd. Retain a larger part.
+
+For the resulting local test $\widetilde F_\ell$ use
+\begin{equation}\label{eq:lift}
+ a\widetilde F_\ell\left(T,\frac{X_1-P_1(T)}a\right)=0
+       \bmod\ell^{f_\ell+v_\ell(a)} .
+\end{equation}
+This is integral locally. The only possible quadratic coefficient after
+division retains the factor $a$, and the derivative in $X_1$ is exactly
+the derivative in $z$ at the site. At any prime of $a$ with $f_\ell=0$
+use $X_1-P_1(T)=0\bmod\ell^{v_\ell(a)}$. Combine by CRT and use
+\eqref{eq:liftarea} for Lemma~\ref{lem:patch} on $(T,X_1)$. Recover
+$X_2$ rationally and $X_3$ by composition and normalize. Again we have
+the impossible piece.
+
+\subsection{The planar case}
+Recenter at one site. Excluding lines and collinear pair projections,
+three points determine a rational direction plane $\Pi$ containing all
+differences under consideration. Let $\Gamma$ be the lattice defined by
+$A_\ell X_i+B_\ell X_j=0\bmod\ell^{\nu_\ell}$ on each edge.
+Its index is $p^2rs$ and $\Pi\cap\Gamma$ is a saturated rank-two
+sublattice of $\Gamma$. Scale coordinates by $L_i^{-1}$ and use the
+rank-two basis estimate. Both basis lengths are bounded, since the sites
+give two independent bounded differences and the angle sine is bounded
+below. The two parameter lengths have product bounded by a constant
+times the reciprocal scaled covolume. Each unscaled projected basis
+minor is nonzero and divisible by the corresponding $\ell^{\nu_\ell}$
+by the linear relation. Projecting area bounds that product by
+\[
+ \ll\min\left(\frac{L_1L_2}{p^2},\frac{L_2L_3}{r},\frac{L_3L_1}{s}\right)
+ \le\left(\frac{V^2}{p^2rs}\right)^{1/3}
+ \le p^{2/3}rs Q^{-2\gamma/3}.
+\]
+The last bound uses $G_r\le r^2,G_s\le s^2$.
+
+Locally at $\ell=ij$ use coordinates
+$X_i,Y=(A_\ell X_i+B_\ell X_j)/\ell^{\nu_\ell},X_k$ on
+$\Gamma\otimes\Z_\ell$. The first two restrict to rank at least one
+modulo $\ell$ on the plane lattice by saturation. Divide
+\eqref{eq:edge} by $\ell^{\nu_\ell}$ and reduce at $\ell$. This gives
+$Y+(C_\ell A_\ell/B_\ell)X_i^2=0$. In rank two it is smooth. In rank
+one it is a nonzero polynomial of degree at most two in one nonzero
+linear form. Split by its at most two roots and impose the corresponding
+linear test, retaining a positive fraction. Combine the tests modulo
+$prs$. The area bound allows Lemma~\ref{lem:patch} in the two basis
+coordinates. Substitute back and normalize using the original powers.
+This gives the forbidden polynomial piece.
+
+All fixed-class fibres in the fourth-power case therefore have size
+$Q^{o(1)}$. Cauchy--Schwarz on each fibre bounds the profile. Summing on
+the cycles of the six copies and choosing $\gamma$ small in
+\eqref{eq:tristrict} proves Theorem~\ref{th:triangle}.

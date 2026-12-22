@@ -1,0 +1,57 @@
+"""Run the build, check two independent target statements and replay all modules."""
+from pathlib import Path
+import os
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def run(*args):
+    print("+", " ".join(args), flush=True)
+    env = os.environ.copy()
+    env.setdefault("LEAN_NUM_THREADS", "3")
+    result = subprocess.run(args, cwd=ROOT, env=env, encoding="utf-8",
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    issues = re.search(r"(?mi)^.*(?:warning|error)(?:\([^)]*\))?:", result.stdout)
+    if result.returncode or issues:
+        raise SystemExit(result.stdout or f"{args} exited {result.returncode}")
+    return result.stdout
+
+
+def main():
+    print(run("lake", "env", "lean", "--version").strip())
+    print(run("lake", "build").strip())
+    sources = sorted((ROOT / "BoxMoments").rglob("*.lean"))
+    expected = {".".join(p.relative_to(ROOT).with_suffix("").parts) for p in sources}
+    expected.add("BoxMoments")
+    audit = run("lake", "env", "lean", "Audit.lean")
+    counts = re.findall(r"(?m)^AUDIT (\S+) (\d+)$", audit)
+    observed = {name for name, _ in counts}
+    if observed != expected or len(counts) != len(expected):
+        raise SystemExit(f"Unexpected module audit {sorted(observed ^ expected)}\n{audit}")
+    total = sum(int(n) for _, n in counts)
+    if f"TOTAL {total}" not in audit or total == 0:
+        raise SystemExit("Missing audit summary")
+    reports = re.findall(r"(?m)^'Audit\.([\w]+)' depends on axioms: \[([^\]]*)\]", audit)
+    if {name for name, _ in reports} != {"power_check", "hyperbola_check"}:
+        raise SystemExit(f"Missing independent checks\n{audit}")
+    for name, axioms in reports:
+        deps = {a.strip() for a in axioms.split(",") if a.strip()}
+        if deps - ALLOWED:
+            raise SystemExit(f"Unexpected dependencies in {name} {sorted(deps - ALLOWED)}")
+        print(f"{name} uses {', '.join(sorted(deps))}")
+    print(f"Dependency audit passed. Found {total} public theorem declarations including generated lemmas.")
+    text = "\n".join(p.read_text(encoding="utf-8") for p in sources)
+    written = len(re.findall(r"(?m)^(?:@\[.*?\] )?(?:theorem|lemma) ", text))
+    print(f"Source files contain {written} explicit theorem or lemma statements.")
+    log = run("lake", "env", "leanchecker", "-v", "BoxMoments")
+    replayed = set(re.findall(r"(?m)^replaying (\S+)", log))
+    if replayed != expected:
+        raise SystemExit(f"Unexpected replay set {sorted(replayed ^ expected)}\n{log}")
+    print(f"Kernel replay passed for all {len(expected)} library modules, including the root.")
+
+
+if __name__ == "__main__":
+    main()

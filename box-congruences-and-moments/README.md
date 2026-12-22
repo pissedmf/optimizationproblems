@@ -1,0 +1,44 @@
+# Box congruences and reciprocal moments
+
+[Read the paper](paper/BoxCongruences.pdf) · [Browse the Lean proofs](lean/BoxMoments) · [Check the proof map](PROOF_MAP.md)
+
+How many points in a translated integer box can give the same product, or the same sum of reciprocals, modulo an integer? In the reciprocal problem each subset of the lists can force an obstruction. This collection develops the two counting tests, derives their applications to moments and studies the interaction of these obstructions at different primes.
+
+The [46-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
+
+**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. Its principal checked implications currently derive both counting endpoints, the monic-product corollary and the prime-power moment estimate from strict counting estimates. Several finite results are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+
+## Reproduce the results
+
+Start in this directory. The Lean project has its own toolchain and Lake manifest. It can be used independently of the other folders in this repository.
+
+```sh
+cd lean
+lake exe cache get
+python3 scripts/verify.py
+```
+
+The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself.
+
+For the numerical tables and the two explicit off-diagonal examples, run the following from this directory.
+
+```sh
+python3 checks/examples.py --full
+```
+
+These are exact finite computations using the Python standard library. The proof of an asymptotic bound does not depend on them.
+
+## Edit the paper
+
+The [main TeX file](paper/BoxCongruences.tex) imports one file per section. The diagram is included as a vector PDF. To rebuild, run the following commands from this directory.
+
+```sh
+cd paper
+tectonic BoxCongruences.tex
+```
+
+The optional [figure script](paper/route.py) uses ReportLab. Running it is necessary only to edit the diagram.
+
+## Provenance
+
+The paper is a synthesis of the six drafts identified in its concordance. The exposition, formalization and checks were prepared with AI assistance. The [pinned mathlib revision](lean/lakefile.toml) provides the underlying algebra, analysis, finite combinatorics and number theory. The bibliography records the geometric inputs. The formalization is a separate project with its own verification instructions.

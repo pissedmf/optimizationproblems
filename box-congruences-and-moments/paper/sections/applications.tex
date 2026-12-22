@@ -1,0 +1,122 @@
+\nextsection
+\section{Consequences of the path test}\label{sec:apps}
+\subsection{An integral consequence and two systems}
+Assume \V. For a rational affine zero set supported in $\Lambda$ the
+number of integer points of $B$ through which there is no nonconstant
+geometric path of coordinate degrees $\le K$ is $O_{\Lambda,\ep}(M^\ep)$,
+uniformly in the coefficient heights. Clear denominators after translation.
+For each such point the projective path incidence over $\Spec\Z$ has
+empty generic fibre and hence image supported at finitely many primes.
+Choose a prime above $U$ avoiding the union for the finite box and apply
+Theorem~\ref{th:path}. In particular a geometrically integral curve with
+at least two points over infinity on its smooth completion has no such
+nonconstant map. Otherwise lift on the smooth locus to the normalization
+and extend to $\PP^1$ by properness. Surjectivity would require the one
+missing source point to cover both points at infinity.
+
+For an invertible affine change $y=Ax+b$ in $2m$ variables modulo $q$
+consider $y_{2i-1}y_{2i}=c_i$ for unit $c_i$ and all $1\le i\le m$.
+On a geometric path all $y_j$ are constant, hence so are all $x_j$.
+The degree-two simplex gives $U=H^2$ in the cube of side $H$.
+Taking $L_j=\min(H,\sqrt q)$ in \eqref{eq:tiling} yields
+\[
+ \ll_{m,\ep} H^\ep(1+H^{2m}/q^m).
+\]
+Already with two pairs, either equation alone leaves two directions free.
+For prime $q$ with the identity change and $H<q$, the mean over targets
+is $H^{2m}/(q-1)^m$ and some target has a representation.
+
+For $m$ factors in $\F_{p^e}$ in arbitrary $\F_p$-bases, let each
+coordinate of factor $j$ range over an interval of length $H_j\le p$.
+A nonzero product imposes $e$ equations. Over $\overline{\F}_p$ the
+algebra splits into $e$ fields by separability, so each factor is constant
+along a polynomial path. The support has degree at most one in each
+block. Put $U=\prod H_j$. If $U>p$, take lengths $H_j^{\log p/\log U}$
+throughout block $j$. The count is
+$\ll_{m,e,\ep} U^\ep(1+U^e/p^e)$.
+Averaging translations and nonzero targets gives $U^e(1-p^{-e})^m/(p^e-1)$.
+
+\subsection{Why a surface helps in four variables}
+Over $\C$ take $V=\{\sum_{j=1}^4x_j=0\}$. In its projective closure
+$\PP^3$ write $x_j=z_j/w$, $\sum z_j=0$ and $B_0=(w=0)$.
+Blow up the six intersections of the four base lines of $[z_j:w]$ in
+$B_0$, then their disjoint strict transforms. Locally two base ideals
+are $(w,u),(w,v)$. The $w$-chart of the first blowup resolves both.
+In the $u$-chart they become $(u)$ and $u(w/u,v/u)$, with the symmetric
+formula in the $v$-chart. The second blowups finish the resolution with
+normal crossings. Write $P,R$ for the respective sums of exceptional
+divisors on the final space $X$, $H=\sum (x_j)_\infty$ and $D=H_{\rm red}$.
+Each point removes a base factor twice and each line once. The log
+discrepancies are two and one. Therefore
+\[
+ K_X+D+tH\sim_\R(-3+4t)\pi^*B_0+(2-2t)P+(1-t)R .
+\]
+Pairing with $(\pi^*B_0)^2$ excludes pseudo-effectivity for $t<3/4$.
+At $3/4$ the representative is effective.
+
+For a polynomial curve interpolating $a\ge2$ independently general points,
+normalize two marks to $0,1$. Degrees $e_1,e_2$ and the remaining marks
+supply $e_1+e_2+a$ parameters for $2a$ general plane coordinates, so
+$e_1+e_2\ge a$. The other pair gives the same bound. Thus $a/\sum e_j\le1/2$,
+also true for one point as two coordinates must vary. A line through two
+general points attains it.
+
+The surface comparison uses a different condition. For the fourth roots
+of unity $\zeta$ set
+\[
+ x_\zeta=\zeta(1+t)+\zeta^2t^bz(t),\qquad
+ \sum_\zeta x_\zeta=0,\qquad
+ \prod_\zeta x_\zeta+(1+t)^4=t^{4b}z(t)^4 .
+\]
+With $\deg z\le c$, $b\ge1$, there are $c+1$ parameters, common contact
+$4b[0]$ and total pole budget $4(b+c)$. At zero a nonzero product
+excludes paths. For $c=0$ the two independent vectors $(\zeta)$ and
+$(\zeta^2)$ recover $1+t$ and $t^bz$ and the image is a surface.
+In Lemma~\ref{lem:cluster} replacing $1-\rho$ by $1+\tau$ for fixed
+$\tau>0$ would fail. Take $c=\floor{\tau b/2}$ and
+$\delta<\min(1,\tau/32)$, so $c+1>16\delta b+4$ for large $b$.
+
+\subsection{Rational phases over a prime field}
+\begin{theorem}\label{th:rational}
+Assume \V. For $H_j\le p$, let $f_j\in\F_p(X)$ be nonconstant of degree
+at most $d_j$ and regular at infinity. Set $w_j$ to zero at poles.
+Then
+\[
+ \sum_{u\bmod p}\prod_j\left|\sum_{x\in I_j}w_j(x)e_p(uf_j(x))\right|^2
+ \ll_{d,\ep} p M^\ep W
+ \min_{\substack{1\le L_j\le H_j\\\prod L_j^{d_j}\le p}}\prod_j H_j/L_j .
+\]
+\end{theorem}
+\begin{proof}
+Subtract $f_j(\infty)$, which only multiplies the inner sum by a phase.
+The resulting reduced fractions have numerator degree below denominator
+degree. Fix feasible lengths. For a block $J$ put $R_J=\prod_{j\in J}H_j/L_j$.
+Call a tuple reduced if no nonempty subsum vanishes. For a prescribed
+sum $t$ on $J$, clear denominators. A polynomial path through a reduced
+tuple gives an identity over $\overline{\F}_p(T)$ since all denominators
+are nonzero at zero. At infinity every moving input contributes zero.
+Subtracting from the identity at zero makes the moving subsum vanish.
+Thus all paths are constant. By \eqref{eq:tiling} each such fibre has
+$\ll H_J^\ep R_J$ tuples. If $A_J(t)$ sums their absolute product weights,
+Cauchy--Schwarz on each fibre gives
+\[
+ \norm{A_J}_2\ll H_J^{\ep/2}R_J^{1/2}\prod_{j\in J}\norm{w_j}_2 .
+\]
+For a minimal zero block $J$, remove $i\in J$. The remaining tuple is
+reduced. The total weight of this block is at most
+$\sum_x|w_i(x)| A_{J\setminus\{i\}}(-f_i(x))$, hence at most
+$\sqrt{d_i}\norm{w_i}_2\norm{A_{J\setminus\{i\}}}_2$ by the preimage bound.
+Use the point mass at zero for the empty block. Repeated removal gives
+one of finitely many disjoint block partitions and a reduced remainder.
+The triangle inequality multiplies the displayed bounds, and orthogonality
+gives $p$ times the squared norm. This proves the result.
+\end{proof}
+For all $d_j=1$ the scale is $\max(p,M)$. For $k$ repeated unit intervals
+of length $H$ and $f=1/X$, the unweighted count of equal sums is
+$\ll_{k,\ep}H^\ep(H^k+H^{2k}/p)$ and the sumset has size
+$\gg_{k,\ep}H^{-\ep}\min(H^k,p)$. For three terms and
+$t\notin I^{-1}\cup\{0\}$ no zero subsum can occur, giving
+$O_\ep(H^\ep(1+H^3/p))$ representations. Regularity at infinity matters.
+For $f=X$ the fourth moment is at least $pH^3/2$ since there are at most
+$2H$ sums. For prime powers, vanishing modulo $p$ need not give vanishing
+at full precision. We address that problem next.

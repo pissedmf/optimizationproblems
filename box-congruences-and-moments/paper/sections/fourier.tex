@@ -1,0 +1,177 @@
+\partline{II \quad FROM CONGRUENCES TO WEIGHTED MOMENTS}
+\section{Signs, fibres and Fourier sums}\label{sec:fourier}
+Return to \eqref{eq:moment}. All moment upper bounds deduced from
+Theorems~\ref{th:path} and \ref{th:plc} assume \V.
+For any choice of signs $\epsilon_j=\pm1$ conjugate the entire sum $S_j$
+when $\epsilon_j=-1$, including its weights. Denote the new weights by
+$\widetilde w_j$. Character orthogonality gives
+\begin{equation}\label{eq:fourier}
+ \cM=\sum_{t\bmod q}\left|
+ \sum_{\sum_j\epsilon_jz_j(x_j)=t}\prod_j\widetilde w_j(x_j)\right|^2 .
+\end{equation}
+This follows by expanding both sides and using
+$q^{-1}\sum_u e_q(uv)=\1_{v=0}$. A uniform bound $B$ on the fibre sizes
+therefore gives $\cM\le BW$ by Cauchy--Schwarz. In general the original
+zero fibre can be large, as shown by the pairs $(x,-x)$ in a symmetric
+interval. We will choose signs on pieces, or constrain both copies of an
+input before applying this inequality.
+
+For one list, equality of phases forces the two inputs to agree modulo
+$m_1$ by inversion. Thus $\cM\le\ceil{H_1/m_1}W$. More generally divide
+$q,c_1,\ldots,c_n$ by their common gcd, retaining the supports. This
+reduces $q$ to $Q$ and leaves the normalized moment and all orders unchanged.
+If $Q=1$ the bound $MW$ is immediate. Reducing further to a divisor gives
+an upper bound with absolute weights on the old supports, by inclusion
+of collision sets. When a list splits into $b$ pieces use
+$|\sum S_h|^2\le b\sum|S_h|^2$. The squared restricted norms add exactly.
+For a tiling of a whole product use this inequality on the sum of the
+products instead.
+
+\subsection{Necessity of the subset scale}
+For any $J$, indicator weights with $N_j$ unit inputs give
+$\cM/W\ge\prod_{j\in J}N_j/m_J$ when the $N_j$ are positive.
+Indeed the sum on $J$ lives in a subgroup of size $m_J$. Count pairs there
+by Cauchy--Schwarz and use identical inputs elsewhere. Each interval can
+be placed with $N_j\gg_\ep H_j^{1-\ep}$. For primes $p\mid q$ above
+$H_j$, set the shift before the first entry equal to zero modulo $p$.
+For smaller primes choose it uniformly by CRT. The expected count is
+$H_j\prod_{p\mid q,\,p\le H_j}(1-1/p)$, of the required size by
+$\sum_{p\le X}1/p=O(\log\log(3X))$ (bound the Euler product at
+$1+1/\log X$ using the integral test). For a prime power one can take at
+least half the interval. This proves necessity in the uniform problem,
+up to subpower factors.
+
+\subsection{Orientation at a single prime}
+Set $D_0=(2n)^n$. For at most $n$ fractions $y_j\in\R/\Z$ of additive
+order exceeding $D_0$, there is $1\le\lambda\le D_0$ with
+\begin{equation}\label{eq:approx}
+ 0<\norm{\lambda y_j}_{\R/\Z}<1/(2n)\quad\text{for every }j .
+\end{equation}
+Two of the multiples with indices $0,\ldots,D_0$ land in the same small
+cube of side $1/(2n)$. The index difference works by the order assumption.
+
+\begin{lemma}[One orientation for every subset]\label{lem:orient}
+At $p^a$ suppose all entries in list $j$ have order $m_j$. Each list
+can be split into $O_n(1)$ pieces so that for each selection of nonempty
+pieces there are signs, fixed on these pieces, satisfying for every
+nonempty $J$ and all choices of entries
+\[
+ \cond_{p^a}\left(\sum_{j\in J}\epsilon_jz_j\right)
+ \ge D_0^{-n}\max_{j\in J}m_j .
+\]
+For $p>D_0$ the loss can be omitted.
+\end{lemma}
+\begin{proof}
+Omit zero lists. Write $z_j=p^{b_j}u_j$ with $u_j$ a unit, and choose
+$A$ minimal with $p^A>D_0$. Order the $b_j$ increasingly and split
+at gaps of at least $A$. For a group with extremes $b_-,b_+$ put
+$B=b_+-b_-+A$. Then $p^{B-1}\le D_0^n$. If $b_++A>a$ the group is last
+and its orders are already at most $D_0^n$. Otherwise form
+$y_j=p^{b_j-b_-}u_j/p^B$ modulo one, of orders at least $p^A$.
+Record for each $\lambda\le D_0$ the sign of its small representative
+in \eqref{eq:approx}, or zero if none. There are at most $3^{D_0}$ records.
+
+Choose a representative for each selected piece and apply
+\eqref{eq:approx} in the group. With the recorded signs every entry has
+a positive scaled representative below $1/(2n)$. Every nonempty part
+has sum strictly between zero and one. Thus the original signed sum
+is nonzero modulo $p^{b_-+B}$, regardless of the invertibility of
+$\lambda$. For a subset use the first group it meets. Later groups vanish
+at that precision. Unless the automatic last case applies, the resulting
+order is at least $p^{a-b_-}/D_0^n$. For $p>D_0$ we have $A=B=1$.
+\end{proof}
+
+For example at $2^a$ the phases $1,(2^b-1)^{-1}$ with $2\le b<a$
+have sum and difference of orders $2^{a-b}$ and $2^{a-1}$. Testing only
+for vanishing modulo two would identify the two behaviours.
+
+\begin{theorem}[Prime-power rational sums]\label{th:power}
+Assume \V. At $q=p^a$ let $z_j=c_jP_j(x)/Q_j(x)$ where $Q_j$ is monic
+of degree $d_j\ge1$, $\deg P_j<d_j$ and both evaluations are units on
+the support. With $m_j=\cond_q(c_j)$,
+\[
+ \cM\ll_{d,\ep} M^\ep W
+ \min\left\{\prod_j H_j/L_j:
+ 1\le L_j\le H_j,\quad \prod_{j\in J}L_j^{d_j}\le\max_{j\in J}m_j
+ \quad(\varnothing\ne J\subseteq[n])\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:orient} on the values, pull the partition back to the
+inputs and use \eqref{eq:fourier} on each selection. In
+$G=\sum_j\epsilon_j c_jP_j\prod_{h\ne j}Q_h-t\prod_jQ_j$
+the partial top coefficient at a solution is
+$-\prod_{h\notin J}Q_h(x_h)\sum_{j\in J}\epsilon_jz_j$.
+This follows from monicity and the strict numerator degree. Apply
+\eqref{eq:tileplc} with $C=D_0^n$ and the minimizing lengths.
+Cauchy--Schwarz on the fibres and summation of restricted norms finish.
+\end{proof}
+For reciprocals relabel $m_1\le\cdots\le m_n$. Only prefix products need
+be constrained. Starting from $V_0=1$, take
+$V_i=\min(V_{i-1}H_i,m_i)$ and $L_i=V_i/V_{i-1}$. Monotonicity gives
+feasibility and induction shows that each prefix product is maximal.
+Unrolling the recursion gives $M/V_n=\max(1,\max_i H_{[i]}/m_i)=D(m)$.
+
+\subsection{A repeated list at every modulus}
+For each $p^a\parallel q$ take $A$ as above. Ignore $a<A$ and otherwise
+apply \eqref{eq:approx} to the single fraction $z/p^A$ for each unit
+entry $z$. Classify by the first successful multiplier and its sign.
+Any sum of at most $n$ entries from the same piece, including repetitions,
+is nonzero modulo $p^A$. Intersect the local partitions. There are at most
+$(2D_0)^{\omega(q)}$ pieces and each such sum has gcd with $q$ bounded
+by $\prod_{p\le D_0}p^{A(p)-1}$.
+
+For $k$ repeats put $n=k$. If $q\le H^{2k}$ or $q$ is prime, the number
+$b$ of pieces is $\ll_{k,\eta}H^\eta$ for every $\eta>0$. For the
+composite case absorb the fixed local factor into $p^{\eta/(2k)}$ at all
+large primes. Within a piece use \eqref{eq:clear} and \eqref{eq:tileplc}
+with lengths $\min(H,q^{1/k})$ and exponent $\eta/k$. The fibre bound
+is $\ll H^\eta\max(1,H^k/q)$. Recombine using
+$|\sum S_h|^{2k}\le b^{2k-1}\sum|S_h|^{2k}$ and
+$\sum\norm{w_h}_2^{2k}\le\norm{w}_2^{2k}$. Choose $\eta=\ep/(2k)$.
+If $q>H^{2k}$ and $H>1$, take a prime divisor greater than $H^k$ if
+available. Otherwise multiply prime factors with multiplicity until first
+reaching $H^k$, yielding a divisor at most $H^{2k}$. Reduction of collisions
+proves the same bound. The case $H=1$ is immediate.
+
+By Hölder the bound also holds for $n$ independent intervals of equal
+length with unit frequencies, since multiplication by each frequency
+permutes the averaging variable. For any nonempty unit subset $A$ in
+an interval of length $H$ one obtains
+$|k(A^{-1})|\gg_{k,\ep} H^{-\ep}|A|^k/(1+H^k/q)$ by Cauchy--Schwarz.
+Likewise in any sharp mixed case the sumset of the $c_jA_j^{-1}$ has
+size $\gg_{n,\ep} M^{-\ep}D(m)^{-1}\prod_j |A_j|$.
+
+\subsection{An inverse-product bilinear sum}
+Let $c$ be a unit. For intervals of lengths $H,K$ and nonzero weights on units, set
+$B_c=\sum_{x,y}^*\alpha_x\beta_y e_q(c/(xy))$. Under \V, for fixed
+positive integers $r,s$,
+\begin{equation}\label{eq:bilinear}
+ \frac{|B_c|}{\sqrt{HK}\norm\alpha_2\norm\beta_2}
+ \ll_{r,s,\ep}(HK)^\ep
+ \big[q(H^{-r}+q^{-1})(K^{-s}+q^{-1})\big]^{1/(2rs)} .
+\end{equation}
+For related reciprocal-sum methods see \cite{BG}. Normalize the squared norms to $H,K$ and put $W_0=B_c/(HK)$.
+Use averages on the entire intervals with zero weights at nonunits.
+Weighted Hölder and $\mathbb E|\beta|\le1$ give
+\[
+ |W_0|^r\le\mathbb E_y|\beta_y|
+     |\mathbb E_x\alpha_xe_q(c/(xy))|^r.
+\]
+Choose $b_y$ of modulus $|\beta_y|$ absorbing the phase of the $r$th
+power. Expand, interchange averages and bound by
+$\mathbb E_{\mathbf x}\prod_i|\alpha_{x_i}|\,
+ |\mathbb E_y b_y e_q(cU(\mathbf x)/y)|$ with $U=\sum_{i\le r}x_i^{-1}$.
+Repeat with power $s$ using $\mathbb E\prod_i|\alpha_{x_i}|\le1$.
+For some $|a_{\mathbf x}|=\prod_i|\alpha_{x_i}|$ and $V=\sum_{i\le s}y_i^{-1}$,
+\[
+ |W_0|^{rs}\le\left|\sum_{u,v} A(u)B(v)e_q(cuv)\right|,\quad
+ A(u)=H^{-r}\sum_{U=u}a_{\mathbf x},\quad
+ B(v)=K^{-s}\sum_{V=v}\prod_i b_{y_i}.
+\]
+The matrix norm is $\sqrt q$ by orthogonality. Majorizing by absolute
+product weights, the repeated-list bound gives
+$\norm A_2^2\ll H^\eta(H^{-r}+q^{-1})$ and the analogous bound for $B$.
+Take the $rs$th root. For $H,K\asymp\sqrt q$, $r=s=2$ gives
+$O_\ep(q^{-1/8+\ep})$ for the ratio. The frequency average here does not
+give a pointwise estimate for arbitrary weighted short sums.

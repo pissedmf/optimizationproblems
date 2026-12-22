@@ -1,0 +1,223 @@
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\small\bfseries DIOPHANTINE GEOMETRY \quad / \quad ANALYTIC NUMBER THEORY}\par
+\vspace{1.5em}
+\noindent{\color{navy}\sffamily\fontsize{26}{30}\selectfont\bfseries
+Box congruences and\\[2pt] reciprocal moments\par}
+\vspace{.65em}
+\noindent{\large\color{quiet}Interpolation, partial leading coefficients and conductor cycles}\par
+\vspace{1.1em}
+\noindent{\color{teal}\rule{\linewidth}{1pt}}\par
+\vspace{1.1em}
+\noindent
+How many integer points in a translated box can have a prescribed product modulo
+$q$? How often can two tuples give the same sum of modular inverses?
+In the first problem the natural scale is the volume of the box divided by $q$,
+with a minimum of one. In the second, every subset of the summands can impose
+a different scale. A cancellation at just one prime can change which subset matters.
+
+\medskip\noindent
+We develop a common conditional argument. A deformation of maps from a curve
+turns local polynomial tests into inequalities for divisors. A second prime forces
+a collision of many integer sites on one model. The truncated height inequality
+\V\ converts this collision into a contradiction. Three versions of the local
+test give estimates for separate monic factors, sparse systems and partial
+leading coefficients. Applying the last test to weighted reciprocal sums
+requires retaining the precision of subsums at every prime. We work out the
+result for prime powers, forests of conductor incidences, all pairs of lists
+and specified families of triples.
+
+\medskip\noindent
+All counting estimates obtained from the geometric argument are conditional on
+\V. The general mixed problem retains a possible loss. The final sections
+locate that loss and describe a limitation of one projection method.
+
+\vspace{1.25em}
+\noindent{\color{navy}\sffamily\bfseries A first example}\par\smallskip
+At $q=p^{6h}$, take three lengths $p^{2h}$ and additive orders
+$p^{2h},p^{2h},p^{6h}$. The total volume equals $q$. Yet the first two
+lists have $p^{4h}$ pairs in a subgroup of size $p^{2h}$. Orthogonality
+and Cauchy--Schwarz force a factor of order $p^{2h}$ for suitable indicator
+weights. The subset scale below predicts precisely this factor.
+
+\vfill
+\noindent{\color{quiet}\small\sffamily
+Consolidated research text \quad $\cdot$ \quad Based on six drafts dated 22--23 December 2026\\[3pt]
+2020 Mathematics Subject Classification \quad 11D79 \quad 11G50 \quad 11L05 \quad 14C20\par}
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\vspace{1em}
+\noindent{\large\color{navy}\sffamily\bfseries How the proofs fit together}\par
+\smallskip
+\noindent\includegraphics[width=\linewidth]{route.pdf}
+\smallskip
+\noindent
+For the arithmetic applications one can start with the boxed hypothesis and
+the statements in Section~\ref{sec:results}. The local geometric arguments use
+no height conjecture. The passage to integer points uses \V\ on fixed pairs,
+with constants chosen only after the pair and the error have been fixed.
+The concordance at the end gives the original theorem numbers.
+\partline{I \quad THE COUNTING PROBLEM}
+\section{Two tests for small fibres}\label{sec:results}
+\subsection{Boxes and precision}
+Let $[n]=\{1,\ldots,n\}$ with $n\ge1$. Let $I_j$ consist of $H_j\ge1$
+consecutive integers, $B=\prod I_j$, $H_J=\prod_{j\in J}H_j$ and $M=H_{[n]}$.
+Count ordered integer tuples, even when distinct entries have the same residue.
+Write $q\ge2$, $e_q(t)=\exp(2\pi i t/q)$ and
+\[
+ \cond_q(t)=\frac{q}{(q,t)},\qquad
+ v_{p,a}(t)=\min(a,v_p(t)),\qquad v_p(0)=+\infty .
+\]
+Thus $\cond_q(0)=1$ and the $p$-part of $\cond_q(t)$ is
+$p^{a-v_{p,a}(t)}$ for $p^a\parallel q$. A bound $T^{o(1)}$ means
+$O_\eta(T^\eta)$ for every fixed $\eta>0$, uniformly in the varying data.
+Dimensions, prescribed degrees and fixed comparison constants may enter implied
+constants. Empty products and the empty least common multiple are one.
+
+\medskip
+\begingroup\setlength{\fboxsep}{8pt}
+\noindent\fcolorbox{teal}{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Height hypothesis \V.}
+Let $Y/\Q$ be smooth, projective and geometrically integral, $D$ a reduced
+simple normal crossings divisor and $A$ an ample Cartier divisor. For any
+rational $\eta>0$, outside $D$ and a proper closed subset of $Y$, rational
+points satisfy
+\[
+ h_{K_Y+D}(y)\le N_D^{(1)}(y)+\eta h_A(y)+O(1).
+\]
+Use absolute logarithmic heights. In a fixed proper model away from a fixed
+finite set, count $\log p$ once if $y$ reduces into $D$ at $p$. The exceptional
+set and constant may depend on the fixed data and $\eta$.
+\end{minipage}}\par\endgroup\medskip
+We retain this precise input throughout. It is motivated by the
+bounded-degree truncated inequality in \cite{OAI,verification}. No uniform
+choice over families of pairs is assumed. Section~\ref{sec:height} explains
+the conventions and the standard geometric results used alongside it.
+
+\subsection{A test by polynomial paths}
+Fix a finite down-set $\Lambda\subset\Z_{\ge0}^n$ containing all the unit
+vectors. Thus $\mu\le\nu\in\Lambda$ coordinatewise implies $\mu\in\Lambda$.
+Set
+\[
+ l=|\Lambda|,\quad D_*=\max_{\nu\in\Lambda}\sum_j\nu_j,\quad
+ C_*=1+lD_*,\quad U=\max_{\nu\in\Lambda}H^\nu,\quad H^\nu=\prod_j H_j^{\nu_j}.
+\]
+At every $p^a\parallel q$ choose a finite system of polynomials over
+$\Z/p^a\Z$ supported on $\Lambda$. A site is a common solution in $B$.
+It is $K$-admissible if for each $p\mid q$ every tuple of polynomials
+$u_j\in\overline{\F}_p[T]$ of degrees at most $K$ through the reduced site
+at $T=0$ on which all equations vanish identically modulo $p$ is constant.
+This includes inseparable substitutions. Write $N_K$ for the count.
+
+\begin{theorem}[Short boxes]\label{th:path}
+Assume \V. For $0<\ep\le1$ take
+\[
+ K=\ceil{192 n^3 C_*/\ep}.
+\]
+If $U\le q$, then $N_K\ll_{\Lambda,\ep} M^\ep$. For all boxes,
+\begin{equation}\label{eq:tiling}
+ N_K\ll_{\Lambda,\ep} M^\ep
+ \min_{\substack{1\le L_j\le H_j\\ \max_{\nu\in\Lambda} L^\nu\le q}}
+ \prod_j H_j/L_j ,
+\end{equation}
+where the $L_j$ are real. The implied constants are ineffective.
+\end{theorem}
+Thus a power-sized set in the short range forces a path at almost every
+one of its points, at a prime that may vary with the point. A path alone
+does not force many solutions. Over a prime $p>2H$, the lines $x=y$ and
+$x+y=2$ both admit paths everywhere, but have respectively $H$ and one
+point in $[1,H]^2$.
+
+\begin{corollary}[Separate factors and modular hyperbolas]\label{th:prod}
+Assume \V. Fix $d_j\ge1$ and let $P_j$ be monic of degree $d_j$ over
+$\Z/q\Z$. For a unit $c$,
+\[
+ \#\{x\in B:\ \prod_jP_j(x_j)=c\bmod q\}
+ \ll_{d,\ep} M^\ep\left(1+\frac{\prod_jH_j^{d_j}}q\right).
+\]
+In particular for $P_j=X$ this is $\ll_{n,\ep} M^\ep(1+M/q)$
+in every fixed dimension.
+\end{corollary}
+\begin{proof}
+Use the rectangle $0\le\nu_j\le d_j$. A product equal to a nonzero
+constant in $\overline{\F}_p[T]$ has only unit factors. Composition with a
+monic polynomial of positive degree multiplies the degree of any nonconstant
+input, so every input is constant. If $U>q$, take $L_j=H_j^{\log q/\log U}$
+in \eqref{eq:tiling}. Since $M\le U$, the loss is at most $U/q$.
+This also treats unit leading coefficients after division.
+\end{proof}
+For example four sides $h\le q^{1/4}$ give $O_\ep(h^\ep)$ by starting
+with $\ep/4$. For unit intervals of volume $M\le q$, division by the
+largest fibre gives $\gg_{n,\ep}M^{1-\ep}$ distinct products. No smoothness
+condition at primes dividing a degree was used. For the short-product
+context see \cite{CG,BGKS}.
+
+\subsection{A test by partial leading coefficients}
+For multidegree at most $d=(d_1,\ldots,d_n)$ and $G\in(\Z/q\Z)[X_1,\ldots,X_n]$
+put
+\[
+ G_J=\Big[\prod_{j\in J} X_j^{d_j}\Big]G,\qquad
+ U_J=\prod_{j\in J}H_j^{d_j}.
+\]
+The bracket extracts in the named variables only. In particular $G_\varnothing=G$.
+Translation commutes with extraction in the remaining variables.
+\begin{theorem}[Partial leading coefficients]\label{th:plc}
+Assume \V. For fixed $d_j\ge1$ and $C\ge1$, the number of solutions in
+$B$ of $G(x)=0\bmod q$ satisfying
+\begin{equation}\label{eq:plc}
+ \cond_q(G_J(x))\ge U_J/C\qquad(\varnothing\ne J\subseteq[n])
+\end{equation}
+is $O_{d,C,\ep}(M^\ep)$ for every $\ep>0$.
+\end{theorem}
+This gives a second proof of Corollary~\ref{th:prod} in short boxes.
+Indeed, at a solution of the product equation every partial leading
+coefficient is a unit. In contrast, clearing denominators in
+$\sum c_j/x_j=t$ gives
+\begin{equation}\label{eq:clear}
+ G=\sum_j c_j\prod_{h\ne j}X_h-t\prod_hX_h,\qquad
+ G_J(x)=-\prod_{h\notin J}x_h\,\sum_{j\in J}c_j/x_j .
+\end{equation}
+The identity follows by subtracting the full equation. A vanishing subsum can
+therefore remove some or all of the precision at one prime.
+
+\subsection{The weighted question}
+Take weights $w_j$ on $I_j$ supported on the units modulo $q$, and integers
+$c_j$, including zero. With counting measure define
+\begin{align}
+ z_j(x)&=c_jx^{-1}\bmod q,\quad
+ S_j(u)=\sum_{x\in I_j}^{*}w_j(x)e_q(uz_j(x)),\nonumber\\
+ \cM&=\frac1q\sum_{u\bmod q}\prod_j|S_j(u)|^2,\quad
+ W=\prod_j\norm{w_j}_2^2,\nonumber\\
+ m_j&=\cond_q(c_j),\quad
+ m_J=\lcm_{j\in J}m_j,\quad Q=m_{[n]} . \label{eq:moment}
+\end{align}
+The star omits nonunits. The scale we seek is
+\begin{equation}\label{eq:sharp}
+ \cM\ll_{n,\ep} M^\ep D(m)W,\qquad
+ D(m)=\max_{J\subseteq[n]}\frac{H_J}{m_J}
+      =\max_{d\mid q}\frac1d\prod_{j:m_j\mid d}H_j .
+\end{equation}
+For the equality set $d=m_J$ in one direction and take all indices whose
+orders divide $d$ in the other. The empty subset supplies one.
+
+\begin{theorem}[Guide to the sharp cases]\label{th:guide}
+Under \V, \eqref{eq:sharp} holds in each of the following settings.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q$ is a prime power, or cube-free, or the incidence graph in
+Section~\ref{sec:adelic} is a forest.
+\item The same weighted interval with unit frequency is repeated any fixed
+number of times at an arbitrary modulus.
+\item $n=2$ with arbitrary conductors and lengths.
+\item $n=3$ in the conductor triangle of Section~\ref{sec:triangle}, or under
+any of the sign or width conditions of Section~\ref{sec:triples}.
+\end{enumerate}
+\end{theorem}
+Theorems~\ref{th:general} and \ref{th:triple} give quantitative substitutes
+in general. For $k$ repeats of one interval with unit frequency the
+unnormalized statement is
+\[
+ \sum_{u\bmod q}\left|\sum_{x\in I}^{*}w(x)e_q(u/x)\right|^{2k}
+ \ll_{k,\ep}(q+H^k)H^\ep\norm{w}_2^{2k}.
+\]
+Here and below $u/x$ denotes multiplication by an inverse in the indicated
+ring. Fixed $k$ permits replacing $\ep$ by $\ep/k$ before using $M=H^k$.

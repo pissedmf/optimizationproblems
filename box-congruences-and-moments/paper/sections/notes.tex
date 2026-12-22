@@ -1,0 +1,169 @@
+\partline{V \quad CHECKS AND SOURCES}
+\section{Examples and source concordance}\label{sec:checks}
+\subsection{Exact computations}
+For indicator weights, let $a_t$ count tuples at target $t$ and let
+$N_0=\sum_t a_t$. Then $\cM=\sum_t a_t^2$ and $W=N_0$. The following
+are integer convolution counts with intervals beginning at one. The
+accompanying \texttt{checks/examples.py} recomputes them with the Python
+standard library. The ratios are exact and are not used as evidence for
+an asymptotic exponent.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$q=p^{6h}$ & Common length $p^{2h}$ & $D(m)$ & $\cM/W$\\
+\midrule
+$2^6$    &4&4&2\\
+$2^{12}$ &16&16&8\\
+$2^{18}$ &64&64&32\\
+$3^{12}$ &81&81&$81/2$\\
+$5^6$ &25&25&$65/4$\\
+\bottomrule
+\end{tabular}\par\smallskip
+\textit{Three coefficients $(p^{4h},p^{4h},1)$. The pair of smaller orders
+determines the scale.}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$q$ & First length & Second length & $\cM/W$\\
+\midrule
+$3^4 5^4$ &81&625&$19435/14319$\\
+$3^3 5^5$ &135&625&$16217/11988$\\
+$3^5 5^5$ &243&3125&$151283/108355$\\
+\bottomrule
+\end{tabular}\par\smallskip
+\textit{Two coefficients $(1,-11)$ and volume $q$.}
+\end{center}
+
+\lead{The two sixth powers}
+For $q=3^6 5^6=11\,390\,625$, lengths $3125,3645$ and coefficients
+$(1,-199)$ there are $3\,240\,648$ unit pairs and $4\,299\,380$ ordered
+collisions. Of these, $2\,908$ off-diagonal collisions have exact target
+gcds $(9,25)$. At plus gcd nine, fixing the target and both classes
+modulo $225$ gives $265\,772$ singletons, $1\,955$ doubletons and $124$
+triples. All triples are collinear. There are $648$ unordered secants
+with both differences divisible by $1125$, in $240$ residue blocks.
+
+\lead{A conductor triangle}
+Use $(p,r,s)=(5,7,3)$ and lengths $(75,147,105)$. With coefficients
+$(343,27,125)$ modulo $105^3$, the $112\,560$ unit triples give
+$124\,836$ ordered collisions. The triples $(4,4,73)$ and $(64,89,16)$
+give target $927\,780$ with depth one at every edge. At modulus $105^4$
+the coefficients $(104186593,100481877,97240625)$ retain this collision
+at target $41\,676\,180$.
+
+\clearpage
+\subsection{Where the six arguments enter}
+The supplied drafts are identified by title and original numbering below.
+The first four are dated 22 December 2026 and the last two 23 December 2026.
+All companion results used in the deductions have been stated and developed
+in this text. We assume the usual background in algebraic geometry and
+number theory and cite the principal external results.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelindent=0pt,itemsep=.75em]
+\item[\textnormal{\textbf{I.} Modular hyperbolas in every fixed dimension}]
+Theorems 1.1--1.2 become Corollary~\ref{th:prod}. The surface estimate
+and the exact equation are Lemma~\ref{lem:monicsurface}. The four-variable
+comparison appears in Section~\ref{sec:apps}.
+\item[\textnormal{\textbf{II.} Polynomial congruences in short boxes}]
+Theorem 1.1 and Corollary 1.2 are Theorem~\ref{th:path}.
+Lemma~\ref{lem:cluster} treats the clustered evaluations.
+Section~\ref{sec:apps} includes the integral corollary, coupled systems,
+extension fields and the mixed rational-phase theorem.
+\item[\textnormal{\textbf{III.} Weighted reciprocal moments}]
+Theorems 1.1--1.3 appear in Sections~\ref{sec:results}
+and \ref{sec:fourier}. The geometric comparison uses
+Lemma~\ref{lem:successive}. The rational-function extension is
+Theorem~\ref{th:power}, followed by the bilinear estimate \eqref{eq:bilinear}.
+\item[\textnormal{\textbf{IV.} Mixed reciprocal moments}]
+Theorems 1.1--1.3 correspond to Theorems~\ref{th:general},
+\ref{th:pair} and \ref{th:plc}. Section~\ref{sec:pairs} retains the
+low-depth lattice argument and the separate coordinate comparison of
+the original Theorem 6.1.
+\item[\textnormal{\textbf{V.} Joint reciprocal collisions}]
+Theorem 1.1 becomes Theorem~\ref{th:pair}. Section~\ref{sec:patch}
+proves the required curve and rational-value inputs. The leading ratio,
+iteration, four-input consequence and sixth-power example are in
+Section~\ref{sec:pairs}.
+\item[\textnormal{\textbf{VI.} Three reciprocal lists}]
+Theorems 1.1--1.3 become Theorems~\ref{th:triangle}, \ref{th:triple}
+and \ref{th:widths}. The two fifth-power propositions are
+Propositions~\ref{prop:fifth} and \ref{prop:obstruction}.
+\end{description}
+
+\lead{Editorial and verification note}
+This synthesis was prepared with Codex from the six supplied drafts.
+It consolidates the fixed-pair conventions and common proof in
+Sections~\ref{sec:curves}--\ref{sec:sites}. In Lemma~\ref{lem:rational}
+the integral path test supplies the one-pole conclusion. The alternative
+coordinate comparison uses integral leading coefficients. The written
+arguments and the accompanying Lean development have different scopes.
+The proof map lists the checked declarations and additional inputs.
+No claim of independent review, priority or formal verification of
+the entire text is made.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\markboth{References}{}
+\begin{thebibliography}{99}
+\small
+\setlength\itemsep{.64em}
+\bibitem{BDPP}
+S. Boucksom, J.-P. Demailly, M. P\u aun and T. Peternell.
+\href{https://arxiv.org/abs/math/0405285}{The pseudo-effective cone of a compact
+K\"ahler manifold and varieties of negative Kodaira dimension}.
+\emph{J. Algebraic Geom.} 22 (2013), 201--248.
+\bibitem{BG}
+J. Bourgain and M. Z. Garaev.
+\href{https://arxiv.org/abs/1211.4184}{Sumsets of reciprocals in prime fields
+and multilinear Kloosterman sums}. See also their \emph{Kloosterman sums
+in residue rings}, Acta Arith. 164 (2014).
+\bibitem{BGKS}
+J. Bourgain, M. Z. Garaev, S. V. Konyagin and I. E. Shparlinski.
+\href{https://arxiv.org/abs/1203.0017}{On congruences with products of
+variables from short intervals and applications}.
+\bibitem{CG}
+J. Cilleruelo and M. Z. Garaev.
+\href{https://arxiv.org/abs/1007.1526}{Concentration of points on two and
+three dimensional modular hyperbolas and applications}.
+\emph{Geom. Funct. Anal.} 21 (2011), 892--904.
+\bibitem{Debarre}
+O. Debarre. \href{https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/NotesGAEL.pdf}
+{Rational curves on algebraic varieties}. GAeL XVIII lecture notes,
+Theorem 1.9 and Section 1.8.
+\bibitem{Kollar}
+J. Koll\'ar. \href{https://arxiv.org/abs/math/0508332}{Resolution of
+singularities, Seattle lecture}. Theorems 26 and 27.
+\bibitem{Laz}
+R. Lazarsfeld. \emph{Positivity in Algebraic Geometry I}.
+Ergebnisse der Mathematik und ihrer Grenzgebiete 48, Springer, 2004.
+\bibitem{LX}
+B. Lehmann and J. Xiao.
+\href{https://arxiv.org/abs/1607.05337}{Positivity functions for curves on
+algebraic varieties}. \emph{Algebra Number Theory} 13 (2019), 1243--1280.
+Corollary 3.15 in print, Corollary 3.13 in the preprint.
+\bibitem{Matsuzawa}
+Y. Matsuzawa. \href{https://arxiv.org/abs/2008.08153}{Height functions
+associated with closed subschemes}. See Theorem 4.33.
+\bibitem{OAI}
+OpenAI. \href{https://github.com/openai/math/blob/main/lean/docs/383.md}
+{Diophantine problems, formalization scope for family 383}.
+See the \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Main.lean}
+{bounded-degree theorem statement}. The supplied drafts also acknowledge
+\emph{Arithmetic tensor geometry} and \emph{Simultaneous adelic comparison
+and arithmetic tensor geometry} as methodological background.
+\bibitem{Silverman}
+J. H. Silverman. \href{https://arxiv.org/abs/math/0407415}{Generalized
+greatest common divisors, divisibility sequences, and Vojta's conjecture
+for blowups}.
+\bibitem{Stacks}
+The Stacks Project Authors. \href{https://stacks.math.columbia.edu/}{The
+Stacks Project}. In particular Tags 01ZM, 0B9T, 0529, 054K, 055A, 0578, 05F6.
+\bibitem{verification}
+A. V. Sutherland. \href{https://math.mit.edu/~drew/vojta/}{Vojta's conjecture
+and strong Bombieri--Lang, verification status}. MIT, 15 December 2026.
+This report concerns the OpenAI formal statements.
+\end{thebibliography}

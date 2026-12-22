@@ -1,0 +1,272 @@
+\clearpage
+\section{Interpolation on a surface}\label{sec:curves}
+Here $k$ is algebraically closed of arbitrary characteristic and $C$ is a
+smooth integral projective curve. Write $L(B)=H^0(C,\cO_C(B))$ for
+rational functions with poles bounded by $B\ge0$. Fix $B_j\ge0$,
+$h_j=\deg B_j$ and a contact divisor $F=\sum m_P[P]\ge0$. Write
+$Z(f)$ for the zeros of $f$, with infinite orders for $f=0$. Minima and
+positive parts of divisors are coefficientwise. All coefficients of the
+equations in this section can be rational functions on $C$.
+
+\lead{A common device}
+Prescribed orders of vanishing at the points of $F$ are closed conditions
+in $\prod L(B_j)$. Indeed each polynomial evaluation belongs to a fixed
+finite-dimensional space of functions with bounded poles. Requiring the
+Laurent coefficients below a given order to vanish imposes finitely many
+polynomial equations, including those at negative exponents. In a moving
+family, each coefficient of the series in the family parameter still lies
+in that same linear vanishing subspace. This is how the multiplicities of
+$F$ survive specialization.
+
+\subsection{A single pole for separate factors}
+Let $P_j=X^{d_j}+\sum_{l<d_j}a_{jl}X^l$, $c\in k(C)^\times$,
+$A=\sum_{j,l}(a_{jl})_\infty$. Suppose $x^0_j\in L(B_j)$ and
+\begin{equation}\label{eq:moniccontact}
+ \ord_P\left(c^{-1}\prod_j P_j(x^0_j)-1\right)\ge m_P\quad(P\in\supp F).
+\end{equation}
+\begin{lemma}\label{lem:monicsurface}
+If $\deg(F-A)^+>\sum_j d_j h_j$, the solution locus of
+\eqref{eq:moniccontact} has local dimension at most $n|\supp F|$ at $x^0$.
+For an exact product identity over a finite extension of $k(C)$ the
+dimension is at most $n$ without an inequality.
+\end{lemma}
+\begin{proof}
+Fix at each $P$ the nonzero Laurent coefficient of $P_j(x_j)$ at
+$b_{jP}=\ord_P P_j(x^0_j)$. These orders are finite, their sum is
+$\ord_P c$, and $b_{jP}\ge-d_j B_j(P)-\sum_l(a_{jl})_\infty(P)$.
+If the dimension bound fails, the principal ideal theorem leaves a curve
+of solutions with these coefficients frozen. Normalize its projective
+completion $Z$. The family now consists of functions on $C\times Z$.
+
+At a pole on $Z$ of a scalar coordinate let $s$ be a uniformizer, $g_j$ the
+maximum pole order in a basis of $L(B_j)$ or zero, and $J=\{j:g_j>0\}$.
+For $j\in J$ the leading function $X_j=(s^{g_j}x_j)|_{s=0}$ is nonzero.
+The other coordinates specialize to $y_j$ with
+$\ord_P P_j(y_j)\le b_{jP}$ by the frozen coefficients. Multiply the
+product minus $c$ by $s^{\sum d_jg_j}$ and specialize. Monicity gives
+the nonzero function
+\[
+ \prod_{j\in J}X_j^{d_j}\prod_{j\notin J}P_j(y_j)
+\]
+of order at least $m_P+\ord_P c$. Hence
+$(m_P-A(P))^+\le\sum_{j\in J}d_j(\ord_P X_j+B_j(P))$.
+The divisors $\divi X_j+B_j$ are effective of degree $h_j$. Summing
+contradicts the strict inequality.
+
+For an identity work on the normal projective curve of the extension.
+Bound the poles of each $P_j(x_j)$ by a fixed $B'_j$. The effective
+divisors $\divi P_j(x_j)+B'_j$ sum to $\divi c+\sum B'_j$. There are only
+finitely many splittings. Each divisor determines a function up to a scalar,
+and the polynomial evaluation map has finite fibres even in inseparable
+characteristic. This proves the second assertion.
+\end{proof}
+
+\subsection{Successive poles for a general polynomial}
+For a polynomial $G$ of multidegree at most $d$, suppose
+$Z(G(x^0))\ge F$. Set $E_J=F-\min(F,Z(G_J(x^0)))$.
+\begin{lemma}[Successive specialization]\label{lem:successive}
+If $\deg E_J>\sum_{j\in J}d_jh_j$ for every nonempty $J$, then
+$Z(G(x))\ge F$ cuts out a locus of local dimension at most $n^2$ at $x^0$.
+\end{lemma}
+\begin{proof}
+For $J\subseteq[n]$, $0\le F'\le F$, let $V_b(J,F')$ be the locus
+in the remaining variables where $Z(G_J(x))\ge F'$ and the variables
+agree with $x^0$ at $b$ chosen points. We choose the points successively
+outside all poles. At step $b$ inspect the isolated points of all
+$V_{b-1}(J,F')$. There are only finitely many. For each tuple different
+from the corresponding original tuple, avoid the zeros of one nonzero
+difference when choosing point $b$. Thus a surviving tuple different
+from the original has positive local dimension after the last condition
+is dropped. This holds even if the original tuple does not belong to that locus.
+
+If the claimed bound fails, $V_n(\varnothing,F)$ still contains a curve.
+At a parameter pole of a curve in $V_b(J,F')$ let the nonempty block
+$A\subseteq J^c$ escape with orders $g_j>0$ and leading functions $X_j$,
+as above. The remaining functions specialize to $y$. The coefficient at
+$-\sum_{j\in A}d_jg_j$ in $G_J(x)$ is
+\[
+ \prod_{j\in A} X_j^{d_j}\,G_{J\cup A}(y).
+\]
+Only terms of full degree in each escaping variable contribute. The formula
+also holds when the result is zero. Set
+\[
+ F''=\left(F'-\sum_{j\in A}d_j(\divi X_j+B_j)\right)^+ .
+\]
+The contact and the fixed evaluations give $y\in V_b(J\cup A,F'')$
+and $\deg(F'-F'')\le\sum_{j\in A}d_j h_j$.
+
+Stop if $y$ is the original remaining tuple. Otherwise drop one evaluation,
+take a curve through $y$ and repeat. At least one coordinate disappears
+per step, so the supply of evaluations suffices. The empty tuple forces
+termination. For the final $J_*\ne\varnothing$ we have
+$Z(G_{J_*}(x^0))\ge F_*$ and
+$\deg E_{J_*}\le\deg(F-F_*)\le\sum_{j\in J_*} d_jh_j$, a contradiction.
+\end{proof}
+It would be incorrect to replace $y$ immediately by $x^0$ in this proof.
+A finite specialization can move. The evaluations let us account for the
+movement without paying once per point of contact.
+
+\begin{example}
+On $\PP^1$ take $G=X_1X_2-1$, $x^0=(1,1)$, $F=b[0]$,
+$B_1=(b+c)[\infty]$, $B_2=0$. All $x_1=1+t^bz(t)$, $x_2=1$
+with $\deg z\le c$ retain the contact. For $c=0$ the separate factor
+bound is attained. For fixed $c>4$ and $b\to\infty$ the ratio $(b+c)/b$
+approaches one with more than four free parameters. A fixed decrease in
+the coefficient of the pole budget in Lemma~\ref{lem:successive} fails.
+\end{example}
+
+\subsection{A finite test for paths}
+For $l=|\Lambda|$ use $l$ universal equations
+$G_h(a,X)=\sum_{\nu\in\Lambda}a_{h\nu}X^\nu$.
+Over $\Z$ the locus of $(a,x)$ admitting a nonconstant common polynomial
+path of degree at most $K$ through $x$ is closed on geometric points.
+Substitute $X_j=x_j+\sum_{b=1}^K w_{jb}^{\,b}T^b$. The coefficient at $T^u$
+is homogeneous of degree $u$ in $w$, including the equations at $u=0$.
+Project from $\PP^{nK-1}$ and use properness. Every desired vector of
+coefficients occurs over an algebraic closure by extraction of roots.
+
+Choose integral generators $B_v(a,x)$ of the radical ideal of this image.
+For an ordinary vector polynomial $P(T)$ without constant term write
+$C_{hu}=[T^u]G_h(a,x+P(T))$. On the chart where $P_{jb}$ is invertible,
+there are integral identities
+\[
+ B_v^t=\sum Q_{hu}C_{hu}+Q_0(1-wP_{jb}),\qquad t\ge1 .
+\]
+Indeed every prime over the ideal on the right gives such a path over an
+algebraic closure of its residue field. Hence the radical containment
+holds over $\Z$. For a valuation trivial on the nonzero prime-field elements,
+suppose the entries of $a,x$ have valuation $\ge-\beta$ and some $B_v$
+has valuation $\le\beta$, with $\beta\ge0$. For integral $P$ of degree
+at most $K$ having a unit coefficient, choose its chart, put $w=P_{jb}^{-1}$
+and take the maximum of $t+\max\deg Q_{hu}$ over the finite data. We obtain
+\begin{equation}\label{eq:witness}
+ \min_{h,u}v(C_{hu})\le C_K\beta .
+\end{equation}
+
+\lead{Normalizing a deformation}
+Use an auxiliary valuation $v(s)=1$ on a finite extension of $k(s)$ at a
+place above zero. Suppose an affine locus of coefficient vectors $(y_j)$
+has positive local dimension at zero. In a complete valued extension it
+has a point satisfying
+\begin{equation}\label{eq:normalize}
+ g_j=\max(0,\max_b -v(y_{jb})),\qquad \max_{\nu\in\Lambda}\sum\nolimits_j\nu_jg_j=1.
+\end{equation}
+To see this, choose a curve through zero after finite extension. Adjoin the
+monomials $\prod_{\nu_j>0}y_{jb_j}^{\nu_j}$ for every nonzero $\nu\in\Lambda$
+and all choices of indices. This is a closed embedding since unit vectors
+occur. Downward closure lets us drop integral blocks, so the largest pole
+order with zero included is the maximum in \eqref{eq:normalize}.
+Multiply all embedded coordinates by $s$ and take the affine closure over
+the local base curve. This integral surface contains the zero section.
+A component of the special fibre through the origin has dimension one by
+the principal ideal theorem. Some scaled coordinate is nonzero at its
+generic point. Take a prime divisor above it on the finite normalization
+and rescale its valuation by $v(s)=1$. All the scaled coordinates are
+integral and one is a unit. Undo the scaling at the generic point and
+complete. This proves the assertion.
+
+\subsection{Recovering a low-degree path from a cluster}
+\begin{lemma}[Clustered interpolation]\label{lem:cluster}
+Fix rational $0<\rho<1/2$, $0<\delta<1$ and $K\ge\ceil{3/\delta}$.
+There exists $N$, depending only on these data and the universal test,
+with the following property. Suppose $x^0\in\prod L(B_j)$ satisfies
+$\ord_P G_h(a,x^0)\ge m_P$ for every $h$ on $\supp F$. Let $A\ge0$,
+$\beta_P=A(P)$, $E=(F-NA)^+$. At the points with $m_P>N\beta_P$ suppose
+\[
+ B_j(P)\le\beta_P,\qquad \ord_P a_{h\nu}\ge-\beta_P,\qquad
+ \min_v\ord_P B_v(a,x^0)\le\beta_P .
+\]
+If $\max_{\nu\in\Lambda}\sum_j\nu_jh_j<(1-\rho)\deg E$,
+the local dimension at $x^0$ of the contact locus is at most
+$n\delta\deg F+n|\supp F|$.
+\end{lemma}
+\begin{proof}
+Set $R=1+\rho/4$, $\eta=3\rho/(4D_*)$, and take $N\ge2$ with
+\begin{equation}\label{eq:chooseN}
+ (C_K+D_*+1)R/N<\min(\rho/4,\eta/K).
+\end{equation}
+At each point of $\supp E$ use a rational uniformizer $t_P$ and fix every
+coordinate equal to its original value at
+\[
+ t_P=c_b s^{\lambda_P},\qquad
+ \lambda_P=R/m_P,\qquad 1\le b\le\ceil{\delta m_P},
+\]
+with distinct nonzero $c_b\in k$ for each $P$. These evaluations on the
+bases of $L(B_j)$ lie in a common finite extension of $k(s)$, by finiteness
+over $k(t_P)$ and the common denominator of the exponents. Use the valuation
+from the Laurent series in a root of $s$. The linear conditions cost at most
+the asserted dimension. If it is exceeded, \eqref{eq:normalize} applies
+to $y_j=x_j-x^0_j$ on the remaining positive-dimensional locus. Every
+Laurent coefficient of $y_j$ has valuation $\ge-g_j$. By the support
+condition every Laurent coefficient of $G_h(a,x)$ has valuation $\ge-1$.
+
+\lead{Find a point of growth}
+For a maximizing $\nu$ in \eqref{eq:normalize} we have
+$\sum_j\nu_j(g_j-Rh_j/\deg E)>1-R(1-\rho)\ge3\rho/4$.
+Thus $g_j-Rh_j/\deg E>\eta$ for some $j$. Multiply $y_j$ by a scalar of
+valuation $g_j$ and reduce to a nonzero $X_j\in L(B_j)$ over the residue
+extension. Since $\sum_{P\in\supp E}m_P\ge\deg E$, the effective divisor
+$\divi X_j+B_j$ gives a point there with
+$\ord_P X_j+B_j(P)\le m_P h_j/\deg E$.
+Write $m,\lambda,\beta$ for the local data. Substitute $t_P=s^\lambda\tau$.
+Let $v_G$ be the least coefficient valuation in $\tau$. There are finitely
+many negative exponents and the tail valuations tend to infinity. Reading
+the term at $\ord_P X_j$, and using the original orders for the equations,
+gives simultaneously
+\[
+ v_G(y_j)\le-g_j+\lambda\ord_P X_j<-\eta,\qquad
+ v_G(G_h(a,x))\ge-1+\lambda m=\rho/4 .
+\]
+
+\lead{Change scale again}
+Put $-g=\min_j v_G(y_j)$, attained at $j'$. Multiply this displacement by
+a scalar of valuation $g$ and by $\tau^{B_{j'}(P)}$. The reduction is a
+nonzero polynomial of degree at most
+$(g_{j'}-g)/\lambda+B_{j'}(P)\le 2m$. All the $c_b$ are roots.
+Some $c=c_b$ has multiplicity $b'\le2/\delta\le K$.
+Expand each displacement in $\tau-c$ with coefficients $u_{jh}$. The
+constant terms vanish, all valuations are at least $-g$ and
+$v(u_{j'b'})=-g$. This follows by expanding at the unit $c$, where the
+clearing monomial is a unit, the negative Laurent powers have integral
+binomial coefficients, and the positive tail converges coefficientwise.
+
+The maximum $\Delta=\max_{j,h>0}(-v(u_{jh})/h)$ is at least
+$g/b'>\eta/K$ and is attained at $h\le b'$. After finite extension choose
+$\pi$ of valuation $\Delta$. In $\tau=c+\pi T$ all displacements are integral
+with a unit positive-degree coefficient. Terms of degree $h>b'$ have
+valuation at least $h\Delta-g\ge\Delta$. Truncate at $b'$ to obtain $P(T)$.
+
+\lead{Freeze the coefficients}
+Evaluate $a,x^0$ at $t_P=cs^\lambda$ to obtain $a^*,x^*$. Their entries have
+valuation at least $-\beta'$ for $\beta'=\lambda\beta<R/N$. The change from
+them in the second substitution has valuation at least $\Delta-\beta'$.
+Telescoping the products of at most $D_*+1$ factors gives
+\[
+ \min_{h,u}v(C_{hu}(a^*,x^*,P))\ge
+ \min\{\rho/4,\Delta-(D_*+1)\beta'\}.
+\]
+The chosen $B_v(a,x^0)$ has valuation at $cs^\lambda$ equal to $\lambda$
+times its order, hence at most $\beta'$. Now \eqref{eq:witness} contradicts
+\eqref{eq:chooseN}. The use of $\ceil{\delta m}$ points is essential to
+this degree bound. A single evaluation could leave multiplicity of order $m$.
+\end{proof}
+
+\begin{lemma}[Identities]\label{lem:exact}
+For fixed equations over $k(C)$ vanishing identically at $x^0$, suppose
+there is no nonconstant degree-$\le K$ polynomial path through the
+specialized point on a nonempty open of $C$. The local dimension of the
+identity locus is at most $n(\floor{(\sum_j h_j)/K}+1)$.
+\end{lemma}
+\begin{proof}
+Fix all coordinates at $\floor{(\sum h_j)/K}+1$ distinct good points
+away from poles. If a curve remains, take a parameter pole, and use $g_j$
+and $X_j$ for the escaping displacements. At one chosen point $P$,
+$\sum_{g_j>0}\ord_P X_j\le K$, with each term positive. Expand
+$x_j-x_j^0=\sum_{h>0}u_{jh}t^h$ in a uniformizer at $P$.
+Put $\lambda=\max_{j,h>0}(-\ord_s u_{jh}/h)>0$.
+For each escaping coordinate $\lambda\ge g_j/\ord_P X_j$. Thus in
+$t=s^\lambda T$, after adjoining a root of $s$ and reducing, only degrees
+at most $\ord_P X_j$ survive in that coordinate. No term of a finite
+displacement survives. Some positive degree survives since the maximum
+is attained. Reduction preserves the identities and gives the forbidden path.
+\end{proof}

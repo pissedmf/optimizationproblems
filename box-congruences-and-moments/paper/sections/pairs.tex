@@ -1,0 +1,463 @@
+\nextsection
+\section{Two readings of a collision}\label{sec:pairs}
+\begin{theorem}[Two mixed conductors]\label{th:pair}
+Assume \V. For all moduli, coefficients and translated intervals of
+lengths $H,K$,
+\[
+ \frac1q\sum_{u\bmod q}|S_1(u)S_2(u)|^2
+ \ll_\ep(HK)^\ep
+ \max\{1,H/m_1,K/m_2,HK/Q\}\norm{w_1}_2^2\norm{w_2}_2^2 .
+\]
+\end{theorem}
+We use $z(x)=c_1/x$, $w(y)=c_2/y$ for the phases. Reduce the modulus
+to $Q=\lcm(m_1,m_2)$ as in Section~\ref{sec:fourier}. At every prime
+one coefficient is a unit. After taking absolute values the same
+collision has two descriptions
+\begin{equation}\label{eq:two}
+ t_+=z(x)+w(y)=z(x')+w(y'),\qquad
+ t_-=z(x)-w(y')=z(x')-w(y).
+\end{equation}
+Recording information from both before choosing one target is what
+allows the two conductors and interval lengths to be unrelated.
+
+\subsection{Size reductions}
+By Lemma~\ref{lem:allocate} tile to $H\le m_1$, $K\le m_2$, $M=HK\le Q$
+at the cost of the displayed maximum times an absolute constant. Reuse
+the lengths on a tile. The case $M=1$ is immediate. Let $g_i=(c_i,Q)$,
+which are relatively prime. The first inputs agree modulo $g_2$ and the
+second modulo $g_1$. If $g_2\ge H$ or $g_1\ge K$, one pair coincides and
+so does the other by inversion modulo its order.
+
+If a prime $\ell\mid Q$ exceeds $M^{12}$ then both coefficients are units
+there in the remaining case. Split the second list into two by representatives
+of opposite phase pairs modulo $\ell$. On either piece $w(y)+w(y')\ne0$
+there, so one target in \eqref{eq:two} is nonzero modulo $\ell$.
+At such a target, translate the box to start at one. The equation modulo
+$\ell$ is $XY+bX+cY+d=0$ with $bc-d\ne0$. Any three distinct points
+are noncollinear since a line meets this hyperbola in at most two points.
+If there are three, solve on them for the coefficients by determinants.
+The common denominator $A$ and numerators $B,C,D$ are integers of
+magnitude at most $6M^3$ with $A\ne0\bmod\ell$. The integer
+$AXY+BX+CY+D$ has magnitude at most $24M^4<\ell$, so it vanishes
+exactly. Then $(AX+C)(AY+B)=BC-AD\ne0$ gives $M^{o(1)}$ points by the
+divisor bound. Use Cauchy--Schwarz on fibres and sum over the two readings.
+
+Otherwise start with $g_1g_2<M$ and multiply by prime factors from
+$Q/(g_1g_2)$ until reaching $M$. The divisor $Q_0$ obtained satisfies
+$M\le Q_0\le M^{13}$. The orders $Q_0/g_i$ still dominate the respective
+lengths. Reduce collisions to $Q_0$ and call it $Q$. For fixed
+$0<\gamma<1/4$ one more tiling costs $O(Q^\gamma)$ and gives
+\begin{equation}\label{eq:pairtile}
+ HK\le Q^{1-\gamma},\qquad H\le m_1,\qquad K\le m_2 .
+\end{equation}
+The bound $Q\le M^{13}$ refers to the volume before this last tiling.
+
+\subsection{The four residue classes}
+Call $p^a\parallel Q$ tied if both coefficients are units at $p$.
+At every odd tie use the two-piece partition of opposite phases just
+described. At a tied two of exponent at least two split by the second
+phase modulo four. The cost is $Q^{o(1)}$. Split collisions according to
+$s_p=v_{p,a}(t_+)$ and $r_p=v_{p,a}(t_-)$, also at subpower cost. At an
+untied prime both vanish. At an odd tie at least one vanishes, and at two
+the smaller is at most one, by the difference of the targets. Exchange
+$y,y'$ and negate $c_2$ if needed so that
+\begin{equation}\label{eq:pairorientation}
+ \sum_p s_p\log p\le\sum_p r_p\log p,\qquad
+ \sum_p\min(s_p,r_p)\log p\le\log 2 .
+\end{equation}
+Assign each tie to a sign attaining $h_p^0=\max(s_p,r_p)$. The plus
+classes match $x$ to $y$ and $x'$ to $y'$ modulo $p^{h_p^0}$. The minus
+classes match $x$ to $y'$ and $x'$ to $y$. The matches are bijections
+$y=\mp(c_2/c_1)x$ in the respective rings. Combine labels by CRT and
+relabel the second classes accordingly.
+
+Write $A_{ij},B_{ij}$ for the two restricted weight norms with plus label
+$i$ and minus label $j$. A bound by the four norms on fixed classes
+recombines since
+\begin{equation}\label{eq:rectangle}
+ \sum_{i,i',j,j'} A_{ij}B_{ij'}A_{i'j'}B_{i'j}
+ =\operatorname{tr}((AB^\top)^2)
+ \le\norm{AB^\top}_F^2\le\norm A_F^2\norm B_F^2 .
+\end{equation}
+These are Cauchy--Schwarz with the transpose and on rows, respectively.
+Here $\norm{\cdot}_F$ is the Frobenius norm.
+
+\begin{proposition}[A single restricted profile]\label{prop:profile}
+Under \V, \eqref{eq:pairtile} and \eqref{eq:pairorientation}, fix classes
+of both inputs modulo $p^{h_p}$ at ties, $h_p^0\le h_p\le a$, taking
+$h_p=0$ elsewhere. On any subset $E$ of these pairs with the prescribed
+plus depths $s_p$ put
+\[
+ P_E(t)=\sum_{(x,y)\in E,\ z(x)+w(y)=t} b_1(x)b_2(y).
+\]
+Then $\norm{P_E}_2\le Q^{o(1)}\norm{b_1}_2\norm{b_2}_2$ for fixed $\gamma$.
+\end{proposition}
+Indeed this suffices for the theorem. Discard the remaining minus
+conditions on fixed classes and take the inner product of the two plus
+profiles. Apply Cauchy--Schwarz, \eqref{eq:rectangle} and the proposition.
+Choose $\gamma$ sufficiently small in terms of $\ep$ before using
+$Q\le M^{13}$. The minus depths remain as fixed numerical data throughout
+the refinement.
+
+\subsection{A local differential estimate}
+Normalize $v=v_p$ by $v(p)=1$, including on algebraic extensions, and
+write $\langle z\rangle_p=p^{-v(z)}z$ for the unit part of $z\in\Q_p^\times$.
+Fix positive integers $m,n$ and put $d=(m,n)$, $b=n/d$, $c=m/d$.
+For $F,G\in\Z_p[T]$ of degrees $m,n$ with constant coefficient one write
+$f_i,g_j$ for the coefficients and $H=FG=\sum h_kT^k$. Define
+\[
+ i_0=\min_{i,j>0}\{v(f_i),v(g_j)\},\quad j_0=\min_{k>0}v(h_k),\quad
+ \rho=i_0+j_0-v(f_mg_n).
+\]
+\begin{lemma}[Leading ratio]\label{lem:leading}
+There are $C_{m,n}$ and nonnegative integers $e_p=e_p(m,n)$,
+zero outside finitely many primes, such that for $\rho\ge k+e_p$,
+$k\ge1$, the unit part of $f_m^b/g_n^c$ belongs to at most $C_{m,n}$
+classes modulo $p^k$, depending only on $m,n,p,k$.
+\end{lemma}
+\begin{proof}
+Work first with independent coefficients over $\Q$. Let
+$I=(f_i,g_j:i,j>0)$, $J=(h_k:k>0)$, $L=(f_m^b,g_n^c)$,
+$h_*=f_mg_n$ and $R=f_m^b/g_n^c$. Use $\mathrm d$ on coefficient
+space and primes for $T$-derivatives. Direct extraction and the product
+rule give
+\begin{align}
+ d\,h_*\,\mathrm d\log R
+ &=[T^{m+n}](TG'\,\mathrm dF-TF'\,\mathrm dG)\nonumber\\
+ &=[T^{m+n}]\frac{TH'\,\mathrm dF-TF'\,\mathrm dH}{F}.
+ \label{eq:logid}
+\end{align}
+The first coefficient is $ng_n\,\mathrm df_m-mf_m\,\mathrm dg_n$,
+and the inverse series of $F$ has polynomial coefficients.
+
+Principalize $I,J,L$ over affine coefficient space by a smooth projective
+modification, with normal crossings including the zero set of $h_*$,
+unchanged where $h_*\ne0$. One may principalize their product with
+$(h_*)$, since factors of an invertible product are invertible locally.
+At a geometric prime divisor $E$ with parameter $z$, the differential of
+a regular function of order $t$ is divisible by $z^t$ in the basis allowing
+$\mathrm dz/z$ and ordinary tangential differentials. Hence
+$\mathrm d\log R$ has order at least
+$l_E=\ord_E I+\ord_E J-\ord_E h_*$ by \eqref{eq:logid}.
+If $l_E>0$, the logarithmic residue forces $\ord_E R=0$, and tangential
+differentiation forces $R|_E$ to be an algebraic constant $\xi_E\ne0$
+in characteristic zero. In fact $\ord_E(R-\xi_E)\ge l_E$. If the
+difference has finite order $k'>0$, its leading unit times $k'$ is
+nonzero in the coefficient of $\mathrm dz/z$ at order $k'$.
+
+The distinct constants form a finite Galois-stable set $\Xi$ of size $w$.
+Set $W_*(X,Y)=\prod_{\xi\in\Xi}(X-\xi Y)\in\Q[X,Y]$. On the modification,
+\[
+ h_*W_*(f_m^b,g_n^c)\in IJL^w\cO .
+\]
+Each factor contributes at least the order of $L$. At $l_E>0$ the two
+entries have equal order and the corresponding factor contributes the
+extra $l_E$. Normality permits checking membership in an invertible ideal
+at divisors. Spread a projective model over the affine integral base and
+clear denominators on a finite affine cover by one integer $C\ne0$.
+An integral $p$-adic coefficient vector with $h_*\ne0$ lifts by properness,
+first using the generic isomorphism. Dividing out $g_n^c$ in each factor
+yields
+\begin{equation}\label{eq:xival}
+ \sum_{\xi\in\Xi}\big(v(R-\xi)-\min(v(R),0)\big)\ge \rho-v_p(C).
+\end{equation}
+
+Fix an embedding into $\overline{\Q}_p$. Bound the absolute valuations of
+the constants and of their nonzero differences by an integer $B_p\ge0$,
+zero at almost all primes. If $|v(R)|>B_p$ each summand is at most $B_p$.
+Otherwise at most one exceeds $2B_p$, by ultrametricity. If the sum
+exceeds $2wB_p$, some $\xi$ therefore satisfies
+$v(R/\xi-1)\ge\rho-v_p(C)-(2w+2)B_p$. Take
+$e_p=v_p(C)+(2w+2)B_p$. Values associated with the same constant agree
+in valuation and in unit part modulo $p^k$. For $\Xi=\varnothing$,
+\eqref{eq:xival} already bounds $\rho$.
+\end{proof}
+
+\lead{Sharpness of the local loss}
+For $s\ge1$, $0\le\delta<s$, $z=p^{2s}$ take $F=1-zT$,
+$G=\sum_{j=0}^{n-1}(zT)^j+(1+\lambda p^{2s-\delta})(zT)^n$ for a unit
+$\lambda$. The two nonconstant terms of $FG$ have orders $2s(n+1)-\delta$
+and $2s(n+1)$. Hence $\rho=2s-\delta$ and the ratio is
+$(-1)^n/(1+\lambda p^{2s-\delta})$. At precision $\rho+j$ it takes
+$\varphi(p^j)$ values as $\lambda$ varies. Taking $\delta=s-1$ at a fixed
+prime prevents reducing the coefficient of the subtracted excess by a
+fixed positive amount.
+
+\subsection{A rectangle of leading coefficients}
+\begin{proof}[Proof of Proposition~\ref{prop:profile}]
+Fix $\zeta>0$. In each fibre with at least $Q^\zeta$ points apply
+Lemma~\ref{lem:patch} to $c_1y+c_2x-txy$ with the input residue tests.
+At a solution the gradient is $(-c_1y/x,-c_2x/y)$ modulo each prime
+power and is nonzero modulo each prime. Remove the patch and repeat
+until fewer than $Q^\zeta$ points remain. We will count groups of points
+by common data, never the number of patches.
+
+At a base point $(x_0,y_0)$ put $A=c_2-ty_0$, $B=c_1-tx_0$.
+On a patch the changes satisfy coefficientwise
+\begin{equation}\label{eq:uv}
+ AU+BV-tUV=0\bmod p^a,\qquad U,V\in p^{h_p}\Z_p[T].
+\end{equation}
+Both vary because fixing either input determines the other on
+\eqref{eq:pairtile}. Denote degrees and leading coefficients by $m,n$
+and $u,v$. Use $b,c$ of Lemma~\ref{lem:leading}, and write
+\[
+ \alpha_p=v_{p,a}(u),\quad \beta_p=v_{p,a}(v),\quad
+ \delta_p=\alpha_p+\beta_p-(a-s_p)\ge0 .
+\]
+The inequality is the top coefficient of \eqref{eq:uv}, and
+$\alpha_p,\beta_p\ge h_p$. At a tie write $s=s_p$, $h=h_p$. If $s<a$,
+recenter at any retained point $(x,y)$ by integer translation of the
+parameter and take $t=c_1/x+c_2/y$ exactly in $\Q_p$. The new $A,B$ are
+$-c_1y/x,-c_2x/y$ and are units. Use
+\[
+ F=1-tU/B,\quad G=1-tV/A,\qquad FG=1-\frac{t}{AB}(AU+BV-tUV).
+\]
+Then $i_0\ge s+h$, $j_0\ge a+s$. When $s+h-\delta_p>0$ neither leading
+valuation is capped, since capping forces their sum to be at least $a+h$.
+Thus $\rho\ge s+h-\delta_p$. Set $e=b-c$, $J=b+c$ and
+\[
+ \Psi_p(x,y)=\left(\frac{c_1/x+c_2/y}{p^s}\right)^e(y/x)^J,\qquad
+ k_p=(s+h-\delta_p-e_p)^+ .
+\]
+Direct division shows
+\begin{equation}\label{eq:psi}
+ \langle f_m^b/g_n^c\rangle_p
+ =c_1^c c_2^{-b}\Psi_p(x,y)\langle u^b/v^c\rangle_p .
+\end{equation}
+By Lemma~\ref{lem:leading} the right side has boundedly many classes
+modulo $p^{k_p}$, uniformly in the target. A zero precision is vacuous.
+When $s=a$ we have $h=a$, $\delta_p=2a$ and need no assertion.
+
+Group the points by $m,n$ and all $\alpha_p,\beta_p$. This costs
+$Q^{o(1)}$ by bounded degrees and the divisor bound. Put
+$D_1=\prod p^{\alpha_p}$, $D_2=\prod p^{\beta_p}$,
+$u'=u/D_1$, $v'=v/D_2$. These nonzero integers lie in a rectangle of
+bounds $X=C_D H/D_1$, $Y=C_D K/D_2$. In a nonempty group
+\begin{equation}\label{eq:area}
+ 1\le XY\le C_D^2 Q^{-\gamma}\prod_p p^{s_p-\delta_p}.
+\end{equation}
+Keep the negative exponents. Form
+$N=\prod_p p^{g_p}$ with $g_p=(r_p-s_p-\delta_p-e_p)^+$.
+If $g_p>0$ we have a tie, $s_p<a$, $g_p\le k_p$ and both valuations
+are uncapped. The given classes fix $\Psi_p$ modulo $p^{h_p-s_p}$,
+enough for $g_p$. Removing the fixed unit part of $D_1^b/D_2^c$ in
+\eqref{eq:psi} gives only $O_D(1)$ unit classes for $(u')^b/(v')^c$
+modulo $p^{g_p}$. Combine them at cost $Q^{o(1)}$. By
+\eqref{eq:pairorientation},
+\begin{align*}
+ \sum_p(s_p-\delta_p)\log p
+ &\le\sum_p(r_p-\delta_p)\log p\\
+ &\le\log N+\sum_p(\min(s_p,r_p)+e_p)\log p\le\log N+O_D(1).
+\end{align*}
+The second line uses $r_p-\delta_p\le g_p+\min(s_p,r_p)+e_p$.
+Consequently $1\le XY\ll_D NQ^{-\gamma}$ and, as $N\le Q$,
+$XY\le N^{1-\gamma/2}$ for large $Q$.
+Lemma~\ref{lem:ratios} now leaves only $Q^{o(1)}$ exact rational values
+$\Lambda=u^b/v^c$. In equal degrees this step is just the vanishing
+of the cross determinant, divisible by $N$ and bounded by $2XY<N$.
+
+\lead{Gaining input digits}
+Fix $\Lambda$. At each tie with $k=k_p>h=h_p$, \eqref{eq:psi} prescribes
+$\Psi_p\bmod p^k$ up to boundedly many choices. Sort individual points
+accordingly, at combined cost $Q^{o(1)}$. Here $s>\delta_p$ and
+$k\le a+h-\alpha_p-\beta_p\le a-h$. The bipartite graph of possible
+input classes modulo $p^k$ has bounded degree on both sides if $e=0$
+or $s>v_p(e)$ for $e\ne0$.
+
+For $e=0$ use the at most $2J$ unit roots of a prescribed $J$th power at
+$p^k$, by the structure of the unit group. Otherwise put
+$T_i=(c_1/x_i+c_2/y_i)/p^s$ at actual points. Since $y_i/x_i$ is fixed
+modulo $p$, there are at most $|e|$ choices of $T_i\bmod p$. At two
+subdivide also modulo four. Within a class, take $x_1=x_2\bmod p^k$.
+If $j=v_p(y_1-y_2)<k$ then $j\ge h$ and
+\[
+ v_p(T_1/T_2-1)=j-s,\qquad
+ v_p((y_1/x_1)/(y_2/x_2)-1)=j .
+\]
+The first valuation is positive, at least two at $p=2$. For such a unit
+$z$ the binomial expansion gives $v_p(z^e-1)=v_p(z-1)+v_p(e)$, also for
+negative $e$ by inversion. Hence the first factor in the quotient of
+$\Psi_p$ values differs from one to order $j-s+v_p(e)<j$, the other
+to order at least $j$. This contradicts agreement modulo $p^k$.
+Exchange the inputs for the other degree bound. This argument uses
+actual points, since their residues at precision $k$ need not determine
+$T_i$ to that precision.
+
+Increase $h_p$ to $k_p$ wherever the degree bound applies and $k_p>h_p$,
+otherwise retain it. Skipping $s_p\le v_p(e)$ for $e\ne0$ costs at most
+$\log|e|$ since each gain is at most $s_p$. With
+$W(h)=\sum h_p\log p$ we have by \eqref{eq:area}
+\begin{equation}\label{eq:iterate}
+ W(h')-W(h)\ge\sum_p(s_p-\delta_p)\log p-O_D(1)
+ \ge\gamma\log Q-O_D(1)\ge(\gamma/2)\log Q .
+\end{equation}
+The untied summands are nonpositive. The product graph of the refined
+classes has maximum degree $\Delta=O_D(1)^{\omega(Q)}=Q^{o(1)}$.
+
+\lead{Termination}
+For an edge set of maximum degree $\Delta$ on both sides, Cauchy--Schwarz
+on the edges gives
+$\sum_{(i,j)}\norm{b_{1,i}}_2\norm{b_{2,j}}_2
+ \le\Delta\norm{b_1}_2\norm{b_2}_2$
+for the disjoint restrictions. Apply the triangle inequality on the
+profile over groups and then edges. Each edge poses the same problem
+with refined classes and the original numerical $s_p,r_p$. The discarded
+points cost at most $Q^{\zeta/2}$ times the product of norms by the
+fibre bound. Each next round costs a factor $Q^{o(1)}$. Since
+$W(h)\le\log Q$, \eqref{eq:iterate} allows at most $\floor{2/\gamma}$
+increases on a branch. The resulting normalized profile norm is
+$Q^{\zeta/2+o(1)}$. Let $\zeta$ be arbitrarily small. This proves the
+proposition and completes Theorem~\ref{th:pair}.
+\end{proof}
+
+\begin{corollary}[Four distinct inputs]
+Assume \V. For each pair put
+\[
+ B_{ij}=\max(1,H_i/m_i,H_j/m_j,H_iH_j/m_{\{i,j\}}).
+\]
+For any $t\bmod q$ the sum of $\prod_{i=1}^4|w_i(x_i)|$ over
+$\sum_{i=1}^4c_i/x_i=t$ is
+\[
+ \ll_\ep \left(\prod_i H_i\right)^\ep
+ \min_{\{ij,kl\}}\sqrt{B_{ij}B_{kl}}\,\prod_i\norm{w_i}_2 .
+\]
+\end{corollary}
+\begin{proof}
+Pair two profiles at targets $u,t-u$ and use Cauchy--Schwarz and
+Theorem~\ref{th:pair} on each pairing. Reflection permutes the targets
+at even moduli as well.
+\end{proof}
+
+\subsection{A direct check at two sixth powers}
+There is an unconditional estimate for a specific conflict. Let $p<r$
+be odd primes, $q=p^6r^6$, $HK\le q$, with unit coefficients.
+The part of the nonnegative collision sum with $(t_+,q)=p^2$ and
+$(t_-,q)=r^2$ is at most $(\sqrt2+4)^2W$, also with the readings reversed.
+
+Indeed fix the four classes modulo $D=p^2r^2$ by \eqref{eq:rectangle}.
+In one plus fibre differences from a base point satisfy
+$AX+BY=tXY\bmod q$ with both $A,B$ units and $D\mid X,Y$.
+The right hand side vanishes modulo $p^6r^4$. Eliminate one coordinate
+between two differences. The determinant is divisible by $Dp^6r^4=p^8r^6$
+and has magnitude below $2HK$, so all points are collinear.
+
+There are at most two residue pairs modulo $r^3$. If some difference
+has valuation two at $r$ in one coordinate it does in both. Use its
+endpoint as base, and a primitive direction $(a,b)$, both components
+units at $r$. Write the displacements as $r^2z(a,b)$. Substitution
+gives $(Aa+Bb)r^2z-tabr^4z^2=0\bmod r^6$. A unit $z$ forces
+$r^2\mid Aa+Bb$. Divide by $r^4$ and reduce modulo $r$ for a nonzero
+quadratic. If there is no such difference there is just one residue pair.
+
+Put $E=p^2r^3$. A point with no distinct mate in its fibre congruent
+modulo $E$ in both coordinates contributes to at most two singletons
+per fibre. For a paired secant $(X,Y)=E(u,v)$ neither coordinate
+vanishes by inversion. Since $\min(H,K)\le p^3r^3$, one has
+$\min(|u|,|v|)<p$. With $P=p^4r^3$ we have $Au+Bv=0\bmod P$
+because $P\mid tE$. Both $u,v$ are units at $p,r$. At the endpoint,
+\[
+ v/u=-(c_1/c_2)(y/x)^2\bmod P .
+\]
+Modulo $D$ this slope is fixed throughout the profile. The cross
+determinant of any two such secants is divisible by $D$ and bounded by
+$2HK/E^2\le2p^2<D$. Thus the rational slope is common even across
+different targets. There are at most four classes of $y/x\bmod P$.
+Each matches residues bijectively, and $P>\min(H,K)$ makes the shorter
+input unique on an edge, with the other determined by the target.
+The paired part costs at most four times the product of norms, and the
+singletons at most $\sqrt2$ times that product. Recombine the two profiles
+by \eqref{eq:rectangle}.
+
+\subsection{Two alternative estimates and their limits}
+For comparison we record the earlier approaches to the same difficulty.
+Theorem~\ref{th:pair} subsumes their moment conclusions.
+
+\lead{Two primes of exponents three and at most four}
+Assume the reduced cyclic case $q=p^3r^a$, $a=3,4$, with both coefficients
+units and $HK\le q$. If one prime is two, losing a single digit there in
+Theorem~\ref{th:general} is harmless. Otherwise use opposite-phase
+partitions as above. For a pair at level $b$ with target valuation $s$ the
+retained exponent is at least $\min(b,\max(b-s,2s))$. For $b=3,4$ only
+$s=1$ can fail. If either reading avoids that depth at both primes the
+restricted form of Theorem~\ref{th:general} gives the sharp result.
+In the remaining conflict, choose the plus reading with valuation one at
+$r$ and zero at $p$, and the minus reading with the reverse pattern.
+When $a=3$ label the larger prime $p$ first.
+
+Fix the classes of both inputs modulo $d=pr$ in a plus fibre and write
+the differences from a base solution as $d(U,V)$. Then
+$AU+BV-tdUV=0\bmod q/d$ with $A,B$ units. This is linear modulo
+$h=q/d^2=pr^{a-2}$. The rectangle of side lengths $(H-1)/d,(K-1)/d$
+has area below $h$. Doubled triangle area is a multiple of $h$ and
+bounded above by this rectangle area, by maximization at corners. Thus
+the points are collinear. Write $(U,V)=k(u,v)$ along a generator of
+the intersection of the direction with the linear lattice. Both components
+are nonzero, and each prime dividing $d$ divides either both or neither.
+Put $g=(u,v,d)$. At $p\mid d/g$ the quadratic coefficient of the
+substitution has order one, and at $r\mid d/g$ it has order two.
+For $a=4$ both lie below the corresponding modulus exponent. Divide by
+the common coefficient power and reduce at each such prime. There are
+at most two roots per prime. The diameter in $k$ is below
+$\sqrt h/g\le d/g$, so there are at most four points. For $a=3$ the
+diameter is below $p/g$ by the ordering of the primes. If $p\mid g$
+this is below one, otherwise the test at $p$ suffices. Recombine the
+matched classes by \eqref{eq:rectangle}. At $p^4r^4$ the corresponding
+linear lattice has index $pr^2$ or $p^2r$, while the allowed area
+approaches $p^2r^2$. The area argument alone stops here.
+
+\clearpage
+\subsection{Separate coordinate costs}
+A second estimate only loses a factor
+$L=\prod_{\rm tied}p^{\floor{\kappa a}}$, $\kappa=3-2\sqrt2$, on
+the term $HK/Q$. In particular it suffices through all tied exponents
+five. Here is a short derivation using integral patches.
+For a fixed reading keep both inputs fixed modulo $p^s$ at ties, with
+$s$ the target valuation. If its fibre has power size on a strict tile,
+obtain a patch as above with degrees $d_1,d_2$ and
+$\theta=d_1/(d_1+d_2)\in(0,1)$. At ties the valuations of the two
+leading coefficients are at least
+\[
+ f_{a,s}(\theta),\ f_{a,s}(1-\theta),\qquad
+ f_{a,s}(u)=\max(s,\ceil{(a+s)u}-s).
+\]
+Indeed for $s<a$ rescale $T$ by an element of valuation
+$-(a+s)/(d_1+d_2)$ in the product $FG$ of the patch argument.
+Its Gauss norm is one. By multiplicativity, proved by reducing normalized
+polynomials, both factors have norm one since each has constant term one.
+Read the leading terms, retaining the known $s$ digits. The case $s=a$
+is immediate. At untied primes write $k_i=v_{p,a}(c_i)$, $k=k_1+k_2$.
+For $k<a$ the same calculation with $-(a-k)/(d_1+d_2)$ gives costs
+$k_2+\ceil{(a-k)\theta}$ and $k_1+\ceil{(a-k)(1-\theta)}$ since $t$
+is a unit. For $k_1=a$ use $(B-tU)V=0\bmod p^a$ and the unit constant
+of $B-tU$ to force $p^a\mid V$, and symmetrically for $k_2=a$.
+The two logarithmic costs sum separately to at most
+$\log H+O_D(1)$ and $\log K+O_D(1)$ by the integral leading coefficient
+bounds.
+
+If both readings have power-sized fibres, take the first coordinate cost
+at the larger parameter $v$ and the second at the smaller $u$. For
+$0<u\le v<1$,
+\[
+ \min\{f_{a,0}(v)+f_{a,s}(1-u),f_{a,s}(v)+f_{a,0}(1-u)\}
+ \ge a-\floor{\kappa a}.
+\]
+By monotonicity and symmetry take $v=u$ in the first sum. For
+$j=\ceil{au}$ its deficit from $a$ is at most $\min(a-j-s,sj/a)$,
+which is bounded by $a\min(1-2x,x^2)\le\kappa a$ for
+$x=(s+j)/(2a)$. Use integrality. The dyadic overlap can cost one more
+digit, and untied costs add to at least $a$. Thus
+$\log(Q/L)\le\log(HK)+O_D(1)$, impossible on a tile of volume
+$\le(Q/L)Q^{-\gamma}$. For $Q>M^2$ use the large-order selection of
+Section~\ref{sec:adelic} with the true singleton orders and the pair
+precision at least $Q^{2/3}$. Otherwise tile and stratify as before.
+For the reading with small maximal fibre, recombine the single matched
+label by Lemma~\ref{lem:labels}, dropping restrictions from the other
+reading. This gives the stated alternative.
+
+At level six with $s=2$ and $u=v=1/2$ the sum is only $3+2=5$.
+For example take $c_1=1,c_2=p^2-1,t=p^2$ and
+$x=1+(1-p^2)p^2T$, $y=1+p^2T$. The residual is
+$-p^6(1-p^2)T^2$. For the other sign take $c_2=1-p^2,t=2-p^2$,
+$x=1+(p^2-1)p^3T$, $y=1+p^3T$. These are separate lines. They explain
+the loss in a comparison of independent fibres. The joint proof keeps
+both sets of records.

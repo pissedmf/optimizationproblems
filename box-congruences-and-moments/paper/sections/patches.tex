@@ -1,0 +1,160 @@
+\partline{III \quad TWO LISTS AT EVERY MODULUS}
+\section{Integral polynomial parametrizations}\label{sec:patch}
+A large two-variable fibre with a nonzero local gradient need not be
+small by itself. We first extract polynomial pieces, then compare the
+leading coefficients of a piece using a second, smaller box.
+We give a common derivation of the one-pole step from the integral
+consequence of Theorem~\ref{th:path}. This replaces a separate relative
+positivity argument in the two-list draft.
+
+\begin{lemma}[Rational parameters]\label{lem:rational}
+Assume \V. Fix $\gamma,\alpha>0$ and a degree bound. Let $N\to\infty$,
+$LK\le N^{1-\gamma}$. Suppose at least $N^\alpha$ points of
+$[1,L]\times[1,K]$ satisfy a polynomial congruence of the prescribed
+degree modulo $N$, with nonzero gradient modulo every $p\mid N$ at each
+point. Along a subsequence at least $N^{\alpha/2}$ points have the form
+$(P(\tau),R(\tau))$ with distinct rational $\tau$. The degrees are
+bounded and all coefficient and parameter heights are $O(\log N)$.
+\end{lemma}
+\begin{proof}
+Decrease $\gamma$ if necessary so $\gamma<1/2$.
+Use the universal equation $G_z(x)$ with $k$ coefficients on
+$(\PP^1)^{k+2l}$, with all coordinate infinities as boundary. On the
+finite chart with nonzero site gradients the $l$ equations
+$G_z(x_i)=0$ cut out a smooth centre of codimension $l$ by their disjoint
+site columns. Blow up its closure and resolve preserving the chart of the
+ordinary blowup. Lemma~\ref{lem:local} applied to its exceptional divisor
+over the gradient open gives exceptional height at least
+$\log N-O_l(1)$ for the prescribed tuples with integral coefficient lifts
+of size at most $CN$. We may work on an inverse chart avoiding the centre
+over $\Q$. The downstairs log canonical height is minus the sum of the
+coordinate heights up to $O_l(1)$. On the inverse chart a fixed ample height
+upstairs is controlled by that sum. Apply \V\ with sufficiently small error,
+Lemma~\ref{lem:integral} and Lemma~\ref{lem:log}. On a fixed dense open,
+\[
+ (l-1)\log N\le (1+\gamma/4)(l\log(LK)+k\log N)+O_{l,C}(1).
+\]
+Choose $l>4(k+1)/\gamma$. This is impossible eventually. Take a principal
+open within the fixed open, defined by a nonzero polynomial of degree
+$D_0'$. If no nonzero polynomial of degree $\le D_0'$ vanishes on the
+sites, evaluation there is injective at that degree. Tensor with evaluations
+on $D_0'+1$ consecutive lifts per coefficient, choosing $C$ now. This
+reaches the forbidden open. Hence there is bounded-degree support.
+
+Choose a geometric irreducible plane component carrying a fixed fraction
+of the sites. A distinct conjugate would contain the same rational sites,
+contrary to Bézout. The component is defined over $\Q$. Pass to constant
+degree $d$. The evaluation matrix through degree $d$ has one-dimensional
+kernel eventually by Bézout, and maximal minors give its projective
+equation height $O(\log N)$.
+
+\lead{One pole}
+Use the integral consequence in Section~\ref{sec:apps} for the degree-$d$
+simplex, with $\ep<\alpha/2$. Since $LK\le N$, some retained point admits
+a nonconstant polynomial path in this component. The path lifts to a
+surjective morphism from $\PP^1$ to the smooth projective normalization.
+In characteristic zero Riemann--Hurwitz forces genus zero. All points over
+infinity must come from the single missing source point. There is at least
+one pole because some coordinate varies. Thus there is exactly one geometric
+point over infinity.
+
+\lead{Uniform heights}
+It remains to choose the parameters uniformly. Take a minimal closed
+base over $\Q$ in the projective coefficient space containing infinitely
+many terms as in Section~\ref{sec:sites}. The generic curve is geometrically
+integral, since reducible forms are a closed set by the projective
+multiplication maps. Normalize its projective closure and spread the
+smooth projective curve, coordinate maps, finite birational map and
+isomorphism on a dense affine chart over a smooth base open. The reduced
+inverse image of infinity spreads to a finite étale divisor after shrinking
+in characteristic zero. More explicitly, spread the equality of each
+pole divisor with the indicated sum of generic boundary components with
+multiplicities and discard vertical discrepancies. The normalization map
+remains finite and generically an isomorphism on the fibres after shrinking
+by finite presentation and properness. Smoothness, geometric integrality
+and constancy of genus hold there as well. The retained terms eventually
+lie in this open. Thus the generic normalization has genus zero and the
+boundary has degree one, by the preceding paragraph.
+
+The unique point is rational over the function field. Riemann--Roch gives
+a degree-one parameter having just this pole. Both coordinates are
+polynomials in it. Spread these fixed formulas and the rational inverse
+over a smaller open. The omitted part of the affine curve costs only a
+bounded number of sites by Bézout. Evaluating the fixed rational formulas
+in the equation coefficients and sites now bounds the coefficient and
+parameter heights by $O(\log N)$. Distinct points give distinct parameters.
+The fixed positive fraction minus bounded losses suffices.
+\end{proof}
+
+\begin{lemma}[Integral patches]\label{lem:patch}
+Under the hypotheses of Lemma~\ref{lem:rational}, allow translated
+intervals and a bounded number of extra bounded-degree polynomial
+valuation tests at each $p\mid N$, with coefficients in $\Q_p$, valid at
+all selected points. For all sufficiently large $N$, at least $N^{\alpha/4}$
+points can be written
+\[
+ x=x_0+U(T),\qquad y=y_0+V(T)
+\]
+on distinct integer parameters including zero. The polynomials $U,V$
+are integral, vanish at zero, have degrees at most a fixed $D$ and
+coefficients bounded by $C_D L,C_D K$, respectively. All tests and the
+original congruence hold coefficientwise to their indicated precision.
+\end{lemma}
+\begin{proof}
+Translate first. It suffices to construct such a piece on a subsequence
+of every sequence. Otherwise choose failures with the allowed degree and
+coefficient constants tending to infinity. Apply Lemma~\ref{lem:rational}.
+
+For a substituted test $v_p(F(\tau))\ge b$ group the finite set of
+parameters by a closest root over $\overline{\Q}_p$, breaking ties
+consistently. A constant needs no partition. In a class choose the
+parameter farthest from that root. The distance to the root dominates
+the diameter by ultrametricity, and all other roots are at least as far.
+On the disc of this diameter about the chosen point, rescaled to a unit
+disc, every linear factor has coefficient norm at most its value norm
+there. Multiplication gives the required coefficient valuation, preserved
+on every smaller disc. Singletons may be left alone.
+
+Use this partition for every substituted test, the congruence and
+integrality of $P,R$ at $p\mid N$. Also impose integrality at all other
+primes dividing a coefficient denominator or nonzero leading numerator
+of a nonconstant coordinate. The product of selected primes is $N^{O(1)}$
+by the height bounds. At the other primes a nonconstant coordinate has
+unit leading coefficient and integral coefficients, so integral values
+force integral parameters by dominance outside the unit disc. Intersect
+the partitions and take a largest piece. The cost is $N^{o(1)}$ by the
+divisor bound. Partition the real parameter line at critical points of
+the nonconstant polynomials. On a largest remaining interval both
+coordinates stay in their boxes between the extreme retained parameters.
+
+Choose one parameter $\tau_0$ and put
+\[
+ e_p=\min_{\tau\ne\tau'}v_p(\tau-\tau'),\qquad
+ \lambda=\prod_p p^{e_p},\qquad \tau=\tau_0+\lambda T .
+\]
+The product is finite since at least two points remain. All retained $T$
+are integral and the substitutions lie inside the required local discs.
+The coordinate changes are integral coefficientwise at every prime and
+thus over $\Z$. The interval of real parameters contains $[0,1]$ or
+$[-1,0]$ in the new variable. Ordinary interpolation at equally spaced
+points bounds all coefficients by constants times the respective widths.
+Translating back changes only the base point.
+\end{proof}
+
+\begin{lemma}[Rational values]\label{lem:ratios}
+Assume \V. Fix coprime $b,c\ge1$ and $\eta>0$. For $XY\le N^{1-\eta}$
+and a unit $\lambda\bmod N$, the pairs with $0<|u|\le X$, $0<|v|\le Y$,
+$(uv,N)=1$ and $u^b=\lambda v^c\bmod N$ give only $N^{o(1)}$ rational
+values $u^b/v^c$.
+\end{lemma}
+\begin{proof}
+Otherwise take one pair per distinct value in a power-sized set. Fix signs,
+adjusting the class. At least one partial derivative is a unit at each
+prime since $(b,c)=1$. Apply Lemma~\ref{lem:patch} to get full polynomials
+$P,R$ of coefficient sizes $O(X),O(Y)$. From $P^b=\lambda R^c\bmod N$
+differentiate and multiply by $PR$ to get
+$P^b(bP'R-cPR')=0\bmod N$. The constant term of $P$ is a unit, so cancel
+in formal power series. Each coefficient of the bracket is $O(XY)=o(N)$,
+hence zero over $\Z$. Thus $P^b/R^c$ is constant over $\Q$, contradicting
+distinctness. Counting pairs instead would fail even on $u^2=v$.
+\end{proof}

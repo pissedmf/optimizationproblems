@@ -1,0 +1,180 @@
+\nextsection
+\section{Simultaneous residue constraints}\label{sec:adelic}
+A single sign may be inadequate. For $q=35$, phases $1,6$ have sum of
+order five and difference of order seven. Neither has order $35$. The
+same conflict occurs at two arbitrary odd primes by prescribing equal
+phases at one and opposite phases at the other.
+
+For $n\ge2$ write $b_{pj}=v_p(m_j)$. Make a bipartite graph on the lists
+and the primes dividing $q$, joining $p$ to $j$ if $b_{pj}\ge3$. Omit a
+prime altogether if $B_p=\{t\ge3:\#\{j:b_{pj}=t\}\ge2\}$ is empty.
+Choose a set $\mathcal F$ of prime vertices inducing a forest with the
+lists. At its primes put $g_p(b)=b$. Elsewhere put
+\begin{equation}\label{eq:forest}
+ \vartheta_n=\frac{2^{n-1}}{2^n-1},\qquad
+ g_p(b)=\min\big(\{b\}\cup\{\ceil{\vartheta_n t}:t\in B_p,\ t\ge b\}\big),
+ \qquad \widehat m_j=\prod_{p\mid q}p^{g_p(b_{pj})}.
+\end{equation}
+When all positive levels at $p$ coincide one can use $2/3$ there in
+place of $\vartheta_n$. Each $g_p$ is nondecreasing.
+
+\begin{theorem}[Arbitrary conductors]\label{th:general}
+Assume \V. For any modulus and $n\ge2$,
+\[
+ \cM\ll_{n,\ep}M^\ep W\min_{\mathcal F}D(\widehat m).
+\]
+In particular \eqref{eq:sharp} holds on a forest, including cube-free
+moduli times a coprime arbitrary prime power.
+\end{theorem}
+
+\subsection{Recombining labels}
+For independent finite random variables $X_i$ let $R_i=f_i(X_i)$.
+Suppose on an event $E$ each label is also a function $h_i(X_{>i})$
+of the strictly later variables in one fixed ordering.
+\begin{lemma}\label{lem:labels}
+Under these assumptions
+$\sum_r\Pr(E,R=r)^{1/2}\le1$.
+For a signed target $T(x)=\sum\epsilon_i z_i(x_i)$ define
+$A_E(t)=\sum_{x\in E,T(x)=t}\prod_i v_i(x_i)$ with $|v_i|=|w_i|$.
+If every $(t,r)$ has at most $K_0$ preimages in $E$, then
+\begin{equation}\label{eq:labelcs}
+ \norm{A_E}_2\le\sqrt{K_0}\prod_i\norm{w_i}_2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Enlarge $E$ to the specified equalities, extending the functions arbitrarily
+where needed. For fixed later labels let $A$ enforce their values and
+equalities. Independence followed by Cauchy--Schwarz gives
+\[
+ \sum_{r_1}\sqrt{\Pr(f_1(X_1)=r_1)\Pr(A,h_1(X_{>1})=r_1)}
+ \le\sqrt{\Pr(A)} .
+\]
+Sum over the remaining labels and repeat. For the second assertion take
+independent laws $|w_i(x)|^2/\norm{w_i}_2^2$ (zero norms are trivial).
+Apply the triangle inequality over labels and Cauchy--Schwarz on each
+target fibre. The resulting multiplier is the sum just bounded.
+Independence is used before restriction to $E$.
+\end{proof}
+
+\subsection{Products on disjoint variables}
+Fix $p^a\parallel q$ and nonempty $J$. Write $b_i=b_{pi}$ and
+$b=\max_{i\in J} b_i>0$. After dividing out $p^{a-b}$ the signed subsum
+is $Z=\sum_{i\in J}p^{b-b_i}u_i/x_i\bmod p^b$ with unit $u_i$ when
+$b_i>0$, and zero terms omitted. Classify by $s=v_{p,b}(Z)$. The
+original equation gives order $p^{b-s}$ at $J$ by \eqref{eq:clear}.
+If $s>0$ scan $J$ in the fixed list order from $r=b-s$. Whenever
+$b_i>r$, record the residue $\rho_i=x_i\bmod p^{d_i}$ with
+$d_i=b_i-r$, then update $r$ to $b_i$. Just before the update,
+\[
+ p^{b-b_i}u_i/x_i+\sum_{h\in J,\ h>i}p^{b-b_h}u_h/x_h
+       =0\bmod p^{b-r}.
+\]
+Earlier terms vanish at that precision. Thus later inputs determine the
+residue, by division and inversion. All records for a given list in all
+subsets and primes form one label in Lemma~\ref{lem:labels}.
+The increments sum to $s$. Positive cancellation requires a tied maximum,
+so there are at most $|J|-1$ records.
+
+Let $S_j$ be the sum through the $j$th record at $i$, $S_0=0$, and
+$L=\{h\in J:h>i\}$. Fix the labels. Use integral representatives in
+\begin{align*}
+ B_i&=p^{b-b_i}u_i\rho_i^{-1}\prod_{h\in L}X_h+
+ \sum_{h\in L}p^{b-b_h}u_h\prod_{v\in L\setminus\{h\}}X_v,\\
+ P_i&=B_i\prod_{\substack{v\in J,\ v\le i\\v\text{ recorded}}}(X_v-\rho_v)
+ \prod_{\substack{v\in J,\ v\le i\\v\text{ unrecorded}}}X_v .
+\end{align*}
+The first polynomial vanishes modulo $p^{b-r}$, using the old $r$.
+The disjoint variables make $P_i$ multiaffine and it vanishes modulo
+$p^{b-r+S_j}$, with exponent at most $2a$. The top coefficient has
+valuation $b-b_i$, giving order exponent $S_j+d_i$.
+
+\begin{lemma}[Retained precision]\label{lem:retained}
+The best of $b-s$ and the exponents $S_j+d_i$ is at least
+$\ceil{\vartheta_n b}$. It is at least $\ceil{2b/3}$ when the positive
+levels in $J$ coincide. Both give full precision at levels one and two.
+A unique maximum gives full precision at every depth.
+\end{lemma}
+\begin{proof}
+Call the maximum $w$. Since $2S_j-S_{j-1}\le w$, after $k$ records
+we have $s=S_k\le(1-2^{-k})w$. Hence $b\le(2-2^{-k})w$.
+Use $k\le n-1$, or at most one for equal positive levels. If $s=0$ the
+original test suffices.
+\end{proof}
+
+\subsection{Aligning signs and controlling the number of strata}
+At each forest prime use Lemma~\ref{lem:orient} on levels $\ge3$, padding
+by zero lists, and intersect the resulting partitions. Every included
+prime has degree at least two, so there are at most $n-1$ of them.
+For chosen pieces write $\sigma_{pj}$ for the local signs. The equations
+$\epsilon_j=\lambda_p\sigma_{pj}$ on edges have a solution in signs.
+Choose a root sign in each component and propagate along unique paths.
+A high-level subsum of order $>p^2$ retains it after adding lower terms.
+Otherwise $p^b\le D_0^n p^2$ when $b\ge3$, so even order one suffices
+up to a bounded factor. For $p>D_0$ there is no loss. Use
+Lemma~\ref{lem:retained} for the low levels and outside the forest.
+The resulting exponent at any subset is at least $g_p(b)$ up to bounded
+factors at the finitely many small forest primes. Indeed a lost digit at
+$b\ge3$ requires $b\in B_p$.
+
+There need be no bound on $q$ in terms of $M$. Suppose $M\ge2$.
+For each $J$ it suffices to attain order $\gg_n\min(M,\widehat m_J)$,
+where $\widehat m_J=\lcm_{j\in J}\widehat m_j$. If some $p^b\ge M^2$ use
+only this prime and set $k=\ceil{\log_p M}$. When $s<k$ the original
+order exceeds or equals $M$. Otherwise use the scan starting at $b-k$.
+The product of the factors $X_i-\rho_i$ at records and $X_i$ at other
+indices of $J$ vanishes modulo $p^k$ with unit top coefficient. Only the
+two events $s<k$ and $s\ge k$ were needed.
+
+If there is no such prime multiply $p^{g_p(b)}$ until first reaching $M$
+or exhausting the primes. The product of the $p^b$ before any overshoot
+is at most $M^2$ since $g_p(b)\ge b/2$. The last factor is below $M^2$.
+Splitting according to all the selected $s$ costs at most the divisor
+function of an integer $\le M^4$, hence $M^{o(1)}$. To see this, bound
+$b+1$ by $p^{\eta b}$ for all sufficiently large primes and use bounded
+ratios at the remaining primes. For fixed $n$ this also bounds the number
+of strata over all $J$, and $2^{|\mathcal P|}=M^{o(1)}$ for the union
+$\mathcal P$ of used primes, including the individually large ones.
+
+\subsection{One polynomial and one length allocation}
+Fix a stratum, labels and target. At each $p\in\mathcal P$ the tests are
+multiaffine and vanish on the whole fibre, each at a modulus $p^h$,
+$h\le2a$. Multiply by $p^{2a-h}$ to preserve the coefficient orders
+at modulus $p^{2a}$. Take a linear combination with independent uniform
+scalars there and combine all primes coefficientwise by CRT. If no prime
+is needed take the zero polynomial modulo two.
+
+At a fixed point, if a test gives order $p^w$ at $J$, condition on all
+other scalars. The resulting coefficient is uniform on a coset of a
+subgroup of size $p^w$. Take $e_p$ least nonnegative with
+$p^{e_p+1}>2^{n+1}$. The probability of order below $p^{w-e_p}$ is at
+most $p^{-e_p-1}$, by counting in the smaller subgroup (zero probability
+if $w\le e_p$). A union bound over subsets gives success probability at
+least $1/2$ at that prime. Independence and averaging give one polynomial
+successful for at least $2^{-|\mathcal P|}$ of the fibre. The product
+$\prod p^{e_p}$ is bounded in terms of $n$. Thus the successful points
+satisfy all required subset tests up to a fixed factor. The polynomial
+vanishes on the entire fibre, including the other points.
+
+\begin{lemma}[Allocation]\label{lem:allocate}
+For positive integers $a_j$, put $a(J)=\lcm_{j\in J}a_j$. There are real
+$1\le L_j\le H_j$ with $\prod_{j\in J}L_j\le a(J)$ for every $J$ and
+$\prod H_j/L_j=D(a)$.
+\end{lemma}
+\begin{proof}
+Maximize $\sum\log L_j$ on the compact feasible set. The function
+$\log a(J)$ is submodular, being a sum of weighted maxima. Thus the
+union of two tight subsets is tight by adding their equalities and
+using feasibility on their intersection and union. Each unsaturated
+index $L_j<H_j$ lies in a tight subset, since otherwise it could be
+increased. Their union $U$ is tight, with $\varnothing$ allowed. Outside
+$U$ all lengths equal $H_j$. The loss is $H_U/a(U)$ and every feasible
+loss dominates every subset ratio.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:general}]
+Allocate for $\widehat m$. Each length product is at most $M$.
+Use \eqref{eq:tileplc} on the successful points, multiply by $2^{|\mathcal P|}$
+and apply \eqref{eq:labelcs}. Sum the norms over $M^{o(1)}$ strata, square
+and recombine the bounded partitions. Minimize over forests. On restrictions
+with full precision the same proof gives $D(m)$.
+\end{proof}
