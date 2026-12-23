@@ -31,14 +31,15 @@ structure Encoding (V : Fibre S ι) where
   equation : V.equations → Expression P.k ι
   exact_eq : ∀ f, specializeBase P (equation f) = f.val
 
-abbrev Terms := Σ f : V.equations, ↥f.val.support
+abbrev Terms (s : Finset (MvPolynomial ι S.source)) := Σ f : s, ↥f.val.support
 
-def encode : Encoding V := by
+theorem list (s : Finset (MvPolynomial ι S.source)) :
+    ∃ (P : Parameters S) (g : s → Expression P.k ι), ∀ f, specializeBase P (g f) = f.val := by
   classical
-  let e := Fintype.equivFin (Terms V)
-  let a : Terms V → S.source := fun t => coeff t.2.val t.1.val
-  let P : Parameters S := ⟨Fintype.card (Terms V),a ∘ e.symm⟩
-  let g (f : V.equations) : Expression P.k ι :=
+  let e := Fintype.equivFin (Terms s)
+  let a : Terms s → S.source := fun t => coeff t.2.val t.1.val
+  let P : Parameters S := ⟨Fintype.card (Terms s),a ∘ e.symm⟩
+  let g (f : s) : Expression P.k ι :=
     ∑ d : f.val.support, monomial d.val (X (e ⟨f,d⟩))
   refine ⟨P,g,fun f => ?_⟩
   unfold g
@@ -50,6 +51,18 @@ def encode : Encoding V := by
   rw [specializeBase,map_monomial,coefficients,eval₂Hom_X']
   change monomial d.val (a (e.symm (e ⟨f,d⟩))) = _
   rw [e.symm_apply_apply]
+
+def encode : Encoding V :=
+  let h := list V.equations
+  ⟨h.choose,h.choose_spec.choose,h.choose_spec.choose_spec⟩
+
+theorem encode_with (w : MvPolynomial ι S.source) :
+    ∃ (E : Encoding V) (q : Expression E.P.k ι), specializeBase E.P q = w := by
+  classical
+  obtain ⟨P,g,hg⟩ := list (insert w V.equations)
+  let E : Encoding V :=
+    ⟨P,fun f => g ⟨f,mem_insert_of_mem f.property⟩,fun _ => hg _⟩
+  exact ⟨E,g ⟨w,mem_insert_self ..⟩,hg _⟩
 
 theorem read_coefficients (P : Parameters S) (i : ℕ) :
     (S.read i).comp (coefficients P) = eval (P.values i) := by

@@ -247,7 +247,7 @@ There is no counting assumption. The models remain explicit. -/
 theorem geometry_check {n : ℕ} [NeZero n] {d : Fin n → ℕ}
     (pairs : Geometry.FixedPair → Prop)
     (hv : ∀ X, pairs X → X.inequality)
-    (hm : LocalHeights.Restrictions pairs d)
+    (hm : Relative.Restrictions pairs d)
     (hd : ∀ j, 0 < d j) {C ε : ℝ} (hc : 1 ≤ C) (he : 0 < ε) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ q : ℕ, 1 < q → ∀ (c : Coeff (Fin n) (ZMod q)) (a : Fin n → ℤ)
       (H : Fin n → ℕ) (L : Fin n → ℝ), (∀ i, 1 ≤ L i) → (∀ i, L i ≤ H i) →
@@ -256,7 +256,7 @@ theorem geometry_check {n : ℕ} [NeZero n] {d : Fin n → ℕ}
         ∀ J : Finset (Fin n), J.Nonempty → (∏ i ∈ J, L i ^ d i) ≤
           C * (addOrderOf (Grid.top d c J (fun i => (x i : ZMod q))) : ℝ)) →
       (E.card : ℝ) ≤ K * (∏ i, (H i : ℝ))^ε * ∏ i, (H i : ℝ) / L i := by
-  obtain ⟨K,hK⟩ := LocalHeights.leading hv hm hd hc he
+  obtain ⟨K,hK⟩ := Relative.leading hv hm hd hc he
   exact ⟨K,hK.nonneg,hK.bound⟩
 
 /-- Uniformly changing the modulus without geometric assumptions. -/
@@ -276,7 +276,7 @@ theorem modulus_check {n : ℕ} (d : Fin n → ℕ) (γ : ℝ) :
 and the degree cutoff are displayed independently of the wrappers. -/
 theorem paths_check {pairs : Geometry.FixedPair → Prop} {n : ℕ} [NeZero n]
     (Λ : Finset (Fin n → ℕ)) (ε : ℝ) (hΛ : Path.Window Λ) (he : 0 < ε) (he' : ε ≤ 1)
-    (hv : ∀ X, pairs X → X.inequality) (hm : LocalHeights.Required pairs Λ ε) :
+    (hv : ∀ X, pairs X → X.inequality) (hm : Relative.Required pairs Λ ε) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (q : ℕ), 1 < q → ∀ (F : ℕ → List (Coeff (Fin n) (ZMod q)))
       (a : Fin n → ℤ) (H : Fin n → ℕ) (L : Fin n → ℝ),
       (∀ j, 1 ≤ L j) → (∀ j, L j ≤ H j) → (∀ e ∈ Λ, (∏ j, L j ^ e j) ≤ q) →
@@ -291,7 +291,7 @@ theorem paths_check {pairs : Geometry.FixedPair → Prop} {n : ℕ} [NeZero n]
           (∀ f ∈ F p, Grid.value Λ f (Polynomial.C.comp (Path.reduce hp)) u = 0) →
           ∀ i, (u i).natDegree = 0) →
       (E.card : ℝ) ≤ A * (∏ j, (H j : ℝ))^ε * ∏ j, (H j : ℝ)/L j := by
-  obtain ⟨_,A,_,ht⟩ := LocalHeights.endpoint hv hm hΛ he he'
+  obtain ⟨_,A,_,ht⟩ := Relative.endpoint hv hm hΛ he he'
   refine ⟨A,ht.nonneg,?_⟩
   intro q hq F a H L hl hh hf E hE hg
   refine ht.bound q hq F a H L hl hh hf E hE ?_
@@ -808,6 +808,28 @@ theorem rigidity_check {ι : Type*} [Fintype ι] {S : Asymptotic.Scale}
   obtain ⟨C⟩ := Families.certificate E h
   exact ⟨C.w,C.survives,C.rigid⟩
 
+/-- The slope is chosen before the number of sites. No height inequality is used. -/
+theorem partial_models_check {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ι → ℕ}
+    {pairs : Geometry.FixedPair → Prop} (h : Relative.PartialGeometry pairs d)
+    (S : Asymptotic.Scale) (V : Geometry.Fibre S ι) (b : ℕ) :
+    ∃ c, ∀ r : ℕ, 3 ≤ r →
+      Nonempty (Geometry.Model (Geometry.FixedPair.dataOf pairs) V d b r c) :=
+  h.models.realize S V b
+
+/-- Both geometric models for the path argument, independently of (V). -/
+theorem path_models_check {ι : Type*} [Fintype ι] {Λ : Finset (ι → ℕ)} {K : ℕ}
+    {pairs : Geometry.FixedPair → Prop} (h : Relative.PathInputs pairs Λ K) :
+    PathGeometry.Models (Geometry.FixedPair.dataOf pairs) Λ K :=
+  h.models.realize
+
+/-- Repeating a successful witness produces a unit for any power. -/
+theorem witness_product_check {ι : Type*} [Fintype ι] {Λ : Finset (ι → ℕ)}
+    {hz : (0 : ι → ℕ) ∈ Λ} {S : Asymptotic.Scale} {V : Geometry.Fibre S ι}
+    {D : Families.Patch V} {r K p : ℕ} {G : Relative.Chart D r (Systems.tests Λ hz)}
+    (N : ℕ) (hp : p.Prime) (z : G.Point) (h : PathGeometry.clean K z.x z.c p) :
+    ∃ j, ¬p ∣ (Relative.Paths.joined K N z j).natAbs :=
+  Relative.Paths.unit N hp z h
+
 end Audit
 
 #print axioms Audit.power_check
@@ -858,6 +880,9 @@ end Audit
 #print axioms Audit.affine_family_check
 #print axioms Audit.rational_lift_check
 #print axioms Audit.rigidity_check
+#print axioms Audit.partial_models_check
+#print axioms Audit.path_models_check
+#print axioms Audit.witness_product_check
 
 open Lean in
 set_option maxHeartbeats 0 in

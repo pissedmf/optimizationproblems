@@ -8,9 +8,11 @@ The [57-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 
 ## What Lean verifies
 
-The project builds on **(V)** and the cited geometric results. These are explicit inputs. The main counting and moment estimates also require the indicated geometric charts and lifts. Section 2.5 gives the finite version of the clustered interpolation proof used in Lean. The [proof map](PROOF_MAP.md#remaining-proof-boundary) distinguishes those inputs from the deductions checked in Lean. [Audit.lean](lean/Audit.lean) checks the principal statements with their hypotheses visible.
+The project builds on **(V)** and the cited geometric results. These are explicit inputs. The main counting and moment estimates also require the indicated resolution and curve data. Section 2.5 gives the finite version of the clustered interpolation proof used in Lean. The [proof map](PROOF_MAP.md#remaining-proof-boundary) distinguishes those inputs from the deductions checked in Lean. [Audit.lean](lean/Audit.lean) checks the principal statements with their hypotheses visible.
 
 The finite path criterion, the large-modulus passage to exact equations, the leading-ratio bound in every positive bidegree and the fifth-power obstruction are unconditional. In the interpolation arguments Lean proves the local dimension bounds for separate factors, general polynomials and exact equations. For [clustered contacts](lean/BoxMoments/Clustered/Conclusion.lean) Lean constructs the normalization and Taylor expansions from a basis of bounded sections, the product formula and local parameters at the marks. The [simultaneous proof](lean/BoxMoments/Normalization/Simultaneous.lean) counts the fixed equations once.
+
+For §§3–5 Lean [constructs the three arithmetic models](lean/BoxMoments/Relative/Realization.lean) from the affine family, resolution data and reduced curves. This includes the divisor lists, inverse formulas, simultaneous lifts and local height calculations. The [proof map](PROOF_MAP.md#realizing-the-three-comparison-lists) gives the individual steps and the remaining geometric inputs.
 
 For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is constructed in Lean from [general resolution and metric data](PROOF_MAP.md#the-smooth-incidence-inequality). This step is independent of (V). The height estimate then uses (V) on the resulting fixed pair.
 
@@ -40,7 +42,7 @@ For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is c
 | [Clustered interpolation](lean/BoxMoments/Clustered) | Lemma 2.4 from [finite approximations](lean/BoxMoments/Parameters), [a normalized deformation](lean/BoxMoments/Normalization) and [an actual jet](lean/BoxMoments/Expansion), followed by the [comparison](lean/BoxMoments/Deformations/ClusterComparison.lean). |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
 | [Relative family](lean/BoxMoments/Families) | Shared equations, geometric integrality, specialization, rational points in the required opens and the certificate for exact equations. |
-| [Counting from local data](lean/BoxMoments/LocalHeights/Counting.lean) | Both counting theorems using local frames and a rational inverse map, with the remaining geometric hypotheses [listed here](PROOF_MAP.md). |
+| [Counting from geometry](lean/BoxMoments/Relative/Counting.lean) | Both counting theorems with the remaining geometric hypotheses [listed here](PROOF_MAP.md#deriving-the-estimates-on-lifted-tuples-in-5). |
 | [Heights and curves](lean/BoxMoments/Sections/Height.lean) | Common open from cone duality, density and the gluing and metric data for rational big classes. |
 | [Local discrepancy](lean/BoxMoments/Discrepancy/Log.lean) | The determinant of the pulled-back logarithmic forms and the ordinary blowup contribution in Lemma 4.3. |
 | [Changing the modulus](lean/BoxMoments/Modulus) | Integral elimination and preservation of all required order inequalities. |
