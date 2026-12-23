@@ -19,9 +19,9 @@ metrics, for instance by expressing $L$ as a difference of very ample bundles
 with the projective maximum metrics. For a nonzero rational frame $e$ in the
 fibre at $y$ put $h_L(y)=-\sum_v\log\norm{e}_v$.
 
-The sum is finite and independent of the frame by the product formula.
-Two choices agree away from finitely many places after spreading the
-isomorphism. At the others the ratios of metrics on the compact sets of
+A frame is integral and generating almost everywhere. A change by
+$a/b\in\Q^\times$ adds $\sum_p v_p(a/b)\log p-\log|a/b|=0$ by prime
+factorization. Two metrizations agree almost everywhere by spreading. At the others the ratios of metrics on the compact sets of
 local points are bounded above and away from zero. Thus addition of
 divisors and pullback of bundles give addition and composition of heights
 up to $O(1)$. Use multiples to clear denominators. For an effective Cartier
@@ -98,7 +98,10 @@ is the closure of the exceptional divisor there.
 \begin{proof}
 At a prime divisor upstairs, a pulled-back logarithmic factor is
 $d(t^mu)/(t^mu)=m\,dt/t+du/u$ for a unit $u$. A top wedge has at most
-one $dt/t$ and a pole only above the boundary. In the ordinary blowup chart
+one $dt/t$ and a pole only above the boundary. Explicitly, for the regular
+matrix $R$ and the row $v$ of $dt$ the determinant is
+$\det R+t^{-1}\sum_i m_i\det R_{i\gets v}$, where ordinary rows have
+$m_i=0$. Terms with two replacements have equal rows. In the blowup chart
 $x_j=x_1u_j$ for $2\le j\le a$ the top wedge gains $x_1^{a-1}$.
 The centre ideal pulls back there to $\cO(-J)$.
 \end{proof}

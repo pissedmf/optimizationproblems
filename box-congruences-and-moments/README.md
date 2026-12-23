@@ -23,6 +23,8 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
 | [Clustered interpolation](lean/BoxMoments/Cluster) | The normalization, multiplicity count and formal series argument in Lemmas 2.4 and 2.5. |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
+| [Heights and curves](lean/BoxMoments/Sections/Height.lean) | Common open from cone duality, density and the gluing and metric data for rational big classes. |
+| [Local discrepancy](lean/BoxMoments/Discrepancy/Log.lean) | The determinant of the pulled-back logarithmic forms and the ordinary blowup contribution in Lemma 4.3. |
 | [Changing the modulus](lean/BoxMoments/Modulus) | Integral elimination and preservation of all required order inequalities. |
 | [Selecting sites](lean/BoxMoments/Support) | Prime ideals of relations, large residue classes, distinct tuples and integral coefficient lifts. |
 | [Counting endpoints](lean/BoxMoments/Counting) | The strict hypotheses and their consequences for shifted integer boxes. |

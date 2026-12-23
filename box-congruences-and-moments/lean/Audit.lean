@@ -655,6 +655,24 @@ theorem cubes_check (B : ℕ) :
         B * amount c univ (addOrderOf (Triples.read c (site,site) r)) < ∏ i, H i :=
   limitation B
 
+open Filter in
+/-- After the curve test, get both signs off the same exceptional set. -/
+theorem section_check {pairs : Geometry.Datum → Prop} {I : Type*} [Finite I]
+    (D : Sections.Model pairs I) (hV : Geometry.Truncated pairs)
+    (h : ∀ c ∈ D.classes.covering, ¬∀ i, c (D.classes.list i) < 0) (η : ℚ) (he : 0 < η) :
+    ∃ C : ℝ, ∀ᶠ x in D.Y.generic,
+      D.Y.canonical x ≤ D.Y.count x + (η:ℝ) * D.Y.ample x + C ∧
+      ∃ i, -(η:ℝ) * D.Y.ample x - C ≤ Sections.total (D.metric x i) :=
+  D.common hV h η he
+
+/-- A single local parameter clears the logarithmic determinant. -/
+theorem discrepancy_check {k R K I : Type*} [CommRing k] [CommRing R] [Algebra k R]
+    [Field K] [DecidableEq I] [Fintype I] (φ : R →+* K)
+    (D : I → Derivation k R R) (t : R) (f : I → Discrepancy.Factor R) (ht : φ t ≠ 0) :
+    (∃ a : R, φ t * (Discrepancy.jac φ D t f).det = φ a) ∧
+    ((∀ i, Discrepancy.order (f i) = 0) → ∃ a : R, (Discrepancy.jac φ D t f).det = φ a) :=
+  ⟨Discrepancy.at_boundary φ D t f ht,Discrepancy.away φ D t f ht⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -691,6 +709,8 @@ end Audit
 #print axioms Audit.fourth_check
 #print axioms Audit.ray_check
 #print axioms Audit.cubes_check
+#print axioms Audit.section_check
+#print axioms Audit.discrepancy_check
 
 open Lean in
 set_option maxHeartbeats 0 in

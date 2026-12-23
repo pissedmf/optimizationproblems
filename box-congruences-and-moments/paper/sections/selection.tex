@@ -1,8 +1,6 @@
 \subsection{An integral alternative to changing the modulus}\label{sec:integerchange}
-Here is a second proof of Lemma~\ref{lem:modulus}. Its bound works even
-when the number of test rows is unrestricted. We also give a different
-construction of the support and lifts. These versions are used in the
-formalization.
+Lean uses the following proof of Lemma~\ref{lem:modulus}, uniform in the
+number of test rows, and the alternative construction in Section~5.8.
 
 Take a positive integer $B$ bounding the absolute entries of all equation
 and test rows in $\Z^l$ and all requested lower bounds for conductors.
@@ -113,13 +111,10 @@ Keep the sites fixed. In each coefficient the choices $a_j+qk_j$ for
 ordinary $k_j\in\N$ give an infinite subset of $K$. Polynomial
 interpolation permits a choice off the exception. Impose the finitely
 many nonvanishing linear tests at the auxiliary prime successively.
-For a new test change one coefficient by $qu$, using a coordinate with
-coefficient one in that test. Two distinct fixed integers $u$ cannot
-both fail eventually, since the primes tend to infinity and do not divide
-$q$. A previously satisfied test also excludes at most one fixed integer.
-In fact, if two choices fail then the slope and constant both vanish on
-reduction, which contradicts the test at $u=0$. The exceptional polynomial
-excludes finitely many integers along the same line, as its value at zero
-is nonzero in $K$. All multipliers are therefore fixed ordinary integers.
-Only the additive height errors depend on their sizes. This completes the
-alternative selection with the same height slopes.
+Change a coordinate of coefficient one in the new test by $qu$.
+Each old or new test excludes at most one fixed integer $u$. Indeed two
+failures force the slope and constant to vanish on reduction since the
+primes tend to infinity. The new slope is $q$, a unit, and the old
+constants are units. The exceptional polynomial is nonzero at zero in $K$
+so excludes finitely many integers. Thus fixed integer lifts suffice and
+only the additive height errors depend on their sizes.
