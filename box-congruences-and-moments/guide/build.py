@@ -23,23 +23,53 @@ LABELS = {
 HERE = "box-congruences-and-moments"
 
 
-def claims():
-    chapters = re.findall(r"\\input\{sections/([^}]+)\}",
-                          (PAPER / "BoxCongruences.tex").read_text(encoding="utf-8"))
-    result = {}
-    chapter = 0
-    for name in chapters:
-        f = PAPER / "sections" / (name + ".tex")
+def section_lines():
+    """Follow the manuscript's nested inputs in reading order."""
+    seen = set()
+
+    def read(f):
+        if f in seen:
+            raise ValueError(f"Duplicate or recursive input {f.name}")
+        seen.add(f)
         for no, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-            if re.match(r"^\\section\{", line):
-                chapter += 1
-                count = 0
-            if re.match(r"^\\begin\{(?:lemma|example|corollary|theorem|proposition|definition)\}", line):
-                count += 1
-                key = f"{chapter}.{count}"
-                assert key not in result and r"\label{" in line, (name, no, key)
-                result[key] = [name, no, re.search(r"\\label\{([^}]+)\}", line)[1]]
+            line = line.strip()
+            if line.startswith(r"\input"):
+                match = re.fullmatch(r"\\input\{sections/([\w-]+)(?:\.tex)?\}", line)
+                if not match:
+                    raise ValueError(f"Unknown input at {f.name}:{no}")
+                yield from read(PAPER / "sections" / (match[1] + ".tex"))
+            else:
+                yield f.stem, no, line
+
+    yield from read(PAPER / "BoxCongruences.tex")
+    unused = set((PAPER / "sections").glob("*.tex")) - seen
+    if unused:
+        raise ValueError(f"Unreferenced section files {sorted(unused)}")
+
+
+def claims():
+    result = {}
+    chapter = count = 0
+    for name, no, line in section_lines():
+        if re.match(r"^\\section\{", line):
+            chapter += 1
+            count = 0
+        if re.match(r"^\\begin\{(?:lemma|example|corollary|theorem|proposition|definition)\}", line):
+            count += 1
+            key = f"{chapter}.{count}"
+            assert key not in result and r"\label{" in line, (name, no, key)
+            result[key] = [name, no, re.search(r"\\label\{([^}]+)\}", line)[1]]
     return result
+
+
+def proof_ref():
+    """Use the same Lean revision as the manuscript for every declaration link."""
+    source = (PAPER / "BoxCongruences.tex").read_text(encoding="utf-8")
+    pattern = re.escape(REPO + "/tree/") + r"([a-f0-9]{40}|" + re.escape(PIN) + r")/"
+    refs = re.findall(pattern + re.escape(HERE) + r"/(?:lean|guide)\}", source)
+    if len(refs) != 2 or refs[0] != refs[1]:
+        raise ValueError("Expected matching proof and guide revisions in BoxCongruences.tex")
+    return refs[0]
 
 
 def source(data, row):
@@ -154,7 +184,7 @@ def main():
     edges = sum(len(set(r[4]+r[5])) for r in rows)
     stats = f"{len(paper)} numbered items · {count} statement checks · {len(rows):,} named declarations · {edges:,} references"
     data.update(nodes=nodes, statuses=LABELS, base=REPO + "/blob/" + PIN + "/",
-                paths=PATHS, stats=stats)
+                leanBase=REPO + "/blob/" + proof_ref() + "/", paths=PATHS, stats=stats)
     template = (GUIDE / "viewer.in").read_text(encoding="utf-8")
     assert template.count("@@DATA@@") == 1
     html = template.replace("@@DATA@@", encode(data).replace("<", r"\u003c"))
@@ -254,6 +284,7 @@ def markdown(data, stats, paper):
     out.extend(["## Regenerating the graph", "",
                 "Keep both project directories side by side. Build both libraries and the Solution target with the pinned toolchain. From the box-congruences-and-moments directory, run", "",
                 "\x60\x60\x60sh", "python3 guide/extract.py", "python3 guide/build.py --check", "\x60\x60\x60", "",
+                "The Lean links in the downloaded graph follow the source revision in \x60paper/BoxCongruences.tex\x60. When a release changes the proofs, update both source URLs there and the printed short revision on the first page, then regenerate the graph.", "",
                 "To update a proof sketch, edit \x60guide/nodes.json\x60. Run \x60python3 guide/build.py\x60 to regenerate the guide and interactive graph. The check rejects cycles in the reader’s guide, unknown anchors, unlisted numbered results, missing audit entries and stale outputs. The two Audit files share a name, so the standalone audit is compiled under a temporary module name from identical source bytes. The compiled proof index is rebuilt under \x60lean/.lake\x60.", ""])
     return "\n".join(out)
 

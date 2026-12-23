@@ -888,4 +888,6 @@ python3 guide/extract.py
 python3 guide/build.py --check
 ```
 
+The Lean links in the downloaded graph follow the source revision in `paper/BoxCongruences.tex`. When a release changes the proofs, update both source URLs there and the printed short revision on the first page, then regenerate the graph.
+
 To update a proof sketch, edit `guide/nodes.json`. Run `python3 guide/build.py` to regenerate the guide and interactive graph. The check rejects cycles in the reader’s guide, unknown anchors, unlisted numbered results, missing audit entries and stale outputs. The two Audit files share a name, so the standalone audit is compiled under a temporary module name from identical source bytes. The compiled proof index is rebuilt under `lean/.lake`.

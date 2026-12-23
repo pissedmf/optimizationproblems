@@ -199,7 +199,7 @@ const loc = n => {
   const [,m,l]=raw(n),[path,mod]=D.modules[m];
   return D.paths[path]+'/'+mod.replaceAll('.','/')+'.lean#L'+l;
 };
-const src = n => D.base+loc(n);
+const src = n => D.leanBase+loc(n);
 const flags = (t,name) => {
   const d=mk('span','kind',name||statuses[t]);d.dataset.kind=t;return d;
 };
