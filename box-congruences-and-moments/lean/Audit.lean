@@ -166,6 +166,32 @@ theorem triple_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.L
   rw [mixed_eq,Triples.star_explicit (m := Triples.indices c) (fun i => addOrderOf_pos _)] at ht
   exact ht
 
+/-- Both special-width ranges, with all permutations and the closed boundary. -/
+theorem widths_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
+    (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
+    (three : Leading.StrictRanges (fun _ : Fin 3 => 1))
+    (four : Leading.StrictRanges (fun _ : Fin 4 => 1)) (ε : ℝ) (he : 0 < ε) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
+      ∀ (c : Fin 3 → ZMod q) (u : Fin 3 → ℤ) (H : Fin 3 → ℕ)
+        (s : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
+      (∀ i, addOrderOf (c i) = q) → (∀ i, 0 < H i) → (∀ i, s i ⊆ units q (u i) (H i)) →
+      ∀ p : Equiv.Perm (Fin 3),
+      let X : ℝ := H (p 0)
+      let Y : ℝ := H (p 1)
+      let Z : ℝ := H (p 2)
+      let side := fun x y : ℝ => x ≤ q ∧ y ≤ q ∨ (q:ℝ) ≤ x ∧ (q:ℝ) ≤ y
+      side (X^2*Z) (Y^2*Z) ∨ side (X^2) ((Y*Z)^2) →
+      let M := ∏ i, (H i : ℝ)
+      (∑ v : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
+        ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
+        A * M^ε * max 1 (M / q) * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
+  obtain ⟨A,hA,h⟩ := Widths.from_charts charts identity two three four he
+  refine ⟨A,hA,?_⟩
+  intro q inst c u H s w hc hh hs p X Y Z side hr
+  let f : Fin 3 → Widths.Input q := fun i =>
+    ⟨⟨c i,u i,H i,hh i,s i,hs i,w i⟩,Widths.full_unit (c i) (hc i)⟩
+  exact h.permute f p hr
+
 end Audit
 
 #print axioms Audit.power_check
@@ -177,6 +203,7 @@ end Audit
 #print axioms Audit.values_check
 #print axioms Audit.pair_check
 #print axioms Audit.triple_check
+#print axioms Audit.widths_check
 
 open Lean in
 set_option maxHeartbeats 0 in

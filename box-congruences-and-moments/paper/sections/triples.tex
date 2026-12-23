@@ -144,14 +144,20 @@ For $j=1,2$ we first prove, in this order,
  \mathbb E_q |A|^4|B|^{2j}\ll_\ep(HK)^\ep D(H^2K^j)
         \norm w_2^4\norm v_2^{2j}.
 \end{equation}
-If $1<U=H^2K^j\le q$, after taking absolute weights in collisions reduce
-to a divisor $n\ge U$ that is prime or at most $U^2$, as in the
-repeated-list proof. Assume signed copies are chosen with all full targets
-of order at least $n/2$. Where all proper nonempty subsums have order at
-least their width products apply Theorem~\ref{th:plc} with $C=2$.
+Put $U=H^2K^j$ and $D_n(x)=\max(1,x/n)$. We can afford any
+$U^{o(1)}$ factor since $U\le(HK)^2$. At $q=1$ use Cauchy--Schwarz on
+each list. Otherwise take absolute weights in collisions and reduce to
+a divisor $n>1$ that is prime or at most $U^2$, with $n=q$ or $n\ge U$,
+as in the repeated-list proof. Thus $D_n(U)=D(U)$.
 
-Otherwise group a failing subset $J$ by its order $n/g<U_J$, now writing
-$U_J$ for its width product. The complement has width product below $g$.
+Suppose first that signs have been chosen so that all full targets
+have order at least $n/2$. Write $U_J$ for the product of the widths in
+a nonempty proper subset $J$ of the copies. On the tuples where every
+such subsum has order at least $U_J$, use Theorem~\ref{th:plc} with
+$C=2$. Take lengths between one and the original widths with product
+$\min(n,U)$. The proper tests still hold and the cost is $D_n(U)$.
+
+Group the other tuples by a failing $J$ and its order $d=n/g<U_J$.
 Write $f$ for the nonnegative profile of $J$ restricted to this order
 and $h$ for the unrestricted complement profile. Since $f$ is supported
 on multiples of $g$, the triangle inequality for translates on each coset
@@ -160,42 +166,42 @@ gives
  \norm{f*h}_2^2\le\norm f_2^2\sum_{a\bmod g}
     \left(\sum_{t\equiv a\bmod g}h(t)\right)^2 .
 \]
-The two factors are bounded by the unrestricted squared profile norms
-for the respective groups modulo $n$ and $g$, in their short ranges.
-Signs do not affect these norms for real weights by Fourier inversion.
-Use inversion for a singleton and Theorem~\ref{th:pair} for pairs.
-For $j=2$ a proper triple contains a repeated list, so use the already
-proved $j=1$ estimate. There are $U^{o(1)}$ groups, and overlaps are
-harmless by nonnegativity.
+Bound these factors by the unrestricted squared profile norms modulo
+$n$ and $g$. Use inversion for a singleton and Theorem~\ref{th:pair}
+for pairs. For $j=2$ each proper triple contains two equal widths.
+Cauchy--Schwarz in frequency repeats each of those lists in turn,
+so the $j=1$ result applies. The density factors satisfy
+\[
+ D_n(U_J)D_g(U_{J^c})\le D_n(U).
+\]
+Indeed for $U_J\le n$ use $1/g=d/n<U_J/n$, and for $U_J>n$ use
+$D_g(U_{J^c})\le U_{J^c}$. This handles long lists directly. Summing
+the profile norms costs $U^{o(1)}$ by the divisor bound, also for prime $n$.
 
-For the required partitions use $A-A'+B$ at $j=1$ and
-$A+A'+B-B'$ at $j=2$, denoting phases by their list names. At an odd
-$p\mid n$ choose a dilation in $\F_p^\times$ and view a dilated residue
-divided by $p$ on the unit circle. In the first case require the $B$
-phase to have distance at least $1/5$ from zero, in the second require
-this for twice the $A$ phase. A fixed fraction of dilations works for
-each input. Greedily cover a fixed fraction of those remaining each time,
-using $O(\log(2U))$ choices, or $O(\log(2p))$ by covering the residues
-when $n\le U^2$. The product over primes is $U^{o(1)}$ since
-$\log(C\log(2p))=o(\log p)$. After choosing the first successful dilation
-split both lists into arcs of length at most $1/32$ for their dilated
-phases. The full sum is nonzero modulo $p$ since the errors are at most
-$2/32$. At two, splitting both lists modulo $(4,n)$ loses at most a
-factor two in order. Partition the choosing list first, then the other
-for each choice. Cauchy--Schwarz on the sums costs only subpower factors
-because the multiplicities are bounded. This proves the short case,
-including the trivial $U=1$.
+It remains to arrange the full targets. Use $B+A-A'$ for $j=1$ and
+$A+A'+B-B'$ for $j=2$, with the names denoting phases. Reversing a
+phase and conjugating the weights preserves the absolute value.
+At every odd $p\mid n$ choose $k_p\in\F_p$. Keep a site of the first
+list if the least residue of $k_p B$ for $j=1$, or $2k_p A$ for $j=2$,
+lies in $[\floor{p/3},2\floor{p/3})$ for every such $p$. Each site is
+kept for exactly $R=\prod_{p\mid n,\ p>2}\floor{p/3}$ choices out of
+$T=\prod_{p\mid n,\ p>2}p$, and $T/R\le5^{\omega(n)}$.
+For fixed choices split both lists by the $32$ equal arcs of each
+dilated phase divided by $p$, and modulo four when $4\mid n$.
+The central residue stays away from zero after at most two errors of
+size $<p/32$. Modulo four the targets are odd or twice an odd unit
+respectively. Thus the full order is at least $n/2$.
 
-For $U>q$ choose real lengths with $H_0^2 K_0^j=q$ and tile at floors.
-With $a,b$ pieces we have $a^2 b^j\ll U/q$.
-Use $|A|^4\le a^2(\sum_i|A_i|^2)^2$ and the corresponding bound for $B$.
-In the expansion use Cauchy--Schwarz in frequency to bound two different
-pieces by the geometric mean with each repeated. For $j=2$ do this for
-$B$ too. The repeated-piece bounds sum by disjointness of the squared
-norms. This proves \eqref{eq:repeat}.
+For a wave $F$ covered with constant multiplicity $R$, the restricted
+waves satisfy $\sum_i F_i=RF$. Hence
+$|F|^{2a}\le (T/R)^{2a}T^{-1}\sum_i |F_i|^{2a}$ for $a\ge1$.
+Use this first for the dilation choices, then for both arc partitions
+with multiplicity one. Each restricted squared norm is bounded by
+the original one. The cost is $O(C^{\omega(n)})=U^{o(1)}$ for an
+absolute $C$, proving \eqref{eq:repeat}.
 
-Finally Cauchy--Schwarz and \eqref{eq:repeat} bound $\cM/W$, up to
-$O_\ep(M^\ep)$, by each of
+If $W=0$ the claim is immediate. Otherwise Cauchy--Schwarz and
+\eqref{eq:repeat} bound $\cM/W$, up to $O_\ep(M^\ep)$, by each of
 \[
  \sqrt{D(H_1^2H_3)D(H_2^2H_3)},\qquad
  \sqrt{D(H_1^2)D((H_2H_3)^2)} .
