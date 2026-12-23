@@ -1,8 +1,8 @@
+import BoxMoments.AdicTests.Applications
 import BoxMoments.Counting.AffinePairs
 import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Moments.Bilinear
-import BoxMoments.PathGeometry.Applications
 
 /-!
 # Box congruences and reciprocal moments

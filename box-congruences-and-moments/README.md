@@ -10,9 +10,9 @@ The [53-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 
 The finite path test, its uniform order estimate and the passage from a large composite modulus to exact equations are unconditional. For interpolation the geometric input supplies moving families, their pole data and local expansions. Lean then proves the dimension bounds, makes the simultaneous comparison and derives the strict counts and their endpoints. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
 
-For the parametrization in Lemma 9.1 the library uses the two-variable path estimate and the incidence height inequality stated on page 28. It proves the uniform degree and height bounds, constructs integral patches for the integer congruence tests and bounds the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
+For the parametrization in §9 the library proves smoothness on the incidence charts and the height inequality on page 28 from (V) and resolution data. Combined with the path estimate this gives rational parameters of bounded height, integral patches for simultaneous tests with arbitrary p-adic coefficients, and a bound for the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
 
-The sharp two-list estimate and the four-input corollary use the inputs to Lemma 9.1 and the two-dimensional partial-coefficient count. For three lists the library proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. It also proves both special-width estimates in Theorem 11.2 with the additional dimension-four count. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
@@ -29,10 +29,13 @@ The sharp two-list estimate and the four-input corollary use the inputs to Lemma
 | [Polynomial methods](lean/BoxMoments/Polynomial) | Specialization to large primes, path rigidity, partial coefficients and finite extensions. |
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
 | [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
+| [Incidence charts](lean/BoxMoments/Incidence) | Smoothness, the blowup Jacobian, the height estimate and its consequences for list estimates. |
+| [Local heights](lean/BoxMoments/Metrics) | Control of all primes in the exceptional height and a bound for projective images. |
 | [Smooth equations](lean/BoxMoments/Smooth) | Deriving a bounded-degree equation from the incidence height inequality and stating the resulting moment theorems. |
 | [Polynomial parametrization](lean/BoxMoments/Curves) | Lüroth’s theorem, a rational inverse and descent of the parameter to the ground field. |
 | [Uniform bounds](lean/BoxMoments/Asymptotic) | Passing between growing finite boxes and a field of sequences with controlled height. |
 | [Integral patches](lean/BoxMoments/Patches) | Interpolation at the real and finite places, integral coefficients and rational values. |
+| [Local coefficients](lean/BoxMoments/AdicTests) | Lemma 9.2 with arbitrary p-adic coefficients and positive real radii. |
 | [Two lists](lean/BoxMoments/Pairing) | Reduction to the joint conductor, the two readings of a collision, grouping by leading coefficients and iteration. |
 | [Local congruences](lean/BoxMoments/Local) | Turning leading ratios into compatible labels and recovering the input digits at every prime. |
 | [Leading ratios](lean/BoxMoments/Divisors) | A proof of Lemma 10.3 via discrete valuation rings, truncated derivations, monic equations and approximation in the p-adic integers. |

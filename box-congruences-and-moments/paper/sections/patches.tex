@@ -87,6 +87,16 @@ The fixed positive fraction minus bounded losses suffices.
 \end{proof}
 
 \input{sections/parameters}
+
+\lead{Preparing local tests}
+For the next step, any test $|F|_p\le B$ with $B>0$ and $F\in\Q_p[x,y]$
+can be made integral. Choose $k\in\Z$ with $p^k\le B<p^{k+1}$ and an
+integer $m\ge\max(k,0)$ with $p^mF$ integral at $p$. Lift its coefficients
+modulo $p^{m-k}$ to ordinary integers without increasing the degree.
+Vanishing of the lift modulo $p^{m-k}$ is equivalent to the test by
+discreteness. This works both at integral sites and coefficient by
+coefficient after substitution of integral polynomials.
+
 \Needspace{12\baselineskip}
 \subsection{Integral patches and rational values}
 \begin{lemma}[Integral patches]\label{lem:patch}

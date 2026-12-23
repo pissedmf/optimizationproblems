@@ -115,19 +115,22 @@ theorem field_check (n : ℕ) [NeZero n] (d : Fin n → ℕ) (ε A : ℝ)
 
 /-- Distinct rational values in a signed box. A single representative per
 quotient is needed. No multiplicity bound on the pairs is asserted. -/
-theorem values_check (b c : ℕ) (hbc : b.Coprime c) (plane : Smooth.PlaneRanges)
-    (input : Smooth.IncidenceHeight (max b c)) :
+theorem values_check (b c : ℕ) (hbc : b.Coprime c) {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : Incidence.Models pairs (max b c)) :
     ∀ η ε : ℝ, 0 < η → 0 < ε → ∃ M : ℕ, ∀ N U V : ℕ, M ≤ N →
       (U : ℝ) * V ≤ (N : ℝ)^(1-η) → ∀ u : ℤ, IsUnit (u : ZMod N) →
       ∀ s : Finset (ℤ × ℤ), (∀ z ∈ s, z.1.natAbs ≤ U ∧ z.2.natAbs ≤ V ∧
         IsUnit (z.1 : ZMod N) ∧ IsUnit (z.2 : ZMod N) ∧
         (z.1 : ZMod N)^b = (u : ZMod N) * (z.2 : ZMod N)^c) →
       ((s.image (fun z => (z.1 : ℚ)^b / (z.2 : ℚ)^c)).card : ℝ) < (N : ℝ)^ε :=
-  Smooth.values hbc plane input
+  Incidence.values hbc hv hp hi
 
 /-- Two arbitrary supports and coefficients with the four scales written separately. -/
-theorem pair_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.IncidenceHeight d)
-    (hc : Leading.StrictRanges (fun _ : Fin 2 => 1)) :
+theorem pair_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d)
+    (hc : Incidence.LeadingModels pairs 2) :
     ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c d : ZMod q) (H K : ℕ), 0 < H → 0 < K →
       ∀ a b : ℤ, ∀ s ⊆ units q a H, ∀ t ⊆ units q b K, ∀ w v : ℤ → ℂ,
@@ -137,13 +140,15 @@ theorem pair_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.Incidenc
           max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
             ((H : ℝ) * K / Nat.lcm (addOrderOf c) (addOrderOf d))) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
-  Smooth.two_lists plane height hc
+  Incidence.two_lists hv hp hi hc
 
 /-- The full-volume loss in Theorem 11.1. A prime contributes via the
 number of orders divisible by its whole power in the joint conductor. -/
-theorem triple_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.IncidenceHeight d)
-    (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
-    (three : Leading.StrictRanges (fun _ : Fin 3 => 1)) (ε : ℝ) (he : 0 < ε) :
+theorem triple_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d)
+    (two : Incidence.LeadingModels pairs 2)
+    (three : Incidence.LeadingModels pairs 3) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c : Fin 3 → ZMod q) (u : Fin 3 → ℤ) (H : Fin 3 → ℕ)
         (s : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
@@ -160,7 +165,7 @@ theorem triple_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.Incide
         A * M^ε * max (univ.sup' univ_nonempty (fun J : Finset (Fin 3) =>
           (∏ i ∈ J, (H i : ℝ)) / ((J.lcm m : ℕ) : ℝ))) (M * L / Q) *
         ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Triples.with_star (Smooth.three_lists plane height two three) ε he
+  obtain ⟨A,hA,h⟩ := Triples.with_star (Incidence.three_lists hv hp hi two three) ε he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hh hs
   have ht := h q c u H s w hh hs
@@ -168,10 +173,12 @@ theorem triple_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.Incide
   exact ht
 
 /-- Both special-width ranges, with all permutations and the closed boundary. -/
-theorem widths_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.IncidenceHeight d)
-    (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
-    (three : Leading.StrictRanges (fun _ : Fin 3 => 1))
-    (four : Leading.StrictRanges (fun _ : Fin 4 => 1)) (ε : ℝ) (he : 0 < ε) :
+theorem widths_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d)
+    (two : Incidence.LeadingModels pairs 2)
+    (three : Incidence.LeadingModels pairs 3)
+    (four : Incidence.LeadingModels pairs 4) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c : Fin 3 → ZMod q) (u : Fin 3 → ℤ) (H : Fin 3 → ℕ)
         (s : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
@@ -186,7 +193,7 @@ theorem widths_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.Incide
       (∑ v : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
         ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
         A * M^ε * max 1 (M / q) * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Smooth.widths plane height two three four he
+  obtain ⟨A,hA,h⟩ := Incidence.widths hv hp hi two three four he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hc hh hs p X Y Z side hr
   let f : Fin 3 → Widths.Input q := fun i =>
@@ -220,8 +227,9 @@ open Polynomial in
 /-- Lemma 9.1. Parameters and coefficients have bounded logarithmic height
 in the translated coordinates. The two polynomials and the common
 denominator are chosen before the sites. -/
-theorem parameters_check (d : ℕ) (plane : Smooth.PlaneRanges)
-    (height : Smooth.IncidenceHeight d) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
+theorem parameters_check (d : ℕ) {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : Incidence.Models pairs d) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
     ∃ C A N₀ : ℕ, ∀ B : Patch.Problem, N₀ ≤ B.N → B.Valid d γ →
       (B.N : ℝ)^α ≤ B.E.card →
       ∃ (P Q : ℤ[X]) (m : ℤ), 0 < m ∧ m.natAbs ≤ B.N^A ∧
@@ -232,7 +240,7 @@ theorem parameters_check (d : ℕ) (plane : Smooth.PlaneRanges)
             t = (a:ℚ) / b) ∧
             (P.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.1 ∧
             (Q.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.2 :=
-  Smooth.rational_parameters plane height hg ha
+  Incidence.rational hv hp hi hg ha
 
 /-- The full real-length estimate, starting with fixed projective pairs.
 There is no counting assumption. The models remain explicit. -/
@@ -307,6 +315,34 @@ theorem witness_check {n : ℕ} (Λ : Finset (Fin n → ℕ)) (K : ℕ) :
   exact ⟨fun ⟨a,h,g⟩ => ⟨a,h.initial,h.roots,g⟩,
     fun ⟨a,h,h',g⟩ => ⟨a,⟨h,h'⟩,g⟩⟩
 
+open Smooth Asymptotic Patch in
+/-- The incidence estimate, including the r-1 discrepancy. -/
+theorem incidence_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
+    (hv : ∀ X, pairs X → X.inequality) (hi : Incidence.Models pairs d)
+    (r : ℕ) (hr : 3 ≤ r) (δ : ℝ) (hδ : 0 < δ) :
+    ∃ (P : MvPolynomial (Variables (Slot d) (Fin r)) Geo) (C : ℝ), P ≠ 0 ∧
+    ∀ (N : ℕ), 1 < N → ∀ (c : Slot d → ℤ) (x : Fin r → ℤ × ℤ),
+      (∀ i, satisfies N (equation c) (x i) ∧ smooth N (equation c) (x i)) →
+      value P (fun j => c j) (Smooth.point ∘ x) ≠ 0 →
+      (r-1:ℝ) * Real.log N ≤ (1+δ) * ((∑ j, height (c j)) +
+        ∑ i, (height (x i).1 + height (x i).2)) + C :=
+  Incidence.height hv hi r hr δ hδ
+
+open AdicTests Patch in
+/-- All the extra tests use the same parameters, including at bad primes. -/
+theorem local_patch_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : Incidence.Models pairs (2*d)) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
+    ∃ D C N₀ : ℕ, ∀ (A : Problem) (L : Family), N₀ ≤ A.N → A.Valid d γ →
+      (∀ p : ℕ, ∀ [Fact p.Prime], p ∣ A.N → (L p).length ≤ d ∧ ∀ t ∈ L p,
+        t.G.totalDegree ≤ d ∧ ∀ z ∈ A.E, ‖MvPolynomial.eval ![(z.1 : ℚ_[p]), (z.2 : ℚ_[p])] t.G‖ ≤ t.B) →
+      (A.N : ℝ)^α ≤ A.E.card →
+      ∃ W : A.Piece D C, (A.N : ℝ)^(α/4) ≤ W.T.card ∧
+        ∀ p : ℕ, ∀ [Fact p.Prime], p ∣ A.N → ∀ t ∈ L p, ∀ i,
+          ‖(MvPolynomial.eval₂Hom Polynomial.C
+            ![W.P.map (Int.castRingHom ℚ_[p]), W.Q.map (Int.castRingHom ℚ_[p])] t.G).coeff i‖ ≤ t.B :=
+  AdicTests.patches hv hp hi γ α hg ha
+
 end Audit
 
 #print axioms Audit.power_check
@@ -325,6 +361,8 @@ end Audit
 #print axioms Audit.modulus_check
 #print axioms Audit.paths_check
 #print axioms Audit.witness_check
+#print axioms Audit.incidence_check
+#print axioms Audit.local_patch_check
 
 open Lean in
 set_option maxHeartbeats 0 in

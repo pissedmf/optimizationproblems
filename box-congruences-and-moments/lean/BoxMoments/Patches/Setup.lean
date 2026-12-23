@@ -6,8 +6,9 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 /-!
 # Planar congruences and the integral-patch input
 
-Here we use the part of Lemma 9.2 needed by the applications. Extra
-tests are divisibilities of integral polynomial values at primes of N.
+This is the integral version of Lemma 9.2. AdicTests.Applications
+derives the version for arbitrary local coefficients. Extra tests
+here are divisibilities of integral polynomial values at primes of N.
 Their exponents are unrestricted. The output remembers the integer
 parameters, the base point and the full coefficientwise congruences.
 -/
