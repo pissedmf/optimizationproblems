@@ -6,6 +6,9 @@ import BoxMoments.Factors.Conclusion
 import BoxMoments.FourCubes.Conclusion
 import BoxMoments.Incidence.Realization
 import BoxMoments.Lines.Conclusion
+import BoxMoments.MapSpaces.ClusterMaps
+import BoxMoments.MapSpaces.ExactMaps
+import BoxMoments.MapSpaces.LeadingMaps
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Obstruction.Example
 import BoxMoments.Projection.Conclusion

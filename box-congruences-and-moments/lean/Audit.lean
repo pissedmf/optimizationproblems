@@ -830,6 +830,40 @@ theorem witness_product_check {ι : Type*} [Fintype ι] {Λ : Finset (ι → ℕ
     ∃ j, ¬p ∣ (Relative.Paths.joined K N z j).natAbs :=
   Relative.Paths.unit N hp z h
 
+section MapSpaces
+
+open MapSpaces Deformations
+
+variable {Z ι : Type*} [Fintype Z] [Fintype ι] {r n : ℕ}
+    {S : Source} {U : Original S Z ι r} {D : S.α →₀ ℕ}
+    {P : Selection U (Original.exponent S n)} (M : Universal P)
+
+/-- The reduced partial-coefficient problem at one power of Frobenius. -/
+theorem partial_maps_check [DecidableEq ι] {d : ι → ℕ}
+    (a : Grid.rect d → Z) (B : M.Pull D)
+    (h : ∀ y j p, B.E y p ≤ MapSpaces.zeros U.C
+      (Grid.top d (MapSpaces.Leading.coefficients a (M.z y)) ∅ (M.x y j)) p) :
+    Nonempty ((MapSpaces.Leading.base U a D).Amplified (S.p^(S.b*n))) :=
+  ⟨MapSpaces.Leading.amplified a B (Original.positive S n) h⟩
+
+/-- Uniform recovery into the full product of clustered contact loci. -/
+theorem cluster_maps_check {Λ : Finset (ι → ℕ)} {a : Systems.Entries Λ → Z}
+    (h : MapSpaces.Paths.Active U a) (B : M.Pull D)
+    (hz : ∀ y j l p, B.E y p ≤ MapSpaces.zeros U.C
+      (Cluster.value (M.z y ∘ a) l (M.x y j)) p) (K N : ℕ) :
+    Nonempty ((MapSpaces.Paths.base h D K N).Amplified n) :=
+  ⟨MapSpaces.Paths.amplified h K N B hz⟩
+
+/-- No prescribed marks, bases or contact equations in the identity case. -/
+theorem exact_maps_check {b K : ℕ} {J : Type*} [Fintype J] {a : Fin b → Z}
+    {Q : J → Families.Expression b ι} {w : Families.Expression b ι}
+    (h : MapSpaces.Exact.Open U a Q w K)
+    (he : ∀ y j l, MapSpaces.Exact.test (M.z y ∘ a) (M.x y j) (Q l) = 0) :
+    Nonempty ((MapSpaces.Exact.base U).Amplified K (S.p^(S.b*n))) :=
+  MapSpaces.Exact.realize M h he
+
+end MapSpaces
+
 end Audit
 
 #print axioms Audit.power_check
@@ -883,6 +917,9 @@ end Audit
 #print axioms Audit.partial_models_check
 #print axioms Audit.path_models_check
 #print axioms Audit.witness_product_check
+#print axioms Audit.partial_maps_check
+#print axioms Audit.cluster_maps_check
+#print axioms Audit.exact_maps_check
 
 open Lean in
 set_option maxHeartbeats 0 in

@@ -35,7 +35,7 @@ For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is c
 | [Path counts](lean/BoxMoments/PathGeometry/Applications.lean) | Theorems 1.1, 1.2 and 6.1 with the [path model assumptions](lean/BoxMoments/PathGeometry/Model.lean). |
 | [Systems](lean/BoxMoments/Systems) | A common square system and the exact equations at large moduli. |
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
-| [Maps of curves](lean/BoxMoments/Deformations/Reduction.lean) | Partial-coefficient comparison in Theorem 3.1 from reductions, local equations, evaluation and tangent data, and the stated cone hypotheses. |
+| [Maps of curves](lean/BoxMoments/MapSpaces) | Equations fixing shared maps, pole divisors and contacts, bases of the enlarged pole spaces and recovery in [all three cases](PROOF_MAP.md#constructing-the-constrained-locus-in-3). |
 | [Separate factors](lean/BoxMoments/Factors/Conclusion.lean) | Both parts of Lemma 2.1, including [exact identities](lean/BoxMoments/Factors/Exact.lean) over arbitrary field extensions. |
 | [Successive poles](lean/BoxMoments/Poles/Conclusion.lean) | Lemma 2.2 with Krull local dimension, using the product formula on the source curve and the pole bounds. |
 | [Taylor coefficients](lean/BoxMoments/Jets/Conclusion.lean) | Lemma 2.5 with a joint table of Taylor coefficients, followed by the [exact comparison](lean/BoxMoments/Deformations/ExactComparison.lean). |
