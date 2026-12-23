@@ -381,6 +381,24 @@ theorem surface_check (b : ℕ) {L : Type} [Field L] [CharZero L] [Algebra ℂ L
     ∀ t : ℝ, Boundary.divisor t ∈ closure Boundary.effective ↔ 3/4 ≤ t :=
   ⟨dimension b h,sum_four _ _,contact b z,Boundary.threshold⟩
 
+/-- The earlier separate-coordinate estimate in the reduced cyclic group.
+Only one incidence degree is needed. -/
+theorem separate_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : Incidence.Models pairs 2) (hc : Incidence.LeadingModels pairs 2)
+    (ε : ℝ) (he : 0 < ε) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
+      ∀ (c d : ZMod q) (H K : ℕ), Nat.lcm (addOrderOf c) (addOrderOf d) = q →
+      0 < H → 0 < K →
+      ∀ a b : ℤ, ∀ s ⊆ units q a H, ∀ t ⊆ units q b K, ∀ w v : ℤ → ℂ,
+      (∑ u : ZMod q, ‖(∑ x ∈ s, w x * ZMod.stdAddChar (c * (x : ZMod q)⁻¹ * u)) *
+        (∑ y ∈ t, v y * ZMod.stdAddChar (d * (y : ZMod q)⁻¹ * u))‖^2) / (q : ℝ) ≤
+        A * ((H : ℝ)*K)^ε *
+          max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
+            ((H : ℝ) * K * Separate.extra c d / q)) *
+          ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
+  Separate.full (Incidence.patches hv hp hi) (Geometry.ranges hv hc (fun _ => Nat.one_pos)) he
+
 end Audit
 
 #print axioms Audit.power_check
@@ -404,6 +422,7 @@ end Audit
 #print axioms Audit.identity_check
 #print axioms Audit.curve_check
 #print axioms Audit.surface_check
+#print axioms Audit.separate_check
 
 open Lean in
 set_option maxHeartbeats 0 in

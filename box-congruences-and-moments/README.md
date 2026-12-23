@@ -38,6 +38,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Integral patches](lean/BoxMoments/Patches) | Interpolation at the real and finite places, integral coefficients and rational values. |
 | [Local coefficients](lean/BoxMoments/AdicTests) | Lemma 9.2 with arbitrary p-adic coefficients and positive real radii. |
 | [Two lists](lean/BoxMoments/Pairing) | Reduction to the joint conductor, the two readings of a collision, grouping by leading coefficients and iteration. |
+| [Separate coordinate costs](lean/BoxMoments/Separate) | The alternative two-list bound from degree-two incidence models, including the first lost digit at exponent six. |
 | [Local congruences](lean/BoxMoments/Local) | Turning leading ratios into compatible labels and recovering the input digits at every prime. |
 | [Leading ratios](lean/BoxMoments/Divisors) | A proof of Lemma 10.3 via discrete valuation rings, truncated derivations, monic equations and approximation in the p-adic integers. |
 | [Integral identity](lean/BoxMoments/Rees) | The monic equation over the universal integer coefficient ring, in all positive degrees. |

@@ -15,21 +15,25 @@ namespace BoxMoments.Pairing
 
 variable {q : ℕ} [NeZero q] {c d : ZMod q} {s t S T : Finset ℤ} {K : ℝ}
 
-/-- The restricted-profile conclusion needed from Proposition 10.2. -/
-def LocalEstimate (S T : Finset ℤ) (c d : ZMod q) (K : ℝ) :=
-  ∀ a b, Ordered c d a b → ∀ s ⊆ S, ∀ t ⊆ T, InClass s (Nat.lcm a b) →
+/-- A profile bound on two fixed classes for one depth pair. -/
+def EstimateAt (S T : Finset ℤ) (c d : ZMod q) (a b : ℕ) (K : ℝ) :=
+  ∀ s ⊆ S, ∀ t ⊆ T, InClass s (Nat.lcm a b) →
     InClass t (Nat.lcm a b) → ∀ E ⊆ onLevel (reciprocal c) (reciprocal d) s t a,
     ∀ w v, twoNorm univ (profile E (phase c d) (absolute (pairWeight w v))) ≤
       K * (twoNorm s w * twoNorm t v)
 
-theorem reading_of_local (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
+/-- The restricted-profile conclusion needed from Proposition 10.2. -/
+def LocalEstimate (S T : Finset ℤ) (c d : ZMod q) (K : ℝ) :=
+  ∀ a b, Ordered c d a b → EstimateAt S T c d a b K
+
+theorem EstimateAt.restricted {a b : ℕ} (h : EstimateAt S T c d a b K)
+    (ho : ClassData c d a b) (hs : s ⊆ S) (ht : t ⊆ T)
     (hu : ∀ x ∈ s, IsUnit (x : ZMod q)) (hv : ∀ y ∈ t, IsUnit (y : ZMod q))
-    (he : ∀ a b, (cell (reciprocal c) (reciprocal d) s t a b).Nonempty → Nat.gcd a b ∣ 2)
-    (h : LocalEstimate S T c d K) (w v : ℤ → ℂ) :
-    Reading s t (reciprocal c) (reciprocal d) w v K := by
-  intro a b hab hne i j
-  have ho := ordered_of_cell hf hu hv hab (he _ _ hne) hne
-  refine h a b ho _ ((filter_subset _ _).trans hs) _ ((filter_subset _ _).trans ht)
+    (w v : ℤ → ℂ) :
+    Restricted s t (onLevel (reciprocal c) (reciprocal d) s t a) (phase c d)
+      (firstLabel (reciprocal c) a b) (secondLabel (reciprocal d) a b) w v K := by
+  intro i j
+  refine h _ ((filter_subset _ _).trans hs) _ ((filter_subset _ _).trans ht)
     (ho.first_class hu i) (ho.second_class hv j) _ ?_ w v
   intro z hz
   obtain ⟨hz,hl⟩ := mem_filter.mp hz
@@ -37,6 +41,15 @@ theorem reading_of_local (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
   obtain ⟨hx,hy⟩ := mem_product.mp hz
   exact mem_filter.mpr ⟨mem_product.mpr ⟨mem_filter.mpr ⟨hx,congrArg Prod.fst hl⟩,
     mem_filter.mpr ⟨hy,congrArg Prod.snd hl⟩⟩, hd⟩
+
+theorem reading_of_local (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
+    (hu : ∀ x ∈ s, IsUnit (x : ZMod q)) (hv : ∀ y ∈ t, IsUnit (y : ZMod q))
+    (he : ∀ a b, (cell (reciprocal c) (reciprocal d) s t a b).Nonempty → Nat.gcd a b ∣ 2)
+    (h : LocalEstimate S T c d K) (w v : ℤ → ℂ) :
+    Reading s t (reciprocal c) (reciprocal d) w v K := by
+  intro a b hab hne
+  have ho := ordered_of_cell hf hu hv hab (he _ _ hne) hne
+  exact (h a b ho).restricted ho.toClassData hs ht hu hv w v
 
 theorem uniform_bound (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
     (hu : ∀ x ∈ s, IsUnit (x : ZMod q)) (hv : ∀ y ∈ t, IsUnit (y : ZMod q))
@@ -58,9 +71,11 @@ theorem uniform_bound (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
 
 def overhead (q : ℕ) : ℝ := (2^q.primeFactors.card * 2 : ℝ) * (q.divisors.card : ℝ)^2
 
-theorem profiles_to_tile (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
-    (hu : ∀ x ∈ s, IsUnit (x : ZMod q)) (hv : ∀ y ∈ t, IsUnit (y : ZMod q))
-    (h : LocalEstimate S T c d K) (h' : LocalEstimate S T c (-d) K) (w v : ℤ → ℂ) :
+/-- The colour split used to keep the common part of the depths small. -/
+theorem colour_split (c d : ZMod q) (w v : ℤ → ℂ)
+    (h : ∀ t' ⊆ t, Uniform t' (reciprocal d) →
+      moment s t' (reciprocal c) (reciprocal d) w v ≤
+        (q.divisors.card : ℝ)^2 * K^2 * (mass s w * mass t' v)) :
     moment s t (reciprocal c) (reciprocal d) w v ≤
       overhead q * K^2 * (mass s w * mass t v) := by
   let l (y : ℤ) := colour (reciprocal d y)
@@ -70,14 +85,21 @@ theorem profiles_to_tile (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
     (K := (q.divisors.card : ℝ)^2 * K^2) fun b _ => by
       have hb : fibre t l b ⊆ t := filter_subset _ _
       rw [mul_assoc]
-      exact uniform_bound hf hs (hb.trans ht) hu (fun y hy => hv _ (hb hy))
-        (fun _ hx _ hy => (mem_filter.mp hx).2.trans (mem_filter.mp hy).2.symm) h h' w v
+      exact h _ hb (fun _ hx _ hy => (mem_filter.mp hx).2.trans (mem_filter.mp hy).2.symm)
   refine hm.trans ?_
   unfold overhead
   have hw := mass_nonneg s w
   have hv' := mass_nonneg t v
   refine (mul_le_mul_of_nonneg_right hl (by positivity)).trans_eq ?_
   ring
+
+theorem profiles_to_tile (hf : Full c d) (hs : s ⊆ S) (ht : t ⊆ T)
+    (hu : ∀ x ∈ s, IsUnit (x : ZMod q)) (hv : ∀ y ∈ t, IsUnit (y : ZMod q))
+    (h : LocalEstimate S T c d K) (h' : LocalEstimate S T c (-d) K) (w v : ℤ → ℂ) :
+    moment s t (reciprocal c) (reciprocal d) w v ≤
+      overhead q * K^2 * (mass s w * mass t v) :=
+  colour_split c d w v fun _ hb hun =>
+    uniform_bound hf hs (hb.trans ht) hu (fun _ hy => hv _ (hb hy)) hun h h' w v
 
 theorem overhead_subpower {ε : ℝ} (he : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ q : ℕ, 0 < q → overhead q ≤ C * (q : ℝ)^ε := by

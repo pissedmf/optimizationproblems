@@ -468,23 +468,34 @@ $0<u\le v<1$,
  \min\{f_{a,0}(v)+f_{a,s}(1-u),f_{a,s}(v)+f_{a,0}(1-u)\}
  \ge a-\floor{\kappa a}.
 \]
-By monotonicity and symmetry take $v=u$ in the first sum. For
-$j=\ceil{au}$ its deficit from $a$ is at most $\min(a-j-s,sj/a)$,
-which is bounded by $a\min(1-2x,x^2)\le\kappa a$ for
-$x=(s+j)/(2a)$. Use integrality. The dyadic overlap can cost one more
-digit, and untied costs add to at least $a$. Thus
-$\log(Q/L)\le\log(HK)+O_D(1)$, impossible on a tile of volume
-$\le(Q/L)Q^{-\gamma}$. For $Q>M^2$ use the large-order selection of
-Section~\ref{sec:adelic} with the true singleton orders and the pair
-precision at least $Q^{2/3}$. Otherwise tile and stratify as before.
-For the reading with small maximal fibre, recombine the single matched
-label by Lemma~\ref{lem:labels}, dropping restrictions from the other
-reading. This gives the stated alternative.
+By monotonicity and symmetry take $v=u$ in the first sum. Its
+deficit $d$ from $a$ satisfies $d\le a-au-s$ and $d\le su$. If
+$s+au\ge2(\sqrt2-1)a$ use the first inequality. Otherwise the second gives
+$ad\le(s+au)^2/4\le\kappa a^2$. Use integrality. At two both depths
+can be positive, costing at most one digit, and untied costs add to at
+least $a$. Thus $Q\le 2C_D^2HKL$ for a patch constant $C_D$, impossible
+on a sufficiently large tile with $HKL\le Q^{1-\gamma}$.
+For the reading with small maximal fibre use Cauchy--Schwarz on each
+fibre and recombine the matched classes by Lemma~\ref{lem:labels}.
+The number of depth pairs and colours is $Q^{o(1)}$.
+
+For precision, take the usual two side lengths from
+Lemma~\ref{lem:allocate}. If their product exceeds $Q/L$, shrink it
+to $Q/L$, keeping both sides at least one. This changes only the volume
+term to $HKL/Q$ in the maximum. Write $M$ for the new integer volume.
+After the injective cases of Section~\ref{sec:pairs}, if $Q>M^2$ use
+its shorter reduction with cutoff $M^2$. For a prime we are done.
+Otherwise the new modulus $R$ lies in $[M^2,M^4]$. Even with new ties,
+$L_R^4\le R$ since $\kappa<1/4$, hence $ML_R\le R$.
+We now have $ML\le Q\le M^4$ in the current notation. Shorten both
+lengths to their $(1-4\gamma)$-powers. This costs $O(M^{4\gamma})$
+and the new volume times $L$ is at most $QM^{-4\gamma}\le Q^{1-\gamma}$.
+Choose the extraction exponent and $\gamma$ sufficiently small.
 
 At level six with $s=2$ and $u=v=1/2$ the sum is only $3+2=5$.
 For example take $c_1=1,c_2=p^2-1,t=p^2$ and
 $x=1+(1-p^2)p^2T$, $y=1+p^2T$. The residual is
 $-p^6(1-p^2)T^2$. For the other sign take $c_2=1-p^2,t=2-p^2$,
-$x=1+(p^2-1)p^3T$, $y=1+p^3T$. These are separate lines. They explain
-the loss in a comparison of independent fibres. The joint proof keeps
-both sets of records.
+$x=1+(p^2-1)p^3T$, $y=1+p^3T$. This time the residual is
+$-p^6(2-p^2)(p^2-1)T^2$. These separate lines realize the two costs
+individually for odd $p$. The joint proof keeps both sets of records.

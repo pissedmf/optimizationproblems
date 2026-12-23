@@ -45,7 +45,10 @@ theorem cell_bound (h : Reading s t z u w v K) (h' : Reading s t z (-u) w v K) (
   rw [← dual_cross]
   exact (cross_mono hh _ _).trans (oriented h' hle ((he.image dual).mono hh))
 
-theorem two_readings (h : Reading s t z u w v K) (h' : Reading s t z (-u) w v K) :
+/-- Reassemble the contributions from arbitrary occupied cells. -/
+theorem all_cells (h : ∀ a b, (cell z u s t a b).Nonempty →
+    cross (cell z u s t a b) (pairWeight w v) (pairWeight w v) ≤
+      K^2 * (mass s w * mass t v)) :
     moment s t z u w v ≤ (q.divisors.card : ℝ)^2 * K^2 * (mass s w * mass t v) := by
   let E := equalPairs (s ×ˢ t) (target z u)
   let S := q.divisors ×ˢ q.divisors
@@ -57,10 +60,18 @@ theorem two_readings (h : Reading s t z u w v K) (h' : Reading s t z (-u) w v K)
       ∑ c ∈ S, cross (cell z u s t c.1 c.2) (pairWeight w v) (pairWeight w v) :=
     (sum_fiberwise_of_maps_to hi _).symm
   rw [hs]
-  refine (sum_le_card_nsmul _ _ _ (fun c _ => cell_bound h h' c.1 c.2)).trans_eq ?_
+  refine (sum_le_card_nsmul _ _ (K^2 * (mass s w * mass t v)) (fun c _ => ?_)).trans_eq ?_
+  · rcases (cell z u s t c.1 c.2).eq_empty_or_nonempty with he | he
+    · rw [he,cross,sum_empty]
+      exact mul_nonneg (sq_nonneg _) (mul_nonneg (mass_nonneg _ _) (mass_nonneg _ _))
+    exact h _ _ he
   unfold S
   rw [card_product,nsmul_eq_mul,Nat.cast_mul]
   ring
+
+theorem two_readings (h : Reading s t z u w v K) (h' : Reading s t z (-u) w v K) :
+    moment s t z u w v ≤ (q.divisors.card : ℝ)^2 * K^2 * (mass s w * mass t v) :=
+  all_cells fun a b _ => cell_bound h h' a b
 
 theorem divisor_subpower {ε : ℝ} (he : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ N : ℕ, 0 < N → (N.divisors.card : ℝ) ≤ C * (N : ℝ)^ε := by

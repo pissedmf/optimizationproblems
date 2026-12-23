@@ -4,6 +4,8 @@ import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Rees.Identity
+import BoxMoments.Separate.Conclusion
+import BoxMoments.Separate.Examples
 import BoxMoments.Surface.Correction
 import BoxMoments.Surface.Pencils
 import BoxMoments.Surface.Threshold
