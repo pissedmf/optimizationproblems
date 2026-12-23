@@ -5,12 +5,12 @@ import BoxMoments.Counting.RationalZeros
 import BoxMoments.Discrepancy.Log
 import BoxMoments.FourCubes.Conclusion
 import BoxMoments.Lines.Conclusion
+import BoxMoments.LocalHeights.Counting
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Obstruction.Example
 import BoxMoments.Projection.Conclusion
 import BoxMoments.Rees.Identity
 import BoxMoments.Secants.Conclusion
-import BoxMoments.Sections.Height
 import BoxMoments.Sections.Symmetry
 import BoxMoments.Separate.Conclusion
 import BoxMoments.Separate.Examples

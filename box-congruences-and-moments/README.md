@@ -6,7 +6,7 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [55-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The Lean 4 library derives both counting theorems, the product estimate and the prime-field and arbitrary-conductor moment bounds from (V) and explicit geometric assumptions. These include the construction of fixed projective models, their height comparisons and the geometric data for moving curves. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
+**Formalization status.** The Lean 4 library derives both counting theorems, the product estimate and the prime-field and arbitrary-conductor moment bounds from (V) and explicit geometric assumptions. These include fixed projective models, local metric and section data and the geometric data for moving curves. Lean derives the height bounds used on the lifted tuples. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
 
 The finite path test, its uniform order estimate and the passage from a large composite modulus to exact equations are unconditional. For interpolation the geometric input supplies moving families, their pole data and local expansions. Lean then proves the dimension bounds, makes the simultaneous comparison and derives the strict counts and their endpoints. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
 
@@ -23,6 +23,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
 | [Clustered interpolation](lean/BoxMoments/Cluster) | The normalization, multiplicity count and formal series argument in Lemmas 2.4 and 2.5. |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
+| [Counting from local data](lean/BoxMoments/LocalHeights/Counting.lean) | Both counting theorems using local frames and a rational inverse map, with the remaining geometric hypotheses [listed here](PROOF_MAP.md). |
 | [Heights and curves](lean/BoxMoments/Sections/Height.lean) | Common open from cone duality, density and the gluing and metric data for rational big classes. |
 | [Local discrepancy](lean/BoxMoments/Discrepancy/Log.lean) | The determinant of the pulled-back logarithmic forms and the ordinary blowup contribution in Lemma 4.3. |
 | [Changing the modulus](lean/BoxMoments/Modulus) | Integral elimination and preservation of all required order inequalities. |
