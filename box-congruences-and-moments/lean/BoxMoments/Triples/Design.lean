@@ -1,9 +1,10 @@
 import BoxMoments.Triples.Amount
 
 /-!
-# Profile estimates on an arbitrary subset of a three-dimensional box
+# Profile estimates on an arbitrary subset of a box
 
-The same selection theorem handles fixed order data at ordinary moduli
+The same selection theorem handles the two-prime tests in §10.6,
+fixed order data for triples at ordinary moduli
 and a uniform half-precision guarantee at large moduli.
 -/
 
@@ -38,19 +39,24 @@ theorem subset_cases (J : Finset Index) :
 def Enough (c : Index → ZMod q) (H : Index → ℕ) (C : ℕ) (f : Shape) :=
   ∀ J, size H J ≤ C * amount c J (f J)
 
-def profileMass (E : Finset Point) (c : Index → ZMod q) (w : Index → ℤ → ℂ) :=
+section
+
+variable {n : ℕ} {c : Fin n → ZMod q} {s : Fin n → Finset ℤ}
+  {u : Fin n → ℤ} {H : Fin n → ℕ} {E : Finset (Fin n → ℤ)}
+
+def profileMass (E : Finset (Fin n → ℤ)) (c : Fin n → ZMod q) (w : Fin n → ℤ → ℂ) :=
   mass univ (profile E (part c univ) (tensor w))
 
-theorem design_bound (hb : EnergyBound 3 C ε K) (hC : 1 ≤ C) (hq : 1 < q)
+theorem design_bound (hb : EnergyBound n C ε K) (hC : 1 ≤ C) (hq : 1 < q)
     (hh : ∀ i, 0 < H i) (hs : ∀ i, s i ⊆ units q (u i) (H i)) (hE : E ⊆ box s)
-    (f : ℕ → Finset Index → ℕ)
+    (f : ℕ → Finset (Fin n) → ℕ)
     (hlo : ∀ p ∈ q.primeFactors, ∀ J, J.sup (levels c p) ≤ f p J * 2)
     (hhi : ∀ p ∈ q.primeFactors, ∀ J, f p J ≤ J.sup (levels c p))
     (hcap : ∀ J, vol (sides H) J ≤ C * ((∏ p ∈ q.primeFactors, p^f p J : ℕ) : ℝ))
     (ht : ∀ p ∈ q.primeFactors, ∀ J, ∀ x ∈ E,
-      f p J ≤ budget J (levels c p) (exponent p (part c J x))) (w : Index → ℤ → ℂ) :
+      f p J ≤ budget J (levels c p) (exponent p (part c J x))) (w : Fin n → ℤ → ℂ) :
     profileMass E c w ≤ K * volume H ^ ε * weightMass s w := by
-  have hu (x : Point) (hx : x ∈ E) := on_units hs x (hE hx)
+  have hu (x : Fin n → ℤ) (hx : x ∈ E) := on_units hs x (hE hx)
   have h : Design E q.primeFactors q.factorization (localCoeff c) (levels c) (fun _ => 1)
       (fun p J => p^f p J) (∏ i, H i) (sides H) C := by
     refine ⟨fun _ hp => Nat.prime_of_mem_primeFactors hp,local_order c,
@@ -76,6 +82,8 @@ theorem design_bound (hb : EnergyBound 3 C ε K) (hC : 1 ≤ C) (hq : 1 < q)
   have hd : ∀ i, sides H i / sides H i = 1 := fun i =>
     div_self (zero_lt_one.trans_le (sides_ge_one hh i)).ne'
   simpa only [profileMass,hd,prod_const_one,mul_one] using hz
+
+end
 
 theorem fixed_bound {D : ℕ} {f : Shape} (hb : EnergyBound 3 D ε K) (hD : 1 ≤ D)
     (hq : 1 < q) (hh : ∀ i, 0 < H i) (hs : ∀ i, s i ⊆ units q (u i) (H i))

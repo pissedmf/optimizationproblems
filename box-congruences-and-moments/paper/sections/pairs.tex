@@ -362,27 +362,41 @@ be odd primes, $q=p^6r^6$, $HK\le q$, with unit coefficients.
 The part of the nonnegative collision sum with $(t_+,q)=p^2$ and
 $(t_-,q)=r^2$ is at most $(\sqrt2+4)^2W$, also with the readings reversed.
 
-Indeed fix the four classes modulo $D=p^2r^2$ by \eqref{eq:rectangle}.
-In one plus fibre differences from a base point satisfy
-$AX+BY=tXY\bmod q$ with both $A,B$ units and $D\mid X,Y$.
-The right hand side vanishes modulo $p^6r^4$. Eliminate one coordinate
-between two differences. The determinant is divisible by $Dp^6r^4=p^8r^6$
-and has magnitude below $2HK$, so all points are collinear.
+\lead{A common three-point test}
+In one target fibre $t$ let $g=(t,q)$ and fix both inputs modulo
+$D\mid q$. We give the test for general $q$ with unit coefficients,
+$HK\le q$ and $q\mid gD^3$. From a base solution $(x,y)$ write the
+other two solutions as displacements $(X,Y),(X',Y')$. Put
+$A=c_1y^2$, $B=c_2x^2$, $T=txy$. Clearing denominators gives
+\[
+ AX+BY+TXY=0\bmod q,\qquad
+ B(XY'-X'Y)=TXX'(Y-Y')\bmod qD .
+\]
+For the second congruence multiply the first by $X'$ and subtract
+its counterpart multiplied by $X$. Both multipliers are divisible by
+$D$. The right side vanishes modulo $q$ and $B$ is a unit. The
+determinant has magnitude below $HK$. Indeed, taking the middle point
+in horizontal order as vertex makes the two horizontal distances add
+to at most $H-1$, and each vertical distance is at most $K-1$.
+Thus the determinant vanishes and $qD\mid tXX'(Y-Y')$.
 
-There are at most two residue pairs modulo $r^3$. If some difference
-has valuation two at $r$ in one coordinate it does in both. Use its
-endpoint as base, and a primitive direction $(a,b)$, both components
-units at $r$. Write the displacements as $r^2z(a,b)$. Substitution
-gives $(Aa+Bb)r^2z-tabr^4z^2=0\bmod r^6$. A unit $z$ forces
-$r^2\mid Aa+Bb$. Divide by $r^4$ and reduce modulo $r$ for a nonzero
-quadratic. If there is no such difference there is just one residue pair.
+Suppose $\ell^s\mid D$ and $v_\ell(q)\ge v_\ell(g)+2s+1$.
+There are at most two residue pairs modulo $\ell^{s+1}$. Indeed, the
+first congruence and the units $A,B$ show that agreement in either
+coordinate is equivalent to agreement in both. Three distinct classes
+would make all three differences $X,X',Y-Y'$ have order exactly $s$.
+The product would be short of one digit.
 
+\lead{Application to the sixth powers}
+Fix the classes modulo $D=p^2r^2$ by \eqref{eq:rectangle}. In the
+plus reading $g=p^2$ and $D^3=q$. The test at $r$ with $s=2$
+gives at most two classes modulo $r^3$.
 Put $E=p^2r^3$. A point with no distinct mate in its fibre congruent
 modulo $E$ in both coordinates contributes to at most two singletons
 per fibre. For a paired secant $(X,Y)=E(u,v)$ neither coordinate
 vanishes by inversion. Since $\min(H,K)\le p^3r^3$, one has
 $\min(|u|,|v|)<p$. With $P=p^4r^3$ we have $Au+Bv=0\bmod P$
-because $P\mid tE$. Both $u,v$ are units at $p,r$. At the endpoint,
+because $P\mid TE$. Both $u,v$ are units at $p,r$. At the endpoint,
 \[
  v/u=-(c_1/c_2)(y/x)^2\bmod P .
 \]
@@ -390,48 +404,45 @@ Modulo $D$ this slope is fixed throughout the profile. The cross
 determinant of any two such secants is divisible by $D$ and bounded by
 $2HK/E^2\le2p^2<D$. Thus the rational slope is common even across
 different targets. There are at most four classes of $y/x\bmod P$.
-Each matches residues bijectively, and $P>\min(H,K)$ makes the shorter
-input unique on an edge, with the other determined by the target.
-The paired part costs at most four times the product of norms, and the
-singletons at most $\sqrt2$ times that product. Recombine the two profiles
-by \eqref{eq:rectangle}.
+Indeed, the difference of the squares factors, and at each odd prime
+at most one factor can vanish modulo that prime. This gives two signs
+per prime, independently. Each class matches residues bijectively,
+and $P>\min(H,K)$ makes the shorter input unique on an edge, with the
+other determined by the target. The graph has degree at most four
+on each side. The paired part thus costs at most four times the product
+of norms. The singletons cost at most $\sqrt2$ times that product by
+Cauchy--Schwarz. Apply the triangle inequality to these profiles before
+using \eqref{eq:rectangle}.
 
 \subsection{Two alternative estimates and their limits}
 For comparison we record the earlier approaches to the same difficulty.
 Theorem~\ref{th:pair} subsumes their moment conclusions.
 
 \lead{Two primes of exponents three and at most four}
-Assume the reduced cyclic case $q=p^3r^a$, $a=3,4$, with both coefficients
-units and $HK\le q$. If one prime is two, losing a single digit there in
-Theorem~\ref{th:general} is harmless. Otherwise use opposite-phase
-partitions as above. For a pair at level $b$ with target valuation $s$ the
-retained exponent is at least $\min(b,\max(b-s,2s))$. For $b=3,4$ only
-$s=1$ can fail. If either reading avoids that depth at both primes the
-restricted form of Theorem~\ref{th:general} gives the sharp result.
-In the remaining conflict, choose the plus reading with valuation one at
-$r$ and zero at $p$, and the minus reading with the reverse pattern.
-When $a=3$ label the larger prime $p$ first.
+Take distinct primes with $q=p^3r^a$, $a=3,4$, both coefficients units.
+When $a=3$ let $p$ be the larger prime. Tile to $HK\le q$ and partition
+opposite phases as above, so the two target gcds have common part
+dividing two. At level $b$ with target valuation $s$ the retained exponent
+is at least $\min(b,\max(b-s,2s))$. For $b=3,4$ only $s=1$ can fail.
+At two one discarded digit costs at most a factor two in the volume.
+If one reading avoids depth one at all odd primes, apply the restricted
+form of Theorem~\ref{th:general} to it. The same precision works for
+both singleton subsets since the coefficients are units. There are at
+most twenty divisors and eight colours, independently of the lengths.
 
-Fix the classes of both inputs modulo $d=pr$ in a plus fibre and write
-the differences from a base solution as $d(U,V)$. Then
-$AU+BV-tdUV=0\bmod q/d$ with $A,B$ units. This is linear modulo
-$h=q/d^2=pr^{a-2}$. The rectangle of side lengths $(H-1)/d,(K-1)/d$
-has area below $h$. Doubled triangle area is a multiple of $h$ and
-bounded above by this rectangle area, by maximization at corners. Thus
-the points are collinear. Write $(U,V)=k(u,v)$ along a generator of
-the intersection of the direction with the linear lattice. Both components
-are nonzero, and each prime dividing $d$ divides either both or neither.
-Put $g=(u,v,d)$. At $p\mid d/g$ the quadratic coefficient of the
-substitution has order one, and at $r\mid d/g$ it has order two.
-For $a=4$ both lie below the corresponding modulus exponent. Divide by
-the common coefficient power and reduce at each such prime. There are
-at most two roots per prime. The diameter in $k$ is below
-$\sqrt h/g\le d/g$, so there are at most four points. For $a=3$ the
-diameter is below $p/g$ by the ordering of the primes. If $p\mid g$
-this is below one, otherwise the test at $p$ suffices. Recombine the
-matched classes by \eqref{eq:rectangle}. At $p^4r^4$ the corresponding
-linear lattice has index $pr^2$ or $p^2r$, while the allowed area
-approaches $p^2r^2$. The area argument alone stops here.
+In the remaining conflict both primes are odd. After interchanging
+readings the target gcds are exactly $r$ and $p$, respectively.
+Fix both inputs modulo $D=pr$ in a plus fibre. Then $q\mid rD^3$,
+so the three-point test at $p$ gives at most two classes modulo $p^2$.
+For $a=3$ this suffices since $\min(H,K)\le p^2r$. For $a=4$ use
+the same test at $r$ with $s=1$ to get at most two classes modulo $r^2$.
+Now $\min(H,K)\le p^2r^2$. In each case the combined label determines
+the shorter input, hence both inputs by inversion in the target fibre.
+This gives at most four points. Cauchy--Schwarz and \eqref{eq:rectangle}
+give a collision cost at most $4W$ for these two depths. Thus the sharp
+estimate here needs just the two-variable leading estimate.
+At $p^4r^4$ the divisibility $q\mid rD^3$ fails. The same area test
+alone gives no conclusion.
 
 \subsection{Separate coordinate costs}
 A second estimate only loses a factor

@@ -399,6 +399,57 @@ theorem separate_check {pairs : Geometry.FixedPair → Prop}
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
   Separate.full (Incidence.patches hv hp hi) (Geometry.ranges hv hc (fun _ => Nat.one_pos)) he
 
+open Pairing in
+/-- The two-sixth-power collision bound, without geometric hypotheses. -/
+theorem sixth_check {p r q H K : ℕ} [NeZero q] (hp : p.Prime) (hr : r.Prime)
+    (ho : 2 < p) (hlt : p < r) (hq : q = p^6*r^6) (c d : ZMod q)
+    (hc : IsUnit c) (hd : IsUnit d) (hv : H*K ≤ q)
+    (a b : ℤ) (s t : Finset ℤ) (hs : s ⊆ units q a H) (ht : t ⊆ units q b K)
+    (w v : ℤ → ℂ) (i j : ℕ)
+    (hij : (i = p^2 ∧ j = r^2) ∨ (i = r^2 ∧ j = p^2)) :
+    let X (x : ℤ) := c * (x : ZMod q)⁻¹
+    let Y (y : ℤ) := d * (y : ZMod q)⁻¹
+    (∑ e ∈ ((s ×ˢ t) ×ˢ (s ×ˢ t)) with
+      X e.1.1 + Y e.1.2 = X e.2.1 + Y e.2.2 ∧
+      Nat.gcd q (X e.1.1 + Y e.1.2).val = i ∧ Nat.gcd q (X e.1.1 - Y e.2.2).val = j,
+      ‖w e.1.1 * v e.1.2‖ * ‖w e.2.1 * v e.2.2‖) ≤
+      (√2+4)^2 * ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) := by
+  have hh := Secants.sixth (p := p) (r := r) ⟨hp,hr,ho,hlt,hq⟩ hc hd hv
+  have h : Secants.Bound H K c d i j ((√2+4)^2) := by
+    rcases hij with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · exact hh.1
+    exact hh.2
+  let X (x : ℤ) := c * (x : ZMod q)⁻¹
+  let Y (y : ℤ) := d * (y : ZMod q)⁻¹
+  have hz : cell (reciprocal c) (reciprocal d) s t i j =
+      ((s ×ˢ t) ×ˢ (s ×ˢ t)).filter (fun e =>
+        X e.1.1 + Y e.1.2 = X e.2.1 + Y e.2.2 ∧
+        Nat.gcd q (X e.1.1 + Y e.1.2).val = i ∧ Nat.gcd q (X e.1.1 - Y e.2.2).val = j) := by
+    ext e
+    simp only [mem_cell,mem_filter,mem_product,depth,target,dual,Pi.neg_apply,sub_eq_add_neg,
+      reciprocal,X,Y]
+  have hw := h a b s hs t ht w v
+  rw [hz] at hw
+  exact hw
+
+/-- The two-prime alternative needs only the two-variable leading estimate. -/
+theorem small_check (h : Leading.StrictRanges (fun _ : Fin 2 => 1)) (ε : ℝ) (he : 0 < ε) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (p r q : ℕ) [NeZero q], p.Prime → r.Prime → p ≠ r →
+      (q = p^3*r^3 ∨ q = p^3*r^4) →
+      ∀ (c d : ZMod q) (H K : ℕ), IsUnit c → IsUnit d → 0 < H → 0 < K →
+      ∀ a b : ℤ, ∀ s ⊆ units q a H, ∀ t ⊆ units q b K, ∀ w v : ℤ → ℂ,
+      (∑ u : ZMod q, ‖(∑ x ∈ s, w x * ZMod.stdAddChar (c * (x : ZMod q)⁻¹ * u)) *
+        (∑ y ∈ t, v y * ZMod.stdAddChar (d * (y : ZMod q)⁻¹ * u))‖^2) / (q : ℝ) ≤
+        A * ((H : ℝ)*K)^ε *
+          max (max 1 ((H : ℝ) / q)) (max ((K : ℝ) / q) ((H : ℝ) * K / q)) *
+          ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) := by
+  obtain ⟨A,hA,ha⟩ := Secants.two_lists h he
+  refine ⟨A,hA,?_⟩
+  intro p r q inst hp hr hn hq c d H K hc hd hh hk
+  have hw := ha p r q hp hr hn hq c d H K hc hd hh hk
+  rw [Pairing.scale₂,Nat.lcm_self] at hw
+  exact hw
+
 end Audit
 
 #print axioms Audit.power_check
@@ -423,6 +474,8 @@ end Audit
 #print axioms Audit.curve_check
 #print axioms Audit.surface_check
 #print axioms Audit.separate_check
+#print axioms Audit.sixth_check
+#print axioms Audit.small_check
 
 open Lean in
 set_option maxHeartbeats 0 in
