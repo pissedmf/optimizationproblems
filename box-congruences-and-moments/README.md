@@ -6,7 +6,7 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [47-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors. Starting from rational parametrizations, it also constructs integral patches and proves the subpower bound on distinct rational quotients. For two lists the library derives the sharp estimate and the four-input corollary from the listed counting and chart hypotheses and the polynomial identity in §10.8 for degrees at least two. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors. Starting from rational parametrizations, it also constructs integral patches and proves the subpower bound on distinct rational quotients. For two lists the library derives the sharp estimate and the four-input corollary from the listed counting and chart hypotheses and the polynomial identity in §10.8 for degrees at least two. For three lists it proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
@@ -20,6 +20,7 @@ The [47-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 | [Two lists](lean/BoxMoments/Pairing) | Reduction to the joint conductor, the two readings of a collision, grouping by leading coefficients and iteration. |
 | [Local congruences](lean/BoxMoments/Local) | Turning leading ratios into compatible labels and recovering the input digits at every prime. |
 | [The polynomial identity](lean/BoxMoments/Ratio) | Integral dependence, integer specialization, approximate roots and explicit proofs when one factor is linear. |
+| [Three lists](lean/BoxMoments/Triples) | The four signed readings, recovery from a weak pair test and the bound on the full-volume loss. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
 
 ## Reproduce the results

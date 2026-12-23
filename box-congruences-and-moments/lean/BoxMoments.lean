@@ -2,10 +2,9 @@ import BoxMoments.Counting.AffinePairs
 import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.Products
 import BoxMoments.Counting.RationalZeros
-import BoxMoments.Moments.Adelic
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Moments.PrimeField
-import BoxMoments.Ratio.Boundary
+import BoxMoments.Moments.Three
 
 /-!
 # Box congruences and reciprocal moments

@@ -99,19 +99,20 @@ theorem triangular_energy (s : Fin n → Finset α) (w : Fin n → α → ℂ)
 /-- Strata can carry distinct triangular labellings. -/
 theorem stratified_energy [DecidableEq δ] (s : Fin n → Finset α) (w : Fin n → α → ℂ)
     (z : (Fin n → α) → β) (e : (Fin n → α) → δ) (d : Finset δ)
-    (he : ∀ x ∈ box s, e x ∈ d) {B : ℝ} (hB : 0 ≤ B)
-    (h : ∀ a ∈ d, ∃ l : Fin n → α → γ, Triangular (fibre (box s) e a) l ∧
+    (E : Finset (Fin n → α)) (hs : E ⊆ box s)
+    (he : ∀ x ∈ E, e x ∈ d) {B : ℝ} (hB : 0 ≤ B)
+    (h : ∀ a ∈ d, ∃ l : Fin n → α → γ, Triangular (fibre E e a) l ∧
       ∀ b ∈ box (labels s l), ∀ t,
-        ((fibre (fibre (fibre (box s) e a) (labelVec l) b) z t).card : ℝ) ≤ B) :
-    mass univ (profile (box s) z (tensor w)) ≤ (d.card : ℝ)^2 * B * weightMass s w := by
+        ((fibre (fibre (fibre E e a) (labelVec l) b) z t).card : ℝ) ≤ B) :
+    mass univ (profile E z (tensor w)) ≤ (d.card : ℝ)^2 * B * weightMass s w := by
   have hm : 0 ≤ weightMass s w := by rw [← tensor_mass]; exact mass_nonneg _ _
-  have ht : twoNorm univ (profile (box s) z (tensor w)) ≤
+  have ht : twoNorm univ (profile E z (tensor w)) ≤
       (d.card : ℝ) * (√B * √(weightMass s w)) := by
     refine (twoNorm_split _ _ _ _ _ he _).trans ?_
     rw [← nsmul_eq_mul]
     refine sum_le_card_nsmul _ _ _ fun a ha => ?_
     obtain ⟨l, hl, hh⟩ := h a ha
-    exact triangular_profile s w _ _ l (filter_subset _ _) hl hB hh
+    exact triangular_profile s w _ _ l ((filter_subset _ _).trans hs) hl hB hh
   have hh := pow_le_pow_left₀ (twoNorm_nonneg _ _) ht 2
   rwa [twoNorm_sq, mul_pow, mul_pow, Real.sq_sqrt hB, Real.sq_sqrt hm, ← mul_assoc] at hh
 

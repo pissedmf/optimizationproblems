@@ -134,7 +134,7 @@ theorem aligned_bound [NeZero q] (hb : EnergyBound n C ε K) (hq : 1 < q)
   unfold Bound retained
   rw [mixed_profile, ← he]
   refine hb (design hs hl hD hd h) hq (fun p _ => Nat.ordProj_dvd _ p) ?_ hH
-    (u := u) ?_ hl.lower hl.upper w
+    (u := u) (Subset.refl _) ?_ hl.lower hl.upper w
   · intro x hx p _
     exact project_part c p univ x (on_units hs x hx)
   · intro x hx

@@ -138,6 +138,34 @@ theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Loc
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
   Pairing.Local.Ratio.two_moments charts identity hc
 
+/-- The full-volume loss in Theorem 11.1. A prime contributes via the
+number of orders divisible by its whole power in the joint conductor. -/
+theorem triple_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
+    (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
+    (three : Leading.StrictRanges (fun _ : Fin 3 => 1)) (ε : ℝ) (he : 0 < ε) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
+      ∀ (c : Fin 3 → ZMod q) (u : Fin 3 → ℤ) (H : Fin 3 → ℕ)
+        (s : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
+      (∀ i, 0 < H i) → (∀ i, s i ⊆ units q (u i) (H i)) →
+      let M := ∏ i, (H i : ℝ)
+      let m := fun i => addOrderOf (c i)
+      let Q := univ.lcm m
+      let L := √(√((∏ p ∈ Q.primeFactors,
+        let a := Q.factorization p
+        let j := (univ.filter (fun i => p^a ∣ m i)).card
+        p^(if 3 ≤ a then if j = 2 then 2*a/3 else if j = 3 then a/3 else 0 else 0) : ℕ) : ℝ))
+      (∑ v : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
+        ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
+        A * M^ε * max (univ.sup' univ_nonempty (fun J : Finset (Fin 3) =>
+          (∏ i ∈ J, (H i : ℝ)) / ((J.lcm m : ℕ) : ℝ))) (M * L / Q) *
+        ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
+  obtain ⟨A,hA,h⟩ := Triples.with_star (Triples.from_charts charts identity two three) ε he
+  refine ⟨A,hA,?_⟩
+  intro q inst c u H s w hh hs
+  have ht := h q c u H s w hh hs
+  rw [mixed_eq,Triples.star_explicit (m := Triples.indices c) (fun i => addOrderOf_pos _)] at ht
+  exact ht
+
 end Audit
 
 #print axioms Audit.power_check
@@ -148,6 +176,7 @@ end Audit
 #print axioms Audit.field_check
 #print axioms Audit.values_check
 #print axioms Audit.pair_check
+#print axioms Audit.triple_check
 
 open Lean in
 set_option maxHeartbeats 0 in

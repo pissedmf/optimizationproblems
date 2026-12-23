@@ -20,9 +20,12 @@ use $L=1$ if all ties there are double and their pairs form a forest
 without parallel edges. In particular three unit coefficients allow any
 three prime powers times a coprime cube-free integer.
 \end{theorem}
-For $1\le L\le Q$ use Lemma~\ref{lem:allocate} and reduce the product of
-the allocated lengths further to $Q/L$ if necessary. Tiling at their
-floors costs $O(\Delta_L)$ and gives
+For $1\le L\le Q$ apply Lemma~\ref{lem:allocate} with capacities
+$\min(m_J,Q/L)$. Truncation preserves multiplicative submodularity.
+If neither set reaches the cap, the original inequality suffices.
+Otherwise bound the union by the cap and the intersection by the smaller
+truncated capacity. The largest new ratio is $LM/Q$ since $H_J\le M$.
+Tiling at the floors of the allocated lengths costs $O(\Delta_L)$ and gives
 \begin{equation}\label{eq:tripletile}
  H_J\le m_J\quad(J\subsetneq[3]),\qquad M\le Q/L .
 \end{equation}
@@ -80,7 +83,7 @@ If $c=w$ then $s\ge d$, $D_p=s-d$ and
 $B_p\ge\max(w,\min(a,2d))$. Hence the preceding argument applies.
 Levels at most two have no loss.
 
-First suppose $Q\le M^3$. Split each nonzero phase by its unit part
+First suppose $Q<M^2$. Split each nonzero phase by its unit part
 modulo opposite pairs at odd primes and modulo four at two when possible.
 Use the same piece on both copies. Stratify by the four full target
 orders and later by the pair orders on each side as needed. All these
@@ -91,41 +94,40 @@ At a triple tie any two readings differ by one flip up to reversal,
 so at most one has positive depth at an odd prime and its loss is at most
 $\floor{a/3}$.
 
-At a double tie pair the four readings by the lower-index flip. Across
-pairs a top index flips. At an odd prime only one pair can have positive
-depths. In that pair both depths are at most $d$, or one exceeds $d$ and
-the other equals $d$. In the former case the sum of losses is at most
-$2a/3$. In the latter it is at most
+At a double tie pair the four readings by the lower-index flip. Write
+$\delta=1$ at two and $0$ elsewhere. Across pairs a top index flips, so
+only one pair can contain depths above $\delta$. Within it at least
+one depth is at most $d+\delta$, by the lower-index flip. This includes
+a zero lower phase with $d=a$. The deficit at depth $s$ is
 \[
- \min(d,(a-2d)^+)+(a-d)/2\le2a/3,
+ \ell(s)=\min\{s,(a-s-\min(s,d))^+\}.
 \]
-using $d\le a/3$ and $d\ge a/3$ separately. This includes a zero lower
-phase with $d=a$. At two only one pair can contain depths above one.
-Within it one depth is at most $d+1$, with equality for the smaller if
-the other exceeds $d+1$ and the lower order is at least four. For smaller
-lower orders no depth can exceed $d+1$. The same bounds hold up to an
-absolute additive constant since the loss changes by at most two per
-digit. The triple-tie case at two is analogous, with at most one depth
-above one.
+If $3d\ge a$ then $\ell(s)\le a/3$ for all $s$. If $3d\le a$, each
+deficit is at most $(a-d)/2$, and one is at most $d+\delta$.
+The sum in the pair is therefore at most $\floor{2a/3}+\delta$.
+At a triple tie at most one depth exceeds $\delta$, and every deficit
+is at most $\floor{a/3}$.
 
-Average $\sum_p(a-W_p)\log p$ over the four readings. By integrality at
-odd primes, its least value is at most $\log L_*+O(1)$. Thus the chosen
-reading gives both profile bounds on \eqref{eq:tripletile}. Fewer than
+Multiply the four factors $\prod_p p^{a-W_p}$, one for each reading.
+Their product is at most $2^4 L_*^4$, so one reading costs at most
+$2L_*$. Both sides have the same full target for this reading. On
+\eqref{eq:tripletile} they therefore satisfy the profile bounds above. Fewer than
 four forbidden readings leave one with no unbounded loss. On a forest
 of double ties each edge forbids at most one relative sign, ignoring a
 bounded dyadic loss. Propagate along the forest as before.
 
 \lead{Arbitrarily large orders}
-If $Q>M^3$ use the positive reading. For each subset with $m_J\ge M^2$
-obtain precision $M$ by the large-power selection of
-Section~\ref{sec:adelic}, or by multiplying powers up to the first
-product reaching $M^2$ (then below $M^4$) and keeping at least half the
-digits. Keep singleton orders up to the required lengths. For a pair
-with $m_{\{i,j\}}<M^2$ use all its primes. If its test fails,
-$Q/m_{\{i,j\}}>M$ fixes the remaining input uniquely at a given target.
-Apply Theorem~\ref{th:pair} as above. Otherwise combine the tests. The
-union of selected primes still has $2^{|\mathcal P|}=M^{o(1)}$, and
-all strata counts are subpower. This proves Theorem~\ref{th:triple}.
+For $Q\ge M^2$ use the positive reading. If some pair $J$ with
+$U=H_J$ has $m_J<U^2$, then $m_J H_k<UM\le M^2\le Q$ for the remaining
+index $k$. Multiplication by $m_J$ kills the pair. The remaining
+coefficient now has order $Q/m_J>H_k$, so equal targets force equal
+remaining inputs. Apply Theorem~\ref{th:pair} on the other two lists.
+Otherwise keep singleton orders and request half the digits, rounded
+up at every prime, on all larger subsets. These budgets cover the
+width products since $m_J\ge H_J^2$ for $|J|\ge2$. The selection in
+Section~\ref{sec:adelic} uses only $2^{|\mathcal P|}=M^{o(1)}$ in cost
+for the primes, with subpower stratum counts, even when $Q$ is arbitrarily
+large. This proves Theorem~\ref{th:triple}.
 
 \subsection{Unit frequencies and special widths}
 \begin{theorem}\label{th:widths}
