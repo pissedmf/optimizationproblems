@@ -179,6 +179,18 @@ Only the bounds on the common denominator and one moving leading numerator are n
 3. [Division on a chart](lean/BoxMoments/Periods/Chart.lean) proves the equivalence for the lift. [Local regularity](lean/BoxMoments/Periods/Gradient.lean) and [the lift tests](lean/BoxMoments/Periods/Lift.lean) account for the entire product modulus. The derivative can be used on its zero set even though the original quadratic must still vanish.
 4. [Recovery](lean/BoxMoments/Periods/Restore.lean) restores integral polynomials and injectivity. [The two extractions](lean/BoxMoments/Periods/Passage.lean) use the [fibre and width bounds](lean/BoxMoments/Periods/Boxes.lean) to ensure that the third coordinate moves.
 
+## Reduced triangle systems in §§12–13
+
+The independent [`reduced_check`](lean/Audit.lean) starts at (V), the path models for two variables and the incidence models in all degrees. It bounds the number of triples **after** fixing classes and obtaining the three reduced equations (12.2). Its margin is an integer `G` with the product of the reduced moduli at most `G^k`. For every positive exponent `α` the conclusion is a bound of `G^α` above a threshold depending on the fixed data, in each of the following cases.
+
+| Configuration | Hypotheses and result |
+| --- | --- |
+| Fourth-power cancellation | [`Fourth.few`](lean/BoxMoments/Triangles/Fourth.lean) requires the choice in §12.5, singleton widths and the strict volume inequality. |
+| Two deeper cancellations at level five | [`Fifth.shallow` and `Fifth.deep`](lean/BoxMoments/Triangles/Fifth.lean) cover the residual edge at depths one and two respectively. |
+| Three cubes | [`CubeExtraction.refined`](lean/BoxMoments/Triangles/Refined.lean) requires a fixed residue of the first rescaled variable modulo the smallest prime. |
+
+The [fixed-coordinate reduction](lean/BoxMoments/Triangles/Compress.lean) and [fibre bound](lean/BoxMoments/Triangles/Fixed.lean) handle one variable held constant. [Short pair extraction](lean/BoxMoments/Triangles/Short.lean) uses the span estimate twice. [The combined bound](lean/BoxMoments/Triangles/Bound.lean) applies the short or wide extraction and the [leading product contradiction](lean/BoxMoments/Triangles/Barrier.lean). For three cubes the extra factor is missing. Here the [record](lean/BoxMoments/Triangles/Cubes.lean) gives [the compulsory prime factors, equal central degrees and short span](lean/BoxMoments/Triangles/Digits.lean). The [quadratic identity](lean/BoxMoments/Triangles/Quadratic.lean) proves [both degree orderings](lean/BoxMoments/Triangles/Shape.lean). The extra fixed digit is excluded by counting roots on the full span.
+
 ## Remaining proof boundary
 
 The construction of the geometric models in §§2–5 and §9.1, the global numerical identification in §6.2 and the full triangle moment bound and the two fifth-power propositions in §§12–13 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.

@@ -45,6 +45,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Integral identity](lean/BoxMoments/Rees) | The monic equation over the universal integer coefficient ring, in all positive degrees. |
 | [Root separation](lean/BoxMoments/Ratio) | Uniform counting of approximate roots and the alternative integral identity when one factor is linear. |
 | [Three lists](lean/BoxMoments/Triples) | The four signed readings, recovery from a weak pair test and the bound on the full-volume loss. |
+| [Reduced triangle estimates](lean/BoxMoments/Triangles) | Bounds for the reduced fourth- and fifth-power systems, cubic degree patterns and the extra-digit argument. |
 | [Triangle projections](lean/BoxMoments/Periods/Wide.lean) | Lemma 12.2 on projection and integral recovery, including the case of overlapping prime factors. |
 | [Unit frequencies](lean/BoxMoments/Widths) | Averaging over local dilations, controlling the failing subsets and combining the two repeated-list estimates. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |

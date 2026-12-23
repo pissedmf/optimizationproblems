@@ -51,7 +51,8 @@ def main():
         "identity_check", "curve_check", "surface_check",
         "separate_check",
         "sixth_check", "small_check",
-        "wide_check"
+        "wide_check",
+        "reduced_check"
     }:
         raise SystemExit(f"Missing independent checks\n{audit}")
     for name, axioms in reports:

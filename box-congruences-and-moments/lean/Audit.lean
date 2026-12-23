@@ -477,6 +477,34 @@ theorem wide_check (h : ∀ d, Patch.IntegralSupply d) {k : ℕ} (hk : 0 < k)
   exact ⟨W.X,W.Y,W.Z,W.nodes,hW,W.point,W.inj,W.first,W.second,W.third,
     W.center,W.left,W.right⟩
 
+open Periods Filter in
+/-- Bounds on reduced solution sets with three types of edge data. -/
+theorem reduced_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d) {α : ℝ} (ha : 0 < α) {k : ℕ} (hk : 0 < k) :
+    ∀ᶠ G : ℕ in atTop, ∀ (T : Triangle) (E : Points) (p r s X Y Z : ℕ),
+      T.M*T.L*T.R ≤ G^k → 0 < X → 0 < Y → 0 < Z →
+      X ≤ T.M*T.L → Y ≤ T.M*T.R → Z ≤ T.L*T.R → Box E X Y Z →
+      (∀ t ∈ E, T.center.Solves t.1 t.2.1 ∧ T.left.Solves t.1 t.2.2 ∧
+        T.right.Solves t.2.1 t.2.2) →
+      ((∃ u v, T.Fourth p r s u v ∧ (Z ≤ r*s ∨ v = r ∧ X ≤ p*s ∨ u = s ∧ Y ≤ p*r) ∧
+          X*Y*Z*G^4 ≤ p^2*u*v) ∨
+       (T.Fifth p r ∧ ((T.left.Mixed s s ∧ T.L = s^4 ∧ X*Y*Z*G^4 ≤ p*r*s^3) ∨
+        (T.left.Mixed s (s^2) ∧ T.L = s^3 ∧ X*Y*Z*G^4 ≤ p*r*s))) ∨
+       (T.Cubes p r s ∧ X*Y*Z*G^4 ≤ p*r*s ∧ ∃ a : ZMod p, ∀ t ∈ E, (t.1:ZMod p) = a)) →
+      (E.card:ℝ) < (G:ℝ)^α := by
+  have h := fun d => Incidence.patches hv hp (hi d)
+  obtain ⟨d,_,hc⟩ := Triangle.cubes h hk ha
+  filter_upwards [Triangle.bound h hk ha,hc,eventually_gt_atTop 0] with G hb hu hg
+  intro T E p r s X Y Z hn hx hy hz hl hr ht hbox hs he
+  have hsite : T.Sites E X Y Z := ⟨hbox,hs,hx,hy,hz,hl,hr,ht⟩
+  rcases he with ⟨u,v,hh,hsel,hcost⟩|⟨hh,hh'⟩|⟨hh,hcost,a,hf⟩
+  · exact hh.few hb hn hsite hsel hcost
+  · rcases hh' with ⟨hm,he,hcost⟩|⟨hm,he,hcost⟩
+    · exact hh.shallow hm he hb hn hsite hg hcost
+    exact hh.deep hm he hb hn hsite hg hcost
+  exact hu.refined hh hn hsite hcost a hf
+
 end Audit
 
 #print axioms Audit.power_check
@@ -504,6 +532,7 @@ end Audit
 #print axioms Audit.sixth_check
 #print axioms Audit.small_check
 #print axioms Audit.wide_check
+#print axioms Audit.reduced_check
 
 open Lean in
 set_option maxHeartbeats 0 in
