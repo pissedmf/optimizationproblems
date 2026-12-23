@@ -125,7 +125,7 @@ theorem values_check (b c : ℕ) (hbc : b.Coprime c) (input : Patch.ChartSupply 
   Patch.values_of_charts hbc input
 
 /-- Two arbitrary supports and coefficients with the four scales written separately. -/
-theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (labels : Pairing.LocalCodes)
+theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
     (hc : Leading.StrictRanges (fun _ : Fin 2 => 1)) :
     ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c d : ZMod q) (H K : ℕ), 0 < H → 0 < K →
@@ -136,7 +136,7 @@ theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (labels : Pairing.Local
           max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
             ((H : ℝ) * K / Nat.lcm (addOrderOf c) (addOrderOf d))) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
-  Pairing.moments_of_codes charts labels hc
+  Pairing.Local.Ratio.two_moments charts identity hc
 
 end Audit
 
