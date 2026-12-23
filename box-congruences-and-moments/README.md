@@ -6,18 +6,22 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [53-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The Lean 4 library verifies the partial-coefficient theorem and the arbitrary-conductor moment estimate from (V) and explicit geometric assumptions. These include the construction of fixed projective models, their height comparisons and the geometric data for moving curves. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
+**Formalization status.** The Lean 4 library derives both counting theorems, the product estimate and the prime-field and arbitrary-conductor moment bounds from (V) and explicit geometric assumptions. These include the construction of fixed projective models, their height comparisons and the geometric data for moving curves. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
 
-A second set of results starts from the strict path count. These include its endpoint, product and system estimates and the prime-field moment bound. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
+The finite path test, its uniform order estimate and the passage from a large composite modulus to exact equations are unconditional. For interpolation the geometric input supplies moving families, their pole data and local expansions. Lean then proves the dimension bounds, makes the simultaneous comparison and derives the strict counts and their endpoints. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
 
 For the parametrization in Lemma 9.1 the library uses the two-variable path estimate and the incidence height inequality stated on page 28. It proves the uniform degree and height bounds, constructs integral patches for the integer congruence tests and bounds the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
 
-The sharp two-list estimate and the four-input corollary use the inputs to Lemma 9.1 and the two-dimensional partial-coefficient count. For three lists the library proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. It also proves both special-width estimates in Theorem 11.2 with the additional dimension-four count. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+The sharp two-list estimate and the four-input corollary use the inputs to Lemma 9.1 and the two-dimensional partial-coefficient count. For three lists the library proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. It also proves both special-width estimates in Theorem 11.2 with the additional dimension-four count. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
 | Start here | What it gives |
 | --- | --- |
+| [Path counts](lean/BoxMoments/PathGeometry/Applications.lean) | Theorems 1.1, 1.2 and 6.1 with the [path model assumptions](lean/BoxMoments/PathGeometry/Model.lean). |
+| [Systems](lean/BoxMoments/Systems) | A common square system and the exact equations at large moduli. |
+| [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
+| [Clustered interpolation](lean/BoxMoments/Cluster) | The normalization, multiplicity count and formal series argument in Lemmas 2.4 and 2.5. |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
 | [Changing the modulus](lean/BoxMoments/Modulus) | Integral elimination and preservation of all required order inequalities. |
 | [Selecting sites](lean/BoxMoments/Support) | Prime ideals of relations, large residue classes, distinct tuples and integral coefficient lifts. |

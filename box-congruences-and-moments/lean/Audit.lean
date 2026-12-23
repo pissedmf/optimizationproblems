@@ -264,6 +264,49 @@ theorem modulus_check {n : ℕ} (d : Fin n → ℕ) (γ : ℝ) :
   obtain ⟨N,hn,hu,v,hv⟩ := hb q hq c H hH hM E he hs
   exact ⟨N,hn,hu,Modulus.extend d v,hv⟩
 
+/-- Path theorem for every translated finite subset. The local tests
+and the degree cutoff are displayed independently of the wrappers. -/
+theorem paths_check {pairs : Geometry.FixedPair → Prop} {n : ℕ} [NeZero n]
+    (Λ : Finset (Fin n → ℕ)) (ε : ℝ) (hΛ : Path.Window Λ) (he : 0 < ε) (he' : ε ≤ 1)
+    (hv : ∀ X, pairs X → X.inequality) (hm : PathGeometry.Required pairs Λ ε) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (q : ℕ), 1 < q → ∀ (F : ℕ → List (Coeff (Fin n) (ZMod q)))
+      (a : Fin n → ℤ) (H : Fin n → ℕ) (L : Fin n → ℝ),
+      (∀ j, 1 ≤ L j) → (∀ j, L j ≤ H j) → (∀ e ∈ Λ, (∏ j, L j ^ e j) ≤ q) →
+      ∀ E ⊆ Fintype.piFinset (fun i => Ico (a i + 1) (a i + 1 + (H i : ℤ))),
+      (∀ x ∈ E, (∀ p : ℕ, p.Prime → p ∣ q → ∀ f ∈ F p,
+        Grid.value Λ f (ZMod.castHom (Nat.ordProj_dvd q p) (ZMod (p ^ q.factorization p)))
+          (fun j => (x j : ZMod (p ^ q.factorization p))) = 0) ∧
+        ∀ (p : ℕ) [Fact p.Prime] (hp : p ∣ q) (u : Fin n → Polynomial (AlgebraicClosure (ZMod p))),
+          (∀ i, (u i).natDegree ≤
+            ⌈192 * (n:ℝ)^3 * ((1 + Λ.card * Λ.sup (fun e => ∑ j, e j) : ℕ) : ℝ) / ε⌉₊) →
+          (∀ i, (u i).eval 0 = x i) →
+          (∀ f ∈ F p, Grid.value Λ f (Polynomial.C.comp (Path.reduce hp)) u = 0) →
+          ∀ i, (u i).natDegree = 0) →
+      (E.card : ℝ) ≤ A * (∏ j, (H j : ℝ))^ε * ∏ j, (H j : ℝ)/L j := by
+  obtain ⟨_,A,_,ht⟩ := PathGeometry.endpoint hv hm hΛ he he'
+  refine ⟨A,ht.nonneg,?_⟩
+  intro q hq F a H L hl hh hf E hE hg
+  refine ht.bound q hq F a H L hl hh hf E hE ?_
+  unfold Path.cutoff Path.complexity
+  rw [Fintype.card_fin]
+  exact hg
+
+/-- A finite integral test works over every algebraically closed field. -/
+theorem witness_check {n : ℕ} (Λ : Finset (Fin n → ℕ)) (K : ℕ) :
+    ∃ tests : Finset (Witness.Base Λ), ∀ (L : Type) [Field L] [IsAlgClosed L]
+      (φ : Witness.Base Λ →+* L),
+      (∀ B ∈ tests, φ B = 0) ↔ ∃ a : Path.Slots (Fin n) K → L,
+        (∀ i, a (i,0) = Witness.point φ i) ∧
+        (∀ j, Witness.eqn φ j (Path.paths a) = 0) ∧
+        ∃ j : Fin n × Fin K, a (j.1,j.2.succ) ≠ 0 := by
+  refine ⟨Witness.tests Λ K,fun L _ _ φ => ?_⟩
+  have hh : (∀ B ∈ Witness.tests Λ K, φ B = 0) ↔ Witness.Admits φ K := by
+    rw [Witness.path_iff,← Witness.generates,Ideal.span_le]
+    simp [Set.subset_def,RingHom.mem_ker]
+  rw [hh]
+  exact ⟨fun ⟨a,h,g⟩ => ⟨a,h.initial,h.roots,g⟩,
+    fun ⟨a,h,h',g⟩ => ⟨a,⟨h,h'⟩,g⟩⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -280,6 +323,8 @@ end Audit
 #print axioms Audit.parameters_check
 #print axioms Audit.geometry_check
 #print axioms Audit.modulus_check
+#print axioms Audit.paths_check
+#print axioms Audit.witness_check
 
 open Lean in
 set_option maxHeartbeats 0 in

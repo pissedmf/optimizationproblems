@@ -120,21 +120,23 @@ tensor product, proving the assertion.
 \end{proof}
 
 \subsection{Large moduli in the path test}
-For the matrix of rows $v(x)=(x^\nu)_{\nu\in\Lambda}$ on $S_s$ let
-$\Delta_s$ be a nonzero maximal-rank minor. Its absolute value is at most
-$l!U_s^l$. There are two cases on a further subsequence.
+For $v(x)=(x^\nu)_{\nu\in\Lambda}$ select a maximal independent set
+of rows from $S_s$ and complete it by coordinate vectors to a square
+matrix $A_s$. Its determinant $\Delta_s\ne0$ and all adjugate entries
+have size at most $l!U_s^l\le M_s^{C_*}$ eventually. Columns of the
+adjugate indexed by the added rows annihilate every $v(x)$ on $S_s$.
 
 \lead{Congruence}
-If $q_s\le|\Delta_s|$ then $\log q_s\le C_*\log M_s$ eventually.
-Replace each local system by $l$ rows spanning the same submodule, padding
-with zeros. This is possible over $\Z/p^a\Z$ by lifting a generator of the
-first-coordinate ideal and using induction on the kernel in the remaining
-coordinates. The common equations modulo $p^a$ and their geometric tests
-modulo $p$ are unchanged. Combine the $l^2$ entries by the Chinese
-remainder theorem.
+For $q_s\le M_s^{C_*}$ lift all rows at each $p^a\parallel q_s$ to
+integers and multiply them by $q_s/p^a$. A basis of the lattice generated
+by the combined list has at most $l$ rows. Pad with zeros. Vanishing
+modulo $q_s$ is equivalent to all the local congruences. Modulo $p$
+the original rows at $p$ are scaled by a unit and all others vanish.
+Thus the basis gives the same path tests, with $l^2$ entries in all.
 
 \lead{Identities}
-If $q_s>|\Delta_s|$ then some $p^a\parallel q_s$ has $a>v_p(\Delta_s)$.
+If $q_s>M_s^{C_*}$ choose a prime $p$ dividing
+$q_s/\gcd(q_s,\Delta_s)$. Then $a=v_p(q_s)>v_p(\Delta_s)$.
 A nonconstant degree-$\le K$ path through a chosen site in $V_s$ would
 give one over $\overline{\Q}_p$. Replace $T$ by $cT$ with
 $v_p(c)=\max(-v_p(b)/h)$ over nonzero positive-degree coefficients
