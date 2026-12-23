@@ -17,8 +17,8 @@ import BoxMoments.Sections.Symmetry
 import BoxMoments.Separate.Conclusion
 import BoxMoments.Separate.Examples
 import BoxMoments.Surface.Correction
+import BoxMoments.Surface.Equivalence
 import BoxMoments.Surface.Pencils
-import BoxMoments.Surface.Threshold
 import BoxMoments.TriangleMoment.Sharp
 
 /-!

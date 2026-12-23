@@ -8,11 +8,13 @@ The [57-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 
 ## What Lean verifies
 
-The project builds on **(V)** and the cited geometric results. These are explicit inputs. The main counting and moment estimates also require the indicated resolution and curve data. Section 2.5 gives the finite version of the clustered interpolation proof used in Lean. The [proof map](PROOF_MAP.md#remaining-proof-boundary) distinguishes those inputs from the deductions checked in Lean. [Audit.lean](lean/Audit.lean) checks the principal statements with their hypotheses visible.
+The project builds on **(V)** and the cited geometric results. These are explicit inputs. The main counting and moment estimates also require the indicated resolution and curve data. The expanded statements in the audit start from those inputs and construct the arithmetic models. Section 2.5 gives the finite version of the clustered interpolation proof used in Lean. The [proof map](PROOF_MAP.md#remaining-proof-boundary) distinguishes those inputs from the deductions checked in Lean. [Audit.lean](lean/Audit.lean) checks the principal statements with their hypotheses visible.
 
 The finite path criterion, the large-modulus passage to exact equations, the leading-ratio bound in every positive bidegree and the fifth-power obstruction are unconditional. In the interpolation arguments Lean proves the local dimension bounds for separate factors, general polynomials and exact equations. For [clustered contacts](lean/BoxMoments/Clustered/Conclusion.lean) Lean constructs the normalization and Taylor expansions from a basis of bounded sections, the product formula and local parameters at the marks. The [simultaneous proof](lean/BoxMoments/Normalization/Simultaneous.lean) counts the fixed equations once.
 
 For §§3–5 Lean [constructs the three arithmetic models](lean/BoxMoments/Relative/Realization.lean) from the affine family, resolution data and reduced curves. This includes the [three numerical comparisons](lean/BoxMoments/Pullbacks/Comparison.lean), divisor lists, inverse formulas, simultaneous lifts and local height calculations. The [proof map](PROOF_MAP.md#realizing-the-three-comparison-lists) gives the individual steps and the remaining geometric inputs.
+
+For §6.2 Lean [computes the divisor presentation](lean/BoxMoments/Surface/Quotient.lean) of the four-variable example. The [numerical class formula and threshold of 3/4](lean/BoxMoments/Surface/Global.lean) use the standard pushforward and intersection identities for the blowups, generation by prime classes and numerical triviality of principal divisors. This calculation is independent of (V).
 
 For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is constructed in Lean from [general resolution and metric data](PROOF_MAP.md#the-smooth-incidence-inequality). This step is independent of (V). The height estimate then uses (V) on the resulting fixed pair.
 
@@ -35,6 +37,7 @@ For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is c
 | [Path counts](lean/BoxMoments/PathGeometry/Applications.lean) | Theorems 1.1, 1.2 and 6.1 with the [path model assumptions](lean/BoxMoments/PathGeometry/Model.lean). |
 | [Systems](lean/BoxMoments/Systems) | A common square system and the exact equations at large moduli. |
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
+| [Affine graph and diagonal](lean/BoxMoments/Relative/Resolution.lean) | The [open preserved by resolution](PROOF_MAP.md#the-graph-and-the-open-preserved-by-resolution), the ideal of the small diagonal and the generators of the powered witness ideal. |
 | [Maps of curves](lean/BoxMoments/MapSpaces) | Equations fixing shared maps, pole divisors and contacts, bases of the enlarged pole spaces and recovery in [all three cases](PROOF_MAP.md#constructing-the-constrained-locus-in-3). |
 | [Separate factors](lean/BoxMoments/Factors/Conclusion.lean) | Both parts of Lemma 2.1, including [exact identities](lean/BoxMoments/Factors/Exact.lean) over arbitrary field extensions. |
 | [Successive poles](lean/BoxMoments/Poles/Conclusion.lean) | Lemma 2.2 with Krull local dimension, using the product formula on the source curve and the pole bounds. |
@@ -117,4 +120,8 @@ The optional [figure script](paper/route.py) uses ReportLab. Running it is neces
 
 ## Provenance
 
-The paper is a synthesis of the six drafts identified in its concordance. The exposition, formalization and checks were prepared with AI assistance. The [pinned mathlib revision](lean/lakefile.toml) provides the underlying algebra, analysis, finite combinatorics and number theory. The bibliography records the geometric inputs. The formalization is a separate project with its own verification instructions.
+The paper is a synthesis of the six drafts identified in its concordance. The exposition, formalization and checks were prepared with AI assistance. The [pinned mathlib revision](lean/lakefile.toml) provides the underlying algebra, analysis, finite combinatorics and number theory.
+
+* The normalization and clustered interpolation arguments occur in *Polynomial Congruences*, Lemmas 2.1 and 2.2. Sections 2.4–2.5 of the synthesis give the version with finite local expansions used here.
+* The concrete choices of families, ideals and divisors follow §6 of *Interpolating Surfaces*, *Polynomial Congruences* and *Reciprocal Moments* and §§7–8 of *Joint Collisions*. The [proof map](PROOF_MAP.md#remaining-proof-boundary) records the geometric hypotheses behind those constructions.
+* The bibliography credits the general results used in the drafts, including resolution, cone duality, deformation theory and the theory of heights. These source references describe the origin of each argument in the collection. They make no claim of priority.

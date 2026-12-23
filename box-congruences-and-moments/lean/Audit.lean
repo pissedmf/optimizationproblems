@@ -5,6 +5,8 @@ import Lean.Util.CollectAxioms
 # Independent statement checks and axiom audit
 
 Run with lake env lean Audit.lean. This file is outside the library.
+The downstream checks use the resolution and curve inputs directly.
+They construct the arithmetic models before applying the estimates.
 The last command enumerates the imported module data directly.
 -/
 
@@ -14,7 +16,8 @@ namespace Audit
 
 /-- The prime-power result with both sides of the normalized moment expanded. -/
 theorem power_check (n : ℕ) [NeZero n]
-    (input : Leading.StrictRanges (fun _ : Fin n => 1)) (ε : ℝ) (he : 0 < ε) :
+    {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
+    (input : Relative.Restrictions pairs (fun _ : Fin n => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (p a q : ℕ) [NeZero q], p.Prime → q = p^a → 1 < q →
     ∀ (c : Fin n → ZMod q) (b : Fin n → ℤ) (H : Fin n → ℕ) (s : Fin n → Finset ℤ)
       (w : Fin n → ℤ → ℂ), (∀ i, 0 < H i) → (∀ i, s i ⊆ units q (b i) (H i)) →
@@ -24,7 +27,7 @@ theorem power_check (n : ℕ) [NeZero n]
       univ.sup' univ_nonempty (fun J : Finset (Fin n) =>
         (∏ i ∈ J, (H i : ℝ)) / ((J.lcm (fun i => addOrderOf (c i)) : ℕ) : ℝ)) *
       ∏ i, ∑ x ∈ s i, ‖w i x‖ ^ 2 := by
-  obtain ⟨K, hk, h⟩ := reciprocal_prime_power input he
+  obtain ⟨K, hk, h⟩ := reciprocal_prime_power (Relative.ranges hv input (fun _ => Nat.one_pos)) he
   refine ⟨K, hk, ?_⟩
   intro p a q inst hp heq hq c b H s w hh hs
   have ht := h p a q hp heq hq c b H s w hh hs
@@ -32,35 +35,35 @@ theorem power_check (n : ℕ) [NeZero n]
   exact ht
 
 /-- Modular hyperbolas as a count of actual integer tuples. -/
-theorem hyperbola_check {n q : ℕ} {ε A : ℝ}
+theorem hyperbola_check {n : ℕ} [NeZero n] {ε : ℝ}
+    {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
     (hε : 0 < ε) (hε' : ε ≤ 1)
-    (input : Path.Strict (Grid.rect (fun _ : Fin n => 1))
-      (Path.cutoff (Grid.rect (fun _ : Fin n => 1)) ε) (ε / 2) (ε / 4) A)
-    (hq : 1 < q) (c : ZMod q) (hc : IsUnit c) (b : Fin n → ℤ)
-    (H : Fin n → ℕ) (hh : ∀ i, 0 < H i) :
+    (input : Relative.Required pairs (Grid.rect (fun _ : Fin n => 1)) ε) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (q : ℕ), 1 < q → ∀ c : ZMod q, IsUnit c →
+    ∀ (b : Fin n → ℤ) (H : Fin n → ℕ), (∀ i, 0 < H i) →
     (({x ∈ Fintype.piFinset (fun i => (Ico (b i + 1) (b i + 1 + (H i : ℤ)) : Finset ℤ)) |
       (∏ i, ((x i : ℤ) : ZMod q)) = c}.card : ℕ) : ℝ) ≤
-      (3 ^ n * (3 ^ n * A)) * (∏ i, (H i : ℝ)) ^ ε *
-        max 1 ((∏ i, (H i : ℝ)) / (q : ℝ)) := by
-  have ht := modular_hyperbola (products_of_paths (fun _ => Nat.one_pos)
-    (Path.endpoint hε hε' input).2) hq hc b hh
-  rw [Fintype.card_fin] at ht
-  exact ht
+      A * (∏ i, (H i : ℝ)) ^ ε * max 1 ((∏ i, (H i : ℝ)) / (q : ℝ)) := by
+  obtain ⟨A,hA,h⟩ := PathGeometry.products hv (Relative.PathInputs.models input).realize
+    (fun _ => Nat.one_pos) hε hε'
+  exact ⟨A,hA,fun _ hq _ hc b _ hh => modular_hyperbola h hq hc b hh⟩
 
 /-- All moduli with an unnormalized frequency sum. -/
 theorem repeated_check {k : ℕ} (hk : 0 < k)
-    (input : Leading.StrictRanges (fun _ : Fin k => 1)) (ε : ℝ) (he : 0 < ε) :
+    {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
+    (input : Relative.Restrictions pairs (fun _ : Fin k => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) [NeZero q], 1 < q →
       ∀ (a : ℤ) (H : ℕ), 0 < H → ∀ s ⊆ units q a H, ∀ c : ZMod q, IsUnit c →
       ∀ w : ℤ → ℂ, (∑ u : ZMod q, ‖∑ x ∈ s, w x *
         ZMod.stdAddChar (c * (x : ZMod q)⁻¹ * u)‖ ^ (2*k)) ≤
         K * ((q : ℝ) + (H : ℝ)^k) * (H : ℝ)^ε * (∑ x ∈ s, ‖w x‖^2)^k := by
-  obtain ⟨K, hK, h⟩ := Repeated.all_moduli hk he input
+  obtain ⟨K, hK, h⟩ := Repeated.all_moduli hk he (Relative.ranges hv input (fun _ => Nat.one_pos))
   exact ⟨K, hK, fun _ _ hq _ _ hh _ hs _ hc w => Repeated.unnormalized hK h hq hh hs hc w⟩
 
 /-- Independent expansion of the normalization, both extrema and local powers. -/
 theorem adelic_check (n : ℕ) [NeZero n]
-    (input : Leading.StrictRanges (fun _ : Fin n => 1)) (ε : ℝ) (he : 0 < ε) :
+    {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
+    (input : Relative.Restrictions pairs (fun _ : Fin n => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (q : ℕ) [NeZero q], 1 < q →
     ∀ (c : Fin n → ZMod q) (b : Fin n → ℤ) (H : Fin n → ℕ) (s : Fin n → Finset ℤ)
       (w : Fin n → ℤ → ℂ), (∀ i, 0 < H i) → (∀ i, s i ⊆ units q (b i) (H i)) →
@@ -74,7 +77,8 @@ theorem adelic_check (n : ℕ) [NeZero n]
                else Adelic.keep (fun j => (addOrderOf (c j)).factorization p)
                  ((addOrderOf (c i)).factorization p))) : ℕ) : ℝ))) *
       ∏ i, ∑ x ∈ s i, ‖w i x‖ ^ 2 := by
-  obtain ⟨K, hk, h⟩ := Adelic.arbitrary_conductors input he
+  obtain ⟨K, hk, h⟩ := Adelic.arbitrary_conductors
+    (Relative.ranges hv input (fun _ => Nat.one_pos)) he
   refine ⟨K, hk, ?_⟩
   intro q inst hq c b H s w hh hs
   have ht := h q hq c b H s w hh hs
@@ -83,8 +87,9 @@ theorem adelic_check (n : ℕ) [NeZero n]
 
 /-- Equation (7.3), with both square norms and the character product expanded. -/
 theorem bilinear_check {r s : ℕ} (hr : 0 < r) (hs : 0 < s) {ε : ℝ} (he : 0 < ε)
-    (h1 : Leading.StrictRanges (fun _ : Fin r => 1))
-    (h2 : Leading.StrictRanges (fun _ : Fin s => 1)) :
+    {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
+    (h1 : Relative.Restrictions pairs (fun _ : Fin r => 1))
+    (h2 : Relative.Restrictions pairs (fun _ : Fin s => 1)) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (q : ℕ) [NeZero q], 1 < q → ∀ c : ZMod q, IsUnit c →
       ∀ (a b : ℤ) (H K : ℕ), 0 < H → 0 < K → ∀ X ⊆ units q a H, ∀ Y ⊆ units q b K,
       ∀ w v : ℤ → ℂ, ‖∑ y ∈ Y, v y * ∑ x ∈ X, w x *
@@ -92,7 +97,9 @@ theorem bilinear_check {r s : ℕ} (hr : 0 < r) (hs : 0 < s) {ε : ℝ} (he : 0 
         (√((H : ℝ)*K) * √(∑ x ∈ X, ‖w x‖^2) * √(∑ y ∈ Y, ‖v y‖^2)) ≤
         A * ((H : ℝ)*K)^ε * ((q : ℝ) * (((H : ℝ)^r)⁻¹ + (q : ℝ)⁻¹) *
           (((K : ℝ)^s)⁻¹ + (q : ℝ)⁻¹)) ^ (((r*s*2 : ℕ) : ℝ)⁻¹) := by
-  obtain ⟨A, hA, ha⟩ := Bilinear.inverse_product hr hs he h1 h2
+  obtain ⟨A, hA, ha⟩ := Bilinear.inverse_product hr hs he
+    (Relative.ranges hv h1 (fun _ => Nat.one_pos))
+    (Relative.ranges hv h2 (fun _ => Nat.one_pos))
   refine ⟨A, hA, ?_⟩
   intro q inst hq c hc a b H K hh hk X hx Y hy w v
   have ht := ha q hq c hc a b H K hh hk X hx Y hy w v
@@ -100,9 +107,10 @@ theorem bilinear_check {r s : ℕ} (hr : 0 < r) (hs : 0 < s) {ε : ℝ} (he : 0 
   exact ht
 
 /-- Nonconstant fractions, vanishing weights at poles and an unnormalized sum. -/
-theorem field_check (n : ℕ) [NeZero n] (d : Fin n → ℕ) (ε A : ℝ)
+theorem field_check (n : ℕ) [NeZero n] (d : Fin n → ℕ) (ε : ℝ)
     (he : 0 < ε) (he' : ε ≤ 1)
-    (input : Path.Strict (Grid.rect d) (Path.cutoff (Grid.rect d) ε) (ε/2) (ε/4) A) :
+    {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
+    (hd : ∀ i, 0 < d i) (input : Relative.Required pairs (Grid.rect d) ε) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : ℕ) [Fact p.Prime] (f : Fraction.Data p d)
       (a : Fin n → ℤ) (H : Fin n → ℕ) (s : Fin n → Finset ℤ) (w : Fin n → ℤ → ℂ),
       (∀ i, s i ⊆ interval (a i) (H i)) → (∀ i, H i ≤ p) →
@@ -111,26 +119,26 @@ theorem field_check (n : ℕ) [NeZero n] (d : Fin n → ℕ) (ε A : ℝ)
       (∑ u : ZMod p, ∏ i, ‖∑ x ∈ s i, w i x *
         ZMod.stdAddChar ((f.P i).eval (x : ZMod p) / (f.Q i).eval (x : ZMod p) * u)‖^2) ≤
         p * C * (∏ i, (H i : ℝ))^ε * (∏ i, ∑ x ∈ s i, ‖w i x‖^2) * ∏ i, H i / L i :=
-  Fraction.prime_field he he' input
+  PathGeometry.prime_field hv (Relative.PathInputs.models input).realize hd he he'
 
 /-- Distinct rational values in a signed box. A single representative per
 quotient is needed. No multiplicity bound on the pairs is asserted. -/
 theorem values_check (b c : ℕ) (hbc : b.Coprime c) {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : Incidence.Models pairs (max b c)) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) :
     ∀ η ε : ℝ, 0 < η → 0 < ε → ∃ M : ℕ, ∀ N U V : ℕ, M ≤ N →
       (U : ℝ) * V ≤ (N : ℝ)^(1-η) → ∀ u : ℤ, IsUnit (u : ZMod N) →
       ∀ s : Finset (ℤ × ℤ), (∀ z ∈ s, z.1.natAbs ≤ U ∧ z.2.natAbs ≤ V ∧
         IsUnit (z.1 : ZMod N) ∧ IsUnit (z.2 : ZMod N) ∧
         (z.1 : ZMod N)^b = (u : ZMod N) * (z.2 : ZMod N)^c) →
       ((s.image (fun z => (z.1 : ℚ)^b / (z.2 : ℚ)^c)).card : ℝ) < (N : ℝ)^ε :=
-  Incidence.values hbc hv hp hi
+  Incidence.values hbc hv hp.models (Incidence.models hi (max b c))
 
 /-- Two arbitrary supports and coefficients with the four scales written separately. -/
 theorem pair_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d)
-    (hc : Incidence.LeadingModels pairs 2) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs)
+    (hc : Relative.Restrictions pairs (fun _ : Fin 2 => 1)) :
     ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c d : ZMod q) (H K : ℕ), 0 < H → 0 < K →
       ∀ a b : ℤ, ∀ s ⊆ units q a H, ∀ t ⊆ units q b K, ∀ w v : ℤ → ℂ,
@@ -140,15 +148,15 @@ theorem pair_check {pairs : Geometry.FixedPair → Prop}
           max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
             ((H : ℝ) * K / Nat.lcm (addOrderOf c) (addOrderOf d))) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
-  Incidence.two_lists hv hp hi hc
+  Incidence.two_lists hv hp.models (Incidence.models hi) hc.models.realize
 
 /-- The full-volume loss in Theorem 11.1. A prime contributes via the
 number of orders divisible by its whole power in the joint conductor. -/
 theorem triple_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d)
-    (two : Incidence.LeadingModels pairs 2)
-    (three : Incidence.LeadingModels pairs 3) (ε : ℝ) (he : 0 < ε) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs)
+    (two : Relative.Restrictions pairs (fun _ : Fin 2 => 1))
+    (three : Relative.Restrictions pairs (fun _ : Fin 3 => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c : Fin 3 → ZMod q) (u : Fin 3 → ℤ) (H : Fin 3 → ℕ)
         (s : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
@@ -165,7 +173,9 @@ theorem triple_check {pairs : Geometry.FixedPair → Prop}
         A * M^ε * max (univ.sup' univ_nonempty (fun J : Finset (Fin 3) =>
           (∏ i ∈ J, (H i : ℝ)) / ((J.lcm m : ℕ) : ℝ))) (M * L / Q) *
         ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Triples.with_star (Incidence.three_lists hv hp hi two three) ε he
+  obtain ⟨A,hA,h⟩ := Triples.with_star
+    (Incidence.three_lists hv hp.models (Incidence.models hi)
+      two.models.realize three.models.realize) ε he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hh hs
   have ht := h q c u H s w hh hs
@@ -174,11 +184,11 @@ theorem triple_check {pairs : Geometry.FixedPair → Prop}
 
 /-- Both special-width ranges, with all permutations and the closed boundary. -/
 theorem widths_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d)
-    (two : Incidence.LeadingModels pairs 2)
-    (three : Incidence.LeadingModels pairs 3)
-    (four : Incidence.LeadingModels pairs 4) (ε : ℝ) (he : 0 < ε) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs)
+    (two : Relative.Restrictions pairs (fun _ : Fin 2 => 1))
+    (three : Relative.Restrictions pairs (fun _ : Fin 3 => 1))
+    (four : Relative.Restrictions pairs (fun _ : Fin 4 => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c : Fin 3 → ZMod q) (u : Fin 3 → ℤ) (H : Fin 3 → ℕ)
         (s : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
@@ -193,7 +203,8 @@ theorem widths_check {pairs : Geometry.FixedPair → Prop}
       (∑ v : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
         ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
         A * M^ε * max 1 (M / q) * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Incidence.widths hv hp hi two three four he
+  obtain ⟨A,hA,h⟩ := Incidence.widths hv hp.models (Incidence.models hi)
+    two.models.realize three.models.realize four.models.realize he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hc hh hs p X Y Z side hr
   let f : Fin 3 → Widths.Input q := fun i =>
@@ -228,8 +239,8 @@ open Polynomial in
 in the translated coordinates. The two polynomials and the common
 denominator are chosen before the sites. -/
 theorem parameters_check (d : ℕ) {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : Incidence.Models pairs d) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
     ∃ C A N₀ : ℕ, ∀ B : Patch.Problem, N₀ ≤ B.N → B.Valid d γ →
       (B.N : ℝ)^α ≤ B.E.card →
       ∃ (P Q : ℤ[X]) (m : ℤ), 0 < m ∧ m.natAbs ≤ B.N^A ∧
@@ -240,7 +251,7 @@ theorem parameters_check (d : ℕ) {pairs : Geometry.FixedPair → Prop}
             t = (a:ℚ) / b) ∧
             (P.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.1 ∧
             (Q.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.2 :=
-  Incidence.rational hv hp hi hg ha
+  Incidence.rational hv hp.models (Incidence.models hi d) hg ha
 
 /-- The full real-length estimate, starting with fixed projective pairs.
 There is no counting assumption. The models remain explicit. -/
@@ -331,8 +342,8 @@ theorem incidence_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
 open AdicTests Patch in
 /-- All the extra tests use the same parameters, including at bad primes. -/
 theorem local_patch_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : Incidence.Models pairs (2*d)) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
     ∃ D C N₀ : ℕ, ∀ (A : Problem) (L : Family), N₀ ≤ A.N → A.Valid d γ →
       (∀ p : ℕ, ∀ [Fact p.Prime], p ∣ A.N → (L p).length ≤ d ∧ ∀ t ∈ L p,
         t.G.totalDegree ≤ d ∧ ∀ z ∈ A.E, ‖MvPolynomial.eval ![(z.1 : ℚ_[p]), (z.2 : ℚ_[p])] t.G‖ ≤ t.B) →
@@ -341,7 +352,7 @@ theorem local_patch_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
         ∀ p : ℕ, ∀ [Fact p.Prime], p ∣ A.N → ∀ t ∈ L p, ∀ i,
           ‖(MvPolynomial.eval₂Hom Polynomial.C
             ![W.P.map (Int.castRingHom ℚ_[p]), W.Q.map (Int.castRingHom ℚ_[p])] t.G).coeff i‖ ≤ t.B :=
-  AdicTests.patches hv hp hi γ α hg ha
+  AdicTests.patches hv hp.models (Incidence.models hi (2*d)) γ α hg ha
 
 open Pairing.Local.Ratio Polynomial in
 /-- A universal identity before any specialization, including the
@@ -384,8 +395,8 @@ theorem surface_check (b : ℕ) {L : Type} [Field L] [CharZero L] [Algebra ℂ L
 /-- The earlier separate-coordinate estimate in the reduced cyclic group.
 Only one incidence degree is needed. -/
 theorem separate_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : Incidence.Models pairs 2) (hc : Incidence.LeadingModels pairs 2)
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) (hc : Relative.Restrictions pairs (fun _ : Fin 2 => 1))
     (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c d : ZMod q) (H K : ℕ), Nat.lcm (addOrderOf c) (addOrderOf d) = q →
@@ -397,7 +408,8 @@ theorem separate_check {pairs : Geometry.FixedPair → Prop}
           max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
             ((H : ℝ) * K * Separate.extra c d / q)) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
-  Separate.full (Incidence.patches hv hp hi) (Geometry.ranges hv hc (fun _ => Nat.one_pos)) he
+  Separate.full (Incidence.patches hv hp.models (Incidence.models hi 2))
+    (Relative.ranges hv hc (fun _ => Nat.one_pos)) he
 
 open Pairing in
 /-- The two-sixth-power collision bound, without geometric hypotheses. -/
@@ -433,7 +445,8 @@ theorem sixth_check {p r q H K : ℕ} [NeZero q] (hp : p.Prime) (hr : r.Prime)
   exact hw
 
 /-- The two-prime alternative needs only the two-variable leading estimate. -/
-theorem small_check (h : Leading.StrictRanges (fun _ : Fin 2 => 1)) (ε : ℝ) (he : 0 < ε) :
+theorem small_check {pairs : Geometry.FixedPair → Prop} (hv : ∀ X, pairs X → X.inequality)
+    (h : Relative.Restrictions pairs (fun _ : Fin 2 => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (p r q : ℕ) [NeZero q], p.Prime → r.Prime → p ≠ r →
       (q = p^3*r^3 ∨ q = p^3*r^4) →
       ∀ (c d : ZMod q) (H K : ℕ), IsUnit c → IsUnit d → 0 < H → 0 < K →
@@ -443,7 +456,7 @@ theorem small_check (h : Leading.StrictRanges (fun _ : Fin 2 => 1)) (ε : ℝ) (
         A * ((H : ℝ)*K)^ε *
           max (max 1 ((H : ℝ) / q)) (max ((K : ℝ) / q) ((H : ℝ) * K / q)) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) := by
-  obtain ⟨A,hA,ha⟩ := Secants.two_lists h he
+  obtain ⟨A,hA,ha⟩ := Secants.two_lists (Relative.ranges hv h (fun _ => Nat.one_pos)) he
   refine ⟨A,hA,?_⟩
   intro p r q inst hp hr hn hq c d H K hc hd hh hk
   have hw := ha p r q hp hr hn hq c d H K hc hd hh hk
@@ -480,8 +493,8 @@ theorem wide_check (h : ∀ d, Patch.IntegralSupply d) {k : ℕ} (hk : 0 < k)
 open Periods Filter in
 /-- Bounds on reduced solution sets with three types of edge data. -/
 theorem reduced_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d) {α : ℝ} (ha : 0 < α) {k : ℕ} (hk : 0 < k) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) {α : ℝ} (ha : 0 < α) {k : ℕ} (hk : 0 < k) :
     ∀ᶠ G : ℕ in atTop, ∀ (T : Triangle) (E : Points) (p r s X Y Z : ℕ),
       T.M*T.L*T.R ≤ G^k → 0 < X → 0 < Y → 0 < Z →
       X ≤ T.M*T.L → Y ≤ T.M*T.R → Z ≤ T.L*T.R → Box E X Y Z →
@@ -493,7 +506,7 @@ theorem reduced_check {pairs : Geometry.FixedPair → Prop}
         (T.left.Mixed s (s^2) ∧ T.L = s^3 ∧ X*Y*Z*G^4 ≤ p*r*s))) ∨
        (T.Cubes p r s ∧ X*Y*Z*G^4 ≤ p*r*s ∧ ∃ a : ZMod p, ∀ t ∈ E, (t.1:ZMod p) = a)) →
       (E.card:ℝ) < (G:ℝ)^α := by
-  have h := fun d => Incidence.patches hv hp (hi d)
+  have h := fun d => Incidence.patches hv hp.models (Incidence.models hi d)
   obtain ⟨d,_,hc⟩ := Triangle.cubes h hk ha
   filter_upwards [Triangle.bound h hk ha,hc,eventually_gt_atTop 0] with G hb hu hg
   intro T E p r s X Y Z hn hx hy hz hl hr ht hbox hs he
@@ -508,8 +521,8 @@ theorem reduced_check {pairs : Geometry.FixedPair → Prop}
 open Periods Filter Reductions in
 /-- Weighted estimates in fixed input classes at actual reciprocal frequencies. -/
 theorem classes_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d) {α : ℝ} (ha : 0 < α) {k : ℕ} (hk : 0 < k) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) {α : ℝ} (ha : 0 < α) {k : ℕ} (hk : 0 < k) :
     ∀ᶠ G : ℕ in atTop, ∀ (q : ℕ) [NeZero q] (a b c : ZMod q) (g : Grid) (E : Points)
       (X Y Z : ℕ) (A : Triple → Prop) (I J K : Finset ℤ) (w v u : ℤ → ℂ),
       g.Fits a b c → g.size ≤ G^k → g.Region E X Y Z → g.Regime G X Y Z A →
@@ -518,16 +531,17 @@ theorem classes_check {pairs : Geometry.FixedPair → Prop}
       profNorm E (fun x => reciprocal a x.1 + reciprocal b x.2.1 + reciprocal c x.2.2)
         (fun x => w x.1 * (v x.2.1 * u x.2.2)) ≤
           (G:ℝ)^α * (twoNorm I w * (twoNorm J v * twoNorm K u)) := by
-  obtain ⟨d,hd⟩ := CubeRatios.ready (fun d => Incidence.patches hv hp (hi d)) hk ha
+  obtain ⟨d,hd⟩ := CubeRatios.ready
+    (fun d => Incidence.patches hv hp.models (Incidence.models hi d)) hk ha
   filter_upwards [hd] with G hr
   intro q inst a b c g E X Y Z A I J K w v u hf hn hb hh hu ht he
   exact hh.profile hr hn hb hf hu ht he w v u
 
 /-- The five-term density in Theorem 12.1, with three independent lengths. -/
 theorem triangle_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d) (two : Incidence.LeadingModels pairs 2)
-    (three : Incidence.LeadingModels pairs 3) (ε : ℝ) (he : 0 < ε) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) (two : Relative.Restrictions pairs (fun _ : Fin 2 => 1))
+    (three : Relative.Restrictions pairs (fun _ : Fin 3 => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q] (p s r a b d : ℕ),
       p.Prime → s.Prime → r.Prime → p ≠ s → p ≠ r → s ≠ r →
       (a = 3 ∨ a = 4) → (b = 3 ∨ b = 4) → (d = 3 ∨ d = 4) →
@@ -541,7 +555,8 @@ theorem triangle_check {pairs : Geometry.FixedPair → Prop}
         A * M^ε * max 1 (max ((H 0:ℝ)/(p^a*s^b:ℕ)) (max ((H 1:ℝ)/(p^a*r^d:ℕ))
           (max ((H 2:ℝ)/(s^b*r^d:ℕ)) (M/(p^a*s^b*r^d:ℕ))))) *
           ∏ i, ∑ x ∈ U i, ‖w i x‖^2 := by
-  obtain ⟨A,ha,h⟩ := TriangleMoment.triangle hv hp hi two three he
+  obtain ⟨A,ha,h⟩ := TriangleMoment.triangle hv hp.models (Incidence.models hi)
+    two.models.realize three.models.realize he
   refine ⟨A,ha,?_⟩
   intro q inst p s r a b d h₁ h₂ h₃ hps hpr hsr ha hb hd c z H U w hi hj hk hh hs
   let D : Cycles.Layout := ⟨0,1,2,by decide,by decide,by decide⟩
@@ -554,8 +569,8 @@ theorem triangle_check {pairs : Geometry.FixedPair → Prop}
 open Triples Adelic in
 /-- Proposition 13.1 for the union of all eligible fifth-power patterns. -/
 theorem fifth_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : ∀ d, Incidence.Models pairs d) (two : Incidence.LeadingModels pairs 2)
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) (two : Relative.Restrictions pairs (fun _ : Fin 2 => 1))
     {γ ε : ℝ} (hg : 0 < γ) (he : 0 < ε) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (q : ℕ) [NeZero q] (c : Fin 3 → ZMod q)
       (N : Conflicts.Powers) (D : Cycles.Layout) (H : Fin 3 → ℕ)
@@ -567,7 +582,8 @@ theorem fifth_check {pairs : Geometry.FixedPair → Prop}
       (∀ e ∈ F, EdgeWidths.TwoDeep N c e) → ∀ w : Fin 3 → ℤ → ℂ,
       (∑ e ∈ F, ‖∏ i, w i (e.1 i)‖ * ‖∏ i, w i (e.2 i)‖) ≤
         C * (q:ℝ)^ε * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨C,hC,h⟩ := TriangleMoment.deeper hv hp hi two hg he
+  obtain ⟨C,hC,h⟩ := TriangleMoment.deeper hv hp.models (Incidence.models hi)
+    two.models.realize hg he
   exact ⟨C,hC,fun q inst c N D H z s hm hq ho ha hb hd =>
     h q c N D H z s hm hq ⟨ho,ha,hb,hd⟩⟩
 
@@ -612,8 +628,8 @@ theorem projection_check (J : Projection.System) (S : Size) (E : Points)
 open Triples Adelic Cycles Conflicts EdgeWidths Projection Filter in
 /-- The fourth reading on a strict tile, conditional on the geometric data. -/
 theorem fourth_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : Incidence.Models pairs 3) {γ α : ℝ} (hg : 0 < γ) (ha : 0 < α) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) {γ α : ℝ} (hg : 0 < γ) (ha : 0 < α) :
     ∃ (d : ℕ) (β : ℝ), 1 ≤ d ∧ 0 < β ∧ ∀ᶠ q : ℕ in atTop,
       ∀ [NeZero q] (c : Index → ZMod q) (N : Powers) (D : Layout) (H : Index → ℕ)
         (z : Index → ℤ) (s : Index → Finset ℤ) (e : Copies),
@@ -622,13 +638,13 @@ theorem fourth_check {pairs : Geometry.FixedPair → Prop}
         (∀ i, s i ⊆ units q (z i) (H i)) → Uniform c s →
         e ∈ equalPairs (box s) (part c univ) → Conflict N c e →
         Conclusion N D s c e H ⌈(q:ℝ)^(γ/100)⌉₊ d α β :=
-  fourth_projection hv hp hi hg ha
+  fourth_projection hv hp.models (Incidence.models hi 3) hg ha
 
 open Periods Projection Filter in
 /-- Corollary 13.4 for an arbitrary usable direction, with parameter sizes. -/
 theorem ray_check {pairs : Geometry.FixedPair → Prop}
-    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
-    (hi : Incidence.Models pairs 3) {k : ℕ} {α : ℝ} (hk : 0 < k) (ha : 0 < α) :
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs) {k : ℕ} {α : ℝ} (hk : 0 < k) (ha : 0 < α) :
     ∃ (d : ℕ) (β : ℝ), 1 ≤ d ∧ 0 < β ∧ ∀ᶠ G : ℕ in atTop,
       ∀ {J : Projection.System} {S : Size} {w : Triple} {E : Points}, J.N ≤ G^k →
         w ≠ 0 → J.Period w → S.radius w * (6*G) ≤ J.N →
@@ -642,7 +658,7 @@ theorem ray_check {pairs : Geometry.FixedPair → Prop}
             (∀ n ∈ W.nodes, 0 < n ∧ n ≤ (J.projected R.g:ℤ)) ∧
             ∃ f : ℤ → Triple, Set.InjOn f W.nodes ∧
               ∀ n ∈ W.nodes, f n ∈ E ∧ D.project (f n) = Patch.param W.P W.Q n :=
-  Lines.projection hv hp hi hk ha
+  Lines.projection hv hp.models (Incidence.models hi 3) hk ha
 
 open Triples Adelic FourCubes in
 /-- Four distinct prime cubes force arbitrarily large budget losses at volume q. -/
@@ -888,6 +904,77 @@ theorem path_list_check {ι : Type*} [Fintype ι] [DecidableEq ι]
         closure (PointedCone.hull ℝ R.B.effective : Set (Fin R.B.dim → ℝ)) :=
   Pullbacks.Paths.comparison A h P hk hr hr' hd hΛ
 
+section Boundary
+
+open Surface.Boundary
+
+/-- Exact principal relations on the real divisor presentation of the four pencils. -/
+theorem surface_divisors_check :
+    LinearMap.ker Surface.Boundary.projection =
+      Submodule.span ℝ {d : Surface.Boundary.Divisors |
+        ∃ (f : Affine) (h : f ≠ 0), d = Surface.Boundary.principal h} :=
+  Surface.Boundary.kernel
+
+variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {B : Surface.Boundary.Tower E F} (G : Surface.Boundary.Classes B)
+
+/-- Both the identification and numerical equivalence use the blowup formulas. -/
+theorem surface_numerical_check :
+    Module.finrank ℝ F = 11 ∧ ∀ d e, G.classOf d = G.classOf e ↔ d - e ∈ relations :=
+  ⟨G.dimension,G.equivalent⟩
+
+/-- The whole numerical cone, including prime divisors meeting the affine part. -/
+theorem surface_global_check (t : ℝ) :
+    B.K + B.D + t • B.H =
+      (-3+4*t) • B.hyperplane + (2-2*t) • B.pointSum + (1-t) • B.lineSum ∧
+    (B.K + B.D + t • B.H ∈
+      closure (PointedCone.hull ℝ (Set.range B.prime ∪ Set.range G.horizontal) : Set F)
+      ↔ 3/4 ≤ t) :=
+  ⟨B.global_formula t,global_threshold G t⟩
+
+end Boundary
+
+section Centres
+
+open Geometry Asymptotic Families
+
+variable {ι κ L : Type*} [Fintype ι] [Fintype κ] [Fintype L] {S : Scale} {V : Fibre S ι}
+    {D : Families.Patch V} {r : ℕ}
+
+/-- The precise ideal of the centre, both on the graph chart and on the affine family. -/
+theorem diagonal_center_check {T : Support.Tests ι κ L}
+    (P : Relative.Prepared D r T) (A : Families.Model V D.E.P 1 κ) (hr : 3 ≤ r) :
+    P.graph.IsPrime ∧ Nonempty ((P.Graph ⧸ P.graph) ≃+* P.M.R) ∧
+    Ideal.span (Set.range P.M.difference) = RingHom.ker (P.M.restrict A) ∧
+    Nonempty ((P.M.R ⧸ Ideal.span (Set.range P.M.difference)) ≃+* A.R) ∧
+    P.denominator ∉ Ideal.span (Set.range P.M.difference) ∧
+    ∃ f ∈ Ideal.span (Set.range P.M.difference), P.denominator * f ≠ 0 :=
+  ⟨P.graph_prime,⟨P.projection⟩,P.M.center_eq A ⟨0,by omega⟩,
+    (P.open_conditions hr).single A,P.meets,(P.open_conditions hr).outside⟩
+
+/-- The actual generators of the combined ideal on the active locus. -/
+theorem affine_ideals_check {Λ : Finset (ι → ℕ)} {hz : (0 : ι → ℕ) ∈ Λ}
+    (Q : Relative.Prepared D r (Systems.tests Λ hz)) (K N : ℕ) (hr : 3 ≤ r) :
+    (∀ j l, Q.equation (j,l) ∈ Q.testsAt K j) ∧
+    Ideal.span (Set.range (Q.word K N)) = (∏ j, Q.testsAt K j) ^ N ∧
+    Q.common.map Q.includeRing = ⊤ ∧
+    (Q.common ⊔ Ideal.span (Set.range (Q.word K N))).map Q.includeRing = ⊤ := by
+  have h := Q.path_conditions hr K N
+  refine ⟨?_,h.power,h.first,h.extra⟩
+  intro j l
+  rw [Relative.Prepared.on_row]
+  exact Relative.row_span _ _ _
+
+/-- Specialization of every generator, for any choice of the integral point. -/
+theorem generator_check {Λ : Finset (ι → ℕ)} {hz : (0 : ι → ℕ) ∈ Λ}
+    {Q : Relative.Prepared D r (Systems.tests Λ hz)} {B : Relative.Compactification Q}
+    (y : B.chart.Point) {K N : ℕ} (w : Relative.Paths.Word Λ K r N) :
+    Relative.Prepared.readPoint y (Q.word K N w) =
+      ((∏ t, ∏ j, Witness.specialize y.c (y.x j) (w t j).val : ℤ) : ℚ) :=
+  Relative.Prepared.word_value y w
+
+end Centres
+
 end Audit
 
 #print axioms Audit.power_check
@@ -946,6 +1033,12 @@ end Audit
 #print axioms Audit.exact_maps_check
 #print axioms Audit.residual_check
 #print axioms Audit.path_list_check
+#print axioms Audit.surface_divisors_check
+#print axioms Audit.surface_numerical_check
+#print axioms Audit.surface_global_check
+#print axioms Audit.diagonal_center_check
+#print axioms Audit.affine_ideals_check
+#print axioms Audit.generator_check
 
 open Lean in
 set_option maxHeartbeats 0 in

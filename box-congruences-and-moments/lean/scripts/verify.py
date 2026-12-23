@@ -68,7 +68,9 @@ def main():
         "affine_family_check", "rational_lift_check", "rigidity_check",
         "partial_models_check", "path_models_check", "witness_product_check",
         "partial_maps_check", "cluster_maps_check", "exact_maps_check",
-        "residual_check", "path_list_check"
+        "residual_check", "path_list_check",
+        "surface_divisors_check", "surface_numerical_check", "surface_global_check",
+        "diagonal_center_check", "affine_ideals_check", "generator_check"
     }:
         raise SystemExit(f"Missing independent checks\n{audit}")
     for name, axioms in reports:
