@@ -450,6 +450,33 @@ theorem small_check (h : Leading.StrictRanges (fun _ : Fin 2 => 1)) (ε : ℝ) (
   rw [Pairing.scale₂,Nat.lcm_self] at hw
   exact hw
 
+open Periods Filter in
+/-- The two-stage extraction with all three coefficientwise conclusions. -/
+theorem wide_check (h : ∀ d, Patch.IntegralSupply d) {k : ℕ} (hk : 0 < k)
+    {α : ℝ} (ha : 0 < α) :
+    ∃ (d : ℕ) (θ δ : ℝ), 0 < d ∧ 0 < θ ∧ 0 < δ ∧ ∀ᶠ G : ℕ in atTop,
+      ∀ (S : Frame) (J : S.System) (X Y Z : ℕ) (E : Points),
+      S.T*S.F*S.L*S.R ≤ G^k → 0 < X → 0 < Y → 0 < Z →
+      S.L < X*Z*G^2 → S.R < Y*Z*G^2 → X*Y*Z^2*G^4 ≤ S.T*S.L*S.R →
+      Box E X Y Z → J.On E → (G:ℝ)^α ≤ E.card →
+      (∀ a : ℤ, ((E.filter (fun t => t.2.2 = a)).card:ℝ) ≤ (G:ℝ)^θ) →
+      ∃ (A B C : Polynomial ℤ) (s : Finset ℤ), (G:ℝ)^δ ≤ s.card ∧
+        (∀ t ∈ s, (A.eval t,B.eval t,C.eval t) ∈ E) ∧
+        Set.InjOn (fun t => (A.eval t,B.eval t,C.eval t)) s ∧
+        A.natDegree ≤ d ∧ B.natDegree ≤ d ∧ C.natDegree ≤ d ∧
+        (↑(S.T*S.F):Polynomial ℤ) ∣ S.A*A+S.B*B+((S.T:ℤ)*J.C:ℤ)*A*B ∧
+        (S.L:Polynomial ℤ) ∣ J.left.A*A+J.left.B*C+J.left.C*A*C ∧
+        (S.R:Polynomial ℤ) ∣ J.right.A*B+J.right.B*C+J.right.C*B*C := by
+  obtain ⟨d,θ,δ,hd,ht,hu,hw⟩ := Periods.wide h hk ha
+  refine ⟨d,θ,δ,hd,ht,hu,?_⟩
+  filter_upwards [hw,eventually_gt_atTop 0] with G hc hg
+  intro S J X Y Z E hn hx hy hz hl hr hv hb hj he hf
+  have hh : S.Wide X Y Z (G^2) :=
+    ⟨hx,hy,hz,by positivity,hl,hr,by rwa [← pow_mul]⟩
+  obtain ⟨W,hW⟩ := hc hn hh hb hj he hf
+  exact ⟨W.X,W.Y,W.Z,W.nodes,hW,W.point,W.inj,W.first,W.second,W.third,
+    W.center,W.left,W.right⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -476,6 +503,7 @@ end Audit
 #print axioms Audit.separate_check
 #print axioms Audit.sixth_check
 #print axioms Audit.small_check
+#print axioms Audit.wide_check
 
 open Lean in
 set_option maxHeartbeats 0 in

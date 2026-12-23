@@ -168,8 +168,19 @@ Only the bounds on the common denominator and one moving leading numerator are n
 2. [Count the dilations](lean/BoxMoments/Widths/Dilations.lean), [compare the arcs](lean/BoxMoments/Widths/Arcs.lean) and [control the order at two](lean/BoxMoments/Widths/Target.lean). A [constant multiplicity cover](lean/BoxMoments/Analysis/RegularCover.lean) lets the [two lists](lean/BoxMoments/Widths/Cover.lean) share the same dilation. [Reverse a phase](lean/BoxMoments/Widths/Signs.lean) and absorb the [grouping costs](lean/BoxMoments/Widths/Loss.lean) after [modulus reduction](lean/BoxMoments/Widths/Repeat.lean).
 3. The [first repeated estimate](lean/BoxMoments/Widths/Three.lean) and [Cauchy–Schwarz](lean/BoxMoments/Widths/Cauchy.lean) give the first special range. This controls every proper triple in the [second repeated estimate](lean/BoxMoments/Widths/Four.lean). A second application of Cauchy–Schwarz gives the other range.
 
+## Integral pieces on triangles in §12
+
+[`Patch.leading_span`](lean/BoxMoments/Patches/Span.lean) proves (12.3) for the full span of integer nodes. The proof includes both extreme nodes in the interpolation set. The denominator at each node contains a distance of at least half the diameter.
+
+[`Periods.wide`](lean/BoxMoments/Periods/Wide.lean) proves Lemma 12.2. Its input `∀ d, Patch.IntegralSupply d` follows from [`Incidence.patches`](lean/BoxMoments/Incidence/Applications.lean) under (V) and the indicated models in every degree. For fixed growth exponent and power of the input size it gives uniform exponents and a degree bound. The [expanded check](lean/Audit.lean) `wide_check` states the width inequalities and all three conclusions as divisibilities in the integer polynomial ring.
+
+1. A [two-dimensional pigeonhole argument](lean/BoxMoments/Periods/Frame.lean) supplies a period with one zero coordinate. The [exact multiplier](lean/BoxMoments/Periods/Scale.lean) on its primitive ray controls both [area estimates](lean/BoxMoments/Periods/Route.lean).
+2. [Projection](lean/BoxMoments/Periods/Projection.lean) supplies a smooth equation at each prime. [Simultaneous planar tests](lean/BoxMoments/Patches/Batch.lean) retain all the identities needed for the inverse image.
+3. [Division on a chart](lean/BoxMoments/Periods/Chart.lean) proves the equivalence for the lift. [Local regularity](lean/BoxMoments/Periods/Gradient.lean) and [the lift tests](lean/BoxMoments/Periods/Lift.lean) account for the entire product modulus. The derivative can be used on its zero set even though the original quadratic must still vanish.
+4. [Recovery](lean/BoxMoments/Periods/Restore.lean) restores integral polynomials and injectivity. [The two extractions](lean/BoxMoments/Periods/Passage.lean) use the [fibre and width bounds](lean/BoxMoments/Periods/Boxes.lean) to ensure that the third coordinate moves.
+
 ## Remaining proof boundary
 
-The construction of the geometric models in §§2–5 and §9.1, the global numerical identification in §6.2 and the triangle and obstruction results in §§12–13 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
+The construction of the geometric models in §§2–5 and §9.1, the global numerical identification in §6.2 and the full triangle moment bound and the two fifth-power propositions in §§12–13 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
 
 The [verification script](lean/scripts/verify.py) compares the set of library files with both the axiom audit and the kernel replay. The audit examines every imported project declaration, rejects project axioms and accepts dependencies only on `propext`, `Classical.choice` and `Quot.sound`. The number of declarations in Lean includes generated lemmas. The script reports the source count separately.

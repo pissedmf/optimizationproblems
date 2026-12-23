@@ -34,49 +34,41 @@ others acquire full powers on the edges to the fixed input. After scaling
 the two fixed classes the area is $\ll V/(R_uR_v)\ll R_\ell Q^{-\gamma}$
 at the remaining edge $\ell$, giving the same contradiction by extraction.
 
-The small pair projection and collinear projection arguments still work
-since $B^2\ll L_i L_j/E_\ell$ and
-$(BL_k)^2\ll V L_k/E_\ell\le(R_u R_v)^2 Q^{-\gamma}$ using
-$prs^{5-2h}\le E_\ell R_uR_v$. For $h=2$ some projection is small by
-$V^2\le(prs)^2 Q^{-2\gamma}$ and $R_pR_rR_s=(prs)^3$.
+Use the integer widths and $G$ of Section~\ref{sec:wide}.
+A pair with width product at most $R_\ell/G^2$ gives a piece
+by the same two extractions since $B^2\ll L_iL_j/E_\ell$ and
+$(BL_k)^2\ll V L_k/E_\ell\le(R_u R_v)^2Q^{-\gamma}$, using
+$prs^{5-2h}\le E_\ell R_uR_v$. For $h=2$ some pair is short
+by $V^2\le(prs)^2 Q^{-2\gamma}$ and $R_pR_rR_s=(prs)^3$.
 
-Let $h=1$ and assume every pair area exceeds $R_\ell Q^{-\eta}$,
-$\eta=\gamma/10$. Then $s<prQ^{\eta-\gamma}\le pr\le r^2$ from the
-$s$ edge and $L_2>1$. For a plane, use linear precisions $p^3,r^2,s$.
-The same projected-minor argument gives area
+Let $h=1$ and suppose all pairs are wide. On the $s$ edge we get
+$s\le 4prG^2Q^{-\gamma}\le pr$ since $L_2>1$. Thus $s^2\le pr^3$.
+On the $r$ edge this gives
 \[
- \ll(V^2/(p^3r^2s))^{1/3}\le(s^5/p)^{1/3}Q^{-2\gamma/3}
- \le rsQ^{-2\gamma/3}
+ L_1\le 4ps^3 G^2Q^{-\gamma}/r^2\le p^2rs .
 \]
-since $s^2\le pr^3$. Use the two curved edges to get smooth tests modulo
-$r,s$ as in the planar proof. Apply Lemma~\ref{lem:patch} at $rs$.
-
-For periods take $N=p^3r^3s^4$ and only the linear condition at $p$.
-The determinant is $Nrs^3$. Lemma~\ref{lem:period} still applies, and
-two usable directions conclude as before. Otherwise
-\[
- \lambda_1\ll (Vrs^3/N)Q^{2\eta}
- \le\frac{s^2}{p^2r}Q^{2\eta-\gamma}.
-\]
-This is usable since $s\le pr$ and $N/V\ge p^2r^2sQ^\gamma$.
-Using $L_2L_3>r^3Q^{-\eta}$ and $s^2\le pr^3$ gives
-$L_1<ps^3Q^{\eta-\gamma}/r^2\le p^2rs$.
-Hence $\lambda_1 L_1\ll s^3 Q^{2\eta-\gamma}$, whereas $s^3\mid w_1$,
-so $w_1=0$ eventually. If both other entries are nonzero,
-$p^3r\mid w_2$, $s^4r\mid w_3$, and
-$\lambda_1^2\ge p^3s^4r^2/(L_2L_3)\ge p^2rsL_1 Q^\gamma$.
-A sole nonzero entry contains both full incident powers and the opposite
-pair bound gives $\lambda_1\ge(N/V)Q^{-\eta}$. In either case
-$\lambda_1\ge L_1Q^{\gamma/2}$.
-Use the lift \eqref{eq:lift} with first coordinate omitted. The remaining
-edge $r$ has exactly the earlier quadratic structure. Both tests to the
-omitted vertex are linear in the lift variable. Divide by their slope
-content capped at the modulus after refining the constant terms.
-This produces an impossible piece. Recombining the profiles proves the
-proposition.
+Use Lemma~\ref{lem:period} with central edge $r$, so
+$F=r$, $T=r^2$, $L=p^3$, $R=s^4$, $Z=\ceil{L_1}$ and $X,Y$
+the remaining rounded lengths. The mixed term at $r$ has exactly
+the required valuation two, and the linear edge at $p$ is allowed
+as an outer equation. Now $XYZ^2\le 8V p^2rs\le 8TLR Q^{-\gamma}$.
+Both alternatives in the lemma have been excluded. Recombining the
+profiles proves the proposition.
 \end{proof}
 
 \subsection{A limitation at depth one}
+For clarity, a polynomial period is a translation preserving all
+edge polynomials coefficientwise. For an edge $\ell=ij$ of modulus
+$\ell^n$ and mixed valuation $\nu$ capped at $n$, its conditions are
+\begin{equation}\label{eq:period}
+ \ell^{n-\nu}\mid w_i,w_j,\qquad A_\ell w_i+B_\ell w_j=0\bmod\ell^n .
+\end{equation}
+The coefficients of the translated difference force the divisibilities.
+They kill its mixed constant term, leaving the linear test. The local
+index is $\ell^{2n-\nu}$, since after taking out the compulsory powers
+one primitive linear test remains modulo $\ell^\nu$. Put
+$\lambda(w)=\max_i |w_i|/L_i$.
+
 \begin{proposition}\label{prop:obstruction}
 For comparable odd primes $p,r,s\asymp P\to\infty$ at exponent five
 there are intervals of lengths $\floor{P^{5-1/12}}$, coefficients and a
@@ -131,7 +123,29 @@ $V\le(prs)^3Q^{-\gamma}$. Therefore
 \[
  (\lambda_1V/N)^3\ll(prs)^2V^2/N^2\le Q^{-2\gamma}.
 \]
-This gives one projection. Lifting it and comparing leading coefficients
+Here $\lambda_1$ is the minimum nonzero $\lambda(w)$.
+The inequality follows by pigeonholing the integer points of
+$\prod_i[0,t L_i]$ modulo the period lattice with $t=(\text{index}/V)^{1/3}$.
+
+For completeness this still gives one small projection. Write a
+shortest period $w=gv$ with $v$ primitive. Complete $v$ to a
+unimodular basis. Two integral linear forms annihilating $v$ give
+coordinates on the quotient. After scaling their entries by the
+$L_i$ the area of a basis parallelogram is
+$V\norm{(v_i/L_i)_i}_2$, by the cross product formula. Choose a
+shortest vector of this rank-two lattice as the first basis element
+and reduce the component of the second along it to at most half
+the first length. The sine of the angle is at least $\sqrt3/2$.
+Hence the product of the two form widths is $O(V\lambda_1/g)$.
+At an edge $\ell$, writing $f=v_\ell(g)$, translation by $gv$
+and \eqref{eq:period} show the projected equation is independent
+of the last coordinate modulo $\ell^{4-f}$. Here $g\mid N$ since
+the least multiplier on the ray divides $N$. A surviving gradient
+is nonzero by unimodularity. Thus the projected modulus is $N/g$
+and the area has a power saving. Either a projection fibre already
+has power size or the patch lemma gives a curve on the projection.
+
+Lifting it and comparing leading coefficients
 at three cancelling edges remain unresolved here for the patterns
 $(1,1,1)$ and $(1,1,2)$ up to permutation. More generally four distinct
 prime cubes with unit coefficients and unequal lengths near the volume
