@@ -6,7 +6,7 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [46-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors. Starting from rational parametrizations, it also constructs integral patches and proves the subpower bound on distinct rational quotients. The finite harmonic analysis, interpolation, record polynomials and graph argument are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors. Starting from rational parametrizations, it also constructs integral patches and proves the subpower bound on distinct rational quotients. For two lists the library derives the sharp estimate and the four-input corollary from the listed counting, chart and local labelling hypotheses. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
@@ -17,6 +17,7 @@ The [46-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
 | [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
 | [Parametrizations](lean/BoxMoments/Patches) | A common interpolation argument for the real and finite places, integral patches and rational values. |
+| [Two lists](lean/BoxMoments/Pairing) | Reduction to the joint conductor, the two readings of a collision, grouping by leading coefficients and iteration. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
 
 ## Reproduce the results

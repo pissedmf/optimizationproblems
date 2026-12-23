@@ -124,6 +124,20 @@ theorem values_check (b c : ℕ) (hbc : b.Coprime c) (input : Patch.ChartSupply 
       ((s.image (fun z => (z.1 : ℚ)^b / (z.2 : ℚ)^c)).card : ℝ) < (N : ℝ)^ε :=
   Patch.values_of_charts hbc input
 
+/-- Two arbitrary supports and coefficients with the four scales written separately. -/
+theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (labels : Pairing.LocalCodes)
+    (hc : Leading.StrictRanges (fun _ : Fin 2 => 1)) :
+    ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
+      ∀ (c d : ZMod q) (H K : ℕ), 0 < H → 0 < K →
+      ∀ a b : ℤ, ∀ s ⊆ units q a H, ∀ t ⊆ units q b K, ∀ w v : ℤ → ℂ,
+      (∑ u : ZMod q, ‖(∑ x ∈ s, w x * ZMod.stdAddChar (c * (x : ZMod q)⁻¹ * u)) *
+        (∑ y ∈ t, v y * ZMod.stdAddChar (d * (y : ZMod q)⁻¹ * u))‖^2) / (q : ℝ) ≤
+        A * ((H : ℝ)*K)^ε *
+          max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
+            ((H : ℝ) * K / Nat.lcm (addOrderOf c) (addOrderOf d))) *
+          ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
+  Pairing.moments_of_codes charts labels hc
+
 end Audit
 
 #print axioms Audit.power_check
@@ -133,6 +147,7 @@ end Audit
 #print axioms Audit.bilinear_check
 #print axioms Audit.field_check
 #print axioms Audit.values_check
+#print axioms Audit.pair_check
 
 open Lean in
 set_option maxHeartbeats 0 in

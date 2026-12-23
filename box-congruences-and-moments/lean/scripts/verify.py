@@ -39,7 +39,8 @@ def main():
     reports = re.findall(r"(?m)^'Audit\.([\w]+)' depends on axioms: \[([^\]]*)\]", audit)
     if {name for name, _ in reports} != {
         "power_check", "hyperbola_check", "repeated_check", "adelic_check", "bilinear_check",
-        "field_check", "values_check"
+        "field_check", "values_check",
+        "pair_check"
     }:
         raise SystemExit(f"Missing independent checks\n{audit}")
     for name, axioms in reports:

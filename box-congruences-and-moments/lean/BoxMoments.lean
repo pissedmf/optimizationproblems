@@ -5,7 +5,7 @@ import BoxMoments.Counting.RationalZeros
 import BoxMoments.Moments.Adelic
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Moments.PrimeField
-import BoxMoments.Patches.Chart
+import BoxMoments.Pairing.Grouping
 
 /-!
 # Box congruences and reciprocal moments

@@ -52,6 +52,17 @@ $0<\gamma<1/4$ one more tiling costs $O(Q^\gamma)$ and gives
 \end{equation}
 The bound $Q\le M^{13}$ refers to the volume before this last tiling.
 
+\lead{A shorter reduction using Theorem~\ref{th:power}}
+One can instead choose a divisor $R\ge M$ of $Q$ with $R$ prime or
+$R\le M^2$. Take any prime factor above $M$ if one exists. Otherwise
+multiply prime factors with repetition up to the first crossing of $M$.
+Since $(R,c_1)\le g_1<K$ and $(R,c_2)\le g_2<H$, both reduced orders
+still dominate the lengths. Project collisions to $R$ after taking
+absolute values. At a prime the sharp estimate of
+Theorem~\ref{th:power} has scale one. In the other case apply
+\eqref{eq:pairtile} with $R$ in place of $Q$. Thus the subsequent
+argument can use $M^2$ in place of $M^{13}$.
+
 \subsection{The four residue classes}
 Call $p^a\parallel Q$ tied if both coefficients are units at $p$.
 At every odd tie use the two-piece partition of opposite phases just
@@ -189,8 +200,10 @@ Fix $\zeta>0$. In each fibre with at least $Q^\zeta$ points apply
 Lemma~\ref{lem:patch} to $c_1y+c_2x-txy$ with the input residue tests.
 At a solution the gradient is $(-c_1y/x,-c_2x/y)$ modulo each prime
 power and is nonzero modulo each prime. Remove the patch and repeat
-until fewer than $Q^\zeta$ points remain. We will count groups of points
-by common data, never the number of patches.
+until fewer than $Q^\zeta$ points remain. Equivalently, retain each point
+which is the parameter zero of some such patch. If the points left out
+form a large fibre, extraction on them supplies a missing parameter zero.
+We count groups by common data, independently of the number of patches.
 
 At a base point $(x_0,y_0)$ put $A=c_2-ty_0$, $B=c_1-tx_0$.
 On a patch the changes satisfy coefficientwise
@@ -293,6 +306,21 @@ $W(h)=\sum h_p\log p$ we have by \eqref{eq:area}
 \end{equation}
 The untied summands are nonpositive. The product graph of the refined
 classes has maximum degree $\Delta=O_D(1)^{\omega(Q)}=Q^{o(1)}$.
+
+\lead{Integer form of the budgets}
+Write $S=\prod p^{s_p}$, $R=\prod p^{r_p}$ and $D_0=SD_1D_2/Q$.
+The top coefficient makes $D_0$ an integer. Let $C$ be a fixed positive
+multiple of $\prod p^{e_p}$ and of $|e|\prod p^{e_p}$ when $e\ne0$.
+One may reduce the quotient modulus and the factor of growth to
+\[
+ N_0=\frac{R}{(R,SD_0 C)},\qquad G=\frac{Q}{(Q,D_1D_2 C)} .
+\]
+Their exponents are $(r_p-s_p-\delta_p-v_p(C))^+$ and
+$(s_p-\delta_p-v_p(C))^+$. Since $(S,R)\mid 2$, we have
+$S\le R\le 2N_0 D_0 C$. Hence $Q\le 2CN_0D_1D_2$ and also
+$Q\le CGD_1D_2$. These give $XY\ll_D N_0 Q^{-\gamma}$ and
+$G\gg_D Q^\gamma$ directly, including primes where the excess exceeds
+the target depth.
 
 \lead{Termination}
 For an edge set of maximum degree $\Delta$ on both sides, Cauchy--Schwarz
@@ -405,7 +433,6 @@ matched classes by \eqref{eq:rectangle}. At $p^4r^4$ the corresponding
 linear lattice has index $pr^2$ or $p^2r$, while the allowed area
 approaches $p^2r^2$. The area argument alone stops here.
 
-\clearpage
 \subsection{Separate coordinate costs}
 A second estimate only loses a factor
 $L=\prod_{\rm tied}p^{\floor{\kappa a}}$, $\kappa=3-2\sqrt2$, on
