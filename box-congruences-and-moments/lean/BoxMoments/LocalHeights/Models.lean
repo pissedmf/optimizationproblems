@@ -66,7 +66,7 @@ structure PathModel (pairs : Datum → Prop) (V : Fibre S ι) (P : Parameters S)
     (hz : (0 : ι → ℕ) ∈ Λ) (K N : ℕ) (ρ : ℝ) (r : ℕ) where
   H : Sections.Model pairs (Option (Labels Λ r))
   R : Inverse P r ι (Entries Λ)
-  moving : PathGeometry.Moving Λ K N ρ r H.num
+  reductions : Deformations.ClusterReductions Λ K N ρ r H.num
   charts : ∀ O : H.Y.Point → Prop, (∀ᶠ y in H.Y.generic, O y) → Nonempty (Paths V hz K ρ R H O)
 
 structure IdentityModel (pairs : Datum → Prop) (V : Fibre S ι) (P : Parameters S)
@@ -79,7 +79,7 @@ structure IdentityModel (pairs : Datum → Prop) (V : Fibre S ι) (P : Parameter
 def PathModel.realize (D : PathModel pairs V P hz K N ρ r) (hr : 3 ≤ r) :
     PathGeometry.Model pairs V Λ hz K N ρ r P.slope where
   H := D.H.heights
-  movement := D.moving
+  movement := D.reductions
   A := D.R.slope (Path.complexity Λ + 1)
   positive := D.R.one_le _
   lift O h := by

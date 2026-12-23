@@ -1,4 +1,5 @@
 import BoxMoments.Deformations.ExactComparison
+import BoxMoments.Deformations.ClusterComparison
 import BoxMoments.PathGeometry.Gain
 import BoxMoments.PathGeometry.Equations
 import BoxMoments.Geometry.Diagonal
@@ -50,7 +51,7 @@ structure Equality (K : ℕ) (H : Heights pairs (Option Empty))
 structure Model (pairs : Datum → Prop) (V : Fibre S ι) (Λ : Finset (ι → ℕ))
     (hz : (0 : ι → ℕ) ∈ Λ) (K N : ℕ) (ρ : ℝ) (r : ℕ) (C₀ : ℝ) where
   H : Heights pairs (Option (Labels Λ r))
-  movement : Moving Λ K N ρ r H.num
+  movement : Deformations.ClusterReductions Λ K N ρ r H.num
   A : ℝ
   positive : 1 ≤ A
   lift : ∀ O : H.Y.Point → Prop, (∀ᶠ y in H.Y.generic, O y) →

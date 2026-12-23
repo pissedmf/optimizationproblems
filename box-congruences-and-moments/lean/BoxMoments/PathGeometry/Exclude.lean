@@ -66,7 +66,7 @@ theorem exclude_congruence (hv : Truncated pairs) (models : Models pairs Λ K)
   obtain ⟨M⟩ := hC r hr
   have hρ1 : (ρ:ℝ) < 1 := by linarith
   have ht : 0 < gap ι γ := by unfold gap; positivity
-  apply excludes M.H hv (M.movement.compare Q t.positive hrp hρ1 (degree_pos hΛ)) S M.positive ht
+  apply excludes M.H hv (M.movement.compare Q t.positive hrp hρ1 (degree_pos hΛ) hΛ) S M.positive ht
   intro O hO
   obtain ⟨W,B,hB,hW⟩ := M.lift O hO
   have hb : 0 ≤ correction ι K r := by unfold correction rate; positivity

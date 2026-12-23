@@ -744,6 +744,31 @@ theorem exact_comparison_check {ι : Type*} [Fintype ι] (K r : ℕ) (hk : 0 < K
   rw [Finset.sum_congr rfl (fun i _ => congrArg (w i • ·) (hz i))] at he
   rwa [← Finset.sum_smul,hw,one_smul] at he
 
+/-- The clustered interpolation bound with a single loss for all fields and curves. -/
+theorem cluster_check {ι : Type} [Fintype ι] [DecidableEq ι] (Λ : Finset (ι → ℕ))
+    (hΛ : Path.Window Λ) (hd : 0 < Cluster.degree Λ) (K : ℕ) (hk : 0 < K)
+    (ρ : ℚ) (hr : 0 < ρ) (hr' : ρ < 1/2) (δ : ℝ) (hδ : 3 / (K:ℝ) ≤ δ) :
+    ∃ N : ℕ, ∀ (k F α : Type) [Field k] [Field F] [Algebra k F] [IsAlgClosed k]
+      (S : Clustered.Site k F α Λ K N), S.data.Strict Λ N ρ → S.initial ∈ S.locus →
+      ∃ n : ℕ, Dimension.localDim S.locus S.initial ≤ n ∧
+        (n:ℝ) ≤ Fintype.card ι * (δ * ∑ p, (S.m p:ℝ)) + Fintype.card ι * (S.s:ℝ) := by
+  obtain ⟨N,⟨P⟩⟩ := Cluster.precision hk (show 0 < (ρ:ℝ) by exact_mod_cast hr) hd
+  refine ⟨N,fun k F α _ _ _ _ S hs ha =>
+    ⟨_,Clustered.Site.interpolation hΛ hd hk hr (by linarith) P hs ha,?_⟩⟩
+  rw [← mul_add]
+  exact S.expense_bound hk hδ
+
+/-- The clustered case of Theorem 3.1, with no expansion-packet input. -/
+theorem clustered_comparison_check {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {Λ : Finset (ι → ℕ)} (hΛ : Path.Window Λ) (hd : 0 < Cluster.degree Λ)
+    {K N r : ℕ} {ρ : ℚ} (P : Cluster.Precision Λ K ρ N) (hk : 0 < K)
+    (hr : 0 < (ρ:ℝ)) (hr' : (ρ:ℝ) < 1)
+    (Y : Geometry.Numerical (Option (PathGeometry.Labels Λ r)))
+    (D : Deformations.ClusterReductions Λ K N ρ r Y) :
+    ∃ (s : Finset (Option (PathGeometry.Labels Λ r))) (w : Option (PathGeometry.Labels Λ r) → ℝ),
+      (∀ i ∈ s, 0 ≤ w i) ∧ ∑ i ∈ s, w i = 1 ∧ (∑ i ∈ s, w i • Y.cls i) ∈ Y.eff :=
+  D.comparison P hk hr hr' hd hΛ
+
 end Audit
 
 #print axioms Audit.power_check
@@ -788,6 +813,8 @@ end Audit
 #print axioms Audit.monic_exact_check
 #print axioms Audit.jet_check
 #print axioms Audit.exact_comparison_check
+#print axioms Audit.cluster_check
+#print axioms Audit.clustered_comparison_check
 
 open Lean in
 set_option maxHeartbeats 0 in
