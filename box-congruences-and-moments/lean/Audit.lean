@@ -864,6 +864,30 @@ theorem exact_maps_check {b K : ℕ} {J : Type*} [Fintype J] {a : Fin b → Z}
 
 end MapSpaces
 
+/-- Commutation with minima after principalization, on the actual test curve. -/
+theorem residual_check {k F α : Type*} [Field k] [Field F] [Algebra k F]
+    {C : Poles.Curve k F α} (L : MapSpaces.Uniformizers C) {n : ℕ}
+    (T : Pullbacks.Pull n α) (a b : Relative.Div n) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : Pullbacks.Resolved C T a b) (p : α) :
+    T.eff (a - a ⊓ b) p = T.eff a p - T.eff b p :=
+  h.positive_part L ha hb p
+
+/-- The clustered comparison on the constructed list, with no reduced degree
+identification, deformation estimate or height inequality among the inputs. -/
+theorem path_list_check {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {Λ : Finset (ι → ℕ)} {hz : (0 : ι → ℕ) ∈ Λ} {K N r : ℕ} {ρ : ℚ}
+    {S : Asymptotic.Scale} {V : Geometry.Fibre S ι} {D : Families.Patch V}
+    {G : Relative.Chart D r (Systems.tests Λ hz)} {pairs : Geometry.FixedPair → Prop}
+    {R : Relative.Resolution pairs G} (A : Relative.Paths.Graphs R K N)
+    (h : ∀ c ∈ R.B.covering, Nonempty (Pullbacks.Paths.Curve A c))
+    (P : Cluster.Precision Λ K ρ N) (hk : 0 < K) (hr : 0 < (ρ:ℝ)) (hr' : (ρ:ℝ) < 1)
+    (hd : 0 < Cluster.degree Λ) (hΛ : Path.Window Λ) :
+    ∃ (s : Finset (Option (Fin r × Λ))) (w : Option (Fin r × Λ) → ℝ),
+      (∀ i ∈ s, 0 ≤ w i) ∧ ∑ i ∈ s, w i = 1 ∧
+      (∑ i ∈ s, w i • (Relative.Paths.list A ρ).cls i) ∈
+        closure (PointedCone.hull ℝ R.B.effective : Set (Fin R.B.dim → ℝ)) :=
+  Pullbacks.Paths.comparison A h P hk hr hr' hd hΛ
+
 end Audit
 
 #print axioms Audit.power_check
@@ -920,6 +944,8 @@ end Audit
 #print axioms Audit.partial_maps_check
 #print axioms Audit.cluster_maps_check
 #print axioms Audit.exact_maps_check
+#print axioms Audit.residual_check
+#print axioms Audit.path_list_check
 
 open Lean in
 set_option maxHeartbeats 0 in
