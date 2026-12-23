@@ -54,6 +54,21 @@ give target $927\,780$ with depth one at every edge. At modulus $105^4$
 the coefficients $(104186593,100481877,97240625)$ retain this collision
 at target $41\,676\,180$.
 
+\lead{A fifth-power period test}
+Take $(p,r,s)=(1009,1013,1019)$ and the site $(x,y,z)=(17,29,43)$.
+Prescribe the ordered phases $1,\ell-1$ at each cyclic edge as in
+Proposition~\ref{prop:obstruction}. Use lengths
+$H,\floor{9H/10},\floor{17H/20}$ for $H=\floor{1009^{59/12}}$.
+At cancellation on edge $12$, write the period as
+$(p^2s^3u,p^2r^3v,r^3s^3t)$. The outer tests become
+\[
+ p^3zu=-r^4xt\bmod s,\qquad p^3zv=-s^4yt\bmod r.
+\]
+The script enumerates the nonzero candidates with $\lambda(w)\le2N/V$,
+checking the original translation tests at each step. For cancellation at
+$p,r,s$ in turn, the outer tests leave $4\,062$, $4\,094$ and $3\,840$
+candidates. The central equation eliminates all of them.
+
 \clearpage
 \subsection{Where the six arguments enter}
 The supplied drafts are identified by title and original numbering below.
@@ -92,7 +107,7 @@ Theorems 1.1--1.3 become Theorems~\ref{th:triangle}, \ref{th:triple}
 and \ref{th:widths}. The two fifth-power propositions are
 Propositions~\ref{prop:fifth} and \ref{prop:obstruction}. The latter
 uses a finite count in place of random slopes. Lemma~\ref{lem:quotient}
-gives the integral projection argument for the fourth reading.
+and Corollary~\ref{cor:ray} develop the projection of the original Lemma~6.1.
 \end{description}
 
 \lead{Editorial and verification note}

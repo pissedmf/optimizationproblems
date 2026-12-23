@@ -2,6 +2,8 @@ import BoxMoments.AdicTests.Applications
 import BoxMoments.Counting.AffinePairs
 import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
+import BoxMoments.FourCubes.Conclusion
+import BoxMoments.Lines.Conclusion
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Obstruction.Example
 import BoxMoments.Projection.Conclusion

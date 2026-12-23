@@ -624,6 +624,37 @@ theorem fourth_check {pairs : Geometry.FixedPair → Prop}
         Conclusion N D s c e H ⌈(q:ℝ)^(γ/100)⌉₊ d α β :=
   fourth_projection hv hp hi hg ha
 
+open Periods Projection Filter in
+/-- Corollary 13.4 for an arbitrary usable direction, with parameter sizes. -/
+theorem ray_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : Incidence.Models pairs 3) {k : ℕ} {α : ℝ} (hk : 0 < k) (ha : 0 < α) :
+    ∃ (d : ℕ) (β : ℝ), 1 ≤ d ∧ 0 < β ∧ ∀ᶠ G : ℕ in atTop,
+      ∀ {J : Projection.System} {S : Size} {w : Triple} {E : Points}, J.N ≤ G^k →
+        w ≠ 0 → J.Period w → S.radius w * (6*G) ≤ J.N →
+        Box E S.X S.Y S.Z → J.On E → (G:ℝ)^α ≤ E.card →
+        (∃ W : Piece J.a J.c.swap J.b E 1, (G:ℝ)^(α/4) ≤ W.nodes.card) ∨
+        ∃ (v : Triple) (l : ℕ) (D : Projection.Basis v) (R : J.Ray v),
+          0 < l ∧ w = Projection.scale l v ∧
+          S.width D.a * S.width D.b * G ≤ J.projected R.g ∧
+          ∃ W : Patch.PlanarPiece (E.image D.project) (J.tests D R.g) d,
+            (G:ℝ)^β ≤ W.nodes.card ∧
+            (∀ n ∈ W.nodes, 0 < n ∧ n ≤ (J.projected R.g:ℤ)) ∧
+            ∃ f : ℤ → Triple, Set.InjOn f W.nodes ∧
+              ∀ n ∈ W.nodes, f n ∈ E ∧ D.project (f n) = Patch.param W.P W.Q n :=
+  Lines.projection hv hp hi hk ha
+
+open Triples Adelic FourCubes in
+/-- Four distinct prime cubes force arbitrarily large budget losses at volume q. -/
+theorem cubes_check (B : ℕ) :
+    ∃ (P : Pattern) (c : Index → ZMod P.Q) (H : Index → ℕ),
+      (∀ r, B < P.p r) ∧ (∀ i, IsUnit (c i) ∧ addOrderOf (c i) = P.Q) ∧
+      (∀ i, 0 < H i) ∧ Function.Injective H ∧ (∏ i, H i) = ∏ r, P.p r ^ 3 ∧
+      (site,site) ∈ equalPairs (box (fun i => units P.Q 0 (H i))) (part c univ) ∧
+      ∀ r, price P.Q.primeFactors (levels c) (columns c (site,site)) r = P.p r ∧
+        B * amount c univ (addOrderOf (Triples.read c (site,site) r)) < ∏ i, H i :=
+  limitation B
+
 end Audit
 
 #print axioms Audit.power_check
@@ -658,6 +689,8 @@ end Audit
 #print axioms Audit.obstruction_check
 #print axioms Audit.projection_check
 #print axioms Audit.fourth_check
+#print axioms Audit.ray_check
+#print axioms Audit.cubes_check
 
 open Lean in
 set_option maxHeartbeats 0 in

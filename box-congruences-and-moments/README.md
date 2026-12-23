@@ -4,7 +4,7 @@
 
 How many points in a translated integer box can give the same product, or the same sum of reciprocals, modulo an integer? In the reciprocal problem each subset of the lists can force an obstruction. This collection develops the two counting tests, derives their applications to moments and studies the interaction of these obstructions at different primes.
 
-The [54-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
+The [55-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
 **Formalization status.** The Lean 4 library derives both counting theorems, the product estimate and the prime-field and arbitrary-conductor moment bounds from (V) and explicit geometric assumptions. These include the construction of fixed projective models, their height comparisons and the geometric data for moving curves. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
 
@@ -54,6 +54,8 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Unit frequencies](lean/BoxMoments/Widths) | Averaging over local dilations, controlling the failing subsets and combining the two repeated-list estimates. |
 | [Fifth-power obstruction](lean/BoxMoments/Obstruction) | Actual reciprocal collisions and lower bounds for period lengths and pair areas in Proposition 13.2. |
 | [Quotient plane](lean/BoxMoments/Projection) | Lemma 13.3 and the fourth reading. The projection and area estimates are unconditional. The curve extraction uses (V) and the plane and incidence models. |
+| [Prescribed directions](lean/BoxMoments/Lines/Conclusion.lean) | Corollary 13.4, with a linear piece on a large fibre or bounded parameters for a projected curve. |
+| [Four prime cubes](lean/BoxMoments/FourCubes/Conclusion.lean) | An unconditional limit to the four-reading counting argument at the volume boundary. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
 
 ## Reproduce the results
@@ -68,7 +70,7 @@ python3 scripts/verify.py
 
 The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself. Kernel replay uses one worker by default to limit memory use. Set `BOX_REPLAY_THREADS` to change it.
 
-For the numerical tables and the two explicit off-diagonal examples, run the following from this directory.
+For the numerical tables, the off-diagonal examples and the fifth-power period enumeration, run the following from this directory.
 
 ```sh
 python3 checks/examples.py --full

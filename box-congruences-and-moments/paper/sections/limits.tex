@@ -214,9 +214,76 @@ Under \V, Lemma~\ref{lem:patch} therefore gives a bounded-degree
 integral parametrization with a power of $G$ distinct nodes. The three
 projected equations hold coefficientwise at their respective moduli.
 
+\clearpage
+\subsection{Choosing the direction and bounding the parameters}
+The preceding construction used a shortest period. In some applications
+a different direction is prescribed by the shape of the box. We give the
+precise alternatives for that situation. Let $\tau(N)$ denote the number
+of positive divisors of $N$.
+
+\begin{corollary}[A prescribed direction]\label{cor:ray}
+Assume the edge conditions of Lemma~\ref{lem:quotient} and the patch
+lemma. Fix $k>0$ and $\alpha>0$. Suppose $N\le G^k$ and a box of
+integer widths $X_i$ contains a set $E$ of at least $G^\alpha$ solutions.
+Let $w$ be any nonzero period satisfying $6G R(w)\le N$.
+For large $G$ one of the following holds.
+\begin{enumerate}[leftmargin=1.75em,itemsep=.25em]
+\item A parametrization by three integral polynomials of degree at most
+one solves the three original equations coefficientwise and meets $E$
+at $G^{\alpha/4}$ or more distinct points on integer parameters.
+\item In the quotient by the direction of $w$, a bounded-degree
+integral parametrization solves the projected equations coefficientwise.
+At least $G^\beta$ distinct points on it have distinct preimages in $E$
+and distinct integer parameters in $[1,N/g]$, where $g$ is the least
+positive period multiplier on the primitive ray.
+\end{enumerate}
+Here $\beta>0$ and the degree bound depend only on $\alpha,k$.
+\end{corollary}
+\begin{proof}
+Write $w=l v$ with $l>0$ and $v$ primitive. The positive multipliers
+of $v$ that give periods are exactly the multiples of $g$, since periods
+form a group. In particular $g\mid l,N$. The basis reduction and
+elimination in Lemma~\ref{lem:quotient} use only the direction and the
+divisibility $g\mid N$. Thus $G W(a)W(b)\le 6G R(w)/l\le N/g$.
+Either a fibre exceeds $G^{\alpha/2}$ or the image has at least that size.
+
+For the image apply Lemma~\ref{lem:patch} with the three tests, as on the
+preceding page. For distinct integer parameters $u,t$ giving distinct
+sites, $u-t$ divides both coordinate differences since the polynomials
+are integral. One difference is nonzero. Hence $|u-t|<\max(W(a),W(b))\le
+N/g$. Translate the parameter so that its least value is one. This
+preserves the degree and all identities. Choose one preimage per point.
+
+On a large fibre, write the sites as $x_0+t v$. The edge equations
+become quadratic congruences in $t$. Fix a parameter $z$ of one site.
+Group all the parameters by $\gcd(N,t-z)$. Choose the
+largest group $T$ and $x\in T$. At modulus $m\mid N$ all
+$\gcd(m,t-z)$, $t\in T$, have the same value $d$. Put
+$r=m/d$ and $h=\gcd_{t\in T}(t-x)$. For a test $f(t)=A+Bt+Ct^2$,
+\[
+  m\mid f(t)-f(z)=(t-z)(B+C(t+z)),\qquad
+  r\mid B+C(t+z).
+\]
+Subtract at $x$ to get $r\mid Ch$. Also $d\mid h,x-z$. Thus
+$m\mid h(B+2Cx)$ and $m\mid Ch^2$, proving the coefficientwise
+congruence after $t=x+hT'$ simultaneously for all edges. The class
+has more than $G^{\alpha/2}/\tau(N)\ge G^{\alpha/4}$ members for large
+$G$ by the divisor bound, so $h\ne0$ and every member is recovered.
+\end{proof}
+
 \lead{Remaining question}
-Lifting this curve and comparing leading coefficients
+Lifting the projected curve and comparing leading coefficients
 at three cancelling edges remain unresolved here for the patterns
-$(1,1,1)$ and $(1,1,2)$ up to permutation. More generally four distinct
-prime cubes with unit coefficients and unequal lengths near the volume
-boundary can exceed the protection supplied by four readings alone.
+$(1,1,1)$ and $(1,1,2)$ up to permutation.
+
+\lead{Why four readings need not suffice}
+Let $p_0,p_1,p_2,p_3>3$ be distinct primes. Use modulus $q=\prod p_j^3$,
+lengths $p_0^3,p_1^3,p_2^3p_3^3$ and two copies of $(1,1,1)$. In
+reading $j$ prescribe the three signed coefficients at $p_j^3$ to be
+$1,1,p_j-2$. Undo the signs and combine by CRT. All coefficients are
+units. Reading $j$ has depth one at $p_j$ and zero at the other primes,
+since a different reading flips exactly one sign up to overall reversal.
+At the assigned prime \eqref{eq:Wp} gives $W_{p_j}=2$ instead of three.
+Thus each reading supplies full-target modulus $q/p_j$ for a volume
+of $q$. This shows an arbitrarily large loss in the selection rule.
+It gives no lower bound for excess collisions.
