@@ -9,18 +9,20 @@ $$
 \ \ll_\varepsilon\ M^\varepsilon(1+M/q).
 $$
 
-**The deduction from (V) alone remains open in this project.** The main Lean theorem takes two inputs, [the numerical height inequality](ModularHyperbolas/Height.lean) and [additional geometric hypotheses](ModularHyperbolas/Main.lean). In particular, constructing the incidence models and their height and differential data is a substantial remaining part of the proof.
+**Two proofs are available with explicit hypotheses.** The [companion argument](Companion.lean) derives the displayed estimate and the weighted local-polynomial theorem from (V) and the [resolution and curve inputs](../box-congruences-and-moments/PROOF_MAP.md#deriving-the-estimates-on-lifted-tuples-in-5) of the six-manuscript project. It constructs the arithmetic models there and applies the partition theorem here. Its hypotheses omit `ModelAlternative`.
+
+The [original reduction](ModularHyperbolas/Main.lean) remains available on its own. It assumes the numerical height inequality and additional geometric data, including `ModelAlternative`. The differential and incidence constructions for that particular proof remain incomplete. Neither development claims a deduction from (V) alone.
 
 ## Where to start
 
 | Question | Lean result | Scope |
 | --- | --- | --- |
-| What exact count is bounded? | [`offset_form`](Audit.lean) | Restates the offset formula above, with one constant for both dimensions. Requires both inputs. |
-| What happens for local polynomials? | [`local_polynomial_bound`](ModularHyperbolas/Main.lean) | Independent polynomials over each exact prime-power ring. Requires both inputs. |
+| What exact count is bounded? | [`Companion.offsets`](Companion.lean) | The offset formula above with one constant for both dimensions. See [`offset_form`](Audit.lean) for the earlier reduction. |
+| What happens for local polynomials? | [`Companion.local_polynomials`](Companion.lean) | One polynomial over each exact prime-power ring, for any positive dimension. Uses the original `ResidueConditions`. |
 | How is the endpoint recovered? | [`weighted_of_strict`](ModularHyperbolas/Endpoint.lean) | Proves the full partition and exponent argument given the strict-range estimate. |
 | What if one interval wraps around? | [`long_side`](ModularHyperbolas/LongSide.lean) | Proves $qN\le 2M$ whenever some $H_j\ge q$, in every dimension, without a height hypothesis. |
 | How are repeated reductions treated? | [`Contact.contact_matrix`](ModularHyperbolas/GaussContact.lean) | Proves the Gauss thresholds, positive-semidefinite bound and row estimate for normalized discs. |
-| What is the obstruction in dimension four? | [`Threefold.supremum_ratio`](ModularHyperbolas/Threefold.lean) | Proves the interpolation supremum $1/2$. The geometric threshold $3/4$ still requires numerical divisor inputs. |
+| What is the obstruction in dimension four? | [`Companion.threefold` and `gap`](Companion.lean) | Builds the numerical divisor data from the blowup formulas and class assumptions. The threshold $3/4$ exceeds the [interpolation supremum](ModularHyperbolas/Threefold.lean) by $1/4$. |
 
 The [proof map](PROOF_MAP.md) records the correspondence with the manuscript, changed arguments and unresolved obligations. In [the cube example](ModularHyperbolas/Examples.lean), Lean checks that the twelve representations of $381$ modulo $512$ in $[124,131]^3$ all have the same reduction modulo two. The count is on integer tuples.
 
@@ -35,7 +37,16 @@ lake exe cache get
 python3 scripts/verify.py
 ```
 
-The [verification script](scripts/verify.py) runs the following checks. It also compares the reported axioms against an allowlist and checks the list of replayed modules.
+To check the [companion proof](Companion.lean), keep both folders from this branch next to each other. Starting in this folder, run
+
+```sh
+(cd ../box-congruences-and-moments/lean && lake exe cache get)
+python3 scripts/verify_companion.py
+```
+
+The [companion verifier](scripts/verify_companion.py) checks that both projects use identical toolchains and dependencies. It builds both libraries, checks the axiom dependencies of all bridge theorems, and replays the new module. Each project also has its own verifier for replaying its entire library.
+
+The [stand-alone verifier](scripts/verify.py) runs the following checks. It also compares the reported axioms against an allowlist and checks the list of replayed modules.
 
 ```sh
 lake build
@@ -49,6 +60,6 @@ The [recorded check](VERIFICATION.txt) covers 209 declarations, including the in
 
 Codex generated this development with parallel Lean proof work and automated checks. The supplied anonymous manuscript credits ChatGPT/Codex assistance. The manuscript and its auxiliary programs are not included. The source file `Modular_Hyperbolas_Revised.tex` has SHA-256 `239849103df8cdd4f7c5937c6e72d03e287a3bf01efb3df911d4066e73fb363f`.
 
-The only direct package dependency is mathlib. [OpenAI's family 383](https://github.com/openai/math/blob/main/lean/docs/383.md) and its [bounded-degree theorem](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Main.lean) are relevant background. No theorem from that repository is imported here. The [independent verification report](https://math.mit.edu/~drew/vojta/) concerns the OpenAI statements.
+The stand-alone project's only direct dependency is mathlib. The optional companion file imports the neighboring [BoxMoments library](../box-congruences-and-moments/lean). [OpenAI's family 383](https://github.com/openai/math/blob/main/lean/docs/383.md) and its [bounded-degree theorem](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Main.lean) are background. No theorem from that repository is imported here. The [independent verification report](https://math.mit.edu/`drew/vojta/) concerns the OpenAI statements.
 
 The project follows the reporting practice of [separating geometric hypotheses from formal deductions](https://hexagonmath.org/2612.03058v1) and [identifying the checked Lean declarations](https://github.com/wray-lee/oeis-conjectures-lean/blob/a468d97c3f0dd5fdf2b957be62a0f5ea679dc377/Proofs/Check/SobolewskiConj3.lean). See [formalization.yaml](formalization.yaml) for machine-readable scope and provenance.

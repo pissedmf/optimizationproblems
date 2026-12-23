@@ -18,6 +18,8 @@ For §6.2 Lean [computes the divisor presentation](lean/BoxMoments/Surface/Quoti
 
 For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is constructed in Lean from [general resolution and metric data](PROOF_MAP.md#the-smooth-incidence-inequality). This step is independent of (V). The height estimate then uses (V) on the resulting fixed pair.
 
+The [original modular-hyperbolas library](../modular-hyperbolas-lean) also has a [companion proof](../modular-hyperbolas-lean/Companion.lean) that applies these constructions to its counting statements and the four-variable example. Both libraries build independently.
+
 ## Find a manuscript
 
 | Source | In the paper | Lean entry points |
@@ -97,7 +99,7 @@ lake exe cache get
 python3 scripts/verify.py
 ```
 
-The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself. Kernel replay uses one worker by default to limit memory use. Set `BOX_REPLAY_THREADS` to change it.
+The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself. The [project metadata](formalization.yaml) lists the main declarations and their scope. Kernel replay uses one worker by default to limit memory use. Set `BOX_REPLAY_THREADS` to change it.
 
 For the numerical tables, the off-diagonal examples and the fifth-power period enumeration, run the following from this directory.
 
