@@ -505,6 +505,24 @@ theorem reduced_check {pairs : Geometry.FixedPair → Prop}
     exact hh.deep hm he hb hn hsite hg hcost
   exact hu.refined hh hn hsite hcost a hf
 
+open Periods Filter Reductions in
+/-- Weighted estimates in fixed input classes at actual reciprocal frequencies. -/
+theorem classes_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d) {α : ℝ} (ha : 0 < α) {k : ℕ} (hk : 0 < k) :
+    ∀ᶠ G : ℕ in atTop, ∀ (q : ℕ) [NeZero q] (a b c : ZMod q) (g : Grid) (E : Points)
+      (X Y Z : ℕ) (A : Triple → Prop) (I J K : Finset ℤ) (w v u : ℤ → ℂ),
+      g.Fits a b c → g.size ≤ G^k → g.Region E X Y Z → g.Regime G X Y Z A →
+      (∀ x ∈ E, Grid.Units q x) → (∀ x ∈ E, A (Grid.diagonal (Grid.target a b c x))) →
+      E ⊆ I ×ˢ (J ×ˢ K) →
+      profNorm E (fun x => reciprocal a x.1 + reciprocal b x.2.1 + reciprocal c x.2.2)
+        (fun x => w x.1 * (v x.2.1 * u x.2.2)) ≤
+          (G:ℝ)^α * (twoNorm I w * (twoNorm J v * twoNorm K u)) := by
+  obtain ⟨d,hd⟩ := CubeRatios.ready (fun d => Incidence.patches hv hp (hi d)) hk ha
+  filter_upwards [hd] with G hr
+  intro q inst a b c g E X Y Z A I J K w v u hf hn hb hh hu ht he
+  exact hh.profile hr hn hb hf hu ht he w v u
+
 end Audit
 
 #print axioms Audit.power_check
@@ -533,6 +551,7 @@ end Audit
 #print axioms Audit.small_check
 #print axioms Audit.wide_check
 #print axioms Audit.reduced_check
+#print axioms Audit.classes_check
 
 open Lean in
 set_option maxHeartbeats 0 in

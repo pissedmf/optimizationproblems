@@ -31,16 +31,18 @@ all forbidden choices, we can place the single forbidden choice at any
 edge. We now work with odd primes, positive depth one available on every
 edge, and choose the cancellation at $p$ as specified below.
 
-Each cancellation matches the two copies at its endpoints in parallel
-or across by bijections modulo the edge prime. Fix all matched classes
-at once. The graph on the six copies has degree two at every vertex,
-hence is a union of cycles. Each vertex contributes a matrix of restricted
-weight norms indexed by the two incident classes, after relabelling.
-Summing around a cycle gives the trace of a product of matrices with
-possible transposes. Its absolute value is at most the product of the
-Frobenius norms by Cauchy--Schwarz and submultiplicativity. These are
-the full norms by disjointness. Thus estimates by products of the six
-restricted norms recombine without any power of a prime.
+Use the signed reading with the single cancellation at $p$. Write
+$z_i(x)=c_i/x$ with signs absorbed, and $x_i,y_i$ for the two copies.
+Modulo $p$ the parallel labels $z_1(x_1),-z_2(x_2)$ agree, as do their
+$y$ versions. At $s,r$ the forbidden signs are the other way round:
+$z_1(x_1)=z_3(y_3)\bmod s$ and $z_2(x_2)=z_3(y_3)\bmod r$, and conversely
+with $x,y$ exchanged. Each label fixes an input class. The six copies thus
+form two triangles on $(x_1,x_2,y_3)$ and $(y_1,y_2,x_3)$. For each,
+the sum of products of restricted norms is
+$\sum_{a,b,c}U_{ab}V_{ac}W_{bc}\le\norm U_F\norm V_F\norm W_F$
+by Cauchy--Schwarz first in $a$ and then in $(b,c)$. These Frobenius
+norms are the original weight norms by disjointness. This proves the
+six-copy bound without any power of a prime.
 
 Both profiles now have targets of depth one at $p$ and unit targets
 at $r,s$. Drop the other conditions using nonnegativity. Set
@@ -180,14 +182,14 @@ is constant modulo $p$ on the retained parameters. They are distinct
 modulo $p$ by the span bound. The polynomial root bound gives a
 contradiction.
 
-To pass from these statements to profiles, remove pieces in each target
-until fewer than $Q^\alpha$ sites remain, for arbitrarily small fixed
-$\alpha>0$. The remainder costs $Q^{\alpha/2}$ times the product of norms.
-All pieces together have $Q^{o(1)}$ root choices. For each, sum over the
-matched classes by Cauchy--Schwarz on lists one and two, using the
-subpower bound on refined fibres. Let $\alpha$ decrease and recombine
-the six classes. This proves the cube case.
-
+In fact $c_1(x_2/x_1)+c_2=t_px_2\bmod p^2$ by the original equation.
+Since $p\mid t_p$ and $x_2$ is fixed modulo $p$, the ratio is constant
+on the entire target fibre. Outside the listed ratios each fibre has
+fewer than $Q^\alpha$ sites for any fixed $\alpha>0$ and large $Q$,
+so Cauchy--Schwarz costs $Q^{\alpha/2}$ in profile norm. For each listed
+ratio sum over the matched classes modulo $p^2$ by Cauchy--Schwarz on
+lists one and two, using the refined fibre bound. Let $\alpha$ decrease
+and recombine the six classes. This proves the cube case.
 
 \subsection{From short pairs to a single period}\label{sec:wide}
 Write $G=\floor{Q^{\gamma/100}}$. For the fourth-power case, cancel

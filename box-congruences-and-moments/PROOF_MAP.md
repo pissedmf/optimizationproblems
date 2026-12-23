@@ -191,6 +191,12 @@ The independent [`reduced_check`](lean/Audit.lean) starts at (V), the path model
 
 The [fixed-coordinate reduction](lean/BoxMoments/Triangles/Compress.lean) and [fibre bound](lean/BoxMoments/Triangles/Fixed.lean) handle one variable held constant. [Short pair extraction](lean/BoxMoments/Triangles/Short.lean) uses the span estimate twice. [The combined bound](lean/BoxMoments/Triangles/Bound.lean) applies the short or wide extraction and the [leading product contradiction](lean/BoxMoments/Triangles/Barrier.lean). For three cubes the extra factor is missing. Here the [record](lean/BoxMoments/Triangles/Cubes.lean) gives [the compulsory prime factors, equal central degrees and short span](lean/BoxMoments/Triangles/Digits.lean). The [quadratic identity](lean/BoxMoments/Triangles/Quadratic.lean) proves [both degree orderings](lean/BoxMoments/Triangles/Shape.lean). The extra fixed digit is excluded by counting roots on the full span.
 
+### Original frequencies in fixed classes
+
+[The weighted profile theorem](lean/BoxMoments/Reductions/Profiles.lean) takes three coefficients modulo a common modulus. [Fits](lean/BoxMoments/Reductions/Frequencies.lean) records on each edge which two coefficients contribute. [Region](lean/BoxMoments/Reductions/Grid.lean) fixes the incident input classes and the widths. The three alternatives in `Regime` specify the volume, edge powers and target tests. [The fourth- and fifth-power cases](lean/BoxMoments/Reductions/Higher.lean) follow by counting each fibre after translation and division. The expanded statement is `Audit.classes_check`.
+
+For cubes the [ratio of the first two inputs](lean/BoxMoments/CubeRatios/Targets.lean) is constant modulo the square of the smallest prime within each target fibre. The [two leading ratios](lean/BoxMoments/CubeRatios/Values.lean) and [root tests](lean/BoxMoments/CubeRatios/Roots.lean) yield a [finite list](lean/BoxMoments/CubeRatios/Pool.lean) valid across all targets in the classes. [Cauchy–Schwarz on matched labels](lean/BoxMoments/CubeRatios/Matched.lean) and [the extra digit](lean/BoxMoments/Reductions/CubeProfile.lean) finish the estimate.
+
 ## Remaining proof boundary
 
 The construction of the geometric models in §§2–5 and §9.1, the global numerical identification in §6.2 and the full triangle moment bound and the two fifth-power propositions in §§12–13 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
