@@ -1,4 +1,6 @@
-import BoxMoments.Smooth.Lifts
+module
+
+public import BoxMoments.Smooth.Lifts
 
 /-!
 # Restriction to coefficient lines and site planes
@@ -6,6 +8,8 @@ import BoxMoments.Smooth.Lifts
 A single bound on the bidegrees works for all choices of the other
 coordinates, including choices made in earlier steps of interpolation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

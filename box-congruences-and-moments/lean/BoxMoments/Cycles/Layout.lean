@@ -1,6 +1,8 @@
-import BoxMoments.Reductions.Profiles
-import BoxMoments.Triples.Exchange
-import BoxMoments.Cycles.Two
+module
+
+public import BoxMoments.Reductions.Profiles
+public import BoxMoments.Triples.Exchange
+public import BoxMoments.Cycles.Two
 
 /-!
 # An ordering of the lists at the selected central edge
@@ -8,6 +10,8 @@ import BoxMoments.Cycles.Two
 Lists i,j contribute at the central prime. List k is opposite
 that edge. The indexing of the original moment stays unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 

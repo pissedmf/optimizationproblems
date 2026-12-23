@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.Grouping
-import Mathlib.NumberTheory.Multiplicity
+module
+
+public import BoxMoments.Pairing.Grouping
+public import Mathlib.NumberTheory.Multiplicity
 
 /-!
 # Lifting a congruence of powers
@@ -7,6 +9,8 @@ import Mathlib.NumberTheory.Multiplicity
 At the prime two we record two initial digits. This lets us treat
 all positive exponents by the same divisibility statement.
 -/
+
+@[expose] public section
 
 noncomputable section
 

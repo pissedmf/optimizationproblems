@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Boxes
+module
+
+public import BoxMoments.Periods.Boxes
 
 /-!
 # Orienting the lift
@@ -6,6 +8,8 @@ import BoxMoments.Periods.Boxes
 Swapping the first two coordinates allows the same recovery argument
 whichever component of the period is large.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods.Frame
 

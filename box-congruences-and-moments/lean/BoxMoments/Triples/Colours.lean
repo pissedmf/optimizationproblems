@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Avoid
+module
+
+public import BoxMoments.Triples.Avoid
 
 /-!
 # Separating opposite phases at every nonzero level
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Avoid
 For each prime compare the two opposite representatives after reducing
 the order to p at odd primes and to four at two.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +41,7 @@ theorem extra_large (hp : p.Prime) : 2 < p^(extra p + 1) := by
   have := hp.two_le
   by_cases h : p = 2
   · subst p; decide
-  · rw [extra,if_neg h,zero_add,pow_one]
+  · rw [extra,ite_eq_right h,zero_add,pow_one]
     omega
 
 theorem paint_bound (hp : p.Prime) {b : ℕ} {z v : ZMod q}

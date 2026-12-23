@@ -1,5 +1,7 @@
-import BoxMoments.Secants.Ratio
-import BoxMoments.Secants.Square
+module
+
+public import BoxMoments.Secants.Ratio
+public import BoxMoments.Secants.Square
 
 /-!
 # Four neighbours suffice
@@ -7,6 +9,8 @@ import BoxMoments.Secants.Square
 Control both degrees of the graph on the observed residue classes.
 This avoids choosing simultaneous square roots at the two primes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

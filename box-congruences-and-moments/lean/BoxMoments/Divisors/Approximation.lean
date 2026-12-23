@@ -1,5 +1,7 @@
-import BoxMoments.Divisors.Classes
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import BoxMoments.Divisors.Classes
+public import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
 # Coefficientwise approximation over the p-adic integers
@@ -7,6 +9,8 @@ import Mathlib.NumberTheory.Padics.RingHoms
 Approximating past the leading order preserves the true degree. Extra
 digits also recover the unit part at the specified precision.
 -/
+
+@[expose] public section
 
 noncomputable section
 

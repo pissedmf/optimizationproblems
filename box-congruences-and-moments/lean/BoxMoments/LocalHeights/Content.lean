@@ -1,4 +1,6 @@
-import BoxMoments.Sections.Places
+module
+
+public import BoxMoments.Sections.Places
 
 /-!
 # Content and the largest local norm in Lemma 4.2
@@ -6,6 +8,8 @@ import BoxMoments.Sections.Places
 The most precise component of the ideal is detected by a generator
 of largest absolute value. Some generators may vanish.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -40,7 +44,7 @@ theorem min_order (hp : p.Prime) {f : ι → ℤ} {i : ι}
   have hjp : 0 < size p (f j) := by
     let : Fact p.Prime := ⟨hp⟩
     exact Rat.cast_pos.mpr ((padicNorm.nonneg _).lt_of_ne
-      (padicNorm.nonzero (Int.cast_ne_zero.mpr hj)).symm)
+      (padicNorm.ne_zero (Int.cast_ne_zero.mpr hj)).symm)
   have hl := Real.log_le_log hjp (h j)
   have hm : ((f i).natAbs.factorization p:ℝ) * Real.log p ≤
       ((f j).natAbs.factorization p:ℝ) * Real.log p := by

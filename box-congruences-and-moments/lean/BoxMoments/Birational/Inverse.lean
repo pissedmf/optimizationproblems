@@ -1,5 +1,7 @@
-import BoxMoments.Birational.Denominators
-import BoxMoments.Birational.Projective
+module
+
+public import BoxMoments.Birational.Denominators
+public import BoxMoments.Birational.Projective
 
 /-!
 # Polynomial coordinates of the inverse map
@@ -8,6 +10,8 @@ A regular projective tuple on the chart gives fixed integral
 polynomials on the original affine space. The equality of heights
 is pointwise, including at integral tuples with nontrivial content.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Bracket
+module
+
+public import BoxMoments.Divisors.Bracket
 
 /-!
 # A local algebraic replacement for the divisor calculation
@@ -6,6 +8,8 @@ import BoxMoments.Divisors.Bracket
 The relation between leading coefficients is written in the direction
 in which the ratio is integral. The other direction exchanges the factors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

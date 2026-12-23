@@ -1,8 +1,12 @@
-import BoxMoments.Scaling.Rational
+module
+
+public import BoxMoments.Scaling.Rational
 
 /-!
 # The order filtration relative to the chosen parameter
 -/
+
+@[expose] public section
 
 noncomputable section
 

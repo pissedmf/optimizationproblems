@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Threshold
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import BoxMoments.Surface.Threshold
+public import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # The generic point in each boundary chart
@@ -9,6 +11,8 @@ point choose the first moving pencil in the chart to dehomogenize and
 divide out its value from the remaining moving coordinates. This gives
 an inverse over the function field, so no affine equation is lost.
 -/
+
+@[expose] public section
 
 noncomputable section
 

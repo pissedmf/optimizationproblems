@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Compress
+module
+
+public import BoxMoments.Triangles.Compress
 
 /-!
 # Excluding large fixed-coordinate fibres
 -/
+
+@[expose] public section
 
 noncomputable section
 

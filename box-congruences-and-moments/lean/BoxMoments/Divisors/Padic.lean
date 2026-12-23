@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Approximation
+module
+
+public import BoxMoments.Divisors.Approximation
 
 /-!
 # The p-adic leading-ratio lemma
@@ -7,6 +9,8 @@ For fixed positive degrees, one exceptional integer and one class bound
 work for all primes, all depths, and all leading orders. Every class set
 is selected before the polynomials or their order bounds.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,7 +63,7 @@ theorem ratio_classes (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
   have h₄ := unit_lift hfn h₁' hk (by unfold N; omega)
   have h₅ := unit_lift hgn h₂' hk (by unfold N; omega)
   simp only [quotient,Pairing.Local.leading,ha₀,ht₀,one_pow,mul_one,Int.cast_pow,h₄,h₅] at htgt
-  simpa only [unitPart,dif_pos hfn,dif_pos hgn] using htgt
+  simpa only [unitPart,dite_eq_left hfn,dite_eq_left hgn] using htgt
 
 theorem two_moments (h : ∀ d, Patch.ChartSupply d)
     (hp : Leading.StrictRanges (fun _ : Fin 2 => 1)) : Pairing.TwoLists :=

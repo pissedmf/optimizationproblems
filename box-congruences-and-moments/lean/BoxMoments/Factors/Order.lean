@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Place
+module
+
+public import BoxMoments.Poles.Place
 
 /-!
 # Signed orders and Laurent coefficients
@@ -7,6 +9,8 @@ At a contact point the target can have either a zero or a pole.
 One linear functional selects the original nonzero class modulo all
 functions of strictly higher order. Its normalization is immaterial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import BoxMoments.Parameters.Comparison
-import BoxMoments.Expansion.Local
-import BoxMoments.Dimension.Family
-import BoxMoments.Poles.Divisor
+module
+
+public import BoxMoments.Parameters.Comparison
+public import BoxMoments.Expansion.Local
+public import BoxMoments.Dimension.Family
+public import BoxMoments.Poles.Divisor
 
 /-!
 # One locus of high contacts
@@ -11,6 +13,8 @@ functions with bounded poles. At each marked point the data are the
 ordinary order inequalities on the curve. The test on the witness
 is needed only where some contact remains after the loss.
 -/
+
+@[expose] public section
 
 noncomputable section
 

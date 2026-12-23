@@ -1,8 +1,12 @@
-import BoxMoments.Triples.Recombine
+module
+
+public import BoxMoments.Triples.Recombine
 
 /-!
 # The joint-conductor bound on short boxes
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Contraction
+module
+
+public import BoxMoments.Analysis.Contraction
 
 /-!
 # A weighted convolution with one factor in a subgroup
@@ -7,6 +9,8 @@ For a homomorphism to any finite group, the mass of the convolution
 is bounded by the mass of the first profile times the mass of the
 absolute second profile pushed to the quotient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

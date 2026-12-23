@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Mass
+module
+
+public import BoxMoments.Conflicts.Mass
 
 /-!
 # Rounding the lengths on a class
@@ -6,6 +8,8 @@ import BoxMoments.Conflicts.Mass
 Use integer widths at every step. The loss in volume is at most
 eight when none of the original intervals is short.
 -/
+
+@[expose] public section
 
 noncomputable section
 

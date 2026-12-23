@@ -1,5 +1,7 @@
-import ModularHyperbolas.Counting
-import ModularHyperbolas.Local
+module
+
+public import ModularHyperbolas.Counting
+public import ModularHyperbolas.Local
 
 /-!
 # Uniform estimates for local polynomial systems
@@ -7,6 +9,8 @@ import ModularHyperbolas.Local
 Both conditions quantify over all integer origins, all moduli, and all local
 polynomial families after choosing the implied constant.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

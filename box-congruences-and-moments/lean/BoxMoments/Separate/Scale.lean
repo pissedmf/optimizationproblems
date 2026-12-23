@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Strict
+module
+
+public import BoxMoments.Separate.Strict
 
 /-!
 # Loss on the volume term only
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Strict
 Shrink a tile in the usual conductor allocation until it fits the
 smaller volume budget. The two singleton constraints stay unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,7 +38,7 @@ theorem fourth (c d : ZMod q) : extra c d ^ 4 ≤ q := by
   rw [← prod_pow]
   refine le_trans ?_ (show (∏ p ∈ q.primeFactors, p ^ ord p q) = q from
     Nat.prod_factorization_pow_eq_self (NeZero.ne q)).le
-  refine prod_le_prod' ?_
+  refine prod_le_prod ?_
   intro p hp
   rw [← pow_mul]
   exact Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).pos (fourth_penalty ..)

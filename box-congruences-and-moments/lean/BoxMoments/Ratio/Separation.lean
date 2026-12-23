@@ -1,8 +1,12 @@
-import BoxMoments.Ratio.Homogeneous
+module
+
+public import BoxMoments.Ratio.Homogeneous
 
 /-!
 # The valuation consequence of the homogeneous polynomial certificate
 -/
+
+@[expose] public section
 
 noncomputable section
 

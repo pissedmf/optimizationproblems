@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Short
+module
+
+public import BoxMoments.Pairing.Short
 
 /-!
 # Restricting to a divisor of the joint conductor
 -/
+
+@[expose] public section
 
 noncomputable section
 

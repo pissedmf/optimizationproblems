@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Real
+module
+
+public import BoxMoments.Patches.Real
 
 /-!
 # From local coefficient bounds to integral coefficients
@@ -6,6 +8,8 @@ import BoxMoments.Patches.Real
 A common denominator restricts the number of primes to test. Translating
 and scaling by integers does not introduce new denominator primes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

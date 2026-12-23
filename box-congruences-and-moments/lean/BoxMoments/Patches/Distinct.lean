@@ -1,8 +1,12 @@
-import BoxMoments.Patches.PowerCurve
+module
+
+public import BoxMoments.Patches.PowerCurve
 
 /-!
 # Selecting distinct values and bounding a patch
 -/
+
+@[expose] public section
 
 noncomputable section
 

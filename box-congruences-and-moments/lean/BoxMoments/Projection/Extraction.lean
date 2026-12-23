@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Bound
+module
+
+public import BoxMoments.Projection.Bound
 
 /-!
 # A large integral line or a planar curve
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Bound
 The only counting input in this last step is the integral patch lemma
 for degree and test count at most three.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Discs
+module
+
+public import BoxMoments.Patches.Discs
 
 /-!
 # Keeping a large common class for finitely many tests
@@ -6,6 +8,8 @@ import BoxMoments.Patches.Discs
 A maximal separated set supplies a cover. Iterating the largest-class
 bound is enough, so there is no need to choose canonical labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 

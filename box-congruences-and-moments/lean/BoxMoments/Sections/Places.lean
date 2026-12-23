@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Precision
-import BoxMoments.Metrics.Effective
+module
+
+public import BoxMoments.Geometry.Precision
+public import BoxMoments.Metrics.Effective
 
 /-!
 # Logarithmic frames over the rationals
@@ -9,6 +11,8 @@ nonzero generator at infinity and at the finite places. Only finitely
 many entries at finite places can be nonzero. Indices other than primes
 are reserved for zero entries.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -68,7 +72,7 @@ theorem arch {x : ℚ} (hx : x ≠ 0) :
 
 theorem finite_integer {p : ℕ} (hp : p.Prime) {n : ℤ} (hn : n ≠ 0) :
     (integer n.natAbs).2 p = -Real.log (size p n) := by
-  simp only [integer,Finsupp.onFinset_apply,size,padicNorm.eq_zpow_of_nonzero
+  simp only [integer,Finsupp.onFinset_apply,size,padicNorm.eq_zpow_of_ne_zero
     (Int.cast_ne_zero.mpr hn),padicValRat.of_int,Rat.cast_zpow,Rat.cast_natCast,Real.log_zpow,
     Int.cast_neg,Int.cast_natCast,Nat.factorization_def _ hp]
   unfold padicValInt
@@ -84,9 +88,9 @@ theorem finite {p : ℕ} (hp : p.Prime) {x : ℚ} (hx : x ≠ 0) :
   have hh : padicNorm p x = padicNorm p (x.num:ℚ) / padicNorm p ((x.den:ℤ):ℚ) := by
     rw [← padicNorm.div,Int.cast_natCast,Rat.num_div_den]
   rw [hh,Rat.cast_div,Real.log_div
-    (Rat.cast_ne_zero.mpr (padicNorm.nonzero (Int.cast_ne_zero.mpr hn)))
-    (Rat.cast_ne_zero.mpr (padicNorm.nonzero (Int.cast_ne_zero.mpr hd)))]
-  simp only [principal,Prod.snd_sub,Finsupp.sub_apply,finite_integer hp hn,he,size]
+    (Rat.cast_ne_zero.mpr (padicNorm.ne_zero (Int.cast_ne_zero.mpr hn)))
+    (Rat.cast_ne_zero.mpr (padicNorm.ne_zero (Int.cast_ne_zero.mpr hd)))]
+  simp only [principal,Prod.snd_sub,sub_apply,finite_integer hp hn,he,size]
   ring
 
 end BoxMoments.Sections

@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Widths
+module
+
+public import BoxMoments.Patches.Widths
 
 /-!
 # Uniform patch extraction with an integer margin
@@ -7,6 +9,8 @@ If the product of the two widths times G is bounded by the
 modulus, and the modulus is at most a fixed power of G, then
 the exponent of the retained set can be fixed in advance.
 -/
+
+@[expose] public section
 
 noncomputable section
 

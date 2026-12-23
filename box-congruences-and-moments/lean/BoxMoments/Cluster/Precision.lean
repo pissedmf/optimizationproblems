@@ -1,10 +1,14 @@
-import BoxMoments.Cluster.Growth
+module
+
+public import BoxMoments.Cluster.Growth
 
 /-!
 # Choosing the loss of contact
 
 The integer N is uniform in all curves, points and numbers of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

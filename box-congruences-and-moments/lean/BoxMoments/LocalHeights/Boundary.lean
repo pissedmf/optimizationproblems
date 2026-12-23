@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Arithmetic
-import BoxMoments.Geometry.Fixed
+module
+
+public import BoxMoments.LocalHeights.Arithmetic
+public import BoxMoments.Geometry.Fixed
 
 /-!
 # Integral coordinates and truncated boundary contact
@@ -8,6 +10,8 @@ At a prime where the map and boundary spread, the specialized pair
 of homogeneous coordinates is a projective point. The equality to an
 integral affine value forces its second coordinate to be nonzero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

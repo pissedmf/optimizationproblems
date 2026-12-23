@@ -1,4 +1,6 @@
-import BoxMoments.Modulus.Elimination
+module
+
+public import BoxMoments.Modulus.Elimination
 
 /-!
 # A uniform bound for the integral elimination
@@ -6,6 +8,8 @@ import BoxMoments.Modulus.Elimination
 No count of the rows occurs in the bound. The rows can form an
 arbitrary set as long as their entries are bounded.
 -/
+
+@[expose] public section
 
 noncomputable section
 

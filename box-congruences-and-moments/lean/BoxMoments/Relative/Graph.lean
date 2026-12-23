@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Open
+module
+
+public import BoxMoments.Relative.Open
 
 /-!
 # The common affine chart of the graph closure
@@ -8,6 +10,8 @@ evaluation. The chart with second coordinate one in every factor
 is the graph cut out by the equations below. Projection to the
 original family is an isomorphism on this chart.
 -/
+
+@[expose] public section
 
 noncomputable section
 

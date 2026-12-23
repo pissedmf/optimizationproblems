@@ -1,5 +1,7 @@
-import BoxMoments.Secants.Small
-import BoxMoments.Triples.Design
+module
+
+public import BoxMoments.Secants.Small
+public import BoxMoments.Triples.Design
 
 /-!
 # The depth patterns at p³r³ and p³r⁴
@@ -8,6 +10,8 @@ At an odd prime, only depth one can require the area argument.
 If each reading has such a prime, their gcd forces the exact two
 opposite depths. At two we can discard one digit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

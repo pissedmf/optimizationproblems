@@ -1,7 +1,9 @@
-import BoxMoments.Arithmetic.Conductor
-import BoxMoments.Analysis.Partition
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.MeanInequalities
+module
+
+public import BoxMoments.Arithmetic.Conductor
+public import BoxMoments.Analysis.Partition
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.MeanInequalities
 
 /-!
 # Higher moments and repeated intervals
@@ -10,6 +12,8 @@ Partitions of a repeated sum are recombined by the power mean inequality.
 For independent lists an exact equal-exponent Hölder step is obtained
 by normalizing the squared weights and applying arithmetic-geometric mean.
 -/
+
+@[expose] public section
 
 noncomputable section
 

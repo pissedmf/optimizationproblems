@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Blocks
+module
+
+public import BoxMoments.Obstruction.Blocks
 
 /-!
 # One choice of inputs working for all three orientations
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Blocks
 The construction is finite. It suffices that the parameter interval
 be larger than three times the number of quotient triples.
 -/
+
+@[expose] public section
 
 noncomputable section
 

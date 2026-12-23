@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Dilations
+module
+
+public import BoxMoments.Widths.Dilations
 
 /-!
 # Partitioning dilated phases into short arcs
@@ -6,6 +8,8 @@ import BoxMoments.Widths.Dilations
 Two differences in the same respective arcs cannot cancel a central
 residue. An extra coordinate modulo four serves at the dyadic prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 

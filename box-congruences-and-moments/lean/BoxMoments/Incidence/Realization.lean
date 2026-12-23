@@ -1,5 +1,7 @@
-import BoxMoments.Incidence.Specialization
-import BoxMoments.Incidence.Height
+module
+
+public import BoxMoments.Incidence.Specialization
+public import BoxMoments.Incidence.Height
 
 /-!
 # Constructing the incidence model
@@ -7,6 +9,8 @@ import BoxMoments.Incidence.Height
 Specialize the general geometry once, to the universal incidence list.
 All fields of the arithmetic model are constructed before invoking (V).
 -/
+
+@[expose] public section
 
 noncomputable section
 

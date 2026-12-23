@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Quotient
-import BoxMoments.Surface.Primes
+module
+
+public import BoxMoments.Surface.Quotient
+public import BoxMoments.Surface.Primes
 
 /-!
 # Numerical equivalence in the divisor presentation
@@ -8,6 +10,8 @@ Real linear equivalence and numerical equivalence coincide for these
 divisors. A class in the closed cone has an effective representative
 supported on the eleven boundary components.
 -/
+
+@[expose] public section
 
 noncomputable section
 

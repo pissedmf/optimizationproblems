@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Shape
+module
+
+public import BoxMoments.Triangles.Shape
 
 /-!
 # One input ratio per target on a cancelled cube
@@ -7,6 +9,8 @@ Clearing the reciprocal equation and dividing by its first
 input leaves the second input multiplied by the target.
 One fixed digit of that input therefore suffices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

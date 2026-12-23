@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Batch
+module
+
+public import BoxMoments.Patches.Batch
 
 /-!
 # An integer leading coefficient controls the entire span
@@ -9,6 +11,8 @@ every other distance is at least one. This saves a subdivision of
 the parameter set into intervals of monotonicity.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Polynomial Finset
@@ -18,7 +22,7 @@ namespace BoxMoments.Patch
 variable {s : Finset ℤ} {x y i a : ℤ} {d H : ℕ} {P : ℤ[X]}
 
 theorem distances_ge_one (s : Finset ℤ) (i : ℤ) : 1 ≤ distances abs s i := by
-  apply one_le_prod
+  apply one_le_prod₀
   intro j hj
   rw [← Int.cast_sub,← Int.cast_abs]
   have h := (mem_erase.mp hj).1

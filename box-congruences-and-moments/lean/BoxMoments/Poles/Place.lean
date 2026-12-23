@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Subspace
+module
+
+public import BoxMoments.Poles.Subspace
 
 /-!
 # Contact in the function field of the source curve
@@ -7,6 +9,8 @@ An additive valuation has value infinity at zero. We use an integer for
 its value only on nonzero functions. Order zero as a contact requirement
 imposes no constraint, even at a pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -81,7 +85,7 @@ theorem cap_iff {a m : ℕ} {x : F} (hm : m ≤ a) : m ≤ P.cap a x ↔ x ∈ P
   rw [cap,P.mem]
   by_cases hx : x = 0
   · simp [hx,hm]
-  simp only [hx,if_false,false_or]
+  simp only [hx,ite_false,false_or]
   omega
 
 theorem residual {m b : ℕ} {x y : F} (hx : x ≠ 0) (hb : P.ord x ≤ b)

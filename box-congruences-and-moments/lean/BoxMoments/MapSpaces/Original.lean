@@ -1,6 +1,8 @@
-import BoxMoments.MapSpaces.Projection
-import BoxMoments.MapSpaces.Generic
-import BoxMoments.Deformations.ClusterBase
+module
+
+public import BoxMoments.MapSpaces.Projection
+public import BoxMoments.MapSpaces.Generic
+public import BoxMoments.Deformations.ClusterBase
 
 /-!
 # A reduced map from a smooth projective curve
@@ -10,6 +12,8 @@ The pole divisor of a site coordinate is a fixed linear combination of
 the boundary components. It is enough to track these components on
 the Hom chart. The common contact divisor will be supplied separately.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -75,7 +79,7 @@ omit [Fintype Z] in
 theorem powers {D : S.α →₀ ℕ} {f : S.F} (h : U.C.bounded D f) {e : ℕ} (he : 0 < e) :
     U.C.bounded (e • D) (f^e) := by
   intro p
-  rw [Finsupp.smul_apply,smul_eq_mul,Nat.cast_mul,← mul_neg,PoleBasis.order_power he]
+  rw [smul_apply,smul_eq_mul,Nat.cast_mul,← mul_neg,PoleBasis.order_power he]
   exact mul_le_mul_of_nonneg_left (h p) (Int.natCast_nonneg _)
 
 end Original

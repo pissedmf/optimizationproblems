@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Truncate
+module
+
+public import BoxMoments.Cluster.Truncate
 
 /-!
 # Freezing parameters and truncating the displacement
@@ -6,6 +8,8 @@ import BoxMoments.Cluster.Truncate
 The zeroth coefficient of a path is fixed at its base point. The first
 K positive coefficients are those of the rescaled displacement.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,9 +32,9 @@ theorem rescaled {f : PowerSeries L} (hf : D.series.high f b)
   intro n
   rw [map_sub,coeff_C]
   rcases n with _|n
-  · rw [if_pos rfl,coeff_rescale,pow_zero,one_mul,coeff_zero_eq_constantCoeff,sub_self]
+  · rw [ite_eq_left rfl,coeff_rescale,pow_zero,one_mul,coeff_zero_eq_constantCoeff,sub_self]
     exact D.zero _
-  rw [if_neg (Nat.succ_ne_zero _),sub_zero]
+  rw [ite_eq_right (Nat.succ_ne_zero _),sub_zero]
   exact D.lower (h _) (by rw [Nat.cast_succ,add_mul]; nlinarith [Nat.cast_nonneg (α := ℝ) n])
 
 def frozen (K : ℕ) (x : ι → PowerSeries L) (u : ι → PowerSeries L) (t : L)
@@ -42,12 +46,12 @@ variable {x u : ι → PowerSeries L}
 theorem Jet.initial (h : Jet D K u g) (x : ι → PowerSeries L) (t : L) (i : ι) :
     frozen K x u t (i,0) = constantCoeff (x i) := by
   unfold frozen
-  rw [Fin.val_zero,map_add,coeff_C,if_pos rfl,coeff_rescale,h.vanishes,mul_zero,add_zero]
+  rw [Fin.val_zero,map_add,coeff_C,ite_eq_left rfl,coeff_rescale,h.vanishes,mul_zero,add_zero]
 
 theorem positive_slot (x u : ι → PowerSeries L) (t : L) (s : Index ι K) :
     frozen K x u t (s.1,s.2.succ) = entry u s * t ^ (s.2.val+1) := by
   unfold frozen entry
-  rw [Fin.val_succ,map_add,coeff_C,if_neg (Nat.succ_ne_zero _),zero_add,coeff_rescale,mul_comm]
+  rw [Fin.val_succ,map_add,coeff_C,ite_eq_right (Nat.succ_ne_zero _),zero_add,coeff_rescale,mul_comm]
 
 theorem Jet.freeze (h : Jet D K u g) (hb : 0 ≤ b) (hx : ∀ j, D.series.high (x j) (-b))
     (ht : D.high t (g/K)) (ha : ∀ s : Index ι K, D.high (entry u s * t ^ (s.2.val+1)) 0)
@@ -60,7 +64,7 @@ theorem Jet.freeze (h : Jet D K u g) (hb : 0 ≤ b) (hx : ∀ j, D.series.high (
   let y : PowerSeries L := Path.paths (frozen K x u t) i
   have hl (n : ℕ) (hn : K < n) : D.high (coeff n w) (g/K) := by
     unfold w
-    rw [map_add,coeff_C,if_neg (by omega),zero_add]
+    rw [map_add,coeff_C,ite_eq_right (by omega),zero_add]
     exact h.tail ht i hn
   have hm : D.series.high w (-b) := by
     intro n

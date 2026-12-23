@@ -1,8 +1,12 @@
-import BoxMoments.Analysis.Energy
+module
+
+public import BoxMoments.Analysis.Energy
 
 /-!
 # Profile energy depends only on the relation of equality of targets
 -/
+
+@[expose] public section
 
 noncomputable section
 

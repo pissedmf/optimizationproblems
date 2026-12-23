@@ -1,6 +1,8 @@
-import BoxMoments.Geometry.Cone
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Convex.Cone.Basic
+module
+
+public import BoxMoments.Geometry.Cone
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.Convex.Cone.Basic
 
 /-!
 # Simultaneous approximation by one curve
@@ -10,6 +12,8 @@ and density of rays of single covering curves in it. The closed cones
 are defined here as closures of conical hulls. The argument specializes
 density to the entire finite list of comparisons at once.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -79,9 +83,12 @@ def numerical [Finite I] : Numerical I where
   zero := zero_cone _
   scale := scale_cone _
   ray := D.degrees '' D.covering
-  approach f hf δ hδ := by
-    obtain ⟨c,hc,r,hr,h⟩ := D.approximate f hf δ hδ
-    exact ⟨_,⟨c,hc,rfl⟩,r,hr,h⟩
+  witness f hf u hu ha := by
+    obtain ⟨c,hc,r,hr,h⟩ := D.approximate f hf (-u) (neg_pos.mpr hu)
+    refine ⟨_,⟨c,hc,rfl⟩,fun i => ?_⟩
+    have hi := ha _ (subset_convexHull ℝ _ (Set.mem_range_self i))
+    have hl := (abs_lt.mp (h i)).2
+    exact neg_of_mul_neg_right (by linarith : r * D.degrees c i < 0) hr.le
 
 end Classes
 

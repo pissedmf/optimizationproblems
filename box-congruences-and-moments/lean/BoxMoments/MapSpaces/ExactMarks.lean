@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Exact
-import BoxMoments.Families.Parameters
+module
+
+public import BoxMoments.MapSpaces.Exact
+public import BoxMoments.Families.Parameters
 
 /-!
 # Keeping the exact open at powers of Frobenius
@@ -8,6 +10,8 @@ A test defined over the integers survives at the generic point of
 every amplified map. The product formula then supplies enough regular
 marks for the jet bound, on the same open, at each individual site.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Triples.Complement
+module
+
+public import BoxMoments.Triples.Complement
 
 /-!
 # Local exponents of the actual subsums
 -/
+
+@[expose] public section
 
 noncomputable section
 

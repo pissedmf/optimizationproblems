@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Blocks
+module
+
+public import BoxMoments.Poles.Blocks
 
 /-!
 # Weighted limits using a single ordinary projective space
@@ -7,6 +9,8 @@ Take a root of each coordinate of the prescribed positive weight.
 A point at infinity in the resulting ordinary space gives a weighted
 limit. The construction is valid in positive characteristic as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -73,9 +77,11 @@ theorem boundary {w : J → ℕ} (hw : ∀ j, 0 < w j) {S : Set (J → k)} (hS :
     refine ⟨(Fintype.equivFin J).symm i,?_⟩
     simp [readBlock,num,hi]
   have hh (v : Slots (shape J) → k) :
-      eval v (bind₁ (chart w) P) = eval (eval v ∘ chart w) P := by
-    exact eval₂Hom_bind₁ (RingHom.id k) v (chart w) P
-  have he := hz.relations (bind₁ (chart w) P) (by
+      eval v (aeval (chart w) P) = eval (eval v ∘ chart w) P := by
+    have h := comp_aeval_apply (chart w) (aeval v) P
+    simp only [aeval_eq_eval] at h
+    exact h
+  have he := hz.relations (aeval (chart w) P) (by
     intro x hx s
     rw [hh,chart_scale]
     exact hp _ hx _)

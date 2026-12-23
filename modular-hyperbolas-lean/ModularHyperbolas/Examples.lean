@@ -1,4 +1,6 @@
-import ModularHyperbolas.Counting
+module
+
+public import ModularHyperbolas.Counting
 
 /-!
 # Repeated reductions in a translated cube
@@ -7,6 +9,8 @@ The example in Section 1.2 has twelve distinct integer triples, all in one
 residue class modulo two. A list enumeration computes them, and a general
 injective map identifies that enumeration with the project's `fibre`.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Examples
 

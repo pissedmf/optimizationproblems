@@ -1,6 +1,8 @@
-import BoxMoments.LocalHeights.Sum
-import BoxMoments.PathGeometry.Gain
-import BoxMoments.Sections.Comparison
+module
+
+public import BoxMoments.LocalHeights.Sum
+public import BoxMoments.PathGeometry.Gain
+public import BoxMoments.Sections.Comparison
 
 /-!
 # The two forms of local precision
@@ -9,6 +11,8 @@ In the partial-coefficient case every finite prime is available and
 we subtract two ideal orders. For path comparisons a single ideal
 suffices on the open where the witnesses do not vanish simultaneously.
 -/
+
+@[expose] public section
 
 noncomputable section
 

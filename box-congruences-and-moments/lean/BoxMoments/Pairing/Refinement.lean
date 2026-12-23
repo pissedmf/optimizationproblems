@@ -1,9 +1,13 @@
-import BoxMoments.Pairing.Iteration
-import BoxMoments.Moments.Two
+module
+
+public import BoxMoments.Pairing.Iteration
+public import BoxMoments.Moments.Two
 
 /-!
 # A sufficient unweighted covering statement for the sharp two-list moment
 -/
+
+@[expose] public section
 
 noncomputable section
 

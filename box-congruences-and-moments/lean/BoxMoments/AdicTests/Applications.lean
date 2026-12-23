@@ -1,5 +1,7 @@
-import BoxMoments.AdicTests.Family
-import BoxMoments.Incidence.Applications
+module
+
+public import BoxMoments.AdicTests.Family
+public import BoxMoments.Incidence.Applications
 
 /-!
 # Integral patches with arbitrary local coefficients
@@ -8,6 +10,8 @@ The input bound is doubled to allow the original integral list and a
 new list of local tests simultaneously. No size restriction is imposed
 on the local coefficients or on the integer valuation thresholds.
 -/
+
+@[expose] public section
 
 noncomputable section
 

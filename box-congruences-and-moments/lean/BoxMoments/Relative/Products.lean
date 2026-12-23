@@ -1,7 +1,9 @@
-import BoxMoments.PathGeometry.Movement
-import BoxMoments.Relative.Allowance
-import BoxMoments.Birational.Unit
-import BoxMoments.Relative.Nested
+module
+
+public import BoxMoments.PathGeometry.Movement
+public import BoxMoments.Relative.Allowance
+public import BoxMoments.Birational.Unit
+public import BoxMoments.Relative.Nested
 
 /-!
 # Generators of the witness product on the affine chart
@@ -11,6 +13,8 @@ The second principalization uses the row evaluations together with
 all words. On a clean residue class the same successful choice can
 be repeated, giving an explicit unit of the second ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

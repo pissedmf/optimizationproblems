@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Content
+module
+
+public import BoxMoments.Periods.Content
 
 /-!
 # Exact complementary moduli for projection and lift
@@ -6,6 +8,8 @@ import BoxMoments.Periods.Content
 The period multiplier is characterized by divisibility, so shrinking
 the original pair cannot cost any projection width.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods.Frame
 

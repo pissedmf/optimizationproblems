@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Sparse
+module
+
+public import BoxMoments.Secants.Sparse
 
 /-!
 # The two parts of the sixth-power profile
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Sparse
 The points without a mate cost √2 by the digit test. Those with a
 mate cost four by the two degree bounds on the graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 

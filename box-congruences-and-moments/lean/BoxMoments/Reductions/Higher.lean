@@ -1,6 +1,8 @@
-import BoxMoments.Reductions.CubeProfile
-import BoxMoments.Triangles.Fourth
-import BoxMoments.Triangles.Fifth
+module
+
+public import BoxMoments.Reductions.CubeProfile
+public import BoxMoments.Triangles.Fourth
+public import BoxMoments.Triangles.Fifth
 
 /-!
 # Fixed-class bounds for fourth and fifth powers
@@ -8,6 +10,8 @@ import BoxMoments.Triangles.Fifth
 The deeper fifth-power argument only needs the two outer targets to be units.
 The central mixed coefficient does not enter its count.
 -/
+
+@[expose] public section
 
 noncomputable section
 

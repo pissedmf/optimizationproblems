@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Certificate
+module
+
+public import BoxMoments.Divisors.Certificate
 
 /-!
 # Uniform classes across all leading orders
@@ -7,6 +9,8 @@ The absolute value of the constant coefficient bounds the number of
 offsets, including at the exceptional primes. The two orderings give
 reciprocal sets of unit ratios.
 -/
+
+@[expose] public section
 
 noncomputable section
 

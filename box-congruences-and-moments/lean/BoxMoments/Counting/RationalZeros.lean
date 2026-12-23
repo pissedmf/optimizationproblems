@@ -1,4 +1,6 @@
-import BoxMoments.Counting.Integral
+module
+
+public import BoxMoments.Counting.Integral
 
 /-!
 # Uniformity in rational coefficients
@@ -6,6 +8,8 @@ import BoxMoments.Counting.Integral
 Clearing denominators only on the finite support window leaves both
 the rational zero set and the geometric path condition unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Surface.Threshold
+module
+
+public import BoxMoments.Surface.Threshold
 
 /-!
 # Numerical divisor classes at a blowup stage
@@ -7,6 +9,8 @@ Use the standard pushforward and fibre intersection formulas for a
 blowup of disjoint smooth centres. They are the geometric inputs.
 The direct sum and the independence calculation are derived here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

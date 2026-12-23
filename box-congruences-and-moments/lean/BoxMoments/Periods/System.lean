@@ -1,9 +1,13 @@
-import BoxMoments.Periods.Axes
-import BoxMoments.Patches.Product
+module
+
+public import BoxMoments.Periods.Axes
+public import BoxMoments.Patches.Product
 
 /-!
 # The three equations attached to a period frame
 -/
+
+@[expose] public section
 
 noncomputable section
 

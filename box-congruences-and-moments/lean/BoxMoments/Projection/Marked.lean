@@ -1,5 +1,7 @@
-import BoxMoments.Projection.Extraction
-import BoxMoments.Reductions.Frequencies
+module
+
+public import BoxMoments.Projection.Extraction
+public import BoxMoments.Reductions.Frequencies
 
 /-!
 # The index saving after one marked digit at each fifth power
@@ -7,6 +9,8 @@ import BoxMoments.Reductions.Frequencies
 The three mixed coefficients are each divisible by the square of
 the corresponding prime, even when a target has depth two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Products
-import BoxMoments.Relative.Identity
+module
+
+public import BoxMoments.Relative.Products
+public import BoxMoments.Relative.Identity
 
 /-!
 # The comparison list for clustered paths
@@ -9,6 +11,8 @@ class subtracts the positive part left by the powered witness ideal.
 The allowance and all coefficients are constructed before passing to
 a height metric or choosing the exceptional closed set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

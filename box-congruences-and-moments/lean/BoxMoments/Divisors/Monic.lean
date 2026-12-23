@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Global
+module
+
+public import BoxMoments.Divisors.Global
 
 /-!
 # Monic equations for a quotient
@@ -7,6 +9,8 @@ A divisibility in the normalization produces an equation in the original
 ring. Its coefficients can then be evaluated even at points where there
 is no chosen lift to the normalization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Key
+module
+
+public import BoxMoments.Pairing.Key
 
 /-!
 # Combining prime-power relations without choosing CRT representatives
 -/
+
+@[expose] public section
 
 noncomputable section
 

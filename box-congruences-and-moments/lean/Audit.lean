@@ -1,5 +1,6 @@
-import BoxMoments
-import Lean.Util.CollectAxioms
+module
+
+public import BoxMoments
 
 /-!
 # Independent statement checks and axiom audit
@@ -7,8 +8,10 @@ import Lean.Util.CollectAxioms
 Run with lake env lean Audit.lean. This file is outside the library.
 The downstream checks use the resolution and curve inputs directly.
 They construct the arithmetic models before applying the estimates.
-The last command enumerates the imported module data directly.
+The verifier separately loads all private module data for the dependency audit.
 -/
+
+@[expose] public section
 
 open Finset BoxMoments
 
@@ -231,7 +234,7 @@ theorem ratio_check (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
   obtain ⟨s,hs,hr⟩ := h p k hk
   refine ⟨s,hs,?_⟩
   intro i j F G hF hG hm' hn' hf hg ha hb hc he
-  simpa only [Divisors.unitPart,dif_pos hF,dif_pos hG] using
+  simpa only [Divisors.unitPart,dite_eq_left hF,dite_eq_left hG] using
     hr i j F G hm' hn' hf hg ha hb hc he
 
 open Polynomial in
@@ -975,8 +978,119 @@ theorem generator_check {Λ : Finset (ι → ℕ)} {hz : (0 : ι → ℕ) ∈ Λ
 
 end Centres
 
+/-- The full upstream proposition is the only Vojta inequality assumed here. -/
+theorem specialization_check (v : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+    (Y : Geometry.FixedPair) (P : Vojta.Presentation Y) :
+    ∀ η : ℚ, 0 < η → ∃ Z : Set Y.X, IsClosed Z ∧ Z ≠ Set.univ ∧
+    ∃ C : ℝ, ∀ x, Y.point x ∉ Z →
+      Y.hKD x ≤ (∑ p ∈ Y.contacts x, Real.log (p : ℝ)) + (η : ℝ) * Y.hA x + C :=
+  Vojta.specialize v Y P
+
+/-- A downstream test using the named upstream statement, with the remaining
+geometric existence assumptions still visible. -/
+theorem product_specialization_check {n : ℕ} [NeZero n] {ε : ℝ}
+    (v : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+    (hε : 0 < ε) (hε' : ε ≤ 1)
+    (input : Relative.Required Vojta.compatible (Grid.rect (fun _ : Fin n => 1)) ε) :
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (q : ℕ), 1 < q → ∀ c : ZMod q, IsUnit c →
+    ∀ (b : Fin n → ℤ) (H : Fin n → ℕ), (∀ i, 0 < H i) →
+    (({x ∈ Fintype.piFinset (fun i => (Ico (b i + 1) (b i + 1 + (H i : ℤ)) : Finset ℤ)) |
+      (∏ i, ((x i : ℤ) : ZMod q)) = c}.card : ℕ) : ℝ) ≤
+      A * (∏ i, (H i : ℝ)) ^ ε * max 1 ((∏ i, (H i : ℝ)) / (q : ℝ)) :=
+  hyperbola_check (Vojta.fixed_pairs v) hε hε' input
+
+/-- A simultaneous choice of intervals witnessing every subset lower bound. -/
+theorem necessity_check {ε : ℝ} (he : 0 < ε) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (n q : ℕ) [NeZero q] (H : Fin n → ℕ), (∀ i, 0 < H i) →
+      ∃ b : Fin n → ℤ, let s := fun i => units q (b i) (H i)
+        (∀ i, (s i).Nonempty) ∧ ∀ (c : Fin n → ZMod q) (J : Finset (Fin n)),
+        (∏ i ∈ J, (H i : ℝ)) ^ (1 - ε) * (∏ i, ((s i).card : ℝ)) ≤
+          C ^ J.card * ((J.lcm (fun i => addOrderOf (c i)) : ℕ) : ℝ) *
+          ((∑ u : ZMod q, ∏ i, ‖∑ x ∈ s i, ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * u)‖ ^ 2)
+            / (q : ℝ)) := by
+  obtain ⟨C,hc,h⟩ := Sharpness.uniform he
+  refine ⟨C,hc,?_⟩
+  intro n q _ H hH
+  obtain ⟨b,hb,hm⟩ := h n q H hH
+  refine ⟨b,hb,?_⟩
+  intro c J
+  simpa [weightMass,mass,mixed_eq,wave,reciprocal] using hm c J
+
+/-- Example 2.3 with the local dimension taken in the coordinate ring. -/
+theorem moving_example_check (k : Type*) [Field k] [Infinite k] {ρ : ℝ} (hr : ρ < 1)
+    {c : ℕ} (hc : 4 < c) (B : ℕ) :
+    ∃ b : ℕ, B < b ∧ ρ * ((b:ℝ) + c) < b ∧
+      4 < Dimension.localDim (Poles.Example.contact k b c) 0 :=
+  Poles.Example.failure k hr hc B
+
+/-- The finite comparison without the duality or density assumptions. -/
+theorem volume_check {d : ℕ} {E : Set (Positivity.V d)}
+    {C : Set (Positivity.Test d)} (P : Positivity.Data (Sections.cone E) C)
+    {I : Type*} [Finite I] (Z : I → Positivity.V d)
+    (h : ∀ c ∈ C, ¬∀ i, c (Z i) < 0) :
+    ∃ (s : Finset I) (w : I → ℝ), (∀ i ∈ s, 0 ≤ w i) ∧
+      ∑ i ∈ s, w i = 1 ∧ (∑ i ∈ s, w i • Z i) ∈ Sections.cone E :=
+  P.comparison Z h
+
+open Pairing.Input in
+/-- Corollary 10.4 with the minimum over the three partitions. -/
+theorem four_inputs_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : Relative.Planes pairs)
+    (hi : Birational.SmoothBlowups pairs)
+    (hc : Relative.Restrictions pairs (fun _ : Fin 2 => 1)) {ε : ℝ} (he : 0 < ε) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (q : ℕ) [NeZero q], ∀ i j k l : Pairing.Input q, ∀ u : ZMod q,
+      quadruples i j k l u ≤ C * ((i.H : ℝ) * j.H * k.H * l.H)^ε *
+        min (√(score i j * score k l)) (min (√(score i k * score j l)) (√(score i l * score j k))) *
+        (i.norm * j.norm * k.norm * l.norm) :=
+  four_lists (Incidence.two_lists hv hp.models (Incidence.models hi) hc.models.realize) he
+
+open Averages in
+/-- The nonzero-target means for products in prime and extension fields. -/
+theorem averages_check {m H q : ℕ} [Fact q.Prime] (h : H < q)
+    {K A : Type*} [Field K] [Fintype K] [DecidableEq K] [Fintype A]
+    (x : A → Fin m → K) :
+    ((∑ t ∈ targets (ZMod q) m, (#{z : Box m H | pair q z = t} : ℝ)) /
+      (targets (ZMod q) m).card = (H:ℝ)^(2*m) / ((q-1:ℕ):ℝ)^m) ∧
+    (∑ b : Fin m → K, ∑ t ∈ positive K, (#{a : A | ∏ i, (x a i + b i) = t} : ℝ)) /
+      ((Fintype.card (Fin m → K):ℝ) * (positive K).card) =
+      Fintype.card A * (((Fintype.card K - 1 : ℕ) : ℝ) / Fintype.card K)^m /
+        ((Fintype.card K - 1 : ℕ) : ℝ) :=
+  ⟨pair_mean m h, translated_mean x⟩
+
+section Canonical
+
+local instance : NumberField Vojta.ground :=
+  NumberField.of_module_finite ℚ Vojta.ground
+
+/-- The upstream count is exactly the sum over the finite set of rational primes. -/
+theorem canonical_count_check (B : Vojta.Choices) (x : B.Point) :
+    (∑ p ∈ (B.normalized ∅).contacts x, Real.log (p : ℝ)) =
+      OAI.NumberTheory.Vojta.count B.M B.D.support (B.base x Vojta.ground) :=
+  B.normalized_count x
+
+/-- No finiteness, count comparison or bounded height difference supplied by the user. -/
+theorem canonical_pair_check (v : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+    (B : Vojta.Choices) (S : Finset ℕ) :
+    ∀ η : ℚ, 0 < η → ∃ Z : Set B.X, IsClosed Z ∧ Z ≠ Set.univ ∧
+    ∃ C : ℝ, ∀ x : B.Point, x.val default ∉ Z →
+      B.hK (B.base x (AlgebraicClosure ℚ)) ≤
+        (∑ p ∈ (B.normalized S).contacts x, Real.log (p : ℝ)) +
+          (η : ℝ) * B.hA (B.base x (AlgebraicClosure ℚ)) + C :=
+  B.from_upstream v S
+
+end Canonical
+
 end Audit
 
+#print axioms Audit.canonical_count_check
+#print axioms Audit.canonical_pair_check
+#print axioms Audit.averages_check
+#print axioms Audit.moving_example_check
+#print axioms Audit.volume_check
+#print axioms Audit.four_inputs_check
+#print axioms Audit.specialization_check
+#print axioms Audit.product_specialization_check
+#print axioms Audit.necessity_check
 #print axioms Audit.power_check
 #print axioms Audit.hyperbola_check
 #print axioms Audit.repeated_check
@@ -1039,26 +1153,3 @@ end Audit
 #print axioms Audit.diagonal_center_check
 #print axioms Audit.affine_ideals_check
 #print axioms Audit.generator_check
-
-open Lean in
-set_option maxHeartbeats 0 in
-run_cmd do
-  let header := (← getEnv).header
-  let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  let mut total : Nat := 0
-  for i in [:header.moduleNames.size] do
-    let mod := header.moduleNames[i]!
-    if (`BoxMoments).isPrefixOf mod then
-      let mut count : Nat := 0
-      for ci in header.moduleData[i]!.constants do
-        if let .axiomInfo _ := ci then
-          throwError "Unexpected axiom {ci.name} in {mod}"
-        let deps ← collectAxioms ci.name
-        for dep in deps do
-          unless allowed.contains dep do
-            throwError "Unexpected dependency {dep} in {ci.name}"
-        if ci.isTheorem && !ci.name.isInternal && !isPrivateName ci.name then
-          count := count + 1
-      total := total + count
-      logInfo m!"AUDIT {mod} {count}"
-  logInfo m!"TOTAL {total}"

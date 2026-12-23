@@ -1,4 +1,6 @@
-import BoxMoments.Families.Scalars
+module
+
+public import BoxMoments.Families.Scalars
 
 /-!
 # Intersecting principal opens on the relative power
@@ -6,6 +8,8 @@ import BoxMoments.Families.Scalars
 Change one site at a time, keeping one nonvanishing condition on each
 of two tuples. Once the sites agree, use the free affine parameters.
 -/
+
+@[expose] public section
 
 noncomputable section
 

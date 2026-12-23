@@ -1,5 +1,7 @@
-import BoxMoments.Curves.Inverse
-import Mathlib.Order.Filter.Ultrafilter.Basic
+module
+
+public import BoxMoments.Curves.Inverse
+public import Mathlib.Order.Filter.Ultrafilter.Basic
 
 /-!
 # Transferring the parametrization to the sites
@@ -8,6 +10,8 @@ Two coordinates have the same relations when a polynomial vanishes on
 the entire parametrized image exactly when it vanishes along a filter.
 Clearing one denominator transfers the rational inverse to those sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

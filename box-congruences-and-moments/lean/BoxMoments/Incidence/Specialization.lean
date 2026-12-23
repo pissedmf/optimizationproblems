@@ -1,5 +1,7 @@
-import BoxMoments.Incidence.Model
-import BoxMoments.Birational.Comparisons
+module
+
+public import BoxMoments.Incidence.Model
+public import BoxMoments.Birational.Comparisons
 
 /-!
 # Specializing a smooth-centre resolution to the incidence equations
@@ -8,6 +10,8 @@ Test the universal ideal at the constant polynomial one. Read the smooth
 residue classes using independent columns for the sites, and extend the
 open test to the algebraic closure without introducing extra variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

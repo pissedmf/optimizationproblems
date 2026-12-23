@@ -1,5 +1,7 @@
-import BoxMoments.Conflicts.Digits
-import Mathlib.Data.ZMod.QuotientRing
+module
+
+public import BoxMoments.Conflicts.Digits
+public import Mathlib.Data.ZMod.QuotientRing
 
 /-!
 # Four prime cubes and three unit coefficients
@@ -8,6 +10,8 @@ Assign one distinct prime to each of the four readings. At that
 prime preselect signs so that the three signed phases at the
 diagonal site are 1, 1 and p-2.
 -/
+
+@[expose] public section
 
 noncomputable section
 

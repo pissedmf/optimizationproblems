@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Layer
+module
+
+public import BoxMoments.Pairing.Layer
 
 /-!
 # Termination and the exponent budget of the profile iteration
 -/
+
+@[expose] public section
 
 noncomputable section
 

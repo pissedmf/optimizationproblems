@@ -1,6 +1,8 @@
-import BoxMoments.Birational.Chart
-import Mathlib.Data.Rat.Cast.Lemmas
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import BoxMoments.Birational.Chart
+public import Mathlib.Data.Rat.Cast.Lemmas
+public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
 # Integral representatives on a birational chart
@@ -9,6 +11,8 @@ First clear rational constants. Then multiply all homogeneous
 coordinates by a single product of denominators, represented by
 polynomials in the original affine coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

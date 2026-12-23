@@ -1,6 +1,8 @@
-import BoxMoments.MapSpaces.Shared
-import BoxMoments.Relative.Orders
-import BoxMoments.Relative.Witness
+module
+
+public import BoxMoments.MapSpaces.Shared
+public import BoxMoments.Relative.Orders
+public import BoxMoments.Relative.Witness
 
 /-!
 # Clearing the witnesses on the original curve
@@ -10,6 +12,8 @@ all site poles and the least finite witness orders. The nonzero row
 condition implies existence of a nonzero witness over the function
 field, including after reduction to positive characteristic.
 -/
+
+@[expose] public section
 
 noncomputable section
 

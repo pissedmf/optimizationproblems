@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Coordinates
+module
+
+public import BoxMoments.Divisors.Coordinates
 
 /-!
 # Normal and tangential logarithmic derivatives
@@ -7,6 +9,8 @@ The normal derivative acts by multiplication by the index of every
 coefficient. A tangential derivative acts on the coefficient field.
 Both preserve all powers of the uniformizer.
 -/
+
+@[expose] public section
 
 noncomputable section
 

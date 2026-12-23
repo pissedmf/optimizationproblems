@@ -1,5 +1,7 @@
-import BoxMoments.Sections.Preserve
-import Mathlib.Algebra.Group.Fin.Basic
+module
+
+public import BoxMoments.Sections.Preserve
+public import Mathlib.Algebra.Group.Fin.Basic
 
 /-!
 # Symmetrizing the comparison
@@ -8,6 +10,8 @@ Cyclic shifts of the sites suffice. A common resolution carries the
 corrected first class, the other classes are permuted, and projection
 to the identity copy recovers the classes on the original variety.
 -/
+
+@[expose] public section
 
 noncomputable section
 

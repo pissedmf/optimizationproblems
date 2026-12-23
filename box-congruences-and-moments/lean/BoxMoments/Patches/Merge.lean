@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Assemble
+module
+
+public import BoxMoments.Patches.Assemble
 
 /-!
 # Merging smooth congruences at different primes
@@ -7,6 +9,8 @@ Each summand is multiplied by the complementary part of the
 modulus. At the chosen prime the multiplier is a unit and all
 other summands, including their derivatives, vanish.
 -/
+
+@[expose] public section
 
 noncomputable section
 

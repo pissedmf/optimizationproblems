@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Sixth
+module
+
+public import BoxMoments.Secants.Sixth
 
 /-!
 # A divided secant and its slope congruence
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Sixth
 The base point and its mate lie in one target fibre. Only the
 depth of this particular target is used to drop the quadratic term.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

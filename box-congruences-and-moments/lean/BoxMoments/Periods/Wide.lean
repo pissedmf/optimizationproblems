@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Swap
+module
+
+public import BoxMoments.Periods.Swap
 
 /-!
 # The wide triangle extraction theorem
@@ -7,6 +9,8 @@ A large third-coordinate fibre is the only alternative to a
 polynomial piece. The exponent and degree are uniform in the
 frame, the chosen equations, the widths and the set of solutions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

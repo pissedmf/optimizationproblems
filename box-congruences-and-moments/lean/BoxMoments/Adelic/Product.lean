@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Lift
-import BoxMoments.Polynomial.Clearing
+module
+
+public import BoxMoments.Adelic.Lift
+public import BoxMoments.Polynomial.Clearing
 
 /-!
 # Disjoint-variable products for reciprocal equations
@@ -9,6 +11,8 @@ set on which a reciprocal equation holds. The product of the shifted
 linear factors with its cleared numerator gains the sum of the recorded
 precisions. All evaluations are first carried out over the integers.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -46,7 +50,7 @@ theorem factors_top (T L : Finset ι) (ρ x : ι → ℤ) :
   rw [Grid.top_separate _ _ (factors_deg _ _ _)]
   refine prod_eq_one fun i _ => ?_
   by_cases hi : i ∈ T
-  · rw [if_pos (mem_union_left _ hi), factors, if_pos hi, coeff_sub, coeff_X_one, coeff_C]
+  · rw [ite_eq_left (mem_union_left _ hi), factors, ite_eq_left hi, coeff_sub, coeff_X_one, coeff_C]
     simp
   · by_cases hj : i ∈ L <;> simp [factors, hi, hj]
 

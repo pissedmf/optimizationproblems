@@ -1,12 +1,37 @@
 \nextsection
 \section{Heights and integral models}\label{sec:height}
-We now work over $\Q$. The external Diophantine input is the displayed
-hypothesis in Section~\ref{sec:results}. For a bounded-degree formulation
-the intended specialization has ground and definition fields $\Q$, degree
-bound one, zero logarithmic discriminant and an ample, hence big, error
-divisor. The present exposition makes no identification of formal height
-constructions across libraries. The following conventions specify exactly
-what the arithmetic proof uses.
+We now work over $\Q$. We explain how to obtain \V\ from the
+bounded-degree theorem in \cite{OAI}. In that statement the field of
+definition is an intermediate field of an algebraic closure. Extend the
+rational section to a geometric point. It descends to the bottom field,
+which is necessarily minimal. The underlying point is unchanged, the
+degree is one and the logarithmic root discriminant is zero. A prime ideal
+in this field has prime norm $p$ and equals $(p)$, since $(p)$ is contained
+in the ideal and has the same index. Thus different primes have different
+norms.
+
+\lead{Why the count is a finite sum}
+In the proper counting model over a ring of $S$-integers, intersect the
+closure of the rational point with the closure of the boundary. Its image
+on the base is closed by properness. It misses the generic point, since the
+rational point is closed in the generic fibre and lies off the boundary.
+A nonzero defining equation for this image has a nonzero integral
+numerator $N$ after clearing denominators. Every reduction counted by
+the upstream definition specializes from the given point and lies in this
+intersection. The image of $N$ in the local valuation ring therefore lies
+in the maximal ideal, so its prime norm divides $|N|$. This proves
+finiteness for each point, with no uniformity in $N$ required.
+
+Consequently the normalized count is exactly the sum of $\log p$ over
+the good primes of contact. Omitting any further fixed set $T$ of primes
+costs at most $\sum_{p\in T}\log p$. Apply the theorem with degree bound
+one, the given normal crossings divisor and an ample, hence big, error
+bundle. If the two heights are replaced by representatives differing by
+at most $b_K,b_A$, enlarge the constant by $b_K+\eta b_A$. This proves
+the displayed form in Section~\ref{sec:results}. Lean checks this deduction
+from the upstream statement, including finiteness and equality of counts.
+The choice of a model and Weil heights for each particular resolution
+is discussed in Section~\ref{sec:checks}.
 
 \subsection{Height conventions}
 Normalize $|p|_p=p^{-1}$ and take the usual real absolute value. Then

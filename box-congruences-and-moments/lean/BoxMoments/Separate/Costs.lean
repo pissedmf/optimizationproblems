@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Factors
+module
+
+public import BoxMoments.Separate.Factors
 
 /-!
 # Tied and untied costs, including a full-depth coefficient
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Factors
 For a coefficient zero modulo p^a choose the lift p^a. This lets
 the same norm argument treat the endpoint of the untied range.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +40,6 @@ theorem Clears.replace (h : Clears p a A B T P Q) {A' B' : ℤ}
     (dvd_mul_of_dvd_left hb ((centred Q).coeff i))) (h i)
   simp only [coeff_add,coeff_C_mul] at he ⊢
   convert he using 1
-  · rfl
   ring
 
 def Capped (p a u : ℕ) (A : ℤ) :=

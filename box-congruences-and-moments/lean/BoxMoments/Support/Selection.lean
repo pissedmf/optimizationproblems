@@ -1,4 +1,6 @@
-import BoxMoments.Support.Tests
+module
+
+public import BoxMoments.Support.Tests
 
 /-!
 # One tuple meeting every condition
@@ -7,6 +9,8 @@ The size exponent, support, chart, tests, number of copies and final
 principal open are all fixed before choosing any lifts. The same tuple
 meets the congruence, distinctness, chart and diagonal requirements.
 -/
+
+@[expose] public section
 
 noncomputable section
 

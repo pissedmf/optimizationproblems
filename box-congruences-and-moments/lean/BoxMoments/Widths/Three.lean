@@ -1,8 +1,12 @@
-import BoxMoments.Widths.Repeat
+module
+
+public import BoxMoments.Widths.Repeat
 
 /-!
 # The fourth power of one list against the second power of another
 -/
+
+@[expose] public section
 
 noncomputable section
 

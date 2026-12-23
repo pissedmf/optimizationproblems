@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Germ
+module
+
+public import BoxMoments.Poles.Germ
 
 /-!
 # Retaining all polynomial relations under specialization
@@ -8,6 +10,8 @@ finitely generated algebra of residue coordinates is specialized to
 the algebraically closed ground field. The relations need not be
 given in advance as a finite list.
 -/
+
+@[expose] public section
 
 noncomputable section
 

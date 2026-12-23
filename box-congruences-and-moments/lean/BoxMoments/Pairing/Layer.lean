@@ -1,5 +1,7 @@
-import BoxMoments.Analysis.Graph
-import BoxMoments.Pairing.Strict
+module
+
+public import BoxMoments.Analysis.Graph
+public import BoxMoments.Pairing.Strict
 
 /-!
 # One round of residue refinement in Proposition 10.2
@@ -7,6 +9,8 @@ import BoxMoments.Pairing.Strict
 The size of the exceptional fibres, the number of groups and the maximum
 degrees enter separately from the multiplicative growth of the class modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

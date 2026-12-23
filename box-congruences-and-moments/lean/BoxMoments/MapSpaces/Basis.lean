@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Sampling
-import BoxMoments.Dimension.Coordinates
+module
+
+public import BoxMoments.MapSpaces.Sampling
+public import BoxMoments.Dimension.Coordinates
 
 /-!
 # Coordinates of the moving functions
@@ -8,6 +10,8 @@ For each coordinate we use the complete vector space of functions
 with the given pole bound. Both the basis and the coordinate vector
 of the distinguished map are constructed from the curve.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,7 +71,7 @@ theorem value_eq {X : ι → F} (h : ∀ i, C.bounded (H i) (X i)) (i) :
     value W.b (W.vector X) i = X i := by
   rw [← W.recombine,W.coord_apply]
   change ((W.basis i).equivFun.symm (W.vector X i)).val = _
-  rw [vector,dif_pos (h i),LinearEquiv.symm_apply_apply]
+  rw [vector,dite_eq_left (h i),LinearEquiv.symm_apply_apply]
 
 theorem detects {x : Variables W.n → k} (hx : x ≠ 0) :
     ∃ i, W.coordinate i x ≠ 0 := by

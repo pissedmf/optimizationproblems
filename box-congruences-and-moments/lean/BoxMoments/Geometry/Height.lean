@@ -1,4 +1,6 @@
-import BoxMoments.Geometry.Cone
+module
+
+public import BoxMoments.Geometry.Cone
 
 /-!
 # A common open set for the height estimates
@@ -7,6 +9,8 @@ The fixed-pair inequality is isolated from the geometric construction.
 Both the truncation inequality and the lower bound for a nearly
 effective class hold on one prescribed open before choosing the sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

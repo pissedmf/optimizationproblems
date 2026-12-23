@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Model
+module
+
+public import BoxMoments.Patches.Model
 
 /-!
 # Assembling the patch
@@ -6,6 +8,8 @@ import BoxMoments.Patches.Model
 The two coordinates use one parameter set. The base point belongs to
 the original selection and is the image of the new parameter zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

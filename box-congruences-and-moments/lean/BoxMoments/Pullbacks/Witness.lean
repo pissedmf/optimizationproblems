@@ -1,7 +1,9 @@
-import BoxMoments.Pullbacks.Family
-import BoxMoments.Pullbacks.Least
-import BoxMoments.MapSpaces.ClusterMaps
-import BoxMoments.Relative.Paths
+module
+
+public import BoxMoments.Pullbacks.Family
+public import BoxMoments.Pullbacks.Least
+public import BoxMoments.MapSpaces.ClusterMaps
+public import BoxMoments.Relative.Paths
 
 /-!
 # The witness ideal after specialization to a curve
@@ -11,6 +13,8 @@ Restriction of the normalized local generators of each cleared ideal
 to the curve identifies its order with the least witness order plus
 the prescribed multiple of this same pole divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,8 +67,8 @@ theorem poles (p) :
   have hZ : ∀ i, 0 ≤ Z i := fun _ => A.C.nonnegative _
   change Y.W.pull.eff ((∑ i, H i) + ∑ i, Z i) p = _
   rw [Y.W.pull.add (sum_nonneg (fun i _ => hH i)) (sum_nonneg (fun i _ => hZ i)),
-    Y.W.pull.sum _ H hH,Y.W.pull.sum _ Z hZ,Finsupp.add_apply,Finsupp.finsetSum_apply,
-    Finsupp.finsetSum_apply]
+    Y.W.pull.sum _ H hH,Y.W.pull.sum _ Z hZ,add_apply,sum_apply,
+    sum_apply]
   simp only [H,Z,Y.W.site,Y.W.shared,MapSpaces.Paths.poles,index]
 
 theorem site (p j) :

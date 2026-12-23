@@ -1,4 +1,6 @@
-import BoxMoments.LocalHeights.Diagonal
+module
+
+public import BoxMoments.LocalHeights.Diagonal
 
 /-!
 # Upper bounds from the common evaluation divisor
@@ -6,6 +8,8 @@ import BoxMoments.LocalHeights.Diagonal
 Every individual zero divisor contains the same divisor F. Its
 coefficient in the main class varies between the two comparisons.
 -/
+
+@[expose] public section
 
 noncomputable section
 

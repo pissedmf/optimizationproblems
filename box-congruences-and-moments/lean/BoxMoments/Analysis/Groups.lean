@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Cosets
+module
+
+public import BoxMoments.Analysis.Cosets
 
 /-!
 # Splitting a tuple into complementary groups
@@ -7,6 +9,8 @@ The group supports remain indexed by their original inputs. Taking
 absolute values before contraction permits arbitrary restrictions on
 the tuples satisfying the subgroup condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

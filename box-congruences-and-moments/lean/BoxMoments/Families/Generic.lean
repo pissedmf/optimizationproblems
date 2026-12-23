@@ -1,7 +1,9 @@
-import BoxMoments.Families.Normal
-import Mathlib.RingTheory.Smooth.Field
-import Mathlib.RingTheory.Smooth.Locus
-import Mathlib.RingTheory.KrullDimension.Polynomial
+module
+
+public import BoxMoments.Families.Normal
+public import Mathlib.RingTheory.Smooth.Field
+public import Mathlib.RingTheory.Smooth.Locus
+public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 /-!
 # A dense smooth affine chart on the generic support
@@ -10,6 +12,8 @@ The local ring at the generic point is the fraction field. In
 characteristic zero that extension is formally smooth. Openness produces
 a single nonzero element, which can then be cleared to integral germs.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,7 +54,8 @@ theorem dimension : ∃ d : ℕ, ringKrullDim (FibreRing V) = d ∧ 1 ≤ d := b
   have : V.ideal.IsPrime := V.prime
   have h : ringKrullDim (FibreRing V) ≤ (Nat.card ι : WithBot ℕ∞) := by
     refine (ringKrullDim_quotient_le V.ideal).trans ?_
-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing,ringKrullDim_eq_zero_of_field,zero_add]
+    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing,ringKrullDim_eq_zero_of_field,zero_add,
+      ENat.card_eq_coe_natCard,WithBot.coe_natCast]
   obtain ⟨m,hm⟩ := WithBot.ne_bot_iff_exists.mp
     (ne_bot_of_gt ((show (⊥ : WithBot ℕ∞) < 0 from WithBot.bot_lt_coe _).trans_le
       (ringKrullDim_nonneg_of_nontrivial (R := FibreRing V))))

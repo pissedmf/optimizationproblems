@@ -1,8 +1,12 @@
-import BoxMoments.Widths.Arcs
+module
+
+public import BoxMoments.Widths.Arcs
 
 /-!
 # The signed target has order at least half the modulus
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Periods.Chart
+module
+
+public import BoxMoments.Periods.Chart
 
 /-!
 # Uniform degree bounds for all lift tests
 -/
+
+@[expose] public section
 
 noncomputable section
 

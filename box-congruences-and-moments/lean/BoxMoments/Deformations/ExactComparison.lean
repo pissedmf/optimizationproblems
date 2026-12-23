@@ -1,5 +1,7 @@
-import BoxMoments.Deformations.Identity
-import BoxMoments.PathGeometry.Movement
+module
+
+public import BoxMoments.Deformations.Identity
+public import BoxMoments.PathGeometry.Movement
 
 /-!
 # The exact-equation case of the simultaneous comparison
@@ -8,6 +10,8 @@ The identity is only needed for the original numerical degree.
 The pole degrees after amplification and the exclusion of a negative
 ray follow from the curve data and the charts at the field-size powers.
 -/
+
+@[expose] public section
 
 noncomputable section
 

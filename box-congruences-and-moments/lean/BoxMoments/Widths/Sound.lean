@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Proper
+module
+
+public import BoxMoments.Widths.Proper
 
 /-!
 # The full test when every proper subset passes
@@ -6,6 +8,8 @@ import BoxMoments.Widths.Proper
 The allocated lengths are used only in the coefficient tests, so this
 argument also handles widths with product greater than the modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -56,7 +60,7 @@ theorem pass_count (h : Leading.Tiled (fun _ : ι => 1) 2 ε K) (hq : 1 < q)
       rw [hu']
       exact_mod_cast hf x (he hx)
     · have hv : vol L J ≤ widths f J :=
-        prod_le_prod (fun i _ => (hL.pos i).le) (fun i _ => hL.upper i)
+        prod_le_prod₀ (fun i _ => (hL.pos i).le) (fun i _ => hL.upper i)
       exact hv.trans ((hp x hx J hj hu').trans (le_mul_of_one_le_left (Nat.cast_nonneg _)
         (by norm_num)))
 

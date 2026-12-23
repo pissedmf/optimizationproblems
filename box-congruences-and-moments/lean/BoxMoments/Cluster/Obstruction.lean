@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Products
+module
+
+public import BoxMoments.Cluster.Products
 
 /-!
 # The local obstruction to an escaping deformation
@@ -8,6 +10,8 @@ the gain g of a displacement are related by the universal witness
 bound. When the parameters are integral the same statement excludes
 a jet of an exact identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Rules
-import BoxMoments.Arithmetic.Strata
+module
+
+public import BoxMoments.Adelic.Rules
+public import BoxMoments.Arithmetic.Strata
 
 /-!
 # Choosing the relevant prime powers separately for each subset
@@ -9,6 +11,8 @@ is handled by itself. Otherwise the product at the first crossing is
 at most the fourth power of the volume. The same volume controls both
 the number of codes and the number of primes used in scalar averaging.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,7 +59,7 @@ structure Plan (E : Finset (Fin n → ℤ)) (P : Finset ℕ) (a : ℕ → ℕ)
 namespace Design
 
 theorem one_le (h : Design E P a c b D W M L C) : 1 ≤ C :=
-  le_trans (Nat.one_le_cast.mpr (Finset.one_le_prod' h.one)) h.loss
+  le_trans (Nat.one_le_cast.mpr (Finset.one_le_prod h.one)) h.loss
 
 theorem plan_of_subset (J : Finset (Fin n)) (S : Finset ℕ) (hs : S ⊆ P)
     (w k : ℕ → ℕ) (t : ∀ p ∈ S, Rule E J p (a p) (c p) (w p) (k p))
@@ -65,15 +69,15 @@ theorem plan_of_subset (J : Finset (Fin n)) (S : Finset ℕ) (hs : S ⊆ P)
     Nonempty (Plan E P a c J L C R) := by
   let f (v : ℕ → ℕ) (p : ℕ) := if p ∈ S then v p else 1
   have he (v : ℕ → ℕ) : (∏ p ∈ S, f v p) = ∏ p ∈ S, v p :=
-    prod_congr rfl fun _ hp => if_pos hp
+    prod_congr rfl fun _ hp => ite_eq_left hp
   refine ⟨S, hs, f w, f k, ?_, ?_, by rwa [he], ?_, by rwa [he]⟩
   · intro p
     by_cases hp : p ∈ S
-    · simp only [f, if_pos hp]; exact t p hp
-    · simp only [f, if_neg hp]; exact trivialRule _ _ _ _ _
+    · simp only [f, ite_eq_left hp]; exact t p hp
+    · simp only [f, ite_eq_right hp]; exact trivialRule _ _ _ _ _
   · intro p hp
     simp [f, hp]
-  · have h := prod_le_prod' (s := S) hk
+  · have h := prod_le_prod (s := S) hk
     rw [prod_const] at h
     exact le_trans (by exact_mod_cast h : (2 : ℝ)^S.card ≤ ((∏ p ∈ S, k p : ℕ) : ℝ)) hcount
 
@@ -100,10 +104,10 @@ theorem ordinary_cover (h : Design E P a c b D W M L C) (J : Finset (Fin n))
     (hu : M^2 ≤ ∏ p ∈ S, p^(J.sup (b p))) :
     vol L J ≤ C * ((∏ p ∈ S, W p J : ℕ) : ℝ) := by
   have hM : M ≤ (∏ p ∈ P, D p) * ∏ p ∈ S, W p J := by
-    have he := hu.trans (prod_le_prod' fun p hp => h.half p (hs hp) J)
+    have he := hu.trans (prod_le_prod fun p hp => h.half p (hs hp) J)
     rw [prod_pow, prod_mul_distrib] at he
     exact ((Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)).mp he).trans
-      (Nat.mul_le_mul_right _ (prod_le_prod_of_subset_of_one_le' hs (fun p hp _ => h.one p hp)))
+      (Nat.mul_le_mul_right _ (prod_le_prod_of_subset_of_one_le hs (fun p hp _ => h.one p hp)))
   refine (h.volume J).trans ((Nat.cast_le.mpr hM).trans ?_)
   rw [Nat.cast_mul]
   exact mul_le_mul_of_nonneg_right h.loss (by positivity)
@@ -168,7 +172,7 @@ theorem all_subset (t : ∀ J, Plan E P a c J L C R) : allPrimes t ⊆ P :=
 
 theorem all_cost (t : ∀ J, Plan E P a c J L C R) :
     (2 : ℝ)^(allPrimes t).card ≤ R^Fintype.card (Finset (Fin n)) := by
-  have ht := prod_le_prod (s := univ) (fun J _ =>
+  have ht := prod_le_prod₀ (s := univ) (fun J _ =>
     show (0 : ℝ) ≤ 2^(t J).active.card by positivity) (fun J _ => (t J).primes)
   rw [prod_pow_eq_pow_sum, prod_const, card_univ] at ht
   exact (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) card_biUnion_le).trans ht

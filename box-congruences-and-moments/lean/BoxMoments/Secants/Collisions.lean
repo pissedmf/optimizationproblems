@@ -1,4 +1,6 @@
-import BoxMoments.Secants.SixthProfile
+module
+
+public import BoxMoments.Secants.SixthProfile
 
 /-!
 # The two unconditional collision estimates
@@ -6,6 +8,8 @@ import BoxMoments.Secants.SixthProfile
 The statement includes the reversed signs. The input weights can
 be complex, and the collision sum is taken with absolute values.
 -/
+
+@[expose] public section
 
 noncomputable section
 

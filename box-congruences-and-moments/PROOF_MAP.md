@@ -1,6 +1,6 @@
 # Proof map
 
-[Paper](paper/BoxCongruences.pdf) · [Lean entry point](lean/BoxMoments.lean) · [Checks](lean/Audit.lean)
+[Paper](paper/BoxCongruences.pdf) · [Dependency graph](guide) · [Sources and inputs](INPUTS.md) · [Lean entry point](lean/BoxMoments.lean) · [Checks](lean/Audit.lean)
 
 The numbers below refer to the consolidated paper. Declarations live in the namespace `BoxMoments`. The tables list the immediate inputs of individual lemmas, so the arithmetic arguments can be used independently. The [end-to-end checks](lean/Audit.lean) construct the needed counting estimates and arithmetic models from the geometric data and the fixed-pair inequality (V).
 
@@ -11,6 +11,15 @@ The numbers below refer to the consolidated paper. Declarations live in the name
 * `mixed s z w` averages over every frequency including zero. `weightMass` is the product of the sums of squared absolute values. Signs conjugate both weights and characters.
 * `joint m J` is the real cast of the least common multiple. `scale H m` is the maximum over subsets, including the empty set. The error exponent and the implicit constant are independent arguments.
 * `Audit.hyperbola_check`, `power_check`, `repeated_check`, `bilinear_check`, `adelic_check`, `field_check`, `values_check`, `pair_check`, `triple_check` and `widths_check` expand the end results using explicit integer tuples, sums and extrema. In these checks [`Relative.Restrictions`, `Required` and `Planes`](lean/BoxMoments/Relative/Counting.lean) specify which families need resolutions and curve data. For the incidence step [`Birational.SmoothBlowups`](lean/BoxMoments/Birational) supplies smooth-centre geometry.
+
+## Upstream theorem and fixed pairs
+
+The [definitions through the bounded-degree proposition](lean/BoxMoments/Vojta/Upstream.lean) retain the declaration block of [OpenAI’s statement](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean). The theorem itself is an explicit premise. The [check script](lean/scripts/verify_upstream.py) compares the block to its recorded source hash.
+
+1. Extend the [rational section](lean/BoxMoments/Vojta/Field.lean). Its bottom field of definition has degree one and zero logarithmic discriminant. The [norm](lean/BoxMoments/Vojta/Prime.lean) identifies rational primes without repetitions.
+2. The [closure of the point and the boundary](lean/BoxMoments/Vojta/Vertical.lean) intersect over a closed subset missing the generic point. [One nonzero integer](lean/BoxMoments/Vojta/Finite.lean) contains every prime of contact among its divisors. [Canonical choices](lean/BoxMoments/Vojta/Canonical.lean) give the exact finite count. See `Audit.canonical_count_check` and `Audit.canonical_pair_check`.
+3. The [presentation](lean/BoxMoments/Vojta/Specialization.lean) also allows bounded changes of heights and an exceptional finite set of primes. `Audit.specialization_check` uses that presentation. `Audit.product_specialization_check` takes the upstream statement, the error exponent and the [relative data](lean/BoxMoments/Relative/Counting.lean) for its rectangular support.
+4. [The six groups of geometric data](INPUTS.md) explain what one supplies to apply the results. The [companion proofs](../modular-hyperbolas-lean/Companion.lean) also expose bounded-degree versions of the older translated-box statements.
 
 ## Counting
 
@@ -66,6 +75,8 @@ The [family](lean/BoxMoments/Factors/Family.lean) consists of monic polynomials 
 * [Choosing the tests](lean/BoxMoments/Poles/Schedule.lean) requires distinguishing finitely many tuples in the finite loci. Dropping a test leaves an infinite locus whenever a different tuple survives. The [boundary point](lean/BoxMoments/Poles/Blocks.lean) comes from [specializing the inverse of a varying scalar](lean/BoxMoments/Poles/Germ.lean) and [descending the normalized coordinates](lean/BoxMoments/Poles/Specialize.lean).
 * The [homogeneous identity](lean/BoxMoments/Poles/Formula.lean) and the [linear subspace test](lean/BoxMoments/Poles/Subspace.lean) preserve the [contact at infinity](lean/BoxMoments/Poles/Boundary.lean). The [degree of the principal divisor](lean/BoxMoments/Poles/Divisor.lean) controls the [cost of each removed factor](lean/BoxMoments/Poles/Cost.lean). Together they construct [the motion used in the comparison](lean/BoxMoments/Poles/Motion.lean).
 
+[Example 2.3](lean/BoxMoments/Poles/Example.lean) fixes a moving specialization. A [chain of coordinate prime ideals](lean/BoxMoments/Dimension/Axes.lean) supplies the dimension at the origin. See `Audit.moving_example_check`.
+
 ### Simultaneous jets in Lemma 2.5
 
 [`Jets.CurveData.identities`](lean/BoxMoments/Jets/Conclusion.lean) proves the local dimension bound, using a common subalgebra of functions regular at the marks, their Taylor maps, pole bounds and the degree formula. The equations are arbitrary polynomials over this subalgebra. At the selected points the hypothesis excludes nonconstant polynomial paths through the specialized point.
@@ -102,6 +113,8 @@ Start with one [reduced map](lean/BoxMoments/MapSpaces/Original.lean) and the [u
 4. For identities, [the reduction](lean/BoxMoments/Pullbacks/Identity.lean) uses the original equations on the universal map and the single nonzero open test. Its rigidity after reduction follows from the certificate.
 
 ### From the curve test to heights in §§3–5
+
+* The main argument uses [duality and density](INPUTS.md#numerical-classes). The [alternative proof](lean/BoxMoments/Positivity/Comparison.lean) assumes the [volume data](lean/BoxMoments/Positivity/Model.lean). Approach the [threshold of bigness](lean/BoxMoments/Positivity/Separation.lean), [maximize the volume](lean/BoxMoments/Positivity/Maximum.lean) and use [mixed intersections](lean/BoxMoments/Positivity/Products.lean) to choose one approximation valid for the whole list. See `Audit.volume_check`.
 
 * [Closed cones](lean/BoxMoments/Sections/Cone.lean) are built from their generators. Given the duality inclusion and the density of rays of individual covering curves, the approximation works simultaneously on the whole finite list. [Symmetrization](lean/BoxMoments/Sections/Symmetry.lean) needs just the cyclic shifts on a common graph with the given pullback, pushforward and discrepancy relations. [Preservation of the cones](lean/BoxMoments/Sections/Preserve.lean) is checked on generators.
 * [Lemma 4.3](lean/BoxMoments/Discrepancy/Log.lean) is verified in local coordinates. The determinant proof allows a singular regular part. A [rank-one correction](lean/BoxMoments/Discrepancy/RankOne.lean) contributes at most one pole after [differentiating a unit times a power](lean/BoxMoments/Discrepancy/Derivative.lean). The [ordinary chart](lean/BoxMoments/Incidence/Blowup.lean) supplies the order in codimension greater than one.
@@ -149,6 +162,8 @@ For each covering curve the inputs specify a smooth source after reduction, indi
 
 ### Integral zeros and systems in §6
 
+[Two nonzero-target averages](lean/BoxMoments/Counting/Averages.lean) are checked in `Audit.averages_check`. The prime-field computation uses intervals $[1,H]$ with $H<q$ so no coordinate vanishes. In the extension-field formula one also averages the translating vector.
+
 | Paper | Main declarations | Inputs that remain |
 | --- | --- | --- |
 | §6.1, specialization | [`Specialization.certificate`, `Specialization.transfer`](lean/BoxMoments/Polynomial/Specialization.lean), [`Path.specialize_path`](lean/BoxMoments/Polynomial/Incidence.lean) | Unconditional. The Nullstellensatz over the algebraic closure of the rationals and clearing denominators give a finite set of exceptional primes. |
@@ -174,7 +189,7 @@ For Theorem 6.1 the proof follows the second argument on page 23. First [subtrac
 | --- | --- | --- |
 | (1.5), 8.4 | [`allocate`](lean/BoxMoments/Combinatorics/Allocation.lean), [`allocate_lcm`, `scale_divisors`](lean/BoxMoments/Combinatorics/Scale.lean) | Unconditional. Multiplicative slack gives a finite proof of the allocation. |
 | (7.1) | [`energy_identity`](lean/BoxMoments/Analysis/Energy.lean), [`signed_identity`](lean/BoxMoments/Analysis/Mixed.lean), [`mixed_signed_pieces`](lean/BoxMoments/Analysis/Partition.lean) | Unconditional. The last estimate assumes the displayed bounds on signed fibres. |
-| §7, reductions | [`mixed_reduction`, `mixed_sumset`](lean/BoxMoments/Analysis/Collisions.lean), [`one_list`, `reduce_mixed`](lean/BoxMoments/Arithmetic/Conductor.lean), [`reciprocal_lower`](lean/BoxMoments/Arithmetic/Necessity.lean), [`indicator_scale`](lean/BoxMoments/Moments/Rational.lean) | The obstruction uses the actual numbers of unit inputs. Choosing shifts of high unit density is separate. |
+| §7, reductions | [`mixed_reduction`, `mixed_sumset`](lean/BoxMoments/Analysis/Collisions.lean), [`one_list`, `reduce_mixed`](lean/BoxMoments/Arithmetic/Conductor.lean), [`reciprocal_lower`](lean/BoxMoments/Arithmetic/Necessity.lean), [`indicator_scale`](lean/BoxMoments/Moments/Rational.lean) | The [shift construction](lean/BoxMoments/Sharpness/Shift.lean) and [factorial estimate](lean/BoxMoments/Sharpness/Factorial.lean) give [one tuple of intervals](lean/BoxMoments/Sharpness/Conclusion.lean) for all coefficients and subsets. See `Audit.necessity_check`. |
 | 7.1 | [`Orientation.simultaneous`](lean/BoxMoments/Arithmetic/Approximation.lean), [`highest_band`](lean/BoxMoments/Arithmetic/Bands.lean), [`Orientation.prime_power`](lean/BoxMoments/Arithmetic/Orientation.lean) | Unconditional. The uniform finite label alphabet records all possible lower endpoints of a band. |
 | 7.2 | [`rational_prime_power`, `reciprocal_prime_power`](lean/BoxMoments/Moments/PrimePower.lean) | `Leading.StrictRanges d` only. The constant is uniform in the prime, exponent, coefficients, shifts, supports and lengths. |
 | 1.4(ii), §7 | [`Repeated.all_moduli`, `unnormalized`, `independent_equal_lengths`, `inverse_sumset`](lean/BoxMoments/Moments/Repeated.lean) | `Leading.StrictRanges` on the multiaffine box of the specified dimension. Uses the [factorial gcd bound](lean/BoxMoments/Arithmetic/Repeated.lean), [modulus selection](lean/BoxMoments/Arithmetic/Subpower.lean) and [finite Hölder inequality](lean/BoxMoments/Analysis/Powers.lean). |
@@ -245,6 +260,8 @@ Only the bounds on the common denominator and one moving leading numerator are n
   3. [Extract the diagonal](lean/BoxMoments/Rees/Extract.lean) and [clear denominators](lean/BoxMoments/Rees/Descend.lean). The coefficient at degree j belongs to the required (N−j)th power in the original ring.
 * **Local refinement.** [The two factors](lean/BoxMoments/Local/Factors.lean) have constant terms that are units. [Cancellation](lean/BoxMoments/Local/Cancellation.lean) and [the two implications](lean/BoxMoments/Local/Branch.lean) give the reduced quotient at the required precision and the local power relation once the exact quotient is fixed. [Root labels](lean/BoxMoments/Local/Roots.lean) and [lifting the exponent](lean/BoxMoments/Local/Lifting.lean) handle the case of distinct degrees. [Input matching](lean/BoxMoments/Local/Gain.lean) also handles the square relation for equal degrees. [`Local.codes`](lean/BoxMoments/Local/Conclusion.lean) assembles the labels and absorbs the cost at two and at divisors of the exponent difference.
 * **Iteration.** [Combine local information](lean/BoxMoments/Pairing/Combine.lean), use [Lemma 9.3 uniformly](lean/BoxMoments/Pairing/Quotients.lean) and [count the groups](lean/BoxMoments/Pairing/Costs.lean). The [profile bound](lean/BoxMoments/Pairing/Layer.lean) works for [overlapping covers](lean/BoxMoments/Analysis/Cover.lean) and [bounded-degree graphs](lean/BoxMoments/Analysis/Graph.lean). [Termination](lean/BoxMoments/Pairing/Iteration.lean) uses the actual growth of the class modulus. [`profiles_of_round`](lean/BoxMoments/Pairing/Refinement.lean) accounts for small moduli and the choice of exponent.
+
+* **Corollary 10.4.** [Four independent lists](lean/BoxMoments/Moments/Four.lean) are grouped in each of the three pairings. Cauchy–Schwarz gives the minimum of the three resulting scores. `Audit.four_inputs_check` supplies the two-list proof from the geometric inputs.
 
 ### Two-prime examples in §§10.5–10.6
 
@@ -341,7 +358,7 @@ The [two conclusions](lean/BoxMoments/TriangleMoment/Sharp.lean) assume (V) and 
 
 ## Remaining proof boundary
 
-**Background inputs.** The project builds on the fixed-pair inequality (V) and the cited geometric results. They enter as explicit hypotheses or data in the relevant declarations. No proof of (V) is claimed.
+**Background inputs.** The fixed-pair inequality follows from the [bounded-degree theorem as a premise](#upstream-theorem-and-fixed-pairs) for compatible choices. The resolution, curve, numerical and metric records still have to be instantiated for the actual varieties. See [the input guide](INPUTS.md) for the sources and the division of work. The separate [earlier geometric alternative](guide#step-mhmissing) is unfinished and is not used by the companion proof.
 
 **Construction of the models.** For §9.1 see the [incidence construction](#the-smooth-incidence-inequality). For §§3–5 see the [relative family](#constructing-the-relative-family-in-5), the [three lists](#realizing-the-three-comparison-lists) and the [geometric inputs](#deriving-the-estimates-on-lifted-tuples-in-5). Lean constructs the arithmetic models from the indicated geometric data. For §6.2 it derives the numerical identification from [pushforward and intersection identities](lean/BoxMoments/Surface/Stages.lean) and [the two class assumptions](lean/BoxMoments/Surface/Numerical.lean). The general mixed problem retains the loss described in the paper.
 

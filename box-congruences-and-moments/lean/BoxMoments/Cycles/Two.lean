@@ -1,5 +1,7 @@
-import BoxMoments.Cycles.Trace
-import BoxMoments.Analysis.Cover
+module
+
+public import BoxMoments.Cycles.Trace
+public import BoxMoments.Analysis.Cover
 
 /-!
 # One parallel and two crossed matches
@@ -8,6 +10,8 @@ The first two labels of a triangle come from one copy and the last
 from the opposite copy. The product of the two profile estimates
 therefore separates as the product of two triangle sums.
 -/
+
+@[expose] public section
 
 noncomputable section
 

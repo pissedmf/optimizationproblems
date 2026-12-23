@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Content
+module
+
+public import BoxMoments.Projection.Content
 
 /-!
 # Removing the last coordinate coefficientwise
@@ -7,6 +9,8 @@ A polynomial period in the direction of a basis vector makes the
 whole equation independent of that coordinate modulo the surviving
 modulus. The scalar in this statement can itself be a polynomial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

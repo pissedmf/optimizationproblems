@@ -1,4 +1,6 @@
-import BoxMoments.Families.Equations
+module
+
+public import BoxMoments.Families.Equations
 
 /-!
 # The open of active evaluations
@@ -6,6 +8,8 @@ import BoxMoments.Families.Equations
 Every evaluation has a free coefficient with coefficient polynomial one.
 In particular each is nonzero even upon restriction to the small diagonal.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -44,9 +48,9 @@ theorem unit_test (x : Fin r → ι → S.ground) (j : Fin r) (l : L) :
   obtain ⟨k,hk⟩ := T.unit l
   refine ⟨fun i => if i = k then 1 else 0,?_⟩
   rw [tuple,read_test,sum_eq_single k]
-  · rw [if_pos rfl,hk,map_one,one_mul]
+  · rw [ite_eq_left rfl,hk,map_one,one_mul]
   · intro i _ h
-    rw [if_neg h,mul_zero]
+    rw [ite_eq_right h,mul_zero]
   exact fun h => (h (mem_univ _)).elim
 
 namespace Model

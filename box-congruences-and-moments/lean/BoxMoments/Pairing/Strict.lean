@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.FromProfiles
-import BoxMoments.Pairing.Allocate
+module
+
+public import BoxMoments.Pairing.FromProfiles
+public import BoxMoments.Pairing.Allocate
 
 /-!
 # The strict two-list estimate
@@ -8,6 +10,8 @@ The restricted profile is only required at the initial class modulus.
 The two separate exponent losses, for the cells and for the profiles,
 are combined before changing the size of the modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

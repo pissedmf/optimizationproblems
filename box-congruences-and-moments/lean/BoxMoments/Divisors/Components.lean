@@ -1,5 +1,7 @@
-import BoxMoments.Divisors.Monic
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+module
+
+public import BoxMoments.Divisors.Monic
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 
 /-!
 # All rational specializations of a finite type algebra
@@ -7,6 +9,8 @@ import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 Every evaluation factors through a minimal prime. We keep the finite
 list of possible coefficients for the monic equations on all components.
 -/
+
+@[expose] public section
 
 noncomputable section
 

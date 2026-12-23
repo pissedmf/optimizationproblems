@@ -1,6 +1,8 @@
-import BoxMoments.LocalHeights.Chart
-import BoxMoments.LocalHeights.Boundary
-import BoxMoments.Sections.Height
+module
+
+public import BoxMoments.LocalHeights.Chart
+public import BoxMoments.LocalHeights.Boundary
+public import BoxMoments.Sections.Height
 
 /-!
 # The common part of the three geometric lifts
@@ -9,6 +11,8 @@ A chart supplies actual projective coordinates and homogeneous reductions,
 local frames of the exceptional ideal and a metrized effective remainder
 for the log discrepancy. None of its fields is an asymptotic height sign.
 -/
+
+@[expose] public section
 
 noncomputable section
 

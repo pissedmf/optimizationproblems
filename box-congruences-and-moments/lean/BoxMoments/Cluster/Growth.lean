@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Roots
+module
+
+public import BoxMoments.Cluster.Roots
 
 /-!
 # Selection of an escaping coordinate and a contact point
@@ -8,6 +10,8 @@ deficit in every monomial's pole budget forces a coordinate of
 excessive growth. The zero divisor of its leading section locates
 the required point of the contact divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

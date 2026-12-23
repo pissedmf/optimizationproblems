@@ -1,6 +1,8 @@
-import BoxMoments.Pullbacks.Family
-import BoxMoments.MapSpaces.ExactMaps
-import BoxMoments.Relative.Identity
+module
+
+public import BoxMoments.Pullbacks.Family
+public import BoxMoments.MapSpaces.ExactMaps
+public import BoxMoments.Relative.Identity
 
 /-!
 # The exact comparison from the original relative equations
@@ -10,6 +12,8 @@ already present in the prepared chart. Its path rigidity is a theorem
 over every residue field. The unrestricted chart respects the original
 equations simply by composition with the universal map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

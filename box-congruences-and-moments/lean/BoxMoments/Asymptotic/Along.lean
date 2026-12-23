@@ -1,8 +1,12 @@
-import BoxMoments.Asymptotic.Paths
+module
+
+public import BoxMoments.Asymptotic.Paths
 
 /-!
 # Moving paths on the generic plane relation
 -/
+
+@[expose] public section
 
 noncomputable section
 

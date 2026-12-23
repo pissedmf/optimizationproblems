@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Distinct
+module
+
+public import BoxMoments.Patches.Distinct
 
 /-!
 # Subpower many rational values
@@ -7,6 +9,8 @@ This gives the full quantitative implication from integral extraction
 (Lemma 9.2) to the rational-value bound (Lemma 9.3). The signed box is
 enlarged by a factor at most nine, absorbed using half the exponent gap.
 -/
+
+@[expose] public section
 
 noncomputable section
 

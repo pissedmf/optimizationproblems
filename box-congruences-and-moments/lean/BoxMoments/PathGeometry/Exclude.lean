@@ -1,4 +1,6 @@
-import BoxMoments.PathGeometry.Rest
+module
+
+public import BoxMoments.PathGeometry.Rest
 
 /-!
 # Exclusion of a retained sequence
@@ -7,6 +9,8 @@ Choose the support before taking a power. Then choose the model and
 exceptional open before selecting the sites. No uniformity in the
 number of copies is demanded from the exceptional open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

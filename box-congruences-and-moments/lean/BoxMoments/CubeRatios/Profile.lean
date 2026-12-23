@@ -1,8 +1,12 @@
-import BoxMoments.CubeRatios.Matched
+module
+
+public import BoxMoments.CubeRatios.Matched
 
 /-!
 # Uniform quantitative estimates for profiles in fixed classes
 -/
+
+@[expose] public section
 
 noncomputable section
 

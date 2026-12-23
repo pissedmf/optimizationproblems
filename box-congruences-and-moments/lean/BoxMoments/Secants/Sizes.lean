@@ -1,8 +1,12 @@
-import BoxMoments.Secants.Branches
+module
+
+public import BoxMoments.Secants.Branches
 
 /-!
 # Sizes and coprimality in the two-prime tests
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

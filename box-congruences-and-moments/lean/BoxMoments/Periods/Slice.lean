@@ -1,5 +1,7 @@
-import BoxMoments.Patches.Line
-import BoxMoments.Periods.Projection
+module
+
+public import BoxMoments.Patches.Line
+public import BoxMoments.Periods.Projection
 
 /-!
 # A quadratic test in the lifted coordinate
@@ -8,6 +10,8 @@ The equation is divided by the projection modulus. Clearing
 the remaining denominator costs precisely the absolute value
 of the first component of the direction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

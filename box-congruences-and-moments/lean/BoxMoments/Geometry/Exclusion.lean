@@ -1,4 +1,6 @@
-import BoxMoments.Geometry.Signs
+module
+
+public import BoxMoments.Geometry.Signs
 
 /-!
 # Excluding positive-power sets of strict sites
@@ -7,6 +9,8 @@ The support is chosen first. The model and error for a fixed power
 are then fixed, followed by the exceptional open. The arithmetic
 selection theorem is invoked only after those choices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

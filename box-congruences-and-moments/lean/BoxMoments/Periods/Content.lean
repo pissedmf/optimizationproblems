@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Frame
+module
+
+public import BoxMoments.Periods.Frame
 
 /-!
 # Dividing the period along a primitive direction
@@ -7,6 +9,8 @@ For a linear term z with modulus m we retain gcd(m,z) on the
 projection and use the complementary factor for the lift. On the
 central edge the latter must also contain F.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods
 

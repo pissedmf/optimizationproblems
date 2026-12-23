@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Divisor
+module
+
+public import BoxMoments.Pairing.Divisor
 
 /-!
 # When one common divisor is already as large as a side length
 -/
+
+@[expose] public section
 
 noncomputable section
 

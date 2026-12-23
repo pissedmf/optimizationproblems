@@ -1,4 +1,6 @@
-import BoxMoments.Arithmetic.Subpower
+module
+
+public import BoxMoments.Arithmetic.Subpower
 
 /-!
 # Divisor costs for the local strata
@@ -7,6 +9,8 @@ Bernoulli's inequality bounds a single factor b+1 by a fixed constant
 times a small power of p^b. For the product, absorb the constant at each
 prime using the finite-small-primes estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,11 +51,11 @@ theorem strata_subpower {η : ℝ} (he : 0 < η) :
   refine ⟨max 2 D, le_max_left _ _, ?_⟩
   intro M P b hM hp hb ht
   have hP (p : ℕ) (h : p ∈ P) : 0 < p := lt_of_lt_of_le (by decide) (hp p h)
-  have h1 := prod_le_prod (s := P) (fun p _ => by positivity : ∀ p ∈ P, 0 ≤ (b p : ℝ) + 1)
+  have h1 := prod_le_prod₀ (s := P) (fun p _ => by positivity : ∀ p ∈ P, 0 ≤ (b p : ℝ) + 1)
     (fun p hpp => h _ (b p) (hp p hpp))
   rw [prod_mul_distrib, prod_const, prod_rpow _ _ (fun p => pow_nonneg (Nat.cast_nonneg p) _)] at h1
   have hle : (∏ p ∈ P, p) ≤ ∏ p ∈ P, p^b p :=
-    prod_le_prod' fun p hpp => Nat.le_self_pow (hb p hpp).ne' p
+    prod_le_prod fun p hpp => Nat.le_self_pow (hb p hpp).ne' p
   have h2 := (hf _ hP).trans (mul_le_mul (le_max_right 2 D)
     (Real.rpow_le_rpow (Nat.cast_nonneg _) (Nat.cast_le.mpr (hle.trans ht)) hd.le)
     (by positivity) (by positivity))

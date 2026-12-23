@@ -1,4 +1,6 @@
-import Mathlib.Combinatorics.SimpleGraph.Star
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Star
 
 /-!
 # Sign alignment on a bipartite forest
@@ -8,6 +10,8 @@ constraint, flip every sign in one component of the graph cut at that
 edge. This preserves all earlier constraints. We also deduce the precise
 bound on the number of left vertices when each has two neighbours.
 -/
+
+@[expose] public section
 
 open Finset SimpleGraph
 

@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Generators
+module
+
+public import BoxMoments.Witness.Generators
 
 /-!
 # Order bounds for the chart identities
@@ -7,6 +9,8 @@ We only need the lower filtration of an additive order. Keeping this
 part of the structure separate lets the same arguments work over the
 coefficient field and over its formal power series.
 -/
+
+@[expose] public section
 
 noncomputable section
 

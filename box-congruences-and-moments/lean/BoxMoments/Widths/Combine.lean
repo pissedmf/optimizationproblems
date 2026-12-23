@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Sound
+module
+
+public import BoxMoments.Widths.Sound
 
 /-!
 # Combining the tests at a full target
@@ -6,6 +8,8 @@ import BoxMoments.Widths.Sound
 Record only one failing subset and its order. The unused value of the
 code denotes the tuples on which all proper tests pass.
 -/
+
+@[expose] public section
 
 noncomputable section
 

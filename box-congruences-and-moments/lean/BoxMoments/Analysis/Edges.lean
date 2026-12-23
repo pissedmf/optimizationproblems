@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Cross
+module
+
+public import BoxMoments.Analysis.Cross
 
 /-!
 # Recombination on bounded-degree graphs
@@ -6,6 +8,8 @@ import BoxMoments.Analysis.Cross
 No factor for the total number of edges appears. The estimate depends
 only on the two maximum degrees. A matching costs nothing.
 -/
+
+@[expose] public section
 
 noncomputable section
 

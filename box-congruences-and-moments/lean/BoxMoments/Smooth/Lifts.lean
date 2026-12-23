@@ -1,8 +1,12 @@
-import BoxMoments.Smooth.Equation
+module
+
+public import BoxMoments.Smooth.Equation
 
 /-!
 # Independent integer lifts of every coefficient
 -/
+
+@[expose] public section
 
 noncomputable section
 

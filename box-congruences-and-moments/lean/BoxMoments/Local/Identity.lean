@@ -1,4 +1,6 @@
-import BoxMoments.Local.Scaling
+module
+
+public import BoxMoments.Local.Scaling
 
 /-!
 # The centred patch identity over the integers
@@ -7,6 +9,8 @@ At z = (x,y) the numerator of the target is T = cy + dx. Multiplying
 the patch equation by xy avoids taking any inverses in the polynomial
 ring, and retains the full prime-power precision.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -60,7 +64,7 @@ theorem product_precision [NeZero q] (W : Witness c d H K h D A z)
     {p s : ℕ} (hz : Exact p s (num c.val d.val z)) (i : ℕ) (hi : 0 < i) :
     (p : ℤ)^(s+ord p q) ∣
       (factorP c.val d.val z W.P * factorQ c.val d.val z W.Q).coeff i := by
-  rw [multiply,coeff_add,coeff_C,if_neg hi.ne',zero_add,coeff_C_mul,pow_add]
+  rw [multiply,coeff_add,coeff_C,ite_eq_right hi.ne',zero_add,coeff_C_mul,pow_add]
   exact mul_dvd_mul hz.1 ((ord_dvd _ _).trans (residual_dvd W hx hy _))
 
 end BoxMoments.Pairing.Local

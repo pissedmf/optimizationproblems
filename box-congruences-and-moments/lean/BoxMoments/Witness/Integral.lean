@@ -1,8 +1,12 @@
-import BoxMoments.Witness.Generators
+module
+
+public import BoxMoments.Witness.Generators
 
 /-!
 # Integral evaluations on the good reduction open
 -/
+
+@[expose] public section
 
 noncomputable section
 

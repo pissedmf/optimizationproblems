@@ -1,5 +1,7 @@
-import BoxMoments.Polynomial.Specialization
-import BoxMoments.Polynomial.Paths
+module
+
+public import BoxMoments.Polynomial.Specialization
+public import BoxMoments.Polynomial.Paths
 
 /-!
 # A universal family of bounded polynomial paths
@@ -9,6 +11,8 @@ The coefficient variables are indexed by the original coordinates and
 the paths through the chosen integral point. The finite characteristic
 implication follows by specializing each positive-degree coefficient.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,9 +32,9 @@ def paths (z : Slots ι K → R) (i : ι) :=
 theorem paths_coeff (z : Slots ι K → R) (i : ι) (k : Fin (K+1)) :
     (paths z i).coeff k.val = z (i,k) := by
   rw [paths, finsetSum_coeff, sum_eq_single_of_mem k (mem_univ _)]
-  · rw [coeff_C_mul_X_pow, if_pos rfl]
+  · rw [coeff_C_mul_X_pow, ite_eq_left rfl]
   · intro j _ hj
-    rw [coeff_C_mul_X_pow, if_neg (Fin.val_ne_of_ne hj.symm)]
+    rw [coeff_C_mul_X_pow, ite_eq_right (Fin.val_ne_of_ne hj.symm)]
 
 theorem paths_degree (z : Slots ι K → R) (i : ι) :
     (paths z i).natDegree ≤ K := by
@@ -38,7 +42,7 @@ theorem paths_degree (z : Slots ι K → R) (i : ι) :
   intro n hn
   rw [paths, finsetSum_coeff]
   refine sum_eq_zero fun j _ => ?_
-  rw [coeff_C_mul_X_pow, if_neg (by omega)]
+  rw [coeff_C_mul_X_pow, ite_eq_right (by omega)]
 
 theorem paths_surjective (u : ι → Polynomial R) (h : ∀ i, (u i).natDegree ≤ K) :
     paths (fun s : Slots ι K => (u s.1).coeff s.2.val) = u := by

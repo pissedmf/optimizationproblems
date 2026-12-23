@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Grid
+module
+
+public import BoxMoments.Polynomial.Grid
 
 /-!
 # The top coefficient on a boundary stratum
@@ -7,6 +9,8 @@ Homogenize separately in the remaining coordinates. Setting all
 denominators in A to zero extracts the top coefficient in A. The
 identity remains valid if some of the top coefficients vanish.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,7 +47,7 @@ theorem factor_eq (u s x : ι → R) (hd : Disjoint J A)
     have hp : d i - l ≠ 0 := by omega
     simp [factor,Grid.factor,hj,hi,he,ha i hi,zero_pow hp]
   have h : i ∉ J ∪ A := by simp [hi,hj]
-  simp only [factor,Grid.factor,if_neg hj,if_neg hi,if_neg h,one_mul,hv i h,mul_pow]
+  simp only [factor,Grid.factor,ite_eq_right hj,ite_eq_right hi,ite_eq_right h,one_mul,hv i h,mul_pow]
   rw [mul_right_comm,← pow_add,Nat.add_sub_of_le hl]
 
 theorem extract (u s x : ι → R) (hd : Disjoint J A)

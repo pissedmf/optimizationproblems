@@ -1,8 +1,12 @@
-import BoxMoments.Local.Cancellation
+module
+
+public import BoxMoments.Local.Cancellation
 
 /-!
 # Local relations on a group of certificates
 -/
+
+@[expose] public section
 
 noncomputable section
 

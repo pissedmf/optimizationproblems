@@ -1,8 +1,12 @@
-import BoxMoments.Patches.Product
+module
+
+public import BoxMoments.Patches.Product
 
 /-!
 # Single equations and pairs with disjoint prime supports
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Patch
 
@@ -26,11 +30,11 @@ theorem Good.pair (h : Good m d E U) (h' : Good n d E V)
     have hh := Nat.dvd_of_mem_primeFactors hp
     rcases he.dvd_mul.mp hh with hl | hr
     · apply h.localize he hl
-      rw [Nat.factorization_mul hm.ne' hn.ne',Finsupp.add_apply,
+      rw [Nat.factorization_mul hm.ne' hn.ne',add_apply,
         Nat.factorization_eq_zero_of_not_dvd (excludes he hc hl),add_zero]
       exact Nat.ordProj_dvd _ _
     apply h'.localize he hr
-    rw [Nat.factorization_mul hm.ne' hn.ne',Finsupp.add_apply,
+    rw [Nat.factorization_mul hm.ne' hn.ne',add_apply,
       Nat.factorization_eq_zero_of_not_dvd (excludes he hc.symm hr),zero_add]
     exact Nat.ordProj_dvd _ _
   intro t ht

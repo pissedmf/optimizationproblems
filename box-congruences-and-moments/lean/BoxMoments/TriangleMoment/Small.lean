@@ -1,8 +1,12 @@
-import BoxMoments.TriangleMoment.Supply
+module
+
+public import BoxMoments.TriangleMoment.Supply
 
 /-!
 # Singleton capacities and bounded moduli
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ theorem small (hs : ∀ i, s i ⊆ units q (z i) (H i)) (he : F ⊆ box s ×ˢ b
     cross F (tensor w) (tensor w) ≤ volume H * weightMass s w := by
   have hc : ((box s).card:ℝ) ≤ volume H := by
     rw [volume,← size_cast,card_box]
-    refine Nat.cast_le.mpr (prod_le_prod' ?_)
+    refine Nat.cast_le.mpr (prod_le_prod ?_)
     intro i _
     exact (card_le_card ((hs i).trans (units_subset _ _ _))).trans_eq (card_interval _ _)
   refine (cross_mono he _ _).trans ?_

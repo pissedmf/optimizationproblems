@@ -1,4 +1,6 @@
-import BoxMoments.AdicTests.Substitute
+module
+
+public import BoxMoments.AdicTests.Substitute
 
 /-!
 # Simultaneous local tests for an integral patch
@@ -7,6 +9,8 @@ At every prime one may add a bounded list of tests with arbitrary
 local coefficients and positive real radii. The modulus of each new
 congruence can be arbitrarily large compared with the box modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -38,7 +42,7 @@ def tests (q : ℕ) : List (Form × ℕ) :=
   else []
 
 theorem tests_eq : tests L p = (L p).map Test.encode :=
-  dif_pos (Fact.out : p.Prime)
+  dite_eq_left (Fact.out : p.Prime)
 
 def extend : Problem := {A with tests := fun q => A.tests q ++ tests L q}
 

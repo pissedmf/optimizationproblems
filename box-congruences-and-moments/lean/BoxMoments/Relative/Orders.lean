@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Cost
+module
+
+public import BoxMoments.Relative.Cost
 
 /-!
 # Orders of principalized ideals at a valuation
@@ -7,6 +9,8 @@ Orders of generators may equal infinity. A single nonzero generator
 suffices to define an integral minimum. The same calculation applies
 at the generic point of a prime divisor and on a test curve.
 -/
+
+@[expose] public section
 
 noncomputable section
 

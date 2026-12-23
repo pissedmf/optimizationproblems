@@ -1,8 +1,12 @@
-import BoxMoments.Cycles.Labels
+module
+
+public import BoxMoments.Cycles.Labels
 
 /-!
 # Recovering the joint input classes from edge labels
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Polynomial.Incidence
-import BoxMoments.Counting.PathEndpoint
+module
+
+public import BoxMoments.Polynomial.Incidence
+public import BoxMoments.Counting.PathEndpoint
 
 /-!
 # The integral consequence of the path test
@@ -7,6 +9,8 @@ import BoxMoments.Counting.PathEndpoint
 All points of the finite box can use one sufficiently large prime. Its
 size can depend on the equations, since the counting constant does not.
 -/
+
+@[expose] public section
 
 noncomputable section
 

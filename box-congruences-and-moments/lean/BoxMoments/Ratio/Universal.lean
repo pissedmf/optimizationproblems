@@ -1,4 +1,6 @@
-import BoxMoments.Ratio.Ideals
+module
+
+public import BoxMoments.Ratio.Ideals
 
 /-!
 # A polynomial identity on the coefficient space
@@ -8,6 +10,8 @@ pair of polynomials. All the elements occurring in the identity have
 finite support. A power of the two constant coefficients clears any
 denominators introduced by working on the open set where both are units.
 -/
+
+@[expose] public section
 
 noncomputable section
 

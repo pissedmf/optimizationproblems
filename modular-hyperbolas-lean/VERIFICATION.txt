@@ -1,13 +1,20 @@
-Local verification of this source tree on Linux x86_64
+Local verification on 23 December 2026
+Linux x86_64, Lean 4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
 LEAN_NUM_THREADS=2 python3 scripts/verify.py
 
 + lake env lean --version
-Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 + lake build
-✔ [3418/3420] Built ModularHyperbolas.FixedPair (14s)
-✔ [3419/3420] Built ModularHyperbolas (2.7s)
-Build completed successfully (3420 jobs).
+Build completed successfully (7141 jobs).
 + lake env lean Audit.lean
 Checked 209 declarations. Axioms used: Classical.choice, Quot.sound, propext.
 + lake env leanchecker -v ModularHyperbolas
 Kernel replay passed for all 37 library modules.
+
+LEAN_NUM_THREADS=2 python3 scripts/verify_companion.py
++ lake build
++ lean lake build
++ lake env lean -o .lake/companion/Companion.olean Companion.lean
+Checked 18 companion declarations.
++ lake env leanchecker -v Companion
+Companion kernel replay passed.

@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Size
+module
+
+public import BoxMoments.Projection.Size
 
 /-!
 # The exact local index of the group of polynomial translations
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Size
 A first coordinate modulo the compulsory divisor and the full linear
 residue classify the cosets. The second linear coefficient is a unit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

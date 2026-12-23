@@ -1,5 +1,7 @@
-import BoxMoments.Poles.Boundary
-import BoxMoments.Dimension.Tests
+module
+
+public import BoxMoments.Poles.Boundary
+public import BoxMoments.Dimension.Tests
 
 /-!
 # Separate monic factors
@@ -8,6 +10,8 @@ One common setup handles both exact identities and prescribed contacts.
 The error in the product belongs to a linear subspace L of the function
 field over the constants. In the exact case L is zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

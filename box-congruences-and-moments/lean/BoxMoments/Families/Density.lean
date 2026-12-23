@@ -1,4 +1,6 @@
-import BoxMoments.Families.Finite
+module
+
+public import BoxMoments.Families.Finite
 
 /-!
 # Rational points on the total space
@@ -7,6 +9,8 @@ Every coordinate in the ground field is a germ of rational numbers.
 Use one simultaneous specialization for generators of the ideal and
 the single inequation defining the desired principal open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

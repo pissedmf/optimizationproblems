@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.Orient
-import BoxMoments.Arithmetic.Necessity
+module
+
+public import BoxMoments.Pairing.Orient
+public import BoxMoments.Arithmetic.Necessity
 
 /-!
 # Local units at positive depth
@@ -8,6 +10,8 @@ After reduction to the joint conductor, a target divisible by a prime
 forces both summands to be units there. This is valid for composite
 divisors of the target gcd as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 

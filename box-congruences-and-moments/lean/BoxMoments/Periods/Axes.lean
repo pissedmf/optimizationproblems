@@ -1,8 +1,12 @@
-import BoxMoments.Periods.Edges
+module
+
+public import BoxMoments.Periods.Edges
 
 /-!
 # Integral coordinates for the quotient by a primitive direction
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods
 

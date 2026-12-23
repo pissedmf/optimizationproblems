@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Normal
+module
+
+public import BoxMoments.Rees.Normal
 
 /-!
 # Returning to unrestricted constant coefficients
@@ -7,6 +9,8 @@ The normalization changes the common divisor of the two entries by
 a unit. The entries themselves and their homogeneous evaluation can
 therefore be left unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 

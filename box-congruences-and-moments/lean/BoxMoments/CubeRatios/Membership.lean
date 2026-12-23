@@ -1,8 +1,12 @@
-import BoxMoments.CubeRatios.Scaling
+module
+
+public import BoxMoments.CubeRatios.Scaling
 
 /-!
 # Every record gives one of the listed tags
 -/
+
+@[expose] public section
 
 noncomputable section
 

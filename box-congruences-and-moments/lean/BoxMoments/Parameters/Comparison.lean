@@ -1,4 +1,6 @@
-import BoxMoments.Parameters.Arithmetic
+module
+
+public import BoxMoments.Parameters.Arithmetic
 
 /-!
 # Orders before and after clearing a pole
@@ -7,6 +9,8 @@ A contact of order m kills the low coefficients of the cleared
 equation. A nonzero witness of order at most a has a surviving
 coefficient at or below the corresponding shifted cutoff.
 -/
+
+@[expose] public section
 
 noncomputable section
 

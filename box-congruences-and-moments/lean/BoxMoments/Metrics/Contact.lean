@@ -1,5 +1,7 @@
-import BoxMoments.Metrics.Norm
-import BoxMoments.Geometry.Precision
+module
+
+public import BoxMoments.Metrics.Norm
+public import BoxMoments.Geometry.Precision
 
 /-!
 # Comparing local metrics to generators of a divisor ideal
@@ -8,6 +10,8 @@ The geometric inputs are an equality in integral frames at good
 places and a continuous strictly positive ratio on a compact set at
 each remaining place. The ratio may extend over points of the divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

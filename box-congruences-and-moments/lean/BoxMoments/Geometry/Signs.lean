@@ -1,8 +1,12 @@
-import BoxMoments.Geometry.Diagonal
+module
+
+public import BoxMoments.Geometry.Diagonal
 
 /-!
 # Strict partial orders give all negative height signs at the same point
 -/
+
+@[expose] public section
 
 noncomputable section
 

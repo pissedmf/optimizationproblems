@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Divisor
+module
+
+public import BoxMoments.Poles.Divisor
 
 /-!
 # Effective divisors and the lengths of the conditions on a curve
@@ -7,6 +9,8 @@ The support of a divisor indexes the distinct contact points. Conditions
 at a point are indexed by the coefficients below its multiplicity, so the
 entire index set has cardinality equal to the degree, including for zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

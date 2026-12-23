@@ -1,8 +1,12 @@
-import BoxMoments.Local.Sites
+module
+
+public import BoxMoments.Local.Sites
 
 /-!
 # Stripping the common gcds from the leading coefficients
 -/
+
+@[expose] public section
 
 noncomputable section
 

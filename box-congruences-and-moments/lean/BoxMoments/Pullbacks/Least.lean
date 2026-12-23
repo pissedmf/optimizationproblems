@@ -1,4 +1,6 @@
-import BoxMoments.Pullbacks.Principal
+module
+
+public import BoxMoments.Pullbacks.Principal
 
 /-!
 # The order after clearing denominators
@@ -8,6 +10,8 @@ adds its order to the minimum. The normalized generators live in the
 local ring. The minimum is taken over the original rational functions
 and ignores those that vanish identically.
 -/
+
+@[expose] public section
 
 noncomputable section
 

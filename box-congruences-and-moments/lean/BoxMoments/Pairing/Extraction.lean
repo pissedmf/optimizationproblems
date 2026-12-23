@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Witness
+module
+
+public import BoxMoments.Pairing.Witness
 
 /-!
 # Removing the exceptional fibres in one step
@@ -7,6 +9,8 @@ A point is retained exactly when some witness exists there. A large
 exceptional fibre would itself produce a patch. Its parameter zero would
 then certify a point assumed exceptional.
 -/
+
+@[expose] public section
 
 noncomputable section
 

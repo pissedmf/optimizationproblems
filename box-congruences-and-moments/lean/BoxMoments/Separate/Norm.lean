@@ -1,5 +1,7 @@
-import BoxMoments.Divisors.Normalize
-import Mathlib.RingTheory.Polynomial.GaussNorm
+module
+
+public import BoxMoments.Divisors.Normalize
+public import Mathlib.RingTheory.Polynomial.GaussNorm
 
 /-!
 # The p-adic absolute value on the integer coefficients
@@ -7,6 +9,8 @@ import Mathlib.RingTheory.Polynomial.GaussNorm
 We keep the patch polynomials over the integers and use real radii
 for their Gauss norms. No ramified field extension is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

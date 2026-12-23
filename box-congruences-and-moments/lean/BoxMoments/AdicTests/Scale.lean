@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.Algebra.MvPolynomial.Degrees
+module
+
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.Algebra.MvPolynomial.Degrees
 
 /-!
 # Reducing a p-adic inequality to an integral congruence
@@ -8,6 +10,8 @@ The radius can be any positive real number. Discreteness gives its
 effective integral exponent. A single multiplier then clears the
 denominators of the coefficients and the radius simultaneously.
 -/
+
+@[expose] public section
 
 noncomputable section
 

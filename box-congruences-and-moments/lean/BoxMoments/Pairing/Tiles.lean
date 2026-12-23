@@ -1,5 +1,7 @@
-import BoxMoments.Analysis.Tiling
-import BoxMoments.Pairing.Readings
+module
+
+public import BoxMoments.Analysis.Tiling
+public import BoxMoments.Pairing.Readings
 
 /-!
 # Allocating and tiling two independent lengths
@@ -7,6 +9,8 @@ import BoxMoments.Pairing.Readings
 The scale is the maximum of four terms. In particular all estimates
 below apply to long intervals with arbitrary shifts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

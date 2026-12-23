@@ -1,6 +1,8 @@
-import BoxMoments.Relative.Functions
-import BoxMoments.Relative.Orders
-import BoxMoments.Relative.Minima
+module
+
+public import BoxMoments.Relative.Functions
+public import BoxMoments.Relative.Orders
+public import BoxMoments.Relative.Minima
 
 /-!
 # The allowance divisor in the path comparison
@@ -9,6 +11,8 @@ At a prime downstairs, clear every witness at site i by the same power
 of an equation of S. Read the principalized ideal by its least order.
 All sites use the same S, including the shared coefficient poles once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

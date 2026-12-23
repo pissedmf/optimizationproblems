@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Sizes
+module
+
+public import BoxMoments.Secants.Sizes
 
 /-!
 # The exceptional cells for exponents three and four
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Sizes
 A digit at p suffices when both exponents are three and p is the
 larger prime. If the second exponent is four, use both digits.
 -/
+
+@[expose] public section
 
 noncomputable section
 

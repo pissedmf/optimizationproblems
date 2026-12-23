@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Prepared
-import BoxMoments.Families.Point
+module
+
+public import BoxMoments.Relative.Prepared
+public import BoxMoments.Families.Point
 
 /-!
 # A single principal open on the relative power
@@ -8,6 +10,8 @@ The open is defined in the affine ring before any resolution. The
 centre meets this open. Its complement in the open is dense as soon
 as there are two copies.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Birational.Inverse
-import BoxMoments.Birational.Restrict
-import BoxMoments.LocalHeights.Boundary
+module
+
+public import BoxMoments.Birational.Inverse
+public import BoxMoments.Birational.Restrict
+public import BoxMoments.LocalHeights.Boundary
 
 /-!
 # Specializing a spread of coordinate maps
@@ -10,6 +12,8 @@ number reduces to infinity precisely at primes dividing its reduced
 denominator. The spread condition is about all rational points of the
 chart and uses no integrality assumption.
 -/
+
+@[expose] public section
 
 noncomputable section
 

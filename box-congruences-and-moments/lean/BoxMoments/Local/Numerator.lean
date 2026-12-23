@@ -1,8 +1,12 @@
-import BoxMoments.Local.Roots
+module
+
+public import BoxMoments.Local.Roots
 
 /-!
 # The cleared numerator of the target
 -/
+
+@[expose] public section
 
 noncomputable section
 

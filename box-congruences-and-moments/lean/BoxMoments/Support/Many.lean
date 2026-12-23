@@ -1,4 +1,6 @@
-import BoxMoments.Asymptotic.Generic
+module
+
+public import BoxMoments.Asymptotic.Generic
 
 /-!
 # Thickness of internal sets
@@ -8,6 +10,8 @@ parametrization. A family is large at level t if its cardinality divided
 by the scale to the power t tends to infinity along that ultrafilter.
 Finite partitions preserve largeness on at least one part.
 -/
+
+@[expose] public section
 
 noncomputable section
 

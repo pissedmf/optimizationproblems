@@ -1,5 +1,7 @@
-import BoxMoments.Jets.Conclusion
-import BoxMoments.Deformations.Reduction
+module
+
+public import BoxMoments.Jets.Conclusion
+public import BoxMoments.Deformations.Reduction
 
 /-!
 # Equations on the amplified source for the identity comparison
@@ -8,6 +10,8 @@ The curve data give regular power series expansions at ordinary marked
 points. We derive the finite tests and pull them back to an affine chart
 of maps, using one copy of the equations fixing the parameters and poles.
 -/
+
+@[expose] public section
 
 noncomputable section
 

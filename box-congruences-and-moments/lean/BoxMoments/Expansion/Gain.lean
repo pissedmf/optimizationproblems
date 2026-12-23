@@ -1,5 +1,7 @@
-import BoxMoments.Expansion.Dilation
-import BoxMoments.Cluster.Precision
+module
+
+public import BoxMoments.Expansion.Dilation
+public import BoxMoments.Cluster.Precision
 
 /-!
 # Finding a large jet at one of the imposed centers
@@ -8,6 +10,8 @@ Only finitely many coefficients enter the maximum. The tail past
 twice the contact multiplicity has strictly positive order. It
 therefore vanishes in the normalized residue polynomial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

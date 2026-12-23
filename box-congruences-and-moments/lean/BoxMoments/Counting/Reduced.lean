@@ -1,6 +1,8 @@
-import BoxMoments.Polynomial.Moving
-import BoxMoments.Counting.PathEndpoint
-import BoxMoments.Moments.PrimePower
+module
+
+public import BoxMoments.Polynomial.Moving
+public import BoxMoments.Counting.PathEndpoint
+public import BoxMoments.Moments.PrimePower
 
 /-!
 # Reduced fibres over a prime field
@@ -10,6 +12,8 @@ coefficient nonzero. The path theorem applies in any larger window
 whose length budget fits. No assumption on the number of equations
 in the ambient window is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -39,7 +43,7 @@ theorem rect_sub {r d : ι → ℕ} (hle : ∀ i, r i ≤ d i) : rect r ⊆ rect
 
 theorem rect_fits {d : ι → ℕ} {L : ι → ℝ} {Q : ℝ} (hl : ∀ i, 1 ≤ L i)
     (h : budget d L univ ≤ Q) : Path.Fits (rect d) L Q :=
-  fun _ he => (prod_le_prod (fun i _ => pow_nonneg (zero_le_one.trans (hl i)) _)
+  fun _ he => (prod_le_prod₀ (fun i _ => pow_nonneg (zero_le_one.trans (hl i)) _)
     (fun i _ => pow_le_pow_right₀ (hl i) (mem_rect.mp he i))).trans h
 
 end Grid

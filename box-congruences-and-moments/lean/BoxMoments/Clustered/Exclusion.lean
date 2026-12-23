@@ -1,4 +1,6 @@
-import BoxMoments.Clustered.Charge
+module
+
+public import BoxMoments.Clustered.Charge
 
 /-!
 # Excluding a normalized solution of the extra linear equations
@@ -7,6 +9,8 @@ The centers can be chosen before taking any extension. The equations
 evaluate finite polynomial approximations; their number depends only
 on the original contact multiplicities and the path length.
 -/
+
+@[expose] public section
 
 noncomputable section
 

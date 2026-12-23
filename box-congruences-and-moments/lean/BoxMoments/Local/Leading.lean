@@ -1,4 +1,6 @@
-import BoxMoments.Local.Identity
+module
+
+public import BoxMoments.Local.Identity
 
 /-!
 # The integer-polynomial input from Lemma 10.3
@@ -7,6 +9,8 @@ Dividing by the two unit constant coefficients gives the normalization
 of the paper. The relation below uses cross multiplication so that
 no choice of inverses, lifts or logarithms enters the statement.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,14 +67,14 @@ theorem factor_zero (x y : ℤ) (P : ℤ[X]) :
 
 theorem factor_lead (x : ℤ) (hy : y ≠ 0) (h : 0 < (centred P).natDegree) :
     (C x + C y * centred P).leadingCoeff = y * (centred P).leadingCoeff := by
-  rw [leadingCoeff,factor_degree x hy,coeff_add,coeff_C,if_neg h.ne',zero_add,coeff_C_mul]
+  rw [leadingCoeff,factor_degree x hy,coeff_add,coeff_C,ite_eq_right h.ne',zero_add,coeff_C_mul]
   rfl
 
 theorem factor_high (x : ℤ) (hy : Exact p s y)
     (h : ∀ j, (p : ℤ)^i ∣ (centred P).coeff j) :
     High p (s+i) (C x + C y * centred P) := by
   intro j hj
-  rw [coeff_add,coeff_C,if_neg hj.ne',zero_add,coeff_C_mul,pow_add]
+  rw [coeff_add,coeff_C,ite_eq_right hj.ne',zero_add,coeff_C_mul,pow_add]
   exact mul_dvd_mul hy.1 (h j)
 
 end BoxMoments.Pairing.Local

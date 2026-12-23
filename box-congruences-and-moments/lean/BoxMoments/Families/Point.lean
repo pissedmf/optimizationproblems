@@ -1,4 +1,6 @@
-import BoxMoments.Families.Center
+module
+
+public import BoxMoments.Families.Center
 
 /-!
 # Evaluation on the small diagonal
@@ -6,6 +8,8 @@ import BoxMoments.Families.Center
 A point of the generic fibre and a tuple of free coefficients
 determine a point of the total space annihilating the centre ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

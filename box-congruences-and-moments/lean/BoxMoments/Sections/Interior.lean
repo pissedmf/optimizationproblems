@@ -1,8 +1,12 @@
-import BoxMoments.Sections.Corners
+module
+
+public import BoxMoments.Sections.Corners
 
 /-!
 # Adding an ample class before choosing the rational box
 -/
+
+@[expose] public section
 
 noncomputable section
 

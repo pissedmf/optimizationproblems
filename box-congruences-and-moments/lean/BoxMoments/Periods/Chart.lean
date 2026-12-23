@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Slice
+module
+
+public import BoxMoments.Periods.Slice
 
 /-!
 # The inverse image of a projected polynomial chart
@@ -6,6 +8,8 @@ import BoxMoments.Periods.Slice
 All three divided equations are necessary. The additional linear
 test records integrality of the coordinate along the direction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

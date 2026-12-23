@@ -1,5 +1,7 @@
-import BoxMoments.Arithmetic.Approximation
-import Mathlib.Data.Nat.Log
+module
+
+public import BoxMoments.Arithmetic.Approximation
+public import Mathlib.Data.Nat.Log
 
 /-!
 # Separating the highest band at a prime
@@ -7,6 +9,8 @@ import Mathlib.Data.Nat.Log
 The proof chooses the lower endpoint of one band at a time. Its
 width bound is stated without subtraction, including for a singleton.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Orientation
 

@@ -1,8 +1,10 @@
-import BoxMoments.Incidence.Integral
-import BoxMoments.Incidence.Blowup
-import BoxMoments.Metrics.Effective
-import BoxMoments.Metrics.Size
-import BoxMoments.Geometry.Fixed
+module
+
+public import BoxMoments.Incidence.Integral
+public import BoxMoments.Incidence.Blowup
+public import BoxMoments.Metrics.Effective
+public import BoxMoments.Metrics.Size
+public import BoxMoments.Geometry.Fixed
 
 /-!
 # Model data on the ordinary incidence chart
@@ -12,6 +14,8 @@ sites. Its fields are independent of both the modulus and the error
 in the height inequality. The input for the exceptional divisor is
 local metric data on the smooth open of the integral presentation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Adelic.Lift
+module
+
+public import BoxMoments.Adelic.Lift
 
 /-!
 # One linear combination for all partial coefficient tests
@@ -8,6 +10,8 @@ integers. Once all the other scalars are fixed, at most one choice
 fails a given test. This replaces the uniform distribution on a large
 ring by a finite counting argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 

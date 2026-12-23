@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Batch
+module
+
+public import BoxMoments.Patches.Batch
 
 /-!
 # Assigning a smooth test to a whole prime power in a product
@@ -6,6 +8,8 @@ import BoxMoments.Patches.Batch
 The common factor `a` need not be coprime to any of the three
 individual moduli.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,26 +38,26 @@ theorem component (ha : 0 < a) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k)
     (p ∣ k ∧ p^(a*(m*n*k)).factorization p ∣ a*k) ∨
     (p ∣ a ∧ p^(a*(m*n*k)).factorization p ∣ a) := by
   rw [Nat.factorization_mul ha.ne' (by positivity), Nat.factorization_mul (by positivity) hk.ne',
-    Nat.factorization_mul hm.ne' hn.ne', Finsupp.add_apply,Finsupp.add_apply,Finsupp.add_apply]
+    Nat.factorization_mul hm.ne' hn.ne', add_apply,add_apply,add_apply]
   by_cases h : p ∣ m
   · left
     refine ⟨h,?_⟩
     simpa only [Nat.factorization_eq_zero_of_not_dvd (excludes hp hmn h),
       Nat.factorization_eq_zero_of_not_dvd (excludes hp hmk h),add_zero,
-      Nat.factorization_mul ha.ne' hm.ne',Finsupp.add_apply] using Nat.ordProj_dvd (a*m) p
+      Nat.factorization_mul ha.ne' hm.ne',add_apply] using Nat.ordProj_dvd (a*m) p
   right
   rw [Nat.factorization_eq_zero_of_not_dvd h,zero_add]
   by_cases h' : p ∣ n
   · left
     refine ⟨h',?_⟩
     simpa only [Nat.factorization_eq_zero_of_not_dvd (excludes hp hnk h'),add_zero,
-      Nat.factorization_mul ha.ne' hn.ne',Finsupp.add_apply] using Nat.ordProj_dvd (a*n) p
+      Nat.factorization_mul ha.ne' hn.ne',add_apply] using Nat.ordProj_dvd (a*n) p
   right
   rw [Nat.factorization_eq_zero_of_not_dvd h',zero_add]
   by_cases h'' : p ∣ k
   · left
     refine ⟨h'',?_⟩
-    simpa only [Nat.factorization_mul ha.ne' hk.ne',Finsupp.add_apply] using Nat.ordProj_dvd (a*k) p
+    simpa only [Nat.factorization_mul ha.ne' hk.ne',add_apply] using Nat.ordProj_dvd (a*k) p
   right
   rw [Nat.factorization_eq_zero_of_not_dvd h'',add_zero]
   exact ⟨(hp.dvd_mul.mp hd).resolve_right (fun h₀ =>

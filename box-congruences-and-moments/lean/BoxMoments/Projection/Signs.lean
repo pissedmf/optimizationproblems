@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Selection
+module
+
+public import BoxMoments.Conflicts.Selection
 
 /-!
 # The fourth reading of a conflict
@@ -7,6 +9,8 @@ Start with a reading having cancellation on the central edge alone.
 Moving at the opposite vertex preserves that cancellation and switches
 both other edges to the remaining allowed depths.
 -/
+
+@[expose] public section
 
 noncomputable section
 

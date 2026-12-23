@@ -1,6 +1,8 @@
-import BoxMoments.Sections.Comparison
-import BoxMoments.Sections.Descent
-import BoxMoments.Sections.Interior
+module
+
+public import BoxMoments.Sections.Comparison
+public import BoxMoments.Sections.Descent
+public import BoxMoments.Sections.Interior
 
 /-!
 # The height inequality supplied by one rational section
@@ -9,6 +11,8 @@ The local data concern a positive tensor power. The comparison uses
 the generator of that power, changed by the rational scalar relating
 it to the nonzero section. The zero set is excluded once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

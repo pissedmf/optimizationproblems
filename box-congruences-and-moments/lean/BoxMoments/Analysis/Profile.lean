@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Triangular
+module
+
+public import BoxMoments.Analysis.Triangular
 
 /-!
 # The profile norm and stratification
@@ -7,6 +9,8 @@ A bound on fibres after labels are fixed costs no extra factor for
 triangular labels. An unrestricted stratification costs its cardinality
 in the norm, or the square of its cardinality in the energy.
 -/
+
+@[expose] public section
 
 noncomputable section
 

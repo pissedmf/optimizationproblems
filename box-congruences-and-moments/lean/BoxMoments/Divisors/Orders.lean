@@ -1,8 +1,12 @@
-import BoxMoments.Divisors.Directions
+module
+
+public import BoxMoments.Divisors.Directions
 
 /-!
 # Detecting a change in order by logarithmic differentiation
 -/
+
+@[expose] public section
 
 noncomputable section
 

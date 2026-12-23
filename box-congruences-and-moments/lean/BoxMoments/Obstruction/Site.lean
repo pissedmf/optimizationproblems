@@ -1,5 +1,7 @@
-import BoxMoments.Obstruction.Reciprocal
-import BoxMoments.Conflicts.Selection
+module
+
+public import BoxMoments.Obstruction.Reciprocal
+public import BoxMoments.Conflicts.Selection
 
 /-!
 # An actual diagonal collision
@@ -8,6 +10,8 @@ The three integer intervals can start immediately before the chosen
 representatives. At every edge one signed sum has depth one and the
 other has depth zero. The zero reading cancels at all edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Interpolation
+module
+
+public import BoxMoments.Patches.Interpolation
 
 /-!
 # A finite cover at a prime
@@ -8,6 +10,8 @@ one minimizing its product of distances, then its nearest neighbour.
 Interpolation on their disc gives a contradiction. This gives the same
 partition cost as grouping by a closest algebraic root.
 -/
+
+@[expose] public section
 
 noncomputable section
 

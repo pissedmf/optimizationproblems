@@ -1,4 +1,6 @@
-import BoxMoments.Families.Rectangle
+module
+
+public import BoxMoments.Families.Rectangle
 
 /-!
 # Polynomial tests for path rigidity in relative systems
@@ -7,6 +9,8 @@ The obstruction ideal for a square system can be evaluated at the
 polynomial coefficient table itself. This produces a fixed finite
 list of tests in the base variables and a single site's coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

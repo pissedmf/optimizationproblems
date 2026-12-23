@@ -1,5 +1,7 @@
-import ModularHyperbolas.StrictBox
-import ModularHyperbolas.LocalSupport
+module
+
+public import ModularHyperbolas.StrictBox
+public import ModularHyperbolas.LocalSupport
 
 /-!
 # Centering the strict-range data
@@ -9,6 +11,8 @@ between one and the corresponding side length. The degree bounds hold over
 the full prime-power rings. The polynomial-curve condition is transported
 by addition of constants over the algebraic closure.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

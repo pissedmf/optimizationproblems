@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BoxCongruences.path_locus",
+    "BoxCongruences.leading_ratio",
+    "BoxCongruences.subset_lower_bound",
+    "BoxCongruences.long_periods"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

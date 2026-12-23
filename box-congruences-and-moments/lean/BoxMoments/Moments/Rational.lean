@@ -1,7 +1,9 @@
-import BoxMoments.Polynomial.Clearing
-import BoxMoments.Counting.Endpoint
-import BoxMoments.Analysis.Partition
-import BoxMoments.Arithmetic.Necessity
+module
+
+public import BoxMoments.Polynomial.Clearing
+public import BoxMoments.Counting.Endpoint
+public import BoxMoments.Analysis.Partition
+public import BoxMoments.Arithmetic.Necessity
 
 /-!
 # From partial coefficients to moments
@@ -10,6 +12,8 @@ The fibre bound is proved for arbitrary rational phases at unit
 denominator inputs. A separate orientation hypothesis concerns the
 signed subsums on each piece, uniformly in the target.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -46,7 +50,7 @@ structure Lengths (d H : ι → ℕ) (m : ι → ℕ) (L : ι → ℝ) : Prop wh
 omit [DecidableEq ι] in
 theorem label_count [Fintype β] [DecidableEq β] (u : ι → Finset α) (l : ι → α → β) :
     (∏ i, (labels u l i).card) ≤ Fintype.card β ^ Fintype.card ι := by
-  have h := prod_le_prod' (s := univ) (fun i _ => card_le_univ (labels u l i))
+  have h := prod_le_prod (s := univ) (fun i _ => card_le_univ (labels u l i))
   simpa using h
 
 namespace RationalData

@@ -1,6 +1,8 @@
-import BoxMoments.Analysis.Amplification
-import BoxMoments.Analysis.Profile
-import BoxMoments.Moments.Repeated
+module
+
+public import BoxMoments.Analysis.Amplification
+public import BoxMoments.Analysis.Profile
+public import BoxMoments.Moments.Repeated
 
 /-!
 # Bilinear inverse-product sum
@@ -9,6 +11,8 @@ The proof is first given in integral powers to avoid dividing by a
 possibly vanishing norm. The last result takes the real root and
 recovers the normalization of the paper.
 -/
+
+@[expose] public section
 
 noncomputable section
 

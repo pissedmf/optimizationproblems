@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Grid
+module
+
+public import BoxMoments.Polynomial.Grid
 
 /-!
 # Specialization outside a chosen set of variables
@@ -7,6 +9,8 @@ Together with partial extraction, this is the algebraic step used when
 short sides are frozen. It also applies to the auxiliary lower-dimensional
 polynomial tests.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,7 +53,7 @@ theorem factor_split (d : ι → ℕ) (A : Finset ι) (J : Finset A)
   · refine prod_congr rfl fun i hi => ?_
     have h : i ∉ A := mem_compl.mp hi
     have hh : i ∉ expand A J := fun he => h (expand_sub A J he)
-    simp only [factor, if_neg hh, hu i h]
+    simp only [factor, ite_eq_right hh, hu i h]
   · refine prod_congr rfl fun i _ => ?_
     simp only [factor, mem_expand, keep]
     rfl

@@ -2,23 +2,43 @@ version: "v0.4"
 project:
   name: "Box congruences and reciprocal moments"
   description: "Clustered interpolation, conditional counting in short boxes, and reciprocal moments."
-  authors: ["OpenAI Codex (automated formalization)"]
-  license: "Apache-2.0 (existing repository license)"
+  authors: ["Aditya", "OpenAI Codex (automated formalization)"]
+  responsible_maintainers: ["Aditya"]
+  license: "Apache-2.0"
 sources:
   - title: "Box congruences and reciprocal moments"
     type: "synthesis of six supplied manuscripts"
     location: "paper/BoxCongruences.pdf"
     relationship: "formalizes"
     note: "The source concordance is in the final section. PROOF_MAP.md records the checked deductions and inputs."
+  - title: "Bounded-degree truncated height inequality"
+    type: "formalized theorem"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean"
+    relationship: "background"
+    note: "The declaration block is adapted to Lean 4.37.1. The theorem is a premise."
 classification:
   arxiv: ["math.NT", "math.AG"]
   msc2020: ["11D79", "11L07", "14G40", "14C20"]
 status:
-  scope: "Conditional for the geometric counting estimates. The fixed-pair inequality (V) and general geometric results are inputs."
+  scope: >-
+    Library and audit only. The degree-one argument takes the externally proved
+    bounded-degree theorem as an explicit premise. For applications supply the
+    compatible models, resolutions and reduced-curve data listed in INPUTS.md.
+    The adjacent Lean comparison has its own metadata in lean/formalization.yaml.
+    Its four intentional Challenge statement placeholders are outside this scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "BoxMoments.Vojta.Choices.from_upstream"
+      file: "lean/BoxMoments/Vojta/Finite.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "BoxMoments.Sharpness.uniform"
+      file: "lean/BoxMoments/Sharpness/Conclusion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
     - declaration: "BoxMoments.Clustered.Site.lemma24"
       file: "lean/BoxMoments/Clustered/Conclusion.lean"
       sorry_count: 0
@@ -70,8 +90,9 @@ status:
 automation:
   methods:
     - method: "agent"
-      framework: "Codex"
-      tool_setup: "Lean 4.33.0, mathlib, Lake, the declaration audit in lean/Audit.lean and leanchecker."
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.37.1, mathlib, Lake, the declaration audit in lean/Audit.lean and leanchecker."
 fidelity:
   divergences: "Section 2.5 uses finite local expansions. Shared parameters in Section 3 are fixed by sampling. Geometric background hypotheses appear in the theorem types. The general mixed problem retains a possible loss."
 review:
@@ -80,6 +101,12 @@ review:
 alignment:
   namespace: "BoxMoments"
   statements:
+    - source: "Section 4"
+      lean: "BoxMoments.Vojta.Choices.from_upstream"
+      status: "proved from the upstream theorem, counting model and Weil heights"
+    - source: "Section 7.1"
+      lean: "BoxMoments.Sharpness.uniform"
+      status: "proved for all subsets with one choice of intervals"
     - source: "Lemma 2.4"
       lean: "BoxMoments.Clustered.Site.lemma24"
       status: "proved from curve and pole-space data, including construction of the expansions"

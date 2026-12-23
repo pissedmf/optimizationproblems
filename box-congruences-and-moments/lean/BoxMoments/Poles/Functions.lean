@@ -1,5 +1,7 @@
-import BoxMoments.Poles.Subspace
-import BoxMoments.Poles.Formula
+module
+
+public import BoxMoments.Poles.Subspace
+public import BoxMoments.Poles.Formula
 
 /-!
 # Homogenization in a basis of each pole space
@@ -7,6 +9,8 @@ import BoxMoments.Poles.Formula
 The equations have coefficients in the function field F. The scalar
 coordinates in a basis, and their projective denominators, are over k.
 -/
+
+@[expose] public section
 
 noncomputable section
 

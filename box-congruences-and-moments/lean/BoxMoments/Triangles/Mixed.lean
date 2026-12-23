@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Bound
+module
+
+public import BoxMoments.Triangles.Bound
 
 /-!
 # Converting exact mixed terms to central frames and leading divisors
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods
 
@@ -58,7 +62,7 @@ theorem Triangle.centered (h : T.center.Mixed p t)
 
 theorem Triangle.short_of_area (h : 0 < G) (hv : (X*Y*Z*G^4)^2 ≤ T.N) :
     T.Short X Y Z G := by
-  by_contra! hh
+  by_contra hh
   unfold Short at hh
   push Not at hh
   obtain ⟨h₁,h₂,h₃⟩ := hh

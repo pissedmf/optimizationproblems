@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Ready
+module
+
+public import BoxMoments.Patches.Ready
 
 /-!
 # Projections and moving coordinates
@@ -7,6 +9,8 @@ A bound on the size of a fibre survives taking images which retain
 that coordinate. It also excludes a constant coordinate on a large
 injective polynomial parametrization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Pullbacks.LeadingReduction
-import BoxMoments.Pullbacks.Paths
-import BoxMoments.Pullbacks.Identity
+module
+
+public import BoxMoments.Pullbacks.LeadingReduction
+public import BoxMoments.Pullbacks.Paths
+public import BoxMoments.Pullbacks.Identity
 
 /-!
 # Simultaneous comparison for the three constructed lists
@@ -8,6 +10,8 @@ import BoxMoments.Pullbacks.Identity
 These statements stop at pseudo-effectivity on the chosen resolved
 space. They are independent of the fixed-pair height inequality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

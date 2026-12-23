@@ -1,8 +1,12 @@
-import BoxMoments.FourCubes.Data
+module
+
+public import BoxMoments.FourCubes.Data
 
 /-!
 # Exact deficit at the prime assigned to each reading
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,9 +29,9 @@ theorem signed_component (r : Reading) (i : Index) :
   unfold signed
   split
   · rename_i h
-    rw [map_neg,Pi.neg_apply,P.component,localValue,signed,if_pos h,neg_neg]
+    rw [map_neg,Pi.neg_apply,P.component,localValue,signed,ite_eq_left h,neg_neg]
   rename_i h
-  rw [P.component,localValue,signed,if_neg h]
+  rw [P.component,localValue,signed,ite_eq_right h]
 
 theorem target (r : Reading) :
     ((Triples.read P.coeff pair r).val:ZMod (P.M r)) = (P.p r:ZMod (P.M r)) := by

@@ -1,8 +1,12 @@
-import BoxMoments.Triples.Strata
+module
+
+public import BoxMoments.Triples.Strata
 
 /-!
 # Assigning each collision to one reading
 -/
+
+@[expose] public section
 
 noncomputable section
 

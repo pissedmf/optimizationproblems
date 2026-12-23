@@ -1,8 +1,10 @@
-import ModularHyperbolas.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.Polynomial.Degree.Units
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import ModularHyperbolas.Basic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.Polynomial.Degree.Units
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # Local polynomial conditions and unit products
@@ -13,6 +15,8 @@ Smoothness and the condition on polynomial curves are checked in characteristic
 `p`. Points here have already been translated, so the equation defining a fibre
 of multiplication is independent of the box origin.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 
@@ -109,7 +113,7 @@ theorem unitEquation_degree [Nontrivial R] (r : R) (i : Fin n) :
   refine (degreeOf_add_le i _ _).trans (max_le ?_ ?_)
   · refine (degreeOf_prod_le i _ _).trans ?_
     simp [degreeOf_X]
-  · simp
+  · simp only [degreeOf_C,zero_le]
 
 /-- The product of a coordinate with the corresponding partial derivative
 recovers the complete product, in every characteristic. -/

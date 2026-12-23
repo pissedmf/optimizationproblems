@@ -1,10 +1,14 @@
-import ModularHyperbolas.Estimates
+module
+
+public import ModularHyperbolas.Estimates
 
 /-!
 # Admissible boxes in the strict range
 
 Elementary size relations for one site set satisfying the local conditions.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 
@@ -42,7 +46,7 @@ theorem one_le_M : 1 ≤ X.M :=
 
 theorem M_le_U (hd : ∀ i, 0 < d i) : X.M ≤ X.U := by
   unfold M U weightedVolume volume
-  refine Finset.prod_le_prod' fun i _ => ?_
+  refine Finset.prod_le_prod fun i _ => ?_
   simpa using Nat.pow_le_pow_right (X.hH i) (show 1 ≤ d i from hd i)
 
 theorem M_le_q (hd : ∀ i, 0 < d i) (hg : 0 < γ) : X.M ≤ X.q := by

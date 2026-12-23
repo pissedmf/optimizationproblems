@@ -1,5 +1,7 @@
-import BoxMoments.Support.Equations
-import BoxMoments.Support.Primes
+module
+
+public import BoxMoments.Support.Equations
+public import BoxMoments.Support.Primes
 
 /-!
 # Working on the smooth chart
@@ -8,6 +10,8 @@ Any fixed principal open on the support costs less than a power of
 the scale. We may absorb the modulus and other nonzero arithmetic
 parameters into its value when selecting the prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 

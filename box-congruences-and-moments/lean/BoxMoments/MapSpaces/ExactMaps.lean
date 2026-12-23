@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.ExactSite
-import BoxMoments.Deformations.Identity
+module
+
+public import BoxMoments.MapSpaces.ExactSite
+public import BoxMoments.Deformations.Identity
 
 /-!
 # From equations on the recovery chart to the exact comparison
@@ -8,6 +10,8 @@ Restrict every defining equation along the universal map. Once the
 parameter morphisms are fixed they give equations over the common
 ring at the selected marks. No extra contact equations are needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

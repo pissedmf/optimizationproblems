@@ -1,9 +1,11 @@
-import Mathlib.Data.Int.NatAbs
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Perm
-import BoxMoments.Systems.Square
+module
+
+public import Mathlib.Data.Int.NatAbs
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Perm
+public import BoxMoments.Systems.Square
 
 /-!
 # Integral equations of a span
@@ -13,6 +15,8 @@ matrix. The columns of the adjugate indexed by the added rows vanish
 on every site vector. Both the determinant and these equations have
 the elementary permutation bound.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ theorem det_bound {B : ℕ} {A : Matrix κ κ ℤ} (h : ∀ i j, (A i j).natAbs 
       rw [Int.natAbs_mul, Int.cast_id, Int.units_natAbs, one_mul]
       change Int.natAbsHom (∏ i, A (σ i) i) ≤ _
       rw [map_prod]
-      simpa using prod_le_prod' (s := univ) (fun i _ => h (σ i) i)
+      simpa using prod_le_prod (s := univ) (fun i _ => h (σ i) i)
     _ = _ := by simp [bound,Fintype.card_perm]
 
 theorem adj_bound {B : ℕ} (hB : 1 ≤ B) {A : Matrix κ κ ℤ}
@@ -67,7 +71,7 @@ theorem frame {B : ℕ} (hB : 1 ≤ B) (s : Set (κ → ℤ))
   have h0 : P 0 := by
     refine ⟨1,∅,rfl,by simp,?_,by simp⟩
     intro i j
-    rw [one_apply]
+    rw [Matrix.one_apply]
     split <;> simp_all only [Int.natAbs_one, Int.natAbs_zero, Nat.zero_le]
   obtain ⟨A,I,hI,hd,hA,hS⟩ := Nat.findGreatest_spec (Nat.zero_le (Fintype.card κ)) h0
   refine ⟨⟨A,I,hd,hA,hS,?_⟩⟩

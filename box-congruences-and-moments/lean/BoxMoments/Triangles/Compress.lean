@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Span
+module
+
+public import BoxMoments.Triangles.Span
 
 /-!
 # Rescaling the two residue classes on a fixed-coordinate fibre
 -/
+
+@[expose] public section
 
 noncomputable section
 

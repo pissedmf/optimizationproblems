@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Gradient
+module
+
+public import BoxMoments.Projection.Gradient
 
 /-!
 # The quotient map and its integer fibres
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Gradient
 The projected coordinates have full image in the plane. Each fibre
 is a single integral line with the prescribed primitive direction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

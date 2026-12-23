@@ -1,5 +1,7 @@
-import BoxMoments.Systems.Residual
-import BoxMoments.Polynomial.Incidence
+module
+
+public import BoxMoments.Systems.Residual
+public import BoxMoments.Polynomial.Incidence
 
 /-!
 # Normalization of polynomial paths at a valuation ring
@@ -9,6 +11,8 @@ Divide all the roots by a root of largest valuation (multiplicative
 convention). The corresponding change of parameter makes all coefficients
 integral and one positive-index coefficient exactly one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

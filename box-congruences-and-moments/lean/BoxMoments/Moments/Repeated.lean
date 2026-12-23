@@ -1,7 +1,9 @@
-import BoxMoments.Arithmetic.Repeated
-import BoxMoments.Arithmetic.Subpower
-import BoxMoments.Analysis.Powers
-import BoxMoments.Moments.Rational
+module
+
+public import BoxMoments.Arithmetic.Repeated
+public import BoxMoments.Arithmetic.Subpower
+public import BoxMoments.Analysis.Powers
+public import BoxMoments.Moments.Rational
 
 /-!
 # Repeated and equal-length unit-frequency sums at all moduli
@@ -10,6 +12,8 @@ The same-real-weight convention is unnecessary. We use the original
 integer supports through the divisor reduction, with absolute amplitudes
 only when bounding the collisions from above.
 -/
+
+@[expose] public section
 
 noncomputable section
 

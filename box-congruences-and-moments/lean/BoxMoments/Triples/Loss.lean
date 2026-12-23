@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Exchange
+module
+
+public import BoxMoments.Triples.Exchange
 
 /-!
 # A single reading over all primes
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Exchange
 Multiplying the four loss factors avoids logarithms and handles the
 rounding of each exponent before taking the fourth root.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -45,7 +49,7 @@ theorem charge_one (hp : ∀ p ∈ P, Nat.Prime p) (b : Table) : 1 ≤ charge P 
 
 theorem charge_eq_one (h : Avoidable P b) : charge P b = 1 := by
   classical
-  rw [charge,if_pos h]
+  rw [charge,ite_eq_left h]
 
 theorem fourth (x : ℝ) (hx : 0 ≤ x) : (√(√x))^4 = x := by
   rw [show (4:ℕ) = 2*2 by decide,pow_mul,Real.sq_sqrt (Real.sqrt_nonneg _),Real.sq_sqrt hx]
@@ -67,7 +71,7 @@ theorem price_product (hp : ∀ p ∈ P, Nat.Prime p)
       (∏ r, p ^ deficit (b p) (t p r)) ≤ (p^extra p)^4 * p^fee (b p) := by
     rw [prod_pow_eq_pow_sum,← pow_mul,← pow_add,mul_comm (extra p),add_comm]
     exact Nat.pow_le_pow_right (hp p hm).pos (sum_fee (h p hm))
-  refine (prod_le_prod' hh).trans ?_
+  refine (prod_le_prod hh).trans ?_
   rw [prod_mul_distrib,prod_pow]
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (dyadic P) 4)
 
@@ -77,15 +81,15 @@ theorem price_choice (hp : ∀ p ∈ P, Nat.Prime p)
   by_cases ha : Avoidable P b
   · obtain ⟨r,hr⟩ := avoid h ha
     have he : price P b t r ≤ 2 :=
-      (prod_le_prod' fun p hm => Nat.pow_le_pow_right (hp p hm).pos (hr p hm)).trans (dyadic P)
+      (prod_le_prod fun p hm => Nat.pow_le_pow_right (hp p hm).pos (hr p hm)).trans (dyadic P)
     rw [charge_eq_one ha,mul_one]
     exact ⟨r,by exact_mod_cast he⟩
   · have hc := zero_lt_one.trans_le (charge_one hp b)
     by_contra! hn
-    have hm := prod_lt_prod_of_nonempty (s := univ)
+    have hm := prod_lt_prod_of_nonempty₀ (s := univ)
       (fun _ _ => by positivity : ∀ _ : Reading, _ ∈ univ → 0 < 2 * charge P b)
       (fun r _ => hn r) univ_nonempty
-    rw [prod_const,card_univ,Fintype.card_fin,mul_pow,charge,if_neg ha,
+    rw [prod_const,card_univ,Fintype.card_fin,mul_pow,charge,ite_eq_right ha,
       fourth _ (Nat.cast_nonneg _),← Nat.cast_prod] at hm
     exact (not_lt_of_ge (price_product hp h)) (by exact_mod_cast hm)
 

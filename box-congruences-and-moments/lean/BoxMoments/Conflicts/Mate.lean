@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Grid
+module
+
+public import BoxMoments.Conflicts.Grid
 
 /-!
 # Moving from one signed reading to its neighbour
@@ -7,6 +9,8 @@ Changing the sign at a vertex subtracts the sum of its two signed
 copies, up to an overall negation. This move has no effect on the
 order at the opposite prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -69,7 +73,7 @@ theorem top_alternative (h : Edge D c p a) (ho : p ≠ 2) (hc : Uniform c s)
     · exact h.j
     contradiction
   have hf := hs.flip i t
-  rw [hm,extra,if_neg ho] at hf
+  rw [hm,extra,ite_eq_right ho] at hf
   have hl := (hs.le t).trans h.high.le
   have hr := (hs.le (mate i t)).trans h.high.le
   omega

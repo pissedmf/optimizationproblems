@@ -1,5 +1,7 @@
-import BoxMoments.Asymptotic.Field
-import BoxMoments.Witness.Closed
+module
+
+public import BoxMoments.Asymptotic.Field
+public import BoxMoments.Witness.Closed
 
 /-!
 # A pole for a scalar with infinitely many values
@@ -8,6 +10,8 @@ A sequence of distinct elements has a transcendental image in the germ
 field. Specialize the inverse image to zero and dominate that
 specialization by a valuation ring. The base field is arbitrary.
 -/
+
+@[expose] public section
 
 noncomputable section
 

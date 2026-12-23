@@ -1,4 +1,6 @@
-import BoxMoments.Adelic.Choice
+module
+
+public import BoxMoments.Adelic.Choice
 
 /-!
 # Combining all local tests on one fibre
@@ -7,6 +9,8 @@ Each local order is tested for every subset. A single global polynomial
 is built for each vector of choices and vanishes on the entire original
 fibre. Double counting transfers the short estimate with factor 2^|P|.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -114,7 +118,7 @@ theorem select {E : Finset (ι → ℤ)} {d H : ι → ℕ} {u : ι → ℤ} {L 
   have ht : ∀ x ∈ E, Fintype.card (I → Vector κ ι) ≤
       2 ^ Fintype.card I * (choices x).card := by
     intro x hx
-    have hs := prod_le_prod' (s := univ) (fun i _ =>
+    have hs := prod_le_prod (s := univ) (fun i _ =>
       accepts_half (t.prime i) d (c i) (b i) x (t.witness x hx i))
     rw [prod_const, card_univ, prod_mul_distrib, prod_const, card_univ] at hs
     rwa [Fintype.card_fun, show (choices x).card = _ from card_box _]
@@ -135,7 +139,7 @@ theorem select {E : Finset (ι → ℤ)} {d H : ι → ℕ} {u : ι → ℤ} {L 
   have hloc (i : I) : b i J ≤ expense (alphabet ι) (p i) * addOrderOf (atSite d (f i) J x) :=
     (mem_filter.mp (mem_box.mp hv i)).2 J
   have ho : (∏ i, b i J) ≤ alphabet ι ^ alphabet ι * addOrderOf (atSite d (combine hd f) J x) := by
-    have hs := prod_le_prod' (s := univ) (fun i _ => hloc i)
+    have hs := prod_le_prod (s := univ) (fun i _ => hloc i)
     rw [prod_mul_distrib, ← combine_order hd hco f d J x] at hs
     exact hs.trans (Nat.mul_le_mul_right _ (expense_bound p t.distinct _ alphabet_pos))
   refine (hw J hJ).trans ?_

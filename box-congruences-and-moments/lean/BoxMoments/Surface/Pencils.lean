@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Jacobian
-import Mathlib.RingTheory.Ideal.Operations
+module
+
+public import BoxMoments.Surface.Jacobian
+public import Mathlib.RingTheory.Ideal.Operations
 
 /-!
 # Local resolution of the four pencils
@@ -9,6 +11,8 @@ intersection first blow up (w,u,v). On the u-chart the only remaining
 base ideal is the pair (w/u,v/u), up to the exceptional factor. The
 v-chart is obtained by exchanging the two labelled pencils.
 -/
+
+@[expose] public section
 
 noncomputable section
 

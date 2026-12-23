@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Identity
-import BoxMoments.Relative.Nested
+module
+
+public import BoxMoments.Relative.Identity
+public import BoxMoments.Relative.Nested
 
 /-!
 # Building the partial-coefficient comparison
@@ -8,6 +10,8 @@ Principalize the ideal of the full evaluations and each sum obtained
 by adding one partial coefficient. The difference of the two divisors
 has the chosen quotient metric. It contributes with a negative sign.
 -/
+
+@[expose] public section
 
 noncomputable section
 

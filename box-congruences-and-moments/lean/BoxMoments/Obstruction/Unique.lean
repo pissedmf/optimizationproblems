@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Tests
+module
+
+public import BoxMoments.Obstruction.Tests
 
 /-!
 # A nonzero candidate excludes at most one central parameter
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Tests
 No division by a possibly nonunit period entry is needed. The
 difference of two distinct parameters is a unit even modulo p².
 -/
+
+@[expose] public section
 
 noncomputable section
 

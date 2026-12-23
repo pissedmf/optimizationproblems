@@ -1,6 +1,8 @@
-import BoxMoments.Scaling.Maximum
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.RingTheory.PowerSeries.Inverse
+module
+
+public import BoxMoments.Scaling.Maximum
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!
 # Taylor expansion around an integral unit
@@ -9,6 +11,8 @@ The translation variable and its inverse have integral coefficients.
 The inverse is constructed over the valuation ring before passing to
 the field, so there is no analytic convergence hypothesis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

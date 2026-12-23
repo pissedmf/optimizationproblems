@@ -1,8 +1,12 @@
-import BoxMoments.Divisors.Generators
+module
+
+public import BoxMoments.Divisors.Generators
 
 /-!
 # The uniform leading-ratio estimate for a family
 -/
+
+@[expose] public section
 
 noncomputable section
 

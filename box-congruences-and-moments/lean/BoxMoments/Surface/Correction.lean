@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Sharpness
-import Mathlib.Algebra.Polynomial.RingDivision
+module
+
+public import BoxMoments.Surface.Sharpness
+public import Mathlib.Algebra.Polynomial.RingDivision
 
 /-!
 # The pole of a coefficient can contribute the whole correction
@@ -7,6 +9,8 @@ import Mathlib.Algebra.Polynomial.RingDivision
 For a single linear factor the normalized difference is a monomial
 of order a+b, even though the variable itself has pole budget b.
 -/
+
+@[expose] public section
 
 noncomputable section
 

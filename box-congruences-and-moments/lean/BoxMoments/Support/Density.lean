@@ -1,4 +1,6 @@
-import BoxMoments.Support.Collision
+module
+
+public import BoxMoments.Support.Collision
 
 /-!
 # Avoiding finitely many exceptional sites
@@ -7,6 +9,8 @@ On a positive-dimensional prime support, a polynomial that misses the
 ideal still misses it after multiplying by linear forms excluding any
 fixed finite list of points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

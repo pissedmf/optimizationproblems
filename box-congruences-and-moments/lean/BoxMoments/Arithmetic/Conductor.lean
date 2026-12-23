@@ -1,6 +1,8 @@
-import BoxMoments.Analysis.Collisions
-import Mathlib.Algebra.Order.Floor.Div
-import Mathlib.Data.Int.Interval
+module
+
+public import BoxMoments.Analysis.Collisions
+public import Mathlib.Algebra.Order.Floor.Div
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Conductors and unit intervals
@@ -8,6 +10,8 @@ import Mathlib.Data.Int.Interval
 A conductor is the additive order of a residue. Only elements with an
 explicit unit hypothesis are cancelled in the ring of residues.
 -/
+
+@[expose] public section
 
 noncomputable section
 

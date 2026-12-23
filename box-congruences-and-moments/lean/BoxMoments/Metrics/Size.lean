@@ -1,4 +1,6 @@
-import BoxMoments.Geometry.Entries
+module
+
+public import BoxMoments.Geometry.Entries
 
 /-!
 # Polynomial and projective height bounds
@@ -7,6 +9,8 @@ These estimates use the logarithm of the maximum primitive coordinate.
 Clearing a common integer denominator in a rational map costs nothing
 in this convention.
 -/
+
+@[expose] public section
 
 noncomputable section
 

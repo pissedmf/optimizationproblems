@@ -1,8 +1,10 @@
-import ModularHyperbolas.Main
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+module
+
+public import ModularHyperbolas.Main
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 
 /-!
 # Rational points and the exceptional set in (V)
@@ -13,6 +15,8 @@ local contact sets arise from the geometry of Section 2.1. These conditions
 are external. The equivalence below deals with the quantifiers, the exceptional
 set, and the passage to the filter used by the rest of the development.
 -/
+
+@[expose] public section
 
 noncomputable section
 

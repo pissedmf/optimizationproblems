@@ -1,6 +1,8 @@
-import BoxMoments.Pullbacks.Family
-import BoxMoments.MapSpaces.LeadingMaps
-import BoxMoments.Relative.Leading
+module
+
+public import BoxMoments.Pullbacks.Family
+public import BoxMoments.MapSpaces.LeadingMaps
+public import BoxMoments.Relative.Leading
 
 /-!
 # Degrees of the partial-coefficient list on a covering curve
@@ -9,6 +11,8 @@ The original graph gives the order of its zero divisor on the curve.
 Principalization of the enlarged ideal identifies the residual degree
 with the sum of the uncancelled contacts, truncated at each mark.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +68,7 @@ theorem degree (j : Blocks ι r) :
   change Y.contacts p - Y.W.pull.eff (A.extra.Z j) p =
     Y.contacts p - (Y.W.U.C.place p).cap (Y.contacts p)
       ((Y.base.site j.1).eval j.2.val (Y.base.site j.1).initial)
-  rw [Y.evaluate,Y.graph,MapSpaces.zeros,Place.cap,if_neg (Y.active j)]
+  rw [Y.evaluate,Y.graph,MapSpaces.zeros,Place.cap,ite_eq_right (Y.active j)]
   omega
 
 theorem weighted (j : Blocks ι r) :

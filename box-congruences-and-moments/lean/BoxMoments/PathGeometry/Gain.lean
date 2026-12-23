@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Precision
-import BoxMoments.Witness.Integral
+module
+
+public import BoxMoments.Geometry.Precision
+public import BoxMoments.Witness.Integral
 
 /-!
 # Local contribution on the open of good reduction
@@ -8,6 +10,8 @@ Use only primes at which every site has a nonvanishing witness.
 The local order there is the minimum of the orders of the equations
 over all sites. In particular every prime power in q is counted in full.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.LocalHeights.Paths
+module
+
+public import BoxMoments.LocalHeights.Paths
 
 /-!
 # Exact equations and the sum of the pole heights
@@ -6,6 +8,8 @@ import BoxMoments.LocalHeights.Paths
 The coefficient space is empty. The correction uses all the coordinate
 poles with the same multiplicity, and there is no evaluation divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import ModularHyperbolas.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import ModularHyperbolas.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Partition at a weighted volume cap
@@ -10,6 +12,8 @@ weighted volume decreases by at least the same proportion as the length,
 because the coordinate degree is positive. These two facts give a uniform
 factor of three in any dimension.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 
@@ -49,7 +53,7 @@ private theorem partition_mul {d H : Fin n → ℕ} {a : Fin n → ℤ}
     (S.card : ℝ) * B ≤ 3 * (weightedVolume d H : ℝ) * C := by
   generalize hm : ∑ i, H i = m
   induction m using Nat.strong_induction_on generalizing H a S with
-  | h m ih =>
+  | ind m ih =>
     obtain ⟨j, hj⟩ : ∃ j, 2 ≤ H j := by
       by_contra! h
       have h1 : ∀ i, H i = 1 := fun i => by

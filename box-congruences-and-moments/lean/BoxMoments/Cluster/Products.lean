@@ -1,8 +1,12 @@
-import BoxMoments.Cluster.Freeze
+module
+
+public import BoxMoments.Cluster.Freeze
 
 /-!
 # Error for a polynomial with varying coefficients
 -/
+
+@[expose] public section
 
 noncomputable section
 

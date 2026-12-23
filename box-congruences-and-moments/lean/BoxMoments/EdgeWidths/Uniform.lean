@@ -1,9 +1,13 @@
-import BoxMoments.EdgeWidths.Ordinary
-import BoxMoments.EdgeWidths.Deeper
+module
+
+public import BoxMoments.EdgeWidths.Ordinary
+public import BoxMoments.EdgeWidths.Deeper
 
 /-!
 # The triangle estimate on an integer strict tile
 -/
+
+@[expose] public section
 
 noncomputable section
 

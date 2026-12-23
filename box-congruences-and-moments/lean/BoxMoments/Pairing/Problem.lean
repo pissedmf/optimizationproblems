@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Curve
+module
+
+public import BoxMoments.Pairing.Curve
 
 /-!
 # A fibre with two residue tests as a patch problem
 -/
+
+@[expose] public section
 
 noncomputable section
 

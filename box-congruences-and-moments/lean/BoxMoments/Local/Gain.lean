@@ -1,8 +1,12 @@
-import BoxMoments.Local.Psi
+module
+
+public import BoxMoments.Local.Psi
 
 /-!
 # Gaining digits when the two degrees differ
 -/
+
+@[expose] public section
 
 noncomputable section
 

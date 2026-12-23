@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Laurent
+module
+
+public import BoxMoments.Rees.Laurent
 
 /-!
 # Reading the diagonal of a homogeneous equation
@@ -7,6 +9,8 @@ With z homogeneous of degree D, only degree (N−j)D in the jth
 coefficient can contribute to degree ND. This is the passage from
 ordinary integrality to integral dependence on powers of one ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ theorem diagonal {a : ℕ → Laurent K} {z : K} {d : Index}
     (h : (single d z)^N = ∑ j ∈ range N, a j * (single d z)^j) :
     z^N = ∑ j ∈ range N, (a j).coeff ((N-j) • d) * z^j := by
   have he := congrArg (fun f => f.coeff (N • d)) h
-  simp only [single_pow,coeff_single,Finsupp.single_eq_same,coeff_sum,Finsupp.finsetSum_apply,
+  simp only [single_pow,coeff_single,Finsupp.single_eq_same,coeff_sum,sum_apply,
     coeff_mul_single_apply] at he
   exact he.trans (sum_congr rfl fun j hj => by rw [sub_nsmul _ (mem_range.mp hj).le])
 

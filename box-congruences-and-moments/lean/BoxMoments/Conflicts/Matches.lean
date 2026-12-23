@@ -1,8 +1,12 @@
-import BoxMoments.Conflicts.Price
+module
+
+public import BoxMoments.Conflicts.Price
 
 /-!
 # Cancellation gives parallel and crossed equalities of reciprocal labels
 -/
+
+@[expose] public section
 
 noncomputable section
 

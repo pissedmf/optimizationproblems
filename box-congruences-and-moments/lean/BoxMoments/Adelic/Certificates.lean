@@ -1,4 +1,6 @@
-import BoxMoments.Adelic.Local
+module
+
+public import BoxMoments.Adelic.Local
 
 /-!
 # Polynomial certificates on a labelled fibre
@@ -7,6 +9,8 @@ For each subset one polynomial vanishes throughout the fibre, with a
 specified lower bound for the partial coefficient order at every point.
 Tests at different prime powers can all be lifted to the same modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -118,7 +122,7 @@ theorem record (t : LocalFibre E J p r b c) {i : ι} (hi : i ∈ records b r J) 
   have hA (j : ι) : (A j : ZMod (p^a)) = p^(level b r J i) • c j := by
     simp only [A, Int.cast_natCast, ZMod.natCast_zmod_val]
   have ho : addOrderOf (v : ZMod (p^a)) = p^(step b r J i) := by
-    rw [hv, mark, if_pos hi, reciprocal_order _ (t.unit y hy i)]
+    rw [hv, mark, ite_eq_left hi, reciprocal_order _ (t.unit y hy i)]
     exact scaled_order t.prime _ (t.order i) _
   have hs : S ≤ a := (sum_le t.start i).trans t.bound
   apply Supports.lift (h := p^(a+S)) _ (pow_dvd_pow p (by omega))

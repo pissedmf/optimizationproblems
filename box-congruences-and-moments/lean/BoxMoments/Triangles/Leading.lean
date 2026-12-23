@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Network
+module
+
+public import BoxMoments.Triangles.Network
 
 /-!
 # Leading divisibility for a moving pair
@@ -7,6 +9,8 @@ The coefficient at the sum of the degrees gives the general
 divisibility. If the equation is linear modulo a prime square,
 one compulsory digit in the product forces two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Precision
+module
+
+public import BoxMoments.Cluster.Precision
 
 /-!
 # Expansions at the points of one cluster
@@ -8,6 +10,8 @@ expansion and its Taylor expansions at the distinct evaluation points.
 The proof chooses the point of small multiplicity and then uses the
 order estimates for the truncated path.
 -/
+
+@[expose] public section
 
 noncomputable section
 

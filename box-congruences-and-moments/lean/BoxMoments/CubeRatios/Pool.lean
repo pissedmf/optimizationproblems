@@ -1,4 +1,6 @@
-import BoxMoments.CubeRatios.Roots
+module
+
+public import BoxMoments.CubeRatios.Roots
 
 /-!
 # Uniform finite sets of tags
@@ -6,6 +8,8 @@ import BoxMoments.CubeRatios.Roots
 One pair of quotient sets is used when the third degree doubles.
 A second pair is used when the first two degrees double.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,7 +45,7 @@ theorem allowed_mem {u : ZMod p} {x y : ℤ}
     (hu : IsUnit (x:ZMod p)) (hv : IsUnit (y:ZMod p))
     (he : (x:ZMod p) = u*(y:ZMod p)^2) (hh : X*Y*G ≤ p) :
     ratio 1 2 (x,y) ∈ allowed G p X Y u := by
-  rw [allowed,if_pos hh]
+  rw [allowed,ite_eq_left hh]
   exact mem_image_of_mem _ (in_pairs hp hx hy hu hv he)
 
 variable [NeZero p] {a b : ZMod (p^2)} {A B : Finset ℚ}

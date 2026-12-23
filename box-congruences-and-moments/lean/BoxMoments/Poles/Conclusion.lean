@@ -1,5 +1,7 @@
-import BoxMoments.Poles.Motion
-import BoxMoments.Dimension.Linear
+module
+
+public import BoxMoments.Poles.Motion
+public import BoxMoments.Dimension.Linear
 
 /-!
 # Lemma 2.2 with Krull local dimension
@@ -9,6 +11,8 @@ field and degree conditions, the actual local dimension of the contact
 locus is at most the square of the number of variables. The proof does
 not take a curve of solutions or a specialization principle as input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

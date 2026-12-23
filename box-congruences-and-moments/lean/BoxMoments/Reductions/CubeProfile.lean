@@ -1,8 +1,12 @@
-import BoxMoments.Reductions.Cubic
+module
+
+public import BoxMoments.Reductions.Cubic
 
 /-!
 # The weighted fixed-class profile for the three cubes
 -/
+
+@[expose] public section
 
 noncomputable section
 

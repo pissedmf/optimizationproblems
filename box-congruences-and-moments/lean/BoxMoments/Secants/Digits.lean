@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Determinant
+module
+
+public import BoxMoments.Secants.Determinant
 
 /-!
 # Three distinct next digits cannot occur
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Determinant
 All factors are divided in the integers. The depth divisor h can
 be one, including when the target is a unit at the prime tested.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

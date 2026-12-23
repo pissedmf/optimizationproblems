@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Problem
+module
+
+public import BoxMoments.Poles.Problem
 
 /-!
 # The residual contact after removing the leading factors
@@ -7,6 +9,8 @@ Each escaping block determines a nonzero leading function. We subtract
 its zero divisor with pole allowance, multiplied by its individual
 degree. The estimate also covers a zero residual evaluation.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +68,7 @@ theorem retain (h : Limit S y) {J : Finset ι} {w : ℕ → Vector D.n k} {b : �
   intro t ht i
   by_cases hi : i ∈ J ∪ escaping y
   · simp [reset,hi]
-  simp only [reset,if_neg hi]
+  simp only [reset,ite_eq_right hi]
   exact h.retain i _ _ (fun x hx => ha x hx t ht i)
     (fun he => hi (mem_union_right _ (mem_escaping.mpr he)))
 

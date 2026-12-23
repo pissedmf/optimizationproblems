@@ -1,7 +1,9 @@
-import BoxMoments.Projection.Index
-import BoxMoments.Projection.Packing
-import BoxMoments.Projection.Reduction
-import BoxMoments.Obstruction.Conclusion
+module
+
+public import BoxMoments.Projection.Index
+public import BoxMoments.Projection.Packing
+public import BoxMoments.Projection.Reduction
+public import BoxMoments.Obstruction.Conclusion
 
 /-!
 # Three pairwise coprime edge equations
@@ -9,6 +11,8 @@ import BoxMoments.Obstruction.Conclusion
 The period lattice has a nonzero shortest displacement. Its radius
 obeys a cubic bound with the three exact local indices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

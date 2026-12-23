@@ -1,5 +1,7 @@
-import BoxMoments.Asymptotic.Translate
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import BoxMoments.Asymptotic.Translate
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # The translated smooth equation
@@ -8,6 +10,8 @@ Translations preserve the degree bound and carry the gradient to the
 gradient at the translated site. Free coefficient lifts preserve both
 the congruence and the residue gradients.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -74,12 +78,12 @@ def equation {d : ℕ} (z : Slot d → ℤ) : Form :=
   ∑ e : Slot d, monomial (Finsupp.equivFunOnFinite.symm e.val) (z e)
 
 def table (d : ℕ) (G : Form) (e : Slot d) :=
-  coeff (Finsupp.equivFunOnFinite.symm e.val) G
+  G.coeff (Finsupp.equivFunOnFinite.symm e.val)
 
 theorem rebuild {d : ℕ} {G : Form} (h : G.totalDegree ≤ d) : equation (table d G) = G := by
   unfold equation table
   refine (sum_attach (square d) (fun e =>
-    monomial (Finsupp.equivFunOnFinite.symm e) (coeff (Finsupp.equivFunOnFinite.symm e) G))).trans ?_
+    monomial (Finsupp.equivFunOnFinite.symm e) (G.coeff (Finsupp.equivFunOnFinite.symm e)))).trans ?_
   exact Grid.poly_coeff (fun _ => d) G (fun i => (degreeOf_le_totalDegree G i).trans h)
 
 end BoxMoments.Smooth

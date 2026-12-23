@@ -1,0 +1,143 @@
+Local verification on 23 December 2026
+Linux x86_64, Lean 4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+LEAN_NUM_THREADS=2 BOX_REPLAY_THREADS=2 python3 scripts/verify.py
+
+The main library
++ python3 scripts/verify_upstream.py
+OpenAI statement source matches the recorded declaration block at d8a83e95f2784780115951f4e26343f0de305676
+This checks source identity. The theorem itself is an explicit premise.
++ lake env lean --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lake build
+Build completed successfully (10311 jobs).
++ lake build Solution
+Build completed successfully (7986 jobs).
++ lake env lean Audit.lean
++ lake env lean ProofAudit.lean
+canonical_count_check uses Classical.choice, Quot.sound, propext
+canonical_pair_check uses Classical.choice, Quot.sound, propext
+averages_check uses Classical.choice, Quot.sound, propext
+moving_example_check uses Classical.choice, Quot.sound, propext
+volume_check uses Classical.choice, Quot.sound, propext
+four_inputs_check uses Classical.choice, Quot.sound, propext
+specialization_check uses Classical.choice, Quot.sound, propext
+product_specialization_check uses Classical.choice, Quot.sound, propext
+necessity_check uses Classical.choice, Quot.sound, propext
+power_check uses Classical.choice, Quot.sound, propext
+hyperbola_check uses Classical.choice, Quot.sound, propext
+repeated_check uses Classical.choice, Quot.sound, propext
+adelic_check uses Classical.choice, Quot.sound, propext
+bilinear_check uses Classical.choice, Quot.sound, propext
+field_check uses Classical.choice, Quot.sound, propext
+values_check uses Classical.choice, Quot.sound, propext
+pair_check uses Classical.choice, Quot.sound, propext
+triple_check uses Classical.choice, Quot.sound, propext
+widths_check uses Classical.choice, Quot.sound, propext
+ratio_check uses Classical.choice, Quot.sound, propext
+parameters_check uses Classical.choice, Quot.sound, propext
+geometry_check uses Classical.choice, Quot.sound, propext
+modulus_check uses Classical.choice, Quot.sound, propext
+paths_check uses Classical.choice, Quot.sound, propext
+witness_check uses Classical.choice, Quot.sound, propext
+incidence_check uses Classical.choice, Quot.sound, propext
+local_patch_check uses Classical.choice, Quot.sound, propext
+identity_check uses Classical.choice, Quot.sound, propext
+curve_check uses Classical.choice, Quot.sound, propext
+surface_check uses Classical.choice, Quot.sound, propext
+separate_check uses Classical.choice, Quot.sound, propext
+sixth_check uses Classical.choice, Quot.sound, propext
+small_check uses Classical.choice, Quot.sound, propext
+wide_check uses Classical.choice, Quot.sound, propext
+reduced_check uses Classical.choice, Quot.sound, propext
+classes_check uses Classical.choice, Quot.sound, propext
+triangle_check uses Classical.choice, Quot.sound, propext
+fifth_check uses Classical.choice, Quot.sound, propext
+obstruction_check uses Classical.choice, Quot.sound, propext
+projection_check uses Classical.choice, Quot.sound, propext
+fourth_check uses Classical.choice, Quot.sound, propext
+ray_check uses Classical.choice, Quot.sound, propext
+cubes_check uses Classical.choice, Quot.sound, propext
+section_check uses Classical.choice, Quot.sound, propext
+discrepancy_check uses Classical.choice, Quot.sound, propext
+successive_check uses Classical.choice, Quot.sound, propext
+partial_comparison_check uses Classical.choice, Quot.sound, propext
+monic_contact_check uses Classical.choice, Quot.sound, propext
+monic_exact_check uses Classical.choice, Quot.sound, propext
+jet_check uses Classical.choice, Quot.sound, propext
+exact_comparison_check uses Classical.choice, Quot.sound, propext
+cluster_check uses Classical.choice, Quot.sound, propext
+clustered_comparison_check uses Classical.choice, Quot.sound, propext
+incidence_model_check uses Classical.choice, Quot.sound, propext
+affine_family_check uses Classical.choice, Quot.sound, propext
+rational_lift_check uses Classical.choice, Quot.sound, propext
+rigidity_check uses Classical.choice, Quot.sound, propext
+partial_models_check uses Classical.choice, Quot.sound, propext
+path_models_check uses Classical.choice, Quot.sound, propext
+witness_product_check uses Classical.choice, Quot.sound, propext
+partial_maps_check uses Classical.choice, Quot.sound, propext
+cluster_maps_check uses Classical.choice, Quot.sound, propext
+exact_maps_check uses Classical.choice, Quot.sound, propext
+residual_check uses Classical.choice, Quot.sound, propext
+path_list_check uses Classical.choice, Quot.sound, propext
+surface_divisors_check uses Classical.choice, Quot.sound, propext
+surface_numerical_check uses Classical.choice, Quot.sound, propext
+surface_global_check uses Classical.choice, Quot.sound, propext
+diagonal_center_check uses Classical.choice, Quot.sound, propext
+affine_ideals_check uses Classical.choice, Quot.sound, propext
+generator_check uses Classical.choice, Quot.sound, propext
+Dependency audit passed. Found 6786 public theorem declarations including generated lemmas.
+Source files contain 3987 explicit theorem or lemma statements.
++ lake env leanchecker -v BoxMoments Solution
+Kernel replay passed for all 833 proof modules, including the root and Solution.
+
+Four comparison targets
+
+Run lake comparator in a clean checkout of the project directory.
+The local comparison built Challenge and Solution in the sandbox. The
+334 project source files in their combined import closure, the toolchain,
+the manifest, lakefile and comparator.json match this snapshot.
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Additional replay of the four targets
+
+For a single fresh run use lake comparator --paranoid. Locally the
+two exports were made from the clean build above. The targets below
+are those of the pinned toolchain and comparator.json. To repeat the
+exported-input check on Linux with Bubblewrap, use a new empty scratch
+directory for OUT. Run the commands inside the Lean project.
+
+OUT=$(mktemp -d)
+NAMES='Quot Quot.mk Quot.lift Quot.ind BoxCongruences.path_locus BoxCongruences.leading_ratio BoxCongruences.subset_lower_bound BoxCongruences.long_periods propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam'
+lake env leanexport Challenge -- $NAMES > "$OUT/Challenge.ndjson"
+lake env leanexport Solution -- $NAMES > "$OUT/Solution.ndjson"
+lake comparator --paranoid \
+  --challenge-from-export "$OUT/Challenge.ndjson" \
+  --solution-from-export "$OUT/Solution.ndjson"
+
+Local export SHA-256 digests, for identifying the run
+2a3f6be84a3c58a778e1389256289165eef0d6eaa78697a3b4b12e8eade0dbbb  Challenge.ndjson
+ef75bc1d459123fb5148ca4355e3510d758c99c798a78ff5a199acb7872d6d41  Solution.ndjson
+
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 42558 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 42561 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 42561 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+The extra kernels checked these four targets and their dependencies.
+The full-library replay above uses Lean's bundled leanchecker. No test
+discharges the explicit hypotheses of the geometric application theorems.
+This local record does not imply external review or registration.

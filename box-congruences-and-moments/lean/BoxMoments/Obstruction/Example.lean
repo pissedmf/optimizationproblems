@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Conclusion
+module
+
+public import BoxMoments.Obstruction.Conclusion
 
 /-!
 # The local leading term at level four
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Conclusion
 Two positive-degree polynomials solve the congruence coefficientwise.
 The sum of the valuations of their leading coefficients is only two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

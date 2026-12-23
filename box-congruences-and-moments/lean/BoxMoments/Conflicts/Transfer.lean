@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Matches
+module
+
+public import BoxMoments.Conflicts.Matches
 
 /-!
 # From a selected sign pattern to the six-copy estimate
@@ -6,6 +8,8 @@ import BoxMoments.Conflicts.Matches
 The witnesses used to choose a reading can differ across collisions.
 Once the reading is fixed all collisions use the same three grids.
 -/
+
+@[expose] public section
 
 noncomputable section
 

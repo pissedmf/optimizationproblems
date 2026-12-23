@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Size
+module
+
+public import BoxMoments.Projection.Size
 
 /-!
 # The first minimum by an integer packing argument
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Size
 If distinct points with equal records have radius at least R, a
 rectangular grid with sides rounded upwards embeds into the record set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

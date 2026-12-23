@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Parameters
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import BoxMoments.LocalHeights.Parameters
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Expanding coefficients on extension fields
@@ -8,6 +10,8 @@ A polynomial over an arbitrary extension is a finite sum of ground
 polynomials times basis vectors. This gives pointwise descent even if
 the tuple under consideration has no ground coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ namespace BoxMoments.Families
 variable {K L σ I : Type*} [Field K] [Field L] [Algebra K L]
 
 def component (u : L →ₗ[K] K) (p : MvPolynomial σ L) :=
-  ∑ d ∈ p.support, monomial d (u (coeff d p))
+  ∑ d ∈ p.support, monomial d (u (p.coeff d))
 
 theorem read_component (u : L →ₗ[K] K) (p : MvPolynomial σ L) (y : σ → K) :
     eval y (component u p) = u (eval (algebraMap K L ∘ y) p) := by
@@ -28,7 +32,7 @@ theorem read_component (u : L →ₗ[K] K) (p : MvPolynomial σ L) (y : σ → K
   have he : ∏ i ∈ d.support, (algebraMap K L ∘ y) i ^ d i =
       algebraMap K L (∏ i ∈ d.support, y i ^ d i) := by
     simp only [Function.comp_apply,map_prod,map_pow]
-  rw [he,mul_comm (coeff d p),← Algebra.smul_def,LinearMap.map_smul,smul_eq_mul,mul_comm]
+  rw [he,mul_comm (p.coeff d),← Algebra.smul_def,LinearMap.map_smul,smul_eq_mul,mul_comm]
 
 theorem sum_basis (B : Basis I K L) (x : L) (s : Finset I)
     (h : (B.repr x).support ⊆ s) :
@@ -42,13 +46,13 @@ theorem expand (B : Basis I K L) (p : MvPolynomial σ L) :
     ∃ s : Finset I, ∀ x : σ → L, eval x p =
       ∑ i ∈ s, eval₂Hom (algebraMap K L) x (component (B.coord i) p) * B i := by
   classical
-  let s := p.support.biUnion (fun d => (B.repr (coeff d p)).support)
+  let s := p.support.biUnion (fun d => (B.repr (p.coeff d)).support)
   refine ⟨s,fun x => ?_⟩
   simp only [component,map_sum,eval₂Hom_monomial,sum_mul]
   rw [sum_comm,eval_eq]
   refine sum_congr rfl fun d hd => ?_
-  have hs : (B.repr (coeff d p)).support ⊆ s :=
-    subset_biUnion_of_mem (fun d => (B.repr (coeff d p)).support) hd
+  have hs : (B.repr (p.coeff d)).support ⊆ s :=
+    subset_biUnion_of_mem (fun d => (B.repr (p.coeff d)).support) hd
   conv_lhs => lhs; rw [← sum_basis B _ s hs]
   rw [sum_mul]
   apply sum_congr rfl

@@ -1,9 +1,13 @@
-import BoxMoments.Factors.Exact
-import BoxMoments.Factors.Gain
+module
+
+public import BoxMoments.Factors.Exact
+public import BoxMoments.Factors.Gain
 
 /-!
 # The dimension bound for separate factors with multiplicative contacts
 -/
+
+@[expose] public section
 
 noncomputable section
 

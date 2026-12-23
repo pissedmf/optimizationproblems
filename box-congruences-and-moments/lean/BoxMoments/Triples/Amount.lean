@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Orders
+module
+
+public import BoxMoments.Triples.Orders
 
 /-!
 # From local budgets to an integer modulus
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Orders
 The modulus that fixes the remaining input is the additive order of
 the coefficient multiplied by the gcd of the pair and total orders.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -48,7 +52,7 @@ theorem amount_split (hu : ∀ i, IsUnit (x i : ZMod q)) (k : Index) :
   let t := orders c x univ
   have h : third c k d t ∣ q := conductor_dvd _
   rw [amount,amount,← assembled h,← prod_mul_distrib]
-  apply prod_le_prod'
+  apply prod_le_prod
   intro p hp
   rw [← pow_add,third_exp c k p (d := d) (t := t) (addOrderOf_pos _) (addOrderOf_pos _)]
   exact Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).pos (third_budget hp hu k)

@@ -1,12 +1,14 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Geometry.Convex.Cone.Basic
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Geometry.Convex.Cone.Basic
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Module
 
 /-!
 # The hyperplane example in §13
@@ -16,6 +18,8 @@ the first three coordinates as the definition of genericity on the hyperplane.
 An affine change of parameter saves two generators in each plane projection.
 The divisor calculation at the end takes the geometric input as hypotheses.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Threefold
 

@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Universal
+module
+
+public import BoxMoments.MapSpaces.Universal
 
 /-!
 # Consequences of the imposed equations
@@ -7,6 +9,8 @@ Their common zero set has fixed shared coordinates, fixed boundary
 pullbacks, fixed pole bounds at every site, and fixed pullback of the
 common contact divisor. All statements hold on the same set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

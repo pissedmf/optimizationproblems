@@ -1,4 +1,6 @@
-import BoxMoments.Families.Coordinates
+module
+
+public import BoxMoments.Families.Coordinates
 
 /-!
 # The total space over the rational numbers
@@ -7,6 +9,8 @@ Its ideal consists of rational polynomials vanishing when the parameters
 are read at the generic point of the base, each site belongs to the
 given generic fibre and the free coordinates vary independently.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Reductions.Frequencies
+module
+
+public import BoxMoments.Reductions.Frequencies
 
 /-!
 # Three fixed-class estimates for sums of reciprocal frequencies
 -/
+
+@[expose] public section
 
 noncomputable section
 

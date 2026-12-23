@@ -1,5 +1,7 @@
-import BoxMoments.Cluster.Interpolation
-import BoxMoments.Geometry.Deformation
+module
+
+public import BoxMoments.Cluster.Interpolation
+public import BoxMoments.Geometry.Deformation
 
 /-!
 # Simultaneous comparison for both path lists
@@ -8,6 +10,8 @@ In each deformation estimate the parameters are charged only once.
 Clustered interpolation and identity interpolation cancel the two
 respective correction terms in the first comparison class.
 -/
+
+@[expose] public section
 
 noncomputable section
 

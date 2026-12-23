@@ -1,4 +1,6 @@
-import BoxMoments.Normalization.Directions
+module
+
+public import BoxMoments.Normalization.Directions
 
 /-!
 # One integral parameter for all nearby evaluations
@@ -6,6 +8,8 @@ import BoxMoments.Normalization.Directions
 A common denominator makes every required substitution an
 ordinary polynomial substitution, even in positive characteristic.
 -/
+
+@[expose] public section
 
 noncomputable section
 

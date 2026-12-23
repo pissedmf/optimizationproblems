@@ -1,4 +1,6 @@
-import BoxMoments.Expansion.Jet
+module
+
+public import BoxMoments.Expansion.Jet
 
 /-!
 # Rescaling a pole-cleared polynomial
@@ -7,6 +9,8 @@ The integer a records how many powers of the local parameter were
 used to clear the denominator. The same operations apply to each
 variable, to a whole equation, and to a witness polynomial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

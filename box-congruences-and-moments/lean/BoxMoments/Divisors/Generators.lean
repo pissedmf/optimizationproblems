@@ -1,5 +1,7 @@
-import BoxMoments.Divisors.Specialize
-import Mathlib.Algebra.Polynomial.Eval.Subring
+module
+
+public import BoxMoments.Divisors.Specialize
+public import Mathlib.Algebra.Polynomial.Eval.Subring
 
 /-!
 # Finite generation for families
@@ -7,6 +9,8 @@ import Mathlib.Algebra.Polynomial.Eval.Subring
 Only the coefficients in the two supports, the change parameters and
 finitely many quotients of coefficients are needed as generators.
 -/
+
+@[expose] public section
 
 noncomputable section
 

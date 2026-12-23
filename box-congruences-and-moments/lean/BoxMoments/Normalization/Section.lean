@@ -1,4 +1,6 @@
-import BoxMoments.Normalization.Height
+module
+
+public import BoxMoments.Normalization.Height
 
 /-!
 # A nontrivial point of the special fibre
@@ -8,6 +10,8 @@ section is the horizontal prime strictly between the generic
 kernel and the origin. The principal ideal theorem supplies a
 prime over the parameter at which a scaled coordinate survives.
 -/
+
+@[expose] public section
 
 noncomputable section
 

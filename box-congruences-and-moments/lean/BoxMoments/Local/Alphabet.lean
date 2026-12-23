@@ -1,8 +1,12 @@
-import BoxMoments.Local.Branch
+module
+
+public import BoxMoments.Local.Branch
 
 /-!
 # One alphabet for the principal label and all residue ranks
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,7 +53,7 @@ theorem active_code (P : Packet c d H K h D A a b E f k)
   have hsc : score z = score w := congrArg Prod.fst heq
   have hmk := hmark _ _ (congrArg Prod.snd heq : mark z = mark w)
   unfold score at hsc
-  rw [dif_pos hz,dif_pos hwe] at hsc
+  rw [dite_eq_left hz,dite_eq_left hwe] at hsc
   have hkey (x) (hx : x ∈ E) : (W x hx).entry.key q = k := by
     rw [hw]; exact P.same _ hx
   have hclean (x) (hx : x ∈ E) : Clean c.val d.val p (ord p a) x :=

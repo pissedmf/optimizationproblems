@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Closed
+module
+
+public import BoxMoments.Witness.Closed
 
 /-!
 # Affine charts of nonconstant polynomial paths
@@ -7,6 +9,8 @@ Each chart inverts one coefficient of positive index. The equations
 in this file cut out the paths themselves. Their contraction to the
 parameter ring cuts out the closure of the chart image.
 -/
+
+@[expose] public section
 
 noncomputable section
 

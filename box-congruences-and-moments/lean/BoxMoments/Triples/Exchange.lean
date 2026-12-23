@@ -1,5 +1,7 @@
-import BoxMoments.Triples.Colours
-import BoxMoments.Triples.Profiles
+module
+
+public import BoxMoments.Triples.Colours
+public import BoxMoments.Triples.Profiles
 
 /-!
 # Exchanging copies preserves the collision and its weight
@@ -7,6 +9,8 @@ import BoxMoments.Triples.Profiles
 For each input the two entries are exchanged exactly when that sign is
 negative. This is an involution on the space of pairs of triples.
 -/
+
+@[expose] public section
 
 noncomputable section
 

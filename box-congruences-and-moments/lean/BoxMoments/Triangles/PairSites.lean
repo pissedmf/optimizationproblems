@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Rotate
+module
+
+public import BoxMoments.Triangles.Rotate
 
 /-!
 # The two planar sets for a short edge
 -/
+
+@[expose] public section
 
 noncomputable section
 

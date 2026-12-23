@@ -1,5 +1,7 @@
-import BoxMoments.Moments.PrimeZeros
-import BoxMoments.Polynomial.Normalize
+module
+
+public import BoxMoments.Moments.PrimeZeros
+public import BoxMoments.Polynomial.Normalize
 
 /-!
 # Mixed moments over a prime field
@@ -8,6 +10,8 @@ This proof of the last theorem of §6 uses the sign selection from §7 in
 place of the minimal zero-block decomposition. The auxiliary counting
 assumption is the strict polynomial-path estimate on one fixed rectangle.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Family
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+module
+
+public import BoxMoments.Surface.Family
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-!
 # Function field of the fourth-root surface
@@ -7,6 +9,8 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 The first two coordinates recover the two parameters rationally.
 Taking transcendence degree proves the dimension claim.
 -/
+
+@[expose] public section
 
 noncomputable section
 

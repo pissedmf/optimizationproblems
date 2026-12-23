@@ -1,4 +1,6 @@
-import BoxMoments.Families.Germs
+module
+
+public import BoxMoments.Families.Germs
 
 /-!
 # Relations survive simultaneous specialization
@@ -7,6 +9,8 @@ If a putative exception is present at a large set of indices, its germ
 gives an extension point on the same power of the generic fibre. Descend
 one site at a time and then specialize the free coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Asymptotic.Clearing
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import BoxMoments.Asymptotic.Clearing
+public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
 # Integral equations with small coefficients
@@ -8,6 +10,8 @@ A polynomial over the field of bounded-height germs can be represented,
 up to one nonzero scalar, by a polynomial in integer sequences of
 polynomial size. Evaluation and reduction to a single index commute.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Metrics.Contact
+module
+
+public import BoxMoments.Metrics.Contact
 
 /-!
 # Summing the local lower bounds
@@ -6,6 +8,8 @@ import BoxMoments.Metrics.Contact
 A finite normalization of local frames outside a fixed set of places
 ensures that dropping any set of contributions costs a bounded amount.
 -/
+
+@[expose] public section
 
 noncomputable section
 

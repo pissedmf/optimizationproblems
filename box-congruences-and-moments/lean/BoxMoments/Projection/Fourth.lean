@@ -1,6 +1,8 @@
-import BoxMoments.Projection.Classes
-import BoxMoments.Projection.Signs
-import BoxMoments.EdgeWidths.High
+module
+
+public import BoxMoments.Projection.Classes
+public import BoxMoments.Projection.Signs
+public import BoxMoments.EdgeWidths.High
 
 /-!
 # The simultaneous cancellation at fifth powers
@@ -9,6 +11,8 @@ The reading and the marked grid are chosen before choosing a class.
 All large classes with that signed target have a fixed input, a large
 projection fibre or a projected polynomial piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 

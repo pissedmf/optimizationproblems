@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Ray
+module
+
+public import BoxMoments.Projection.Ray
 
 /-!
 # Projection along a prescribed usable direction
@@ -7,6 +9,8 @@ This is the general direction form of Lemma 6.1 in the three-list
 source. It keeps every parameter of the extracted piece and gives
 an explicit interval of length at most the projected modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

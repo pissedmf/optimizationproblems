@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Barrier
+module
+
+public import BoxMoments.Triangles.Barrier
 
 /-!
 # A subpower bound for triangular systems
@@ -7,6 +9,8 @@ A compulsory product larger than the box by a power rules out
 a moving triple. A short pair or a suitable central mixed term
 allows the extraction of such a triple from a large set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

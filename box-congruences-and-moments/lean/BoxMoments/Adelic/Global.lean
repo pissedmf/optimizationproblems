@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Design
-import BoxMoments.Adelic.Selection
+module
+
+public import BoxMoments.Adelic.Design
+public import BoxMoments.Adelic.Selection
 
 /-!
 # All prime and subset tests on a single fibre
@@ -8,6 +10,8 @@ Take the union of active prime sets and extend each local rule by its
 trivial values. The code and every coordinate label are tuples indexed
 by the same finite set of subsets and primes.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +41,7 @@ theorem card_codes : ((codes t).card : ℝ) ≤ R^Fintype.card (Finset (Fin n)) 
   have hh (J : Finset (Fin n)) : ((∏ p : ↥(allPrimes t), (t J).k p.val : ℕ) : ℝ) ≤ R := by
     rw [← prod_subtype (allPrimes t) (fun _ => Iff.rfl) (t J).k]
     exact ((t J).extend (subset_all t J)).1
-  have ht := prod_le_prod (s := univ) (fun J _ => by positivity :
+  have ht := prod_le_prod₀ (s := univ) (fun J _ => by positivity :
     ∀ J ∈ univ, 0 ≤ ((∏ p : ↥(allPrimes t), (t J).k p.val : ℕ) : ℝ)) (fun J _ => hh J)
   rw [prod_const, card_univ, ← Nat.cast_prod] at ht
   simpa only [codes, card_box, card_range] using ht

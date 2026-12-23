@@ -1,6 +1,8 @@
-import ModularHyperbolas.Avoidance
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import ModularHyperbolas.Avoidance
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Minimal supports and sparse intersections
@@ -10,6 +12,8 @@ irreducible varieties needed for the dimension argument in Lemma 4.1.
 Given those facts, minimization over all subsequences and size exponents
 implies nonconcentration uniformly in the coefficients of each test polynomial.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -241,11 +245,11 @@ theorem rational_separator {z : Point n} {F : MvPolynomial (Fin n) K}
       eval z (MvPolynomial.map (algebraMap ℚ K) f) ≠ 0 := by
   classical
   let e := Module.Free.chooseBasis ℚ K
-  let I := F.support.biUnion fun d => (e.repr (coeff d F)).support
-  let f := fun i => ∑ d ∈ F.support, monomial d (e.coord i (coeff d F))
+  let I := F.support.biUnion fun d => (e.repr (F.coeff d)).support
+  let f := fun i => ∑ d ∈ F.support, monomial d (e.coord i (F.coeff d))
   have hcoeff (d) (hd : d ∈ F.support) :
-      ∑ i ∈ I, e.coord i (coeff d F) • e i = coeff d F := by
-    have hrepr := e.linearCombination_repr (coeff d F)
+      ∑ i ∈ I, e.coord i (F.coeff d) • e i = F.coeff d := by
+    have hrepr := e.linearCombination_repr (F.coeff d)
     rw [Finsupp.linearCombination_apply, Finsupp.sum] at hrepr
     simp only [Module.Basis.coord_apply]
     refine Eq.trans (sum_subset ?_ ?_).symm hrepr
@@ -259,7 +263,7 @@ theorem rational_separator {z : Point n} {F : MvPolynomial (Fin n) K}
     apply sum_congr rfl
     intro d _
     let a : ℚ := ∏ j ∈ d.support, (x j : ℚ) ^ d j
-    have he : coeff d F * (∏ j ∈ d.support, (x j : K) ^ d j) = a • coeff d F := by
+    have he : F.coeff d * (∏ j ∈ d.support, (x j : K) ^ d j) = a • F.coeff d := by
       simp only [a, Rat.smul_def, Rat.cast_prod, Rat.cast_pow, Rat.cast_intCast]
       rw [mul_comm]
     rw [he, map_smul, smul_eq_mul, mul_comm]

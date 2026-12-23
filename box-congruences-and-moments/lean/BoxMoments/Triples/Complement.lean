@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Precision
+module
+
+public import BoxMoments.Triples.Precision
 
 /-!
 # The precision required of the complementary input
@@ -7,6 +9,8 @@ If the full test is stronger than the test on a pair, the two order
 constraints determine enough digits of the third input to make up
 the difference.
 -/
+
+@[expose] public section
 
 open Finset BoxMoments.Adelic
 

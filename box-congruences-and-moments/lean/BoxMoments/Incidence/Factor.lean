@@ -1,8 +1,12 @@
-import BoxMoments.Incidence.Chart
+module
+
+public import BoxMoments.Incidence.Chart
 
 /-!
 # Factoring a point through a Jacobian chart
 -/
+
+@[expose] public section
 
 noncomputable section
 

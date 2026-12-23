@@ -1,7 +1,9 @@
-import BoxMoments.Relative.Resolution
-import BoxMoments.Pullbacks.LeadingReduction
-import BoxMoments.Pullbacks.Paths
-import BoxMoments.Pullbacks.Identity
+module
+
+public import BoxMoments.Relative.Resolution
+public import BoxMoments.Pullbacks.LeadingReduction
+public import BoxMoments.Pullbacks.Paths
+public import BoxMoments.Pullbacks.Identity
 
 /-!
 # From compactifications and curve data to the three arithmetic models
@@ -15,6 +17,8 @@ models, including the choice of the shared slope, are outputs.
 Pullbacks computes the degrees and MapSpaces constructs the constrained
 families. The inputs here use neither the comparison weights nor (V).
 -/
+
+@[expose] public section
 
 noncomputable section
 

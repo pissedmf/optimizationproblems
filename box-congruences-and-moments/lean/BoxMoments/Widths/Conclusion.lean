@@ -1,5 +1,7 @@
-import BoxMoments.Widths.Four
-import BoxMoments.Divisors.Padic
+module
+
+public import BoxMoments.Widths.Four
+public import BoxMoments.Divisors.Padic
 
 /-!
 # Unit frequencies with constrained widths
@@ -7,6 +9,8 @@ import BoxMoments.Divisors.Padic
 These estimates use the two-list theorem and strict leading-coefficient
 counts with degree one in each of three and four variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

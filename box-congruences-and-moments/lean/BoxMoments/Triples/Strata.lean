@@ -1,8 +1,12 @@
-import BoxMoments.Triples.Choice
+module
+
+public import BoxMoments.Triples.Choice
 
 /-!
 # Restricting a signed profile to the available full budgets
 -/
+
+@[expose] public section
 
 noncomputable section
 

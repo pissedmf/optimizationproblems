@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Top
+module
+
+public import BoxMoments.Pairing.Top
 
 /-!
 # Integer forms of the two precision budgets
@@ -7,6 +9,8 @@ The excess is the integer aXY/q, where a denotes the gcd of the target
 with q and X,Y the two parts of the leading coefficients. Working with
 this integer retains all the negative terms of the logarithmic comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 

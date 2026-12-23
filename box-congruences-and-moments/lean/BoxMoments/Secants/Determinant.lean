@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Linear
+module
+
+public import BoxMoments.Secants.Linear
 
 /-!
 # Elimination for three points in one reciprocal fibre
@@ -7,6 +9,8 @@ Multiplication by the two first differences gives an extra factor
 of the class modulus D. After collinearity this factor survives in a
 product of three differences.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

@@ -1,4 +1,6 @@
-import BoxMoments.Dimension.Family
+module
+
+public import BoxMoments.Dimension.Family
 
 /-!
 # Recovering coordinates from regular evaluations
@@ -8,6 +10,8 @@ the dual of a pole space. Each coefficient in a fixed basis therefore
 has a polynomial representative. If the tuple determines the map on
 the open, its fibres have at most one point there.
 -/
+
+@[expose] public section
 
 noncomputable section
 

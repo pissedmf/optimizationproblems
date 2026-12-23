@@ -1,5 +1,7 @@
-import BoxMoments.Dimension.Finite
-import Mathlib.RingTheory.Polynomial.Basic
+module
+
+public import BoxMoments.Dimension.Finite
+public import Mathlib.RingTheory.Polynomial.Basic
 
 /-!
 # Dimension at a point from a finite cut
@@ -8,6 +10,8 @@ Local dimension is the height of the point ideal in the affine
 coordinate ring. A list of equations cutting out a finite set makes
 every point in the cut minimal over the ideal they generate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

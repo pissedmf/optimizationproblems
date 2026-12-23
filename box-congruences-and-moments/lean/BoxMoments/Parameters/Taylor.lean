@@ -1,5 +1,7 @@
-import BoxMoments.Parameters.Order
-import Mathlib.Algebra.Polynomial.Inductions
+module
+
+public import BoxMoments.Parameters.Order
+public import Mathlib.Algebra.Polynomial.Inductions
 
 /-!
 # Truncation at a rational point
@@ -8,6 +10,8 @@ Choose residues successively, dividing the remainder by the
 uniformizer. No completion or choice of a global Taylor map is
 needed. A polynomial approximation need not be canonical.
 -/
+
+@[expose] public section
 
 noncomputable section
 

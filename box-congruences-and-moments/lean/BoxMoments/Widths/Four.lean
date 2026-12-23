@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Cauchy
+module
+
+public import BoxMoments.Widths.Cauchy
 
 /-!
 # Two fourth powers
@@ -7,6 +9,8 @@ Every three-element subset of the four inputs contains two equal
 lengths, also after projection to an arbitrary divisor. The first
 interpolation range is therefore sufficient for all proper subsets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

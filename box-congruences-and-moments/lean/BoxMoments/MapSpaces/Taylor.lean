@@ -1,5 +1,7 @@
-import BoxMoments.Parameters.Arithmetic
-import BoxMoments.Jets.Curve
+module
+
+public import BoxMoments.Parameters.Arithmetic
+public import BoxMoments.Jets.Curve
 
 /-!
 # Taylor expansions from the chosen uniformizers
@@ -9,6 +11,8 @@ at every length. Uniqueness of each finite jet gives a single algebra
 homomorphism to formal power series on any subalgebra regular at the
 mark. Its coefficients detect exactly the conditions imposed there.
 -/
+
+@[expose] public section
 
 noncomputable section
 

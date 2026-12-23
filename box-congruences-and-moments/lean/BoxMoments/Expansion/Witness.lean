@@ -1,4 +1,6 @@
-import BoxMoments.Expansion.Clearing
+module
+
+public import BoxMoments.Expansion.Clearing
 
 /-!
 # Survival of a witness at the frozen point
@@ -7,6 +9,8 @@ The lowest nonzero term of a polynomial with constant coefficients
 is the unique term of least order at a nonzero argument of positive
 order. This works in characteristic p, with no derivative calculation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

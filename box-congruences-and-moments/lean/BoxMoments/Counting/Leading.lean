@@ -1,5 +1,7 @@
-import BoxMoments.Counting.Tiles
-import BoxMoments.Polynomial.Specialize
+module
+
+public import BoxMoments.Counting.Tiles
+public import BoxMoments.Polynomial.Specialize
 
 /-!
 # Partial leading coefficient counting statements
@@ -9,6 +11,8 @@ quantify over arbitrary shifted boxes and coefficient arrays, with constants
 independent of the modulus, polynomial, shift and lengths. Subsets of the
 good sites are allowed in each statement.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,11 +29,11 @@ def budget (d : ι → ℕ) (L : ι → ℝ) (J : Finset ι) : ℝ := ∏ i ∈ 
     budget (fun _ => 1) L J = vol L J := by simp [budget, vol]
 
 theorem budget_ge_one {L : ι → ℝ} (h : ∀ i, 1 ≤ L i) (d : ι → ℕ) (J : Finset ι) :
-    1 ≤ budget d L J := one_le_prod fun i _ => one_le_pow₀ (h i)
+    1 ≤ budget d L J := one_le_prod₀ fun i _ => one_le_pow₀ (h i)
 
 theorem budget_le {L U : ι → ℝ} (hl : ∀ i, 0 ≤ L i) (hu : ∀ i, L i ≤ U i)
     (d : ι → ℕ) (J : Finset ι) : budget d L J ≤ budget d U J :=
-  prod_le_prod (fun i _ => pow_nonneg (hl i) _) (fun i _ => pow_le_pow_left₀ (hl i) (hu i) _)
+  prod_le_prod₀ (fun i _ => pow_nonneg (hl i) _) (fun i _ => pow_le_pow_left₀ (hl i) (hu i) _)
 
 theorem budget_side {L : ι → ℝ} {d : ι → ℕ} (hl : ∀ i, 1 ≤ L i)
     (hd : ∀ i, 0 < d i) {J : Finset ι} {i : ι} (hi : i ∈ J) : L i ≤ budget d L J := by
@@ -37,7 +41,7 @@ theorem budget_side {L : ι → ℝ} {d : ι → ℕ} (hl : ∀ i, 1 ≤ L i)
   rw [pow_one] at h
   refine h.trans ?_
   have h' : (∏ j ∈ ({i} : Finset ι), L j ^ d j) ≤ budget d L J :=
-    prod_le_prod_of_subset_of_one_le (singleton_subset_iff.mpr hi)
+    prod_le_prod_of_subset_of_one_le₀ (singleton_subset_iff.mpr hi)
       (fun j _ => pow_nonneg (zero_le_one.trans (hl j)) _) (fun j _ _ => one_le_pow₀ (hl j))
   simpa only [prod_singleton] using h'
 

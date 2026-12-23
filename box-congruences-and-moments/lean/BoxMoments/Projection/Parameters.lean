@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Extraction
+module
+
+public import BoxMoments.Projection.Extraction
 
 /-!
 # A uniform bound for the integer parameters
@@ -7,6 +9,8 @@ If two parameters give distinct integer pairs, their difference divides
 a nonzero coordinate difference. This avoids a restriction to monotone
 intervals and retains every projected point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

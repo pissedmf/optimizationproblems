@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Depth
+module
+
+public import BoxMoments.Obstruction.Depth
 
 /-!
 # The two length exponents in the obstruction
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Depth
 Write P as the twelfth power of a positive real. All comparisons
 after this substitution use only natural exponents.
 -/
+
+@[expose] public section
 
 noncomputable section
 

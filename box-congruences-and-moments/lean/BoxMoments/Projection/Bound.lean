@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Tests
+module
+
+public import BoxMoments.Projection.Tests
 
 /-!
 # An explicit projection bound
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Tests
 The entire construction up to and including the small area,
 regularity and the description of the fibres is unconditional.
 -/
+
+@[expose] public section
 
 noncomputable section
 

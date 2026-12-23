@@ -1,6 +1,8 @@
-import BoxMoments.TriangleMoment.Density
-import BoxMoments.Incidence.Applications
-import BoxMoments.TriangleMoment.Fifth
+module
+
+public import BoxMoments.TriangleMoment.Density
+public import BoxMoments.Incidence.Applications
+public import BoxMoments.TriangleMoment.Fifth
 
 /-!
 # The three-edge theorem and the fifth-power proposition
@@ -8,6 +10,8 @@ import BoxMoments.TriangleMoment.Fifth
 The theorem holds in any ambient modulus with the specified orders.
 Only the proposition is restricted to collisions on a strict tile.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -77,7 +77,7 @@ All companion results used in the deductions have been stated and developed
 in this text. We assume the usual background in algebraic geometry and
 number theory and cite the principal external results.
 
-\begin{description}[style=nextline,leftmargin=0pt,labelindent=0pt,itemsep=.75em]
+\begin{description}[style=nextline,leftmargin=0pt,labelindent=0pt,labelwidth=0pt,labelsep=0pt,itemsep=.75em]
 \item[\textnormal{\textbf{I.} Modular hyperbolas in every fixed dimension}]
 Theorems 1.1--1.2 become Corollary~\ref{th:prod}. The surface estimate
 and the exact equation are Lemma~\ref{lem:monicsurface}. The four-variable
@@ -111,9 +111,81 @@ uses a finite count in place of random slopes. Lemma~\ref{lem:quotient}
 and Corollary~\ref{cor:ray} develop the projection of the original Lemma~6.1.
 \end{description}
 
-\lead{Editorial and verification note}
-This synthesis was prepared with Codex from the six supplied drafts.
-It consolidates the fixed-pair conventions and common proof in
+\lead{Relation to the earlier translated-box manuscript}
+The separate manuscript \emph{Modular hyperbolas in translated boxes at
+arbitrary moduli} treats a related local polynomial problem. Its counting
+conclusions also follow from the path method here. The local nonexistence of polynomial
+curves implies the bounded-degree path test. Apply it on a rectangular
+support and partition the box to recover the weighted estimate. This
+argument avoids the earlier geometric alternative about minimal supports.
+The companion Lean file checks this change of argument. The separate
+derivation of that alternative remains incomplete.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Where to start} & \textbf{Main ingredients} & \textbf{Conclusions}\\
+\midrule
+Product fibres & \S\S\ref{sec:curves}--\ref{sec:sites} & \ref{th:path}, \ref{th:prod}\\
+Reciprocal moments & \ref{th:plc}, \ref{lem:orient}, \ref{lem:allocate} & \ref{th:power}, \ref{th:general}\\
+Two lists & \ref{lem:patch}, \ref{lem:ratios}, \ref{lem:leading} & \ref{th:pair}, \ref{cor:four}\\
+Three lists & \ref{th:plc}, \ref{th:pair}, \ref{lem:period} & \ref{th:triple}, \ref{th:widths}, \ref{th:triangle}\\
+Limits of projection & \S\S\ref{sec:triangle}--\ref{sec:limits} & \ref{prop:fifth}, \ref{prop:obstruction}, \ref{cor:ray}\\
+\bottomrule
+\end{tabular*}
+
+\clearpage
+\subsection{What the Lean project checks}\label{sec:verification}
+The \proofguide\ gives a short argument and links to declarations for
+every numbered result. It separates references to prior work, geometric
+data to be supplied, deductions with those hypotheses, and results over
+Mathlib alone. Its second view records references in the types and proof
+terms of the \leansource. These references show which declarations Lean
+uses. Interpreting a formal statement as the intended mathematical one
+still requires reading its hypotheses.
+
+\lead{Four independently stated targets}
+The files \texttt{Challenge.lean} and \texttt{Solution.lean} present the
+finite path test in Section~\ref{sec:curves}, the leading ratio in
+Lemma~\ref{lem:leading}, the simultaneous choice of shifts in
+Section~\ref{sec:fourier} and the long-period example in
+Proposition~\ref{prop:obstruction}. The challenge contains four statement
+templates. Each has a proof in the solution. These four results use
+neither \V\ nor the geometric model assumptions.
+
+\lead{The height input}
+The declaration block for the bounded-degree statement comes from the
+revision of \cite{OAI} identified below. The proof of that theorem is
+external. For the same choice of divisor, model and Weil heights,
+\texttt{Vojta.Choices} gives the finite count and the fixed-pair deduction
+of Section~\ref{sec:height}. A separate presentation allows bounded height
+changes and good-prime comparisons. In the rest of the library one can
+also use the fixed-pair inequality directly.
+
+\lead{Geometric inputs}
+For a prescribed graph one supplies a smooth compactification, divisors
+and local equations on a resolution, numerical classes, and compatible
+metrics. One also supplies the pullbacks to covering curves, their pole
+spaces and the local charts for maps, including the deformation dimension
+bound. The incidence argument needs ordinary blowup charts over the
+smooth locus of a centre, and the auxiliary surface computation takes
+intersection data. In the text these choices use resolution, spreading,
+deformation theory and positivity. The Lean records specify their
+properties. The project does not construct all these records on the
+particular schemes from the cited general theorems.
+
+The checked deductions include the clustered expansion and its
+dimension estimate, the construction of the arithmetic models from
+these data, the divisor comparisons, and the deductions of the counting
+and moment bounds. A theorem with such inputs is conditional even if
+its proof term uses only Lean's usual axioms. In particular, checking
+the four targets above does not certify the whole manuscript.
+
+\lead{Contributions and provenance}
+Aditya supplied the six drafts and directed this project. The copies
+supplied for this synthesis name no authors. OpenAI Codex prepared the
+integrated exposition, developed the Lean proofs and checks, and made
+the proof guide. The synthesis consolidates the fixed-pair conventions and common proof in
 Sections~\ref{sec:curves}--\ref{sec:sites}. In Lemma~\ref{lem:rational}
 the integral path test supplies the one-pole conclusion.
 Section~\ref{sec:descent} gives a uniform proof by polynomial descent.
@@ -121,11 +193,10 @@ Lemma~\ref{lem:patch} uses the same interpolation estimate at the
 real and finite places. The alternative coordinate comparison uses
 integral leading coefficients. Section~\ref{sec:algebra} supplies a
 second proof of Lemma~\ref{lem:leading} using the ring of coefficient
-functions. The written
-arguments and the accompanying Lean development have different scopes.
-The proof map lists the checked declarations and additional inputs.
-No claim of independent review, priority or formal verification of
-the entire text is made.
+functions. The prime-field mean in Section~\ref{sec:apps} uses boxes
+avoiding zero. Corollary~\ref{cor:four} allows four independent
+inputs. We make no claim of
+priority or independent human verification.
 
 \clearpage
 \phantomsection
@@ -139,6 +210,11 @@ S. Boucksom, J.-P. Demailly, M. P\u aun and T. Peternell.
 \href{https://arxiv.org/abs/math/0405285}{The pseudo-effective cone of a compact
 K\"ahler manifold and varieties of negative Kodaira dimension}.
 \emph{J. Algebraic Geom.} 22 (2013), 201--248.
+\bibitem{BFJ}
+S. Boucksom, C. Favre and M. Jonsson.
+\href{https://arxiv.org/abs/math/0608260}{Differentiability of volumes
+of divisors and a problem of Teissier}. See Theorems 3.1--3.2 and
+Proposition 3.3 of the preprint.
 \bibitem{BG}
 J. Bourgain and M. Z. Garaev.
 \href{https://arxiv.org/abs/1211.4184}{Sumsets of reciprocals in prime fields
@@ -153,6 +229,10 @@ J. Cilleruelo and M. Z. Garaev.
 \href{https://arxiv.org/abs/1007.1526}{Concentration of points on two and
 three dimensional modular hyperbolas and applications}.
 \emph{Geom. Funct. Anal.} 21 (2011), 892--904.
+\bibitem{Chen}
+P. Chen. \href{https://hexagonmath.org/2611.01297v1}{Pointwise expansion and
+convolution flattening of modular reciprocal sumsets}. Hexagon preprint
+2611.01297v1 (2026).
 \bibitem{Debarre}
 O. Debarre. \href{https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/NotesGAEL.pdf}
 {Rational curves on algebraic varieties}. GAeL XVIII lecture notes,
@@ -163,19 +243,25 @@ singularities, Seattle lecture}. Theorems 26 and 27.
 \bibitem{Laz}
 R. Lazarsfeld. \emph{Positivity in Algebraic Geometry I}.
 Ergebnisse der Mathematik und ihrer Grenzgebiete 48, Springer, 2004.
+\bibitem{LazII}
+R. Lazarsfeld. \emph{Positivity in Algebraic Geometry II}.
+Ergebnisse der Mathematik und ihrer Grenzgebiete 49, Springer, 2004,
+Section 11.4.
 \bibitem{LX}
 B. Lehmann and J. Xiao.
 \href{https://arxiv.org/abs/1607.05337}{Positivity functions for curves on
 algebraic varieties}. \emph{Algebra Number Theory} 13 (2019), 1243--1280.
-Corollary 3.15 in print, Corollary 3.13 in the preprint.
+\href{https://msp.org/ant/2019/13-6/ant-v13-n6-p01-s.pdf}{Corollary 3.15 in print},
+Corollary 3.13 in the preprint.
 \bibitem{Matsuzawa}
 Y. Matsuzawa. \href{https://arxiv.org/abs/2008.08153}{Height functions
 associated with closed subschemes}. See Theorem 4.33.
 \bibitem{OAI}
-OpenAI. \href{https://github.com/openai/math/blob/main/lean/docs/383.md}
+OpenAI. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md}
 {Diophantine problems, formalization scope for family 383}.
-See the \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Main.lean}
-{bounded-degree theorem statement}. The supplied drafts also acknowledge
+See the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Statements.lean}
+{definitions} and the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean}
+{bounded-degree theorem} at revision \texttt{d8a83e95f278}. The supplied drafts also acknowledge
 \emph{Arithmetic tensor geometry} and \emph{Simultaneous adelic comparison
 and arithmetic tensor geometry} as methodological background.
 \bibitem{Silverman}

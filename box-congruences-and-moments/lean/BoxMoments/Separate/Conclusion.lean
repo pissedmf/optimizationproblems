@@ -1,5 +1,7 @@
-import BoxMoments.Separate.Selection
-import BoxMoments.Moments.Two
+module
+
+public import BoxMoments.Separate.Selection
+public import BoxMoments.Moments.Two
 
 /-!
 # Separate coordinate bound for all intervals
@@ -7,6 +9,8 @@ import BoxMoments.Moments.Two
 Only the degree-two patch theorem is used, together with the strict
 multiaffine estimate in dimension two for the large prime case.
 -/
+
+@[expose] public section
 
 noncomputable section
 

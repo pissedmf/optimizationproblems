@@ -1,4 +1,6 @@
-import BoxMoments.Modulus.Separate
+module
+
+public import BoxMoments.Modulus.Separate
 
 /-!
 # Replacing the modulus
@@ -8,6 +10,8 @@ agrees with the old one. On every other small row a small nonzero
 integer is detected by a second denominator. That denominator can be
 chosen as a polynomial in the entry bound, without a primality condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

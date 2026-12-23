@@ -1,4 +1,6 @@
-import BoxMoments.Jets.Curve
+module
+
+public import BoxMoments.Jets.Curve
 
 /-!
 # How many marked points are enough?
@@ -6,6 +8,8 @@ import BoxMoments.Jets.Curve
 The first K+1 Taylor coefficients distinguish sections as soon as the
 number of points times K+1 exceeds every individual pole degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

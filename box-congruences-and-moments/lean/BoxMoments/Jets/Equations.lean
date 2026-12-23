@@ -1,4 +1,6 @@
-import BoxMoments.Jets.Series
+module
+
+public import BoxMoments.Jets.Series
 
 /-!
 # Specializing all equations of the moving tuple
@@ -7,6 +9,8 @@ An identity of power series gives one polynomial relation per
 coefficient. At the boundary these relations are the equations of
 a polynomial path for the specialized coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

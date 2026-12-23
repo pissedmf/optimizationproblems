@@ -1,5 +1,7 @@
-import BoxMoments.Jets.Equations
-import BoxMoments.Dimension.Tests
+module
+
+public import BoxMoments.Jets.Equations
+public import BoxMoments.Dimension.Tests
 
 /-!
 # The cut obtained by fixing the values at all marked points
@@ -7,6 +9,8 @@ import BoxMoments.Dimension.Tests
 The equations may have any finite support and may differ at different
 points. The argument uses just one nonzero entry of the joint table.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Secants.Digits
-import BoxMoments.Pairing.Blocks
+module
+
+public import BoxMoments.Secants.Digits
+public import BoxMoments.Pairing.Blocks
 
 /-!
 # A rectangle of two fixed residue classes
@@ -7,6 +9,8 @@ import BoxMoments.Pairing.Blocks
 The target varies through a specified depth. Within a single fibre,
 agreement in either coordinate is equivalent to agreement in both.
 -/
+
+@[expose] public section
 
 open Finset
 

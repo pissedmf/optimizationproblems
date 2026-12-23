@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Plane
+module
+
+public import BoxMoments.Projection.Plane
 
 /-!
 # A nonzero derivative at every surviving prime
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Plane
 The two projected derivatives together with the derivative along the
 period recover the first linear coefficient by the inverse matrix.
 -/
+
+@[expose] public section
 
 noncomputable section
 

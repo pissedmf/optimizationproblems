@@ -1,4 +1,6 @@
-import BoxMoments.Geometry.Fixed
+module
+
+public import BoxMoments.Geometry.Fixed
 
 /-!
 # Rational sections on an affine open of a fixed pair
@@ -7,6 +9,8 @@ A nonempty open immersion into the interior gives actual sections
 over Spec ℚ. An arbitrary generic condition on the pair can be
 enforced by the nonvanishing of a single regular function.
 -/
+
+@[expose] public section
 
 noncomputable section
 

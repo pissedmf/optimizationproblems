@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Points
-import BoxMoments.PathGeometry.Gain
+module
+
+public import BoxMoments.Relative.Points
+public import BoxMoments.PathGeometry.Gain
 
 /-!
 # The open of the polynomial witness ideals
@@ -8,6 +10,8 @@ A path solution forces each row to vanish at its constant term.
 Consequently the common evaluation open misses the base locus of the
 witnesses. The argument holds over an arbitrary commutative ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -91,7 +95,7 @@ theorem test_row (hz : (0 : ι → ℕ) ∈ Λ) (c : Entries Λ → L) (x : ι �
     ∑ k, MvPolynomial.eval₂Hom (Int.castRingHom L) x ((Systems.tests Λ hz).b j k) * c k =
       row c x j := by
   rw [Fintype.sum_prod_type,sum_eq_single_of_mem j (mem_univ _)]
-  · simp only [Systems.tests,if_true,monomials,map_prod,map_pow,MvPolynomial.eval₂Hom_X',row]
+  · simp only [Systems.tests,ite_true,monomials,map_prod,map_pow,MvPolynomial.eval₂Hom_X',row]
     exact sum_congr rfl fun _ _ => mul_comm _ _
   intro k _ hk
   simp [Systems.tests,hk]

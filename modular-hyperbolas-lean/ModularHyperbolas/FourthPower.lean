@@ -1,12 +1,14 @@
-import ModularHyperbolas.Counting
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import ModularHyperbolas.Counting
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fourth-power fibres and plane sections
@@ -25,6 +27,8 @@ of the plane to avoid division in the localization at `p`.
 
 The counting estimates used before and after this reduction are separate.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.FourthPower
 

@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.Smooth.StandardSmooth
-import Mathlib.RingTheory.Smooth.Basic
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import Mathlib.RingTheory.Smooth.StandardSmooth
+public import Mathlib.RingTheory.Smooth.Basic
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
 # The smooth affine open of an integral presentation
@@ -9,6 +11,8 @@ For a square minor, invert its determinant in the quotient. Composing
 the presentation with a presentation for this localization gives a
 standard smooth algebra of the predicted relative dimension.
 -/
+
+@[expose] public section
 
 noncomputable section
 

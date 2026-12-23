@@ -1,11 +1,13 @@
-import ModularHyperbolas.Contact
-import Mathlib.RingTheory.Polynomial.GaussNorm
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import ModularHyperbolas.Contact
+public import Mathlib.RingTheory.Polynomial.GaussNorm
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # From split polynomials to the contact matrix
@@ -18,6 +20,8 @@ roots have separate indices. Roots outside the unit ball are unrestricted in
 number and drop out after normalization. The main theorem `contact_matrix`
 constructs the factorization from algebraic closedness.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,7 +54,7 @@ private theorem distance_le_one (x y : Point J v) : v (x.coord - y.coord) ≤ 1 
   exact max_le x.integral y.integral
 
 /-- Capped distance. Distinct discs have no common depth. -/
-private def distCap (m : ℝ) (x y : Point J v) : ℝ :=
+def distCap (m : ℝ) (x y : Point J v) : ℝ :=
   if x.disc = y.disc then max (exp (-m)) (v (x.coord - y.coord)) else 1
 
 private theorem distCap_pos (x y : Point J v) : 0 < distCap m x y := by
@@ -76,10 +80,10 @@ private theorem distCap_trans (hm : 0 < m) (x y z : Point J v) :
       rw [sub_add_sub_cancel] at h
       exact max_le (le_max_of_le_left (le_max_left _ _))
         (h.trans (max_le_max (le_max_right _ _) (le_max_right _ _)))
-    · have h : distCap m y z = 1 := if_neg hyz
+    · have h : distCap m y z = 1 := ite_eq_right hyz
       rw [h]
       exact le_max_of_le_right (distCap_le_one hna hm _ _)
-  · have h : distCap m x y = 1 := if_neg hxy
+  · have h : distCap m x y = 1 := ite_eq_right hxy
     rw [h]
     exact le_max_of_le_left (distCap_le_one hna hm _ _)
 
@@ -110,16 +114,16 @@ theorem discDepth_min (hm : 0 < m) (x y : Point J v) {t : ℝ} (ht : 0 ≤ t) (h
         if v (x.coord - y.coord) = 0 then t else min t (-log (v (x.coord - y.coord)))
       else 0 := by
   by_cases hd : x.disc = y.disc
-  · rw [if_pos hd]
+  · rw [ite_eq_left hd]
     apply neg_injective
     apply Real.exp_injective
     rw [exp_neg_min]
     change max _ (exp (- -log (distCap m x y))) = _
-    rw [neg_neg, exp_log (distCap_pos _ _), distCap, if_pos hd, ← max_assoc,
+    rw [neg_neg, exp_log (distCap_pos _ _), distCap, ite_eq_left hd, ← max_assoc,
       max_eq_left (exp_le_exp.mpr (neg_le_neg htm))]
     by_cases hz : v (x.coord - y.coord) = 0
-    · rw [if_pos hz, hz, max_eq_left (exp_pos _).le]
-    · rw [if_neg hz, exp_neg_min, neg_neg, exp_log ((v.nonneg _).lt_of_ne (Ne.symm hz))]
+    · rw [ite_eq_left hz, hz, max_eq_left (exp_pos _).le]
+    · rw [ite_eq_right hz, exp_neg_min, neg_neg, exp_log ((v.nonneg _).lt_of_ne (Ne.symm hz))]
   · simp [discDepth, distCap, hd, min_eq_right ht]
 
 /-- A split polynomial in each normalized disc. Only the inside roots `r`
@@ -179,9 +183,9 @@ private theorem inside_factor (z y : Point J v) (hm : 0 < m) {t : ℝ}
   change _ = max _ (exp (- -log (distCap m z y)))
   rw [neg_neg, exp_log (distCap_pos _ _)]
   by_cases hy : y.disc = z.disc
-  · rw [if_pos hy, norm_shifted_linear hna _ _ (exp_pos _), distCap, if_pos hy.symm,
+  · rw [ite_eq_left hy, norm_shifted_linear hna _ _ (exp_pos _), distCap, ite_eq_left hy.symm,
       ← max_assoc, max_eq_left (exp_le_exp.mpr (neg_le_neg htm))]
-  · rw [if_neg hy, one_comp, distCap, if_neg (Ne.symm hy),
+  · rw [ite_eq_right hy, one_comp, distCap, ite_eq_right (Ne.symm hy),
       max_eq_right (exp_le_one_iff.mpr (neg_nonpos.mpr ht))]
     simpa using gaussNorm_C v (exp (-t)) (1 : K)
 

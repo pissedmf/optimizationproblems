@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Area
+module
+
+public import BoxMoments.Pairing.Area
 
 /-!
 # Combining finite covers and matching residue classes
 -/
+
+@[expose] public section
 
 noncomputable section
 

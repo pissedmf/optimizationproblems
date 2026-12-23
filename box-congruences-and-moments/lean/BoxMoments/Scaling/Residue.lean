@@ -1,8 +1,12 @@
-import BoxMoments.Scaling.Exact
+module
+
+public import BoxMoments.Scaling.Exact
 
 /-!
 # The leading coefficient at a specified order
 -/
+
+@[expose] public section
 
 noncomputable section
 

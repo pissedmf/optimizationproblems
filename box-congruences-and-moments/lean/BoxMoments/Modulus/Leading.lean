@@ -1,4 +1,6 @@
-import BoxMoments.Modulus.Bounds
+module
+
+public import BoxMoments.Modulus.Bounds
 
 /-!
 # Changing the equation in the partial coefficient test
@@ -6,6 +8,8 @@ import BoxMoments.Modulus.Bounds
 This proves Lemma 5.1 with a bound on the new modulus uniform in the
 original one, the box, and the number of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

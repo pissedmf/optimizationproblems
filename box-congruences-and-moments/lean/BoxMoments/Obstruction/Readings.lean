@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Margins
+module
+
+public import BoxMoments.Obstruction.Margins
 
 /-!
 # All three single-cancellation readings in the original order
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Margins
 Reading zero has three parallel cancellations and is excluded.
 For each other reading the two outer equations have sign minus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

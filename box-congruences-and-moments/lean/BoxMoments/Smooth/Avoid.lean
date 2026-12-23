@@ -1,4 +1,6 @@
-import BoxMoments.Smooth.Sections
+module
+
+public import BoxMoments.Smooth.Sections
 
 /-!
 # Entering the prescribed open set
@@ -7,6 +9,8 @@ Start at a point where the exceptional polynomial is nonzero. Replace
 the coefficients and the sites one coordinate block at a time. Repeated
 sites are allowed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

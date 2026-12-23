@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Tests
+module
+
+public import BoxMoments.Patches.Tests
 
 /-!
 # Preserving all local tests
@@ -7,6 +9,8 @@ We use integer nodes and rational polynomials with common denominator M.
 The prime set is the set of prime factors of NM. Its size enters only
 through a bounded cost per prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 

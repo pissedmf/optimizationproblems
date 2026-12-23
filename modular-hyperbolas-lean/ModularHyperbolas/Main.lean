@@ -1,9 +1,11 @@
-import ModularHyperbolas.Comparison
-import ModularHyperbolas.Collision
-import ModularHyperbolas.Minimal
-import ModularHyperbolas.Repetition
-import ModularHyperbolas.Strict
-import ModularHyperbolas.Endpoint
+module
+
+public import ModularHyperbolas.Comparison
+public import ModularHyperbolas.Collision
+public import ModularHyperbolas.Minimal
+public import ModularHyperbolas.Repetition
+public import ModularHyperbolas.Strict
+public import ModularHyperbolas.Endpoint
 
 /-!
 # Conditional reductions of the counting theorems
@@ -12,6 +14,8 @@ import ModularHyperbolas.Endpoint
 numerical height inequality. This file does not construct those models.
 In particular, the main implications have more hypotheses than the manuscript.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

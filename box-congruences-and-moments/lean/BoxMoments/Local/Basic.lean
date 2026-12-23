@@ -1,8 +1,12 @@
-import BoxMoments.Local.Lifting
+module
+
+public import BoxMoments.Local.Lifting
 
 /-!
 # Integral representatives and congruences at a fixed prime
 -/
+
+@[expose] public section
 
 noncomputable section
 

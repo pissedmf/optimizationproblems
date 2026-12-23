@@ -1,7 +1,9 @@
-import BoxMoments.Projection.Fourth
-import BoxMoments.TriangleMoment.Small
-import BoxMoments.EdgeWidths.Deeper
-import BoxMoments.Incidence.Applications
+module
+
+public import BoxMoments.Projection.Fourth
+public import BoxMoments.TriangleMoment.Small
+public import BoxMoments.EdgeWidths.Deeper
+public import BoxMoments.Incidence.Applications
 
 /-!
 # The fourth projection on a strict fifth-power tile
@@ -9,6 +11,8 @@ import BoxMoments.Incidence.Applications
 No depth pattern is specified in advance. The conclusion stops at
 the projected piece and makes no claim to lift that piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 

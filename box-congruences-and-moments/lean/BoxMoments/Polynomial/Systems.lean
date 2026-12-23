@@ -1,4 +1,6 @@
-import BoxMoments.Counting.PathEndpoint
+module
+
+public import BoxMoments.Counting.PathEndpoint
 
 /-!
 # Polynomial systems on arbitrary support windows
@@ -7,6 +9,8 @@ A system given as multivariate polynomials can be fed directly into the
 path estimate. The simplex example controls the largest monomial by a
 power of a single length.
 -/
+
+@[expose] public section
 
 noncomputable section
 

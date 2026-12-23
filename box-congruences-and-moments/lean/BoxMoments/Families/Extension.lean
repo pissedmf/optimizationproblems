@@ -1,4 +1,6 @@
-import BoxMoments.Families.Product
+module
+
+public import BoxMoments.Families.Product
 
 /-!
 # Descent from arbitrary extension points of the fibre
@@ -7,6 +9,8 @@ A nonempty principal open already contains a tuple of ground points.
 This will apply even to a sequence of integral points with no bound
 on the growth of its coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

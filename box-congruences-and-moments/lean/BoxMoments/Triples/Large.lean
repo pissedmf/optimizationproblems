@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Design
+module
+
+public import BoxMoments.Triples.Design
 
 /-!
 # Large conductors without order stratification
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Design
 Keep every singleton exponent. The other subsets are guaranteed
 at least half their original exponents, rounded up at each prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,11 +54,11 @@ theorem demand_capacity (h : ∀ J, size H J ≤ modulus c J)
     (hlarge : ∀ J : Finset Index, 2 ≤ J.card → size H J ^ 2 ≤ modulus c J) (J : Finset Index) :
     size H J ≤ ∏ p ∈ q.primeFactors, p^demand (levels c p) J := by
   by_cases hcard : J.card ≤ 1
-  · simpa only [demand,if_pos hcard,joint_assembled,modulus] using h J
+  · simpa only [demand,ite_eq_left hcard,joint_assembled,modulus] using h J
   apply le_of_pow_le_pow_left₀ (n := 2) (by decide) (Nat.zero_le _)
   refine (hlarge J (by omega)).trans ?_
   rw [modulus,← joint_assembled,← prod_pow]
-  exact prod_le_prod' fun p hp => by
+  exact prod_le_prod fun p hp => by
     rw [← pow_mul]
     exact Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).pos (demand_half _ _)
 

@@ -1,4 +1,6 @@
-import BoxMoments.Birational.Resolution
+module
+
+public import BoxMoments.Birational.Resolution
 
 /-!
 # Height inequalities for the affine resolution
@@ -6,6 +8,8 @@ import BoxMoments.Birational.Resolution
 The constants hold on one fixed principal open. They are chosen before
 the exceptional set in the truncated inequality or any modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

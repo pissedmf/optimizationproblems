@@ -1,4 +1,6 @@
-import BoxMoments.LocalHeights.Content
+module
+
+public import BoxMoments.LocalHeights.Content
 
 /-!
 # Contact summed over an arbitrary finite set of allowed reductions
@@ -6,6 +8,8 @@ import BoxMoments.LocalHeights.Content
 The two-sided estimate is needed because the second minimum in a
 partial coefficient comparison is subtracted from the first.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Families.Generic
-import BoxMoments.Families.Exact
+module
+
+public import BoxMoments.Families.Generic
+public import BoxMoments.Families.Exact
 
 /-!
 # Preparing the one-site smooth open
@@ -7,6 +9,8 @@ import BoxMoments.Families.Exact
 Include the equation defining this open among the parameters before
 forming powers. For identities, intersect it with the path-free chart.
 -/
+
+@[expose] public section
 
 noncomputable section
 

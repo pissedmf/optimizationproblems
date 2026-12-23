@@ -1,5 +1,7 @@
 # Modular hyperbolas in translated boxes
 
+[Paper and proof guide](../box-congruences-and-moments/guide) · [Geometric inputs](../box-congruences-and-moments/INPUTS.md) · [Two proof routes](PROOF_MAP.md)
+
 **Partial Lean 4 formalization** of *Modular hyperbolas in translated boxes at arbitrary moduli* (22 December 2026 revision).
 
 For integer shifts $a_j$, positive lengths $H_j$, a modulus $q\ge 2$ and a unit $c$ modulo $q$, let $M=\prod_j H_j$. The manuscript asks for the following estimate in dimensions two and three.
@@ -9,7 +11,7 @@ $$
 \ \ll_\varepsilon\ M^\varepsilon(1+M/q).
 $$
 
-**Two proofs are available with explicit hypotheses.** The [companion argument](Companion.lean) derives the displayed estimate and the weighted local-polynomial theorem from (V) and the [resolution and curve inputs](../box-congruences-and-moments/PROOF_MAP.md#deriving-the-estimates-on-lifted-tuples-in-5) of the six-manuscript project. It constructs the arithmetic models there and applies the partition theorem here. Its hypotheses omit `ModelAlternative`.
+**Two proofs are available with explicit hypotheses.** The [companion argument](Companion.lean) derives the displayed estimate and the weighted local-polynomial theorem from (V) and the [resolution and curve inputs](../box-congruences-and-moments/PROOF_MAP.md#deriving-the-estimates-on-lifted-tuples-in-5) of the six-manuscript project. It constructs the arithmetic models there and applies the partition theorem here. The versions `offsets_of_bounded_degree` and `local_polynomials_of_bounded_degree` take the OpenAI height theorem and compatible geometric data. The [dependency check](../box-congruences-and-moments/guide#comparing-the-two-translated-box-proofs) confirms that these proofs bypass `ModelAlternative`.
 
 The [original reduction](ModularHyperbolas/Main.lean) remains available on its own. It assumes the numerical height inequality and additional geometric data, including `ModelAlternative`. The differential and incidence constructions for that particular proof remain incomplete. Neither development claims a deduction from (V) alone.
 
@@ -28,7 +30,7 @@ The [proof map](PROOF_MAP.md) records the correspondence with the manuscript, ch
 
 ## Reproduce
 
-Use [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later. The project pins Lean 4.33.0 and [mathlib at db584cd6](https://github.com/leanprover-community/mathlib4/commit/db584cd6d46c92f209a44c0f1c829460d327499d). From an existing checkout or the extracted archive, start in the directory containing `lakefile.toml`. For a fresh checkout, run the first two commands as well.
+Use [elan](https://github.com/leanprover/elan), Git and Python 3.10 or later. The project pins Lean 4.37.1 and [Mathlib at 58f6e1ab](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). From an existing checkout or the extracted archive, start in the directory containing `lakefile.toml`. For a fresh checkout, run the first two commands as well.
 
 ```sh
 git clone --single-branch --branch modular-hyperbolas-lean https://github.com/pissedmf/optimizationproblems.git
@@ -44,7 +46,7 @@ To check the [companion proof](Companion.lean), keep both folders from this bran
 python3 scripts/verify_companion.py
 ```
 
-The [companion verifier](scripts/verify_companion.py) checks that both projects use identical toolchains and dependencies. It builds both libraries, checks the axiom dependencies of all bridge theorems, and replays the new module. Each project also has its own verifier for replaying its entire library.
+The [companion verifier](scripts/verify_companion.py) checks that both projects use identical toolchains and dependencies. It builds both libraries, checks 18 companion declarations and their axiom dependencies, and replays the new module. Each project also has its own verifier for replaying its entire library.
 
 The [stand-alone verifier](scripts/verify.py) runs the following checks. It also compares the reported axioms against an allowlist and checks the list of replayed modules.
 
@@ -58,8 +60,8 @@ The [recorded check](VERIFICATION.txt) covers 209 declarations, including the in
 
 ## Provenance
 
-Codex generated this development with parallel Lean proof work and automated checks. The supplied anonymous manuscript credits ChatGPT/Codex assistance. The manuscript and its auxiliary programs are not included. The source file `Modular_Hyperbolas_Revised.tex` has SHA-256 `239849103df8cdd4f7c5937c6e72d03e287a3bf01efb3df911d4066e73fb363f`.
+Aditya supplied the source and directed the project. OpenAI Codex generated the Lean proofs and ran the automated checks. The supplied anonymous manuscript credits ChatGPT/Codex assistance. The manuscript and its auxiliary programs are not included. The source file `Modular_Hyperbolas_Revised.tex` has SHA-256 `239849103df8cdd4f7c5937c6e72d03e287a3bf01efb3df911d4066e73fb363f`.
 
-The stand-alone project's only direct dependency is mathlib. The optional companion file imports the neighboring [BoxMoments library](../box-congruences-and-moments/lean). [OpenAI's family 383](https://github.com/openai/math/blob/main/lean/docs/383.md) and its [bounded-degree theorem](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Main.lean) are background. No theorem from that repository is imported here. The [independent verification report](https://math.mit.edu/`drew/vojta/) concerns the OpenAI statements.
+The stand-alone project's only direct dependency is mathlib. The optional companion file imports the neighboring [BoxMoments library](../box-congruences-and-moments/lean). [OpenAI's family 383](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md) and its [bounded-degree theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean) provide the statement used as an explicit premise in the companion proof. The [degree-one specialization](../box-congruences-and-moments/lean/BoxMoments/Vojta/Finite.lean) is checked locally. The [independent verification report](https://math.mit.edu/~drew/vojta/) concerns the OpenAI statements.
 
 The project follows the reporting practice of [separating geometric hypotheses from formal deductions](https://hexagonmath.org/2612.03058v1) and [identifying the checked Lean declarations](https://github.com/wray-lee/oeis-conjectures-lean/blob/a468d97c3f0dd5fdf2b957be62a0f5ea679dc377/Proofs/Check/SobolewskiConj3.lean). See [formalization.yaml](formalization.yaml) for machine-readable scope and provenance.

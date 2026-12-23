@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Interpolation
+module
+
+public import BoxMoments.Cluster.Interpolation
 
 /-!
 # Measuring a finite deformation relative to its base parameter
@@ -7,6 +9,8 @@ A valuation dominating a component of the special fibre can have
 arbitrary rank. Only comparisons to rational powers of one parameter
 are used. This avoids a choice of a completion or a uniformizer.
 -/
+
+@[expose] public section
 
 noncomputable section
 

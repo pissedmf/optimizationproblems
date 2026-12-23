@@ -1,7 +1,9 @@
-import BoxMoments.Arithmetic.Retained
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Card
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import BoxMoments.Arithmetic.Retained
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Prefixes in the fixed order of the lists
@@ -11,6 +13,8 @@ makes the order of conditioning independent of the prime and subset.
 An ordered list of the positive increments connects the construction
 to the integer estimate in Arithmetic.Retained.
 -/
+
+@[expose] public section
 
 open Finset
 

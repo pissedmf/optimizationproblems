@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Quadratic
+module
+
+public import BoxMoments.Triangles.Quadratic
 
 /-!
 # Which of the two degrees doubles?
@@ -7,6 +9,8 @@ At an outer edge the product of leading coefficients contains
 exactly one prime factor. The next coefficient constrains the
 quotient after removal of that factor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

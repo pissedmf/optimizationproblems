@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Gradient
+module
+
+public import BoxMoments.Periods.Gradient
 
 /-!
 # Combining the tests on a large part of the lift
@@ -6,6 +8,8 @@ import BoxMoments.Periods.Gradient
 The singular central equation remains among the requested
 identities even when its derivative supplies the smooth test.
 -/
+
+@[expose] public section
 
 noncomputable section
 

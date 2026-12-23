@@ -1,7 +1,9 @@
-import BoxMoments.Poles.Divisor
-import BoxMoments.Poles.Boundary
-import BoxMoments.Poles.Schedule
-import BoxMoments.Geometry.Successive
+module
+
+public import BoxMoments.Poles.Divisor
+public import BoxMoments.Poles.Boundary
+public import BoxMoments.Poles.Schedule
+public import BoxMoments.Geometry.Successive
 
 /-!
 # The successive-pole problem in coordinates
@@ -10,6 +12,8 @@ All contact multiplicities and degrees are computed in the function
 field. A subspace of the complete linear series suffices. The entries
 in each basis are independent and satisfy the given pole bounds.
 -/
+
+@[expose] public section
 
 noncomputable section
 

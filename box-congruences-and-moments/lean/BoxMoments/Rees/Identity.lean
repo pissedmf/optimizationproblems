@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Equation
+module
+
+public import BoxMoments.Rees.Equation
 
 /-!
 # Integral dependence in all positive bidegrees
@@ -7,6 +9,8 @@ The equation lives over the integer ring of independent coefficients.
 In particular the polynomial and the two integer constants are chosen
 before the prime or any of the coefficients is specialized.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,9 +28,9 @@ theorem degree (s : Bool) (m : ℕ) : (genericPoly s m).natDegree ≤ m := by
 
 theorem constant (s : Bool) (m : ℕ) : (genericPoly s m).coeff 0 ≠ 0 := by
   rw [genericPoly,finsetSum_coeff,sum_eq_single 0]
-  · rw [coeff_C_mul_X_pow,if_pos rfl]
+  · rw [coeff_C_mul_X_pow,ite_eq_left rfl]
     exact MvPolynomial.X_ne_zero _
-  · exact fun i _ hi => by rw [coeff_C_mul_X_pow,if_neg hi.symm]
+  · exact fun i _ hi => by rw [coeff_C_mul_X_pow,ite_eq_right hi.symm]
   · simp
 
 /-- The integral identity of §10.8, including the nonvanishing constant

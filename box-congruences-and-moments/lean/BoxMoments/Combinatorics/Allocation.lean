@@ -1,5 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Exact finite length allocation
@@ -9,6 +11,8 @@ Raise one coordinate at a time by the least remaining multiplicative
 slack. A tight set stays tight throughout, and the union of two tight
 sets is tight by multiplicative submodularity.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,14 +30,14 @@ def vol (H : ι → ℝ) (J : Finset ι) : ℝ := ∏ i ∈ J, H i
 @[simp] theorem vol_singleton (H : ι → ℝ) (i : ι) : vol H {i} = H i := prod_singleton _ _
 
 theorem vol_one_le {H : ι → ℝ} (h : ∀ i, 1 ≤ H i) (J : Finset ι) : 1 ≤ vol H J :=
-  one_le_prod fun i _ => h i
+  one_le_prod₀ fun i _ => h i
 
 theorem vol_pos {H : ι → ℝ} (h : ∀ i, 0 < H i) (J : Finset ι) : 0 < vol H J :=
   prod_pos fun i _ => h i
 
 theorem vol_mono {H : ι → ℝ} (h : ∀ i, 1 ≤ H i) {J K : Finset ι} (hjk : J ⊆ K) :
     vol H J ≤ vol H K :=
-  prod_le_prod_of_subset_of_one_le hjk (fun i _ => zero_le_one.trans (h i)) (fun i _ _ => h i)
+  prod_le_prod_of_subset_of_one_le₀ hjk (fun i _ => zero_le_one.trans (h i)) (fun i _ _ => h i)
 
 /-- Multiplicatively submodular capacity with normalized empty set. -/
 structure Capacity [DecidableEq ι] (r : Finset ι → ℝ) : Prop where
@@ -119,10 +123,10 @@ theorem fill_one (hf : Feasible H r L) (i : ι) :
   · have hmem : b ∈ bounds := min'_mem _ _
     rcases mem_insert.mp hmem with e | he
     · left
-      simp only [L', if_true, e, mul_div_cancel₀ _ (hf.pos i).ne']
+      simp only [L', ite_true, e, mul_div_cancel₀ _ (hf.pos i).ne']
     · rcases mem_image.mp he with ⟨J, hj, e⟩
       have hi := (mem_filter.mp hj).2
-      exact Or.inr ⟨J, hi, by rw [eq, if_pos hi, ← e]; exact mul_div_cancel₀ _ (vol_pos hf.pos J).ne'⟩
+      exact Or.inr ⟨J, hi, by rw [eq, ite_eq_left hi, ← e]; exact mul_div_cancel₀ _ (vol_pos hf.pos J).ne'⟩
 
 /-- After processing S, every processed side outside a single tight set is full. -/
 theorem fill_set (hr : Capacity r) (hH : ∀ i, 1 ≤ H i) (S : Finset ι) :

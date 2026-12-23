@@ -1,4 +1,6 @@
-import BoxMoments.Factors.Contact
+module
+
+public import BoxMoments.Factors.Contact
 
 /-!
 # Local gain from the escaping blocks
@@ -6,6 +8,8 @@ import BoxMoments.Factors.Contact
 The order left over after the coefficient losses is bounded by the
 zeros available in the translated principal divisors of those blocks.
 -/
+
+@[expose] public section
 
 noncomputable section
 

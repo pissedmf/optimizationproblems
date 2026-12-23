@@ -1,4 +1,6 @@
-import BoxMoments.TriangleMoment.Small
+module
+
+public import BoxMoments.TriangleMoment.Small
 
 /-!
 # Proposition 13.1 on a prescribed colour class
@@ -7,6 +9,8 @@ The modulus is the joint conductor. The event is an arbitrary subset
 of the nonnegative contribution in the statement, with no choice of
 positions for the two deeper edges required in advance.
 -/
+
+@[expose] public section
 
 noncomputable section
 

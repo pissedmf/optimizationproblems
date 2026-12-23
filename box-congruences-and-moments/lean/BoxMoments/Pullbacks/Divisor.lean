@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Divisors
-import BoxMoments.Relative.Minima
+module
+
+public import BoxMoments.MapSpaces.Divisors
+public import BoxMoments.Relative.Minima
 
 /-!
 # Cartier pullbacks along a test curve
@@ -8,6 +10,8 @@ Work one point at a time, using additivity and preservation of
 effectivity for a curve meeting the complement of every prime
 in the chosen finite list. No preservation of minima is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,19 +53,19 @@ theorem le (h : a ≤ b) : T.eff a ≤ T.eff b := by
 theorem add (ha : 0 ≤ a) (hb : 0 ≤ b) : T.eff (a+b) = T.eff a + T.eff b := by
   ext p
   apply Nat.cast_injective (R := ℤ)
-  rw [T.read (add_nonneg ha hb),map_add,Finsupp.add_apply,Nat.cast_add,T.read ha,T.read hb]
+  rw [T.read (add_nonneg ha hb),map_add,add_apply,Nat.cast_add,T.read ha,T.read hb]
 
 theorem sum (s : Finset I) (f : I → Div n) (h : ∀ i, 0 ≤ f i) :
     T.eff (∑ i ∈ s, f i) = ∑ i ∈ s, T.eff (f i) := by
   ext p
   apply Nat.cast_injective (R := ℤ)
-  rw [T.read (sum_nonneg (fun i _ => h i)),map_sum,Finsupp.finsetSum_apply,Nat.cast_sum]
+  rw [T.read (sum_nonneg (fun i _ => h i)),map_sum,sum_apply,Nat.cast_sum]
   exact sum_congr rfl (fun i _ => (T.read (h i) p).symm)
 
 theorem scale (N : ℕ) (ha : 0 ≤ a) : T.eff (N • a) = N • T.eff a := by
   ext p
   apply Nat.cast_injective (R := ℤ)
-  rw [T.read (smul_nonneg (Nat.zero_le _) ha),map_nsmul,Finsupp.smul_apply,smul_eq_mul,
+  rw [T.read (smul_nonneg (Nat.zero_le _) ha),map_nsmul,smul_apply,smul_eq_mul,
     Nat.cast_mul,T.read ha,nsmul_eq_mul]
 
 end Pull

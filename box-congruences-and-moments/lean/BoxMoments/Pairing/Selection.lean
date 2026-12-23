@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.Injective
-import BoxMoments.Moments.PrimePower
+module
+
+public import BoxMoments.Pairing.Injective
+public import BoxMoments.Moments.PrimePower
 
 /-!
 # Selecting a prime or a polynomially bounded divisor
@@ -7,6 +9,8 @@ import BoxMoments.Moments.PrimePower
 We use Theorem 7.2 in the prime case. This allows the cutoff (HK)²,
 without a determinant estimate for large prime factors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

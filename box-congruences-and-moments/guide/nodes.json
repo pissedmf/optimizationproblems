@@ -1,0 +1,1226 @@
+[
+  {
+    "id": "vojta",
+    "key": "V",
+    "status": "ref",
+    "name": "Truncated height inequality",
+    "deps": [],
+    "lean": [
+      "OAI.NumberTheory.Vojta.TruncatedHeightInequality"
+    ],
+    "detail": "Use the bounded-degree theorem from OpenAI’s math repository. The local project reproduces the definitions at a pinned revision and takes the theorem as an explicit hypothesis. The linked report verifies the upstream build.",
+    "url": "https://math.mit.edu/~drew/vojta/"
+  },
+  {
+    "id": "smooth",
+    "key": "§4",
+    "status": "ref",
+    "name": "Resolution and principalization",
+    "deps": [],
+    "lean": [],
+    "detail": "Resolve a characteristic-zero graph while preserving its smooth open. Principalize the listed nonzero ideals and resolve the pole boundary. See Kollár, Theorems 26 and 27.",
+    "url": "https://arxiv.org/abs/math/0508332"
+  },
+  {
+    "id": "duality",
+    "key": "§3",
+    "status": "ref",
+    "name": "Movable curves and duality",
+    "deps": [],
+    "lean": [],
+    "detail": "BDPP identifies the relevant dual cone. Lehmann and Xiao, Corollary 3.13 in the preprint, approximate its elements by rays of irreducible covering curves.",
+    "url": "https://arxiv.org/pdf/1607.05337#page=13"
+  },
+  {
+    "id": "deform",
+    "key": "§3",
+    "status": "ref",
+    "name": "Families of maps and curve theory",
+    "deps": [],
+    "lean": [],
+    "detail": "Use spreading out, normalization, Riemann–Roch and the tangent and obstruction estimate for maps of a smooth projective curve. See Debarre, Theorem 1.9, and the Stacks references in the paper.",
+    "url": "https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/NotesGAEL.pdf"
+  },
+  {
+    "id": "metric",
+    "key": "§4",
+    "status": "ref",
+    "name": "Heights and local generators",
+    "deps": [],
+    "lean": [],
+    "detail": "Use functorial heights, evaluation of Cartier divisors, comparison of metrizations and good reduction outside finitely many primes. Matsuzawa gives the height framework for closed subschemes.",
+    "url": "https://arxiv.org/abs/2008.08153"
+  },
+  {
+    "id": "volume",
+    "key": "§3, alternative",
+    "status": "ref",
+    "name": "Volume of big divisors",
+    "deps": [],
+    "lean": [],
+    "detail": "Use continuity of volume, Fujita approximation, Bertini, positivity of mixed nef intersections and the algebraic Morse inequality. See Boucksom, Favre and Jonsson, Theorems 3.1–3.2 and Proposition 3.3, and Lazarsfeld, Positivity I and II.",
+    "url": "https://arxiv.org/abs/math/0608260"
+  },
+  {
+    "id": "curveFacts",
+    "key": "§2",
+    "status": "model",
+    "name": "Curve and pole-space data",
+    "deps": [],
+    "lean": [
+      "BoxMoments.Poles.Curve",
+      "BoxMoments.Poles.Place",
+      "BoxMoments.MapSpaces.Uniformizers"
+    ],
+    "detail": "Supply the function field, its discrete places and uniformizers, the principal-divisor formula and the finite-dimensional pole spaces. The interpolation arguments use these general data."
+  },
+  {
+    "id": "match",
+    "key": "§4",
+    "status": "model",
+    "name": "Fixed-pair choices",
+    "deps": [
+      "metric"
+    ],
+    "lean": [
+      "BoxMoments.Vojta.Choices",
+      "BoxMoments.Vojta.Presentation",
+      "BoxMoments.Vojta.compatible"
+    ],
+    "detail": "Choose a smooth proper pair, normal crossings divisor, big line bundle, counting model and Weil heights. These suffice for the canonical construction. A presentation also accommodates other height representatives and sets of good primes."
+  },
+  {
+    "id": "scheme",
+    "key": "§§3–5",
+    "status": "model",
+    "name": "Resolution on each graph",
+    "deps": [
+      "smooth",
+      "metric",
+      "duality",
+      "match"
+    ],
+    "lean": [
+      "BoxMoments.Relative.Resolution",
+      "BoxMoments.Relative.Polarization",
+      "BoxMoments.Relative.Blowup"
+    ],
+    "detail": "One still supplies an actual compactification, a resolution with compatible local equations and metrics, and the numerical spaces. The tuples, degree lists and final inequalities are derived separately."
+  },
+  {
+    "id": "curves",
+    "key": "§3",
+    "status": "model",
+    "name": "Pullbacks and Hom charts",
+    "deps": [
+      "deform",
+      "curveFacts"
+    ],
+    "lean": [
+      "BoxMoments.Pullbacks.Spread",
+      "BoxMoments.MapSpaces.Universal",
+      "BoxMoments.MapSpaces.Cartier",
+      "BoxMoments.Pullbacks.Leading.Curve",
+      "BoxMoments.Pullbacks.Paths.Curve",
+      "BoxMoments.Pullbacks.Identity.Curve"
+    ],
+    "detail": "Supply a reduction of each covering curve, divisor pullbacks and an affine chart of the space of maps, including regular evaluations and the dimension bound. The incidence conditions on that chart are constructed below."
+  },
+  {
+    "id": "affine",
+    "key": "§9",
+    "status": "model",
+    "name": "Smooth-centre blowups",
+    "deps": [
+      "smooth",
+      "metric",
+      "match"
+    ],
+    "lean": [
+      "BoxMoments.Birational.SmoothBlowups",
+      "BoxMoments.Birational.Resolution"
+    ],
+    "detail": "For an arbitrary nonzero affine ideal supply the resolved ordinary charts, the volume forms, the integral model and its metrics. The arithmetic incidence family and the height bound are outputs."
+  },
+  {
+    "id": "surfaceData",
+    "key": "§6.2",
+    "status": "model",
+    "name": "Surface intersection data",
+    "deps": [
+      "smooth"
+    ],
+    "lean": [
+      "BoxMoments.Surface.Boundary.Tower",
+      "BoxMoments.Surface.Boundary.Classes"
+    ],
+    "detail": "Identify blowup pullback and intersection on the chosen surface, generation by prime classes, and numerical triviality of principal divisors. This separate example is independent of the counting argument."
+  },
+  {
+    "id": "reductions",
+    "key": "§4",
+    "status": "lean",
+    "name": "Finitely many boundary primes",
+    "deps": [
+      "match"
+    ],
+    "lean": [
+      "Audit.canonical_count_check",
+      "BoxMoments.Vojta.Choices.vertical",
+      "BoxMoments.Vojta.Choices.equation",
+      "BoxMoments.Vojta.Choices.norm_dvd",
+      "BoxMoments.Vojta.Choices.finiteReduction"
+    ],
+    "detail": "The closure of the point meets the closed boundary over a closed set missing the generic point. Clear a denominator to get one nonzero integer. All counted primes divide it and their norms are distinct, so the finite sum agrees with the upstream count."
+  },
+  {
+    "id": "specialize",
+    "key": "V → §4",
+    "status": "conditional",
+    "name": "Degree one over the rationals",
+    "deps": [
+      "vojta",
+      "match",
+      "reductions"
+    ],
+    "lean": [
+      "Audit.canonical_pair_check",
+      "Audit.specialization_check",
+      "BoxMoments.Vojta.fixed_pairs",
+      "BoxMoments.Vojta.count_eq",
+      "BoxMoments.Vojta.discr_zero"
+    ],
+    "detail": "Extend the rational point to the bottom field of definition. Its logarithmic discriminant vanishes. Use the exact count, charge each omitted prime at most its logarithm and absorb any bounded changes of heights."
+  },
+  {
+    "id": "witness",
+    "key": "§2.3",
+    "status": "lean",
+    "name": "Integral test for paths",
+    "deps": [],
+    "lean": [
+      "BoxCongruences.path_locus",
+      "Audit.witness_check"
+    ],
+    "detail": "Eliminate the path coefficients after forcing one slot nonzero. Specialization and normalization give the converse over algebraically closed fields. This is the first independent challenge."
+  },
+  {
+    "id": "monic",
+    "key": "2.1",
+    "status": "conditional",
+    "name": "Products of separate factors",
+    "deps": [
+      "curveFacts"
+    ],
+    "lean": [
+      "Audit.monic_contact_check",
+      "Audit.monic_exact_check"
+    ],
+    "detail": "Normalize a divergent coordinate by a maximal coefficient. The leading term survives for a monic factor. Freezing a nonzero functional excludes a zero factor in an exact product."
+  },
+  {
+    "id": "successive",
+    "key": "2.2",
+    "status": "conditional",
+    "name": "Successive specialization",
+    "deps": [
+      "curveFacts"
+    ],
+    "lean": [
+      "Audit.successive_check",
+      "BoxMoments.Poles.Problem.successive"
+    ],
+    "detail": "Separate all finite alternatives by successive linear tests. An escaping block removes its poles from the contact budget. A finite cut bounds the local dimension by the square of the number of variables."
+  },
+  {
+    "id": "moving",
+    "key": "2.3",
+    "status": "lean",
+    "name": "A moving specialization",
+    "deps": [],
+    "lean": [
+      "Audit.moving_example_check",
+      "BoxMoments.Poles.Example.retained",
+      "BoxMoments.Dimension.axes_dimension"
+    ],
+    "detail": "Allow the coefficients of degrees b through b+c to vary in the first polynomial. The contact persists. A chain of prime ideals gives at least c+1 dimensions and rules out any fixed smaller multiplier."
+  },
+  {
+    "id": "cluster",
+    "key": "2.4",
+    "status": "conditional",
+    "name": "Clustered interpolation",
+    "deps": [
+      "curveFacts",
+      "witness"
+    ],
+    "lean": [
+      "BoxMoments.Clustered.Site.lemma24",
+      "Audit.cluster_check"
+    ],
+    "detail": "Expand the rational functions at each marked point. Isolate the first surviving scale, apply the integral path certificate and bound the total number of tests, including the support term."
+  },
+  {
+    "id": "jet",
+    "key": "2.5",
+    "status": "conditional",
+    "name": "Exact identities and jets",
+    "deps": [
+      "curveFacts",
+      "witness"
+    ],
+    "lean": [
+      "Audit.jet_check"
+    ],
+    "detail": "At regular marks detect motion by the first nonzero jet. A surviving jet would give a forbidden path. Summing the jet budgets gives a finite test."
+  },
+  {
+    "id": "family",
+    "key": "§5",
+    "status": "lean",
+    "name": "Affine family and diagonal",
+    "deps": [
+      "witness"
+    ],
+    "lean": [
+      "Audit.affine_family_check",
+      "Audit.diagonal_center_check",
+      "Audit.affine_ideals_check",
+      "Audit.generator_check",
+      "Audit.rigidity_check"
+    ],
+    "detail": "Build the fibre powers with a single shared parameter block. Verify the prime diagonal, the nonempty opens, the principalization tests and the path certificate after specialization."
+  },
+  {
+    "id": "maps",
+    "key": "§3",
+    "status": "conditional",
+    "name": "Constrained families of maps",
+    "deps": [
+      "curves",
+      "successive",
+      "cluster",
+      "jet"
+    ],
+    "lean": [
+      "Audit.partial_maps_check",
+      "Audit.cluster_maps_check",
+      "Audit.exact_maps_check"
+    ],
+    "detail": "After Frobenius, fix shared functions by evaluation. Impose boundary and common contact conditions once, recover each site by interpolation and count the remaining dimensions."
+  },
+  {
+    "id": "lists",
+    "key": "§3",
+    "status": "conditional",
+    "name": "Degrees and residual divisors",
+    "deps": [
+      "scheme",
+      "curves",
+      "family"
+    ],
+    "lean": [
+      "Audit.residual_check",
+      "Audit.path_list_check",
+      "BoxMoments.Pullbacks.Leading.comparison",
+      "BoxMoments.Pullbacks.Identity.comparison"
+    ],
+    "detail": "The principalized sum of ideals restricts to a true minimum of orders. This gives the positive residual part. Compute the three lists of numerical degrees on the original curve."
+  },
+  {
+    "id": "comparison",
+    "key": "3.1",
+    "status": "conditional",
+    "name": "Simultaneous comparison",
+    "deps": [
+      "maps",
+      "lists",
+      "duality"
+    ],
+    "lean": [
+      "Audit.partial_comparison_check",
+      "Audit.clustered_comparison_check",
+      "Audit.exact_comparison_check",
+      "BoxMoments.Geometry.Numerical.comparison"
+    ],
+    "detail": "A negative list would force too much deformation. Separate the convex hull from the effective cone and approximate the separating functional by a single covering curve to get a contradiction."
+  },
+  {
+    "id": "direct",
+    "key": "§3, alternative",
+    "status": "conditional",
+    "name": "Comparison by volume",
+    "deps": [
+      "volume"
+    ],
+    "lean": [
+      "Audit.volume_check",
+      "BoxMoments.Positivity.Data.comparison",
+      "BoxMoments.Positivity.Data.separated"
+    ],
+    "detail": "Translate the hull to just above the big threshold and maximize volume. Uniform mixed-intersection bounds make one sufficiently close ample approximant work for every endpoint. This alternative is independent of the main route."
+  },
+  {
+    "id": "integer",
+    "key": "4.1",
+    "status": "conditional",
+    "name": "Integral coordinates",
+    "deps": [
+      "metric"
+    ],
+    "lean": [
+      "BoxMoments.Birational.Spread.integral",
+      "BoxMoments.LocalHeights.Boundary.bound"
+    ],
+    "detail": "In spread data a contact outside the finite exceptional set forces a denominator. Integral coordinates exclude it. Sum the logarithms of the remaining primes."
+  },
+  {
+    "id": "contact",
+    "key": "4.2",
+    "status": "conditional",
+    "name": "All prime-power contacts",
+    "deps": [
+      "metric"
+    ],
+    "lean": [
+      "BoxMoments.Birational.Integral.maximum",
+      "BoxMoments.Metrics.Frames.local_estimate",
+      "BoxMoments.Metrics.Frames.contact",
+      "BoxMoments.LocalHeights.min_order"
+    ],
+    "detail": "An integral unit-ideal identity makes one normalized generator a unit. At bad places compactness bounds the maximum ratio. Read the minimum valuation and sum the local costs."
+  },
+  {
+    "id": "discrepancy",
+    "key": "4.3",
+    "status": "conditional",
+    "name": "Logarithmic discrepancy",
+    "deps": [
+      "smooth"
+    ],
+    "lean": [
+      "Audit.discrepancy_check"
+    ],
+    "detail": "Expand the logarithmic determinant. Two replaced rows coincide. In the ordinary blowup chart the remaining exponent is the codimension minus one."
+  },
+  {
+    "id": "height",
+    "key": "§§4–5",
+    "status": "conditional",
+    "name": "From classes to heights",
+    "deps": [
+      "comparison",
+      "contact",
+      "integer",
+      "discrepancy"
+    ],
+    "lean": [
+      "Audit.section_check",
+      "BoxMoments.Sections.Model.common",
+      "BoxMoments.Sections.Graph.symmetrize"
+    ],
+    "detail": "Perturb by an ample class, choose rational coefficients and a section, then sum local inequalities. When applying the result, insert the fixed-pair height bound. Cyclic averaging is available separately."
+  },
+  {
+    "id": "modulus",
+    "key": "5.1",
+    "status": "lean",
+    "name": "Change of equation",
+    "deps": [],
+    "lean": [
+      "Audit.modulus_check",
+      "BoxMoments.Modulus.reduce"
+    ],
+    "detail": "Preserve the rows in the rational span with a pivot minor. Pick one extra prime and a kernel vector avoiding every remaining row. This bounds the cost of changing the equation."
+  },
+  {
+    "id": "tensor",
+    "key": "5.2",
+    "status": "lean",
+    "name": "Tensor evaluation",
+    "deps": [
+      "family"
+    ],
+    "lean": [
+      "BoxMoments.Support.Stable.tensor",
+      "Audit.affine_family_check",
+      "Audit.rational_lift_check"
+    ],
+    "detail": "A nonzero polynomial survives on the retained fibres. Injectivity in each site block and interpolation in each extra coordinate produce a tuple on the required open."
+  },
+  {
+    "id": "models",
+    "key": "§5",
+    "status": "conditional",
+    "name": "Assemble arithmetic models",
+    "deps": [
+      "tensor",
+      "height",
+      "family"
+    ],
+    "lean": [
+      "Audit.partial_models_check",
+      "Audit.path_models_check",
+      "Audit.witness_product_check"
+    ],
+    "detail": "Construct the leading, clustered and identity models from the verified affine opens and the specified geometric data. The choice of shared slope precedes the number of copies."
+  },
+  {
+    "id": "short",
+    "key": "1.1",
+    "status": "conditional",
+    "name": "Short boxes",
+    "deps": [
+      "models",
+      "specialize"
+    ],
+    "lean": [
+      "Audit.paths_check",
+      "BoxMoments.Relative.endpoint"
+    ],
+    "detail": "If the endpoint failed, retain a sparse family of counterexamples. The simultaneous comparison and the common diagonal height bound contradict the surviving strict inequality. Tiling gives the general box estimate."
+  },
+  {
+    "id": "hyperbola",
+    "key": "1.2",
+    "status": "conditional",
+    "name": "Separate products and hyperbolas",
+    "deps": [
+      "short"
+    ],
+    "lean": [
+      "Audit.hyperbola_check",
+      "Audit.product_specialization_check",
+      "BoxMoments.Path.product_rigid",
+      "BoxMoments.distinct_products"
+    ],
+    "detail": "A nonconstant path cannot keep a unit product of separate nonconstant factors fixed. Apply the short-box bound and optimize the tiling."
+  },
+  {
+    "id": "leading",
+    "key": "1.3",
+    "status": "conditional",
+    "name": "Partial leading coefficients",
+    "deps": [
+      "models",
+      "modulus",
+      "specialize"
+    ],
+    "lean": [
+      "Audit.geometry_check",
+      "BoxMoments.Relative.leading"
+    ],
+    "detail": "Keep each required coefficient conductor after changing the equation. The leading comparison and the support estimate exclude excessive concentration."
+  },
+  {
+    "id": "zeros",
+    "key": "§6",
+    "status": "conditional",
+    "name": "Integral and rational zeros",
+    "deps": [
+      "short"
+    ],
+    "lean": [
+      "BoxMoments.Path.integral",
+      "BoxMoments.Path.rational_zeros",
+      "BoxMoments.Path.path_of_many"
+    ],
+    "detail": "Clear denominators and choose a sufficiently large prime preserving the tests. Transfer the congruence estimate to integral zeros and extract a path from excess concentration."
+  },
+  {
+    "id": "field",
+    "key": "6.1",
+    "status": "conditional",
+    "name": "Rational phases in a prime field",
+    "deps": [
+      "short",
+      "zeros"
+    ],
+    "lean": [
+      "Audit.field_check"
+    ],
+    "detail": "Remove the values at infinity. A moving path forces a vanishing subsum. Count reduced fibres, split into minimal zero blocks and apply Cauchy–Schwarz to their weights."
+  },
+  {
+    "id": "surface",
+    "key": "§6.2",
+    "status": "conditional",
+    "name": "The blowup example",
+    "deps": [
+      "surfaceData"
+    ],
+    "lean": [
+      "Audit.surface_divisors_check",
+      "Audit.surface_numerical_check",
+      "Audit.surface_global_check",
+      "Audit.curve_check",
+      "Audit.surface_check"
+    ],
+    "detail": "Use the intersection identities to identify the numerical classes and test the boundary of the effective cone. The moving curve and the contact calculation are checked separately."
+  },
+  {
+    "id": "systems",
+    "key": "§6.1",
+    "status": "conditional",
+    "name": "Affine pairs and extension fields",
+    "deps": [
+      "short"
+    ],
+    "lean": [
+      "BoxMoments.AffinePairs.count",
+      "BoxMoments.Blocks.count",
+      "BoxMoments.Blocks.rigid"
+    ],
+    "detail": "An invertible affine change recovers constant inputs. For an extension field, recover the coordinates from all embeddings using a trace-dual basis, then tile the block support."
+  },
+  {
+    "id": "means",
+    "key": "§6.1",
+    "status": "lean",
+    "name": "Averages over nonzero targets",
+    "deps": [],
+    "lean": [
+      "Audit.averages_check"
+    ],
+    "detail": "Sum each fibre over its unique target. For extension fields, count the independent translations for which no factor is zero. For a fixed box in the pair example use coordinates avoiding zero."
+  },
+  {
+    "id": "orientation",
+    "key": "7.1",
+    "status": "lean",
+    "name": "One orientation for every subset",
+    "deps": [],
+    "lean": [
+      "BoxMoments.Orientation.simultaneous",
+      "BoxMoments.Orientation.prime_power"
+    ],
+    "detail": "Group nearby prime-power orders. A common small multiplier and a bounded partition let one choice of signs keep every nonempty subset away from cancellation."
+  },
+  {
+    "id": "necessary",
+    "key": "§7.1",
+    "status": "lean",
+    "name": "Lower bounds for all subsets",
+    "deps": [],
+    "lean": [
+      "BoxCongruences.subset_lower_bound",
+      "Audit.necessity_check",
+      "BoxMoments.Sharpness.uniform",
+      "BoxMoments.Sharpness.prime_power_half"
+    ],
+    "detail": "Delete a least occupied residue at each small prime, bound the loss using the factorial and translate by CRT. Orthogonality and Cauchy–Schwarz then force every subset scale on the same intervals."
+  },
+  {
+    "id": "power",
+    "key": "7.2",
+    "status": "conditional",
+    "name": "Rational sums at prime powers",
+    "deps": [
+      "leading",
+      "orientation"
+    ],
+    "lean": [
+      "BoxMoments.rational_prime_power",
+      "Audit.power_check"
+    ],
+    "detail": "Orient each piece, clear rational denominators and read the partial leading orders. Apply the tiled estimate on every piece and sum the fixed number of costs."
+  },
+  {
+    "id": "repeat",
+    "key": "§7",
+    "status": "conditional",
+    "name": "Repeated lists and bilinear sums",
+    "deps": [
+      "leading"
+    ],
+    "lean": [
+      "Audit.repeated_check",
+      "Audit.bilinear_check",
+      "BoxMoments.Repeated.all_moduli"
+    ],
+    "detail": "Choose a divisor of the modulus and control a repeated interval by the factorial gcd bound. Apply finite Hölder and amplification to obtain the bilinear consequence."
+  },
+  {
+    "id": "labels",
+    "key": "8.2",
+    "status": "lean",
+    "name": "Triangular label estimate",
+    "deps": [],
+    "lean": [
+      "BoxMoments.triangular_mass",
+      "BoxMoments.triangular_profile",
+      "BoxMoments.stratified_energy"
+    ],
+    "detail": "Expose the input variables in reverse order. Each label is determined by later inputs on the event. A square-root mass inequality converts the labelled fibre count to a norm bound."
+  },
+  {
+    "id": "precision",
+    "key": "8.3",
+    "status": "lean",
+    "name": "Retained prime-power precision",
+    "deps": [],
+    "lean": [
+      "BoxMoments.Records.retained_tie",
+      "BoxMoments.Records.retained_flat",
+      "BoxMoments.Adelic.read_steps",
+      "BoxMoments.Adelic.keep_precision"
+    ],
+    "detail": "Order the increases in cancellation depth. The accumulated records obey a geometric recursion. Equal positive levels improve the fraction retained."
+  },
+  {
+    "id": "allocate",
+    "key": "8.4",
+    "status": "lean",
+    "name": "Choose compatible widths",
+    "deps": [],
+    "lean": [
+      "BoxMoments.allocate",
+      "BoxMoments.allocate_lcm",
+      "BoxMoments.scale_divisors"
+    ],
+    "detail": "Use multiplicative submodularity. The union of tight subsets is tight, and all indices outside that union are saturated. Its ratio attains the required cost."
+  },
+  {
+    "id": "conductors",
+    "key": "8.1",
+    "status": "conditional",
+    "name": "Arbitrary conductors",
+    "deps": [
+      "leading",
+      "orientation",
+      "labels",
+      "precision",
+      "allocate"
+    ],
+    "lean": [
+      "Audit.adelic_check",
+      "BoxMoments.Adelic.arbitrary_conductors",
+      "BoxMoments.Adelic.sharp_on_forest",
+      "BoxMoments.Adelic.cube_free_full"
+    ],
+    "detail": "Align signs on a forest of prime incidences. On remaining primes retain partial precision, select a common polynomial and optimize widths. The general estimate allows a loss."
+  },
+  {
+    "id": "incidence",
+    "key": "§9.1",
+    "status": "conditional",
+    "name": "Incidence height bound",
+    "deps": [
+      "specialize",
+      "affine",
+      "contact",
+      "integer",
+      "discrepancy"
+    ],
+    "lean": [
+      "Audit.incidence_model_check",
+      "Audit.incidence_check"
+    ],
+    "detail": "Choose a smooth minor separately at each prime. Read orders on an ordinary blowup chart, compare the canonical class, and evaluate the resulting estimate on integral tuples."
+  },
+  {
+    "id": "rational",
+    "key": "9.1",
+    "status": "conditional",
+    "name": "Rational parameters",
+    "deps": [
+      "short",
+      "incidence"
+    ],
+    "lean": [
+      "Audit.parameters_check",
+      "BoxMoments.Smooth.rational_parameters"
+    ],
+    "detail": "Bound parameter heights using incidence. Combine planar path counting and the one-pole test to obtain a common parametrization on many points."
+  },
+  {
+    "id": "patch",
+    "key": "9.2",
+    "status": "conditional",
+    "name": "Integral polynomial patches",
+    "deps": [
+      "rational"
+    ],
+    "lean": [
+      "BoxMoments.Incidence.patches",
+      "Audit.local_patch_check"
+    ],
+    "detail": "Control the common denominator and a moving leading numerator by interpolation at the real and finite places. Subdivision produces an integral polynomial piece."
+  },
+  {
+    "id": "values",
+    "key": "9.3",
+    "status": "conditional",
+    "name": "Rational values on a patch",
+    "deps": [
+      "patch"
+    ],
+    "lean": [
+      "Audit.values_check",
+      "BoxMoments.Patch.rational_values"
+    ],
+    "detail": "Lift the small coefficient relation to characteristic zero. A Wronskian forces constancy, and the preimage argument bounds the number of values."
+  },
+  {
+    "id": "ratio",
+    "key": "10.3",
+    "status": "lean",
+    "name": "Leading ratios in all bidegrees",
+    "deps": [],
+    "lean": [
+      "BoxCongruences.leading_ratio",
+      "Audit.ratio_check",
+      "BoxMoments.Divisors.ratio_classes"
+    ],
+    "detail": "Compare leading coefficients in a p-adic splitting argument. Bounded-degree alternatives control the possible ratios. This target is independent of all geometric data."
+  },
+  {
+    "id": "secondRatio",
+    "key": "§10, alternative",
+    "status": "lean",
+    "name": "Coefficient-ring certificate",
+    "deps": [],
+    "lean": [
+      "Audit.identity_check",
+      "BoxMoments.Rees.identity"
+    ],
+    "detail": "Work with coefficient functions, track denominator weights and clear a finite filtration identity. This records the algebraic certificate used in the second proof."
+  },
+  {
+    "id": "profile",
+    "key": "10.2",
+    "status": "conditional",
+    "name": "Restricted two-list profiles",
+    "deps": [
+      "ratio",
+      "values"
+    ],
+    "lean": [
+      "BoxMoments.Pairing.profiles_of_round",
+      "BoxMoments.Pairing.iteration",
+      "BoxMoments.Pairing.matched_bound"
+    ],
+    "detail": "Control the weighted mass of restricted fibres with local ratio classes. Group and recombine. Each surviving refinement grows the modulus enough for a uniform bound on the number of rounds."
+  },
+  {
+    "id": "pair",
+    "key": "10.1",
+    "status": "conditional",
+    "name": "Two lists of arbitrary conductors",
+    "deps": [
+      "profile",
+      "leading",
+      "power",
+      "allocate"
+    ],
+    "lean": [
+      "Audit.pair_check",
+      "BoxMoments.Incidence.two_lists"
+    ],
+    "detail": "Read a collision in the original and reflected targets. The two gcd profiles control different prime depths. Combine the estimates after compression and tiling."
+  },
+  {
+    "id": "four",
+    "key": "10.4",
+    "status": "conditional",
+    "name": "Four distinct inputs",
+    "deps": [
+      "pair"
+    ],
+    "lean": [
+      "Audit.four_inputs_check",
+      "BoxMoments.Pairing.Input.four_lists"
+    ],
+    "detail": "Group inputs into two pairs and reflect the second target. Cauchy–Schwarz bounds the sum for each of the three pairings. Take their minimum."
+  },
+  {
+    "id": "secants",
+    "key": "§§10.5–6",
+    "status": "lean",
+    "name": "Sixth-power conflict",
+    "deps": [],
+    "lean": [
+      "Audit.sixth_check",
+      "BoxMoments.Secants.sixth"
+    ],
+    "detail": "Eliminate a common target from a three-point test. The divided secants determine two signs per odd prime. A degree bound on the graph of matched classes controls the restricted collision."
+  },
+  {
+    "id": "small",
+    "key": "§10.6",
+    "status": "conditional",
+    "name": "Cubic and quartic moduli",
+    "deps": [
+      "leading"
+    ],
+    "lean": [
+      "Audit.small_check",
+      "BoxMoments.Secants.two_lists"
+    ],
+    "detail": "Classify the possible depths. The exceptional cells have at most four points in the restricted fibre. The other cells retain enough precision for the two-variable bound."
+  },
+  {
+    "id": "separate",
+    "key": "§10.7",
+    "status": "conditional",
+    "name": "Separate coordinate costs",
+    "deps": [
+      "patch",
+      "leading"
+    ],
+    "lean": [
+      "Audit.separate_check",
+      "BoxMoments.Separate.two_lists"
+    ],
+    "detail": "Use integral leading coefficients separately and pay the possible extra factor only on the full-volume term. This route avoids the leading-ratio theorem."
+  },
+  {
+    "id": "triple",
+    "key": "11.1",
+    "status": "conditional",
+    "name": "Three lists with a volume loss",
+    "deps": [
+      "pair",
+      "leading",
+      "precision",
+      "allocate"
+    ],
+    "lean": [
+      "Audit.triple_check",
+      "BoxMoments.Incidence.three_lists",
+      "BoxMoments.Triples.sharp",
+      "BoxMoments.Triples.sharp_equal"
+    ],
+    "detail": "Compare four sign readings. Bound the local deficits and choose one global reading. Only the full-volume term pays the product of deficits. The tie criteria remove that cost in the stated cases."
+  },
+  {
+    "id": "widths",
+    "key": "11.2",
+    "status": "conditional",
+    "name": "Special widths at unit frequencies",
+    "deps": [
+      "pair",
+      "leading",
+      "repeat"
+    ],
+    "lean": [
+      "Audit.widths_check",
+      "BoxMoments.Incidence.widths",
+      "BoxMoments.Widths.Endpoint.permute"
+    ],
+    "detail": "Derive the required repeated-input estimates in sequence. Apply Cauchy–Schwarz across the cutoffs on the same side of the modulus, allowing equality and permutations."
+  },
+  {
+    "id": "wide",
+    "key": "12.2",
+    "status": "conditional",
+    "name": "Projection and lift",
+    "deps": [
+      "patch"
+    ],
+    "lean": [
+      "Audit.wide_check",
+      "BoxMoments.Periods.wide"
+    ],
+    "detail": "Find a period with a zero coordinate. Project to two dimensions, use a polynomial patch and recover the third coordinate, or retain a large fixed-coordinate subset."
+  },
+  {
+    "id": "classes",
+    "key": "§§12–13",
+    "status": "conditional",
+    "name": "Profiles on three edges",
+    "deps": [
+      "wide",
+      "patch"
+    ],
+    "lean": [
+      "Audit.reduced_check",
+      "Audit.classes_check",
+      "BoxMoments.Reductions.Grid.Regime.profile"
+    ],
+    "detail": "Translate each residue class, divide the equations by the common depth and count each reduced fibre. Return from the reduced systems to the original frequencies."
+  },
+  {
+    "id": "triangle",
+    "key": "12.1",
+    "status": "conditional",
+    "name": "Triangles with powers three and four",
+    "deps": [
+      "classes",
+      "pair",
+      "leading"
+    ],
+    "lean": [
+      "Audit.triangle_check",
+      "BoxMoments.TriangleMoment.triangle"
+    ],
+    "detail": "Resolve compatible sign choices directly. For a conflict, refine the residue classes and use the reduced triangle estimates. Recombine with the weighted norm bounds."
+  },
+  {
+    "id": "fifth",
+    "key": "13.1",
+    "status": "conditional",
+    "name": "Two deeper fifth-power cancellations",
+    "deps": [
+      "classes",
+      "pair"
+    ],
+    "lean": [
+      "Audit.fifth_check",
+      "BoxMoments.TriangleMoment.deeper"
+    ],
+    "detail": "Select a reading at the smaller of two deeper cancellations. Charge the refined classes on the strict tile. This bounds the specified contribution only."
+  },
+  {
+    "id": "periods",
+    "key": "13.2",
+    "status": "lean",
+    "name": "Long periods at fifth powers",
+    "deps": [],
+    "lean": [
+      "BoxCongruences.long_periods",
+      "Audit.obstruction_check",
+      "BoxMoments.Obstruction.family"
+    ],
+    "detail": "Construct three conflicting signed readings by CRT. Exclude short periods simultaneously by counting forbidden residues. The obstruction limits this projection method and says nothing about excess collisions."
+  },
+  {
+    "id": "plane",
+    "key": "13.3",
+    "status": "lean",
+    "name": "Integral quotient plane",
+    "deps": [],
+    "lean": [
+      "Audit.projection_check",
+      "BoxMoments.Projection.System.reduce"
+    ],
+    "detail": "Choose a shortest period, extract its primitive direction and construct integral quotient coordinates. Control their widths, the fibre and the modulus of the projected system."
+  },
+  {
+    "id": "fourth",
+    "key": "§13.2",
+    "status": "conditional",
+    "name": "A fourth sign reading",
+    "deps": [
+      "plane",
+      "patch"
+    ],
+    "lean": [
+      "Audit.fourth_check",
+      "BoxMoments.Projection.fourth_projection"
+    ],
+    "detail": "For fifth powers, use the fourth sign reading and the quotient area estimate. Extract a projected patch or a one-dimensional concentration under the specified margins."
+  },
+  {
+    "id": "direction",
+    "key": "13.4",
+    "status": "conditional",
+    "name": "A prescribed direction",
+    "deps": [
+      "plane",
+      "patch"
+    ],
+    "lean": [
+      "Audit.ray_check",
+      "BoxMoments.Lines.projection"
+    ],
+    "detail": "Fix any period meeting the width condition. Retain either an affine line in the original variables or distinct preimages of a projected polynomial piece. A polynomial lift is not asserted."
+  },
+  {
+    "id": "cubes",
+    "key": "§13.3",
+    "status": "lean",
+    "name": "Four prime cubes",
+    "deps": [],
+    "lean": [
+      "Audit.cubes_check",
+      "BoxMoments.FourCubes.limitation"
+    ],
+    "detail": "Assign a prime to each sign reading and choose local residues by CRT. Each reading loses an arbitrarily large factor in the selection rule."
+  },
+  {
+    "id": "guide",
+    "key": "1.4",
+    "status": "conditional",
+    "name": "Guide to the sharp cases",
+    "deps": [
+      "power",
+      "repeat",
+      "conductors",
+      "pair",
+      "triple",
+      "widths",
+      "triangle"
+    ],
+    "lean": [
+      "Audit.power_check",
+      "Audit.repeated_check",
+      "Audit.adelic_check",
+      "Audit.pair_check",
+      "Audit.triple_check",
+      "Audit.widths_check",
+      "Audit.triangle_check"
+    ],
+    "detail": "Collect the separately checked theorems for prime powers, forests, repeated lists, two lists, and the specified families of triples. This summary is composed of several declarations."
+  },
+  {
+    "id": "mhEndpoint",
+    "key": "MH §§1–2",
+    "status": "lean",
+    "name": "Recover the weighted estimate",
+    "deps": [],
+    "lean": [
+      "ModularHyperbolas.lift_local",
+      "ModularHyperbolas.unitEquation_smooth",
+      "ModularHyperbolas.unitEquation_noCurve",
+      "ModularHyperbolas.partition_bound",
+      "ModularHyperbolas.weighted_of_strict",
+      "ModularHyperbolas.unit_of_weighted",
+      "ModularHyperbolas.long_side"
+    ],
+    "detail": "Lift the prime-power polynomials, check the gradient and path conditions for unit products, and subdivide the box to pass from a strict exponent to the endpoint. A side at least q also admits a direct packing bound."
+  },
+  {
+    "id": "mhContact",
+    "key": "MH §8",
+    "status": "lean",
+    "name": "Contacts and fixed sites",
+    "deps": [],
+    "lean": [
+      "ModularHyperbolas.Contact.contact_psd",
+      "ModularHyperbolas.Contact.contact_matrix",
+      "ModularHyperbolas.Anchors.choosing_fixed_sites",
+      "ModularHyperbolas.Anchors.eventually_gap"
+    ],
+    "detail": "Capped common depths give a positive semidefinite contact matrix. A sparse set of fixed sites controls rows with large contact. These finite estimates allow repeated reductions."
+  },
+  {
+    "id": "mhOrder",
+    "key": "MH §§9–10",
+    "status": "conditional",
+    "name": "Using differential expansions",
+    "deps": [
+      "mhContact"
+    ],
+    "lean": [
+      "ModularHyperbolas.Discs.disc_inputs",
+      "ModularHyperbolas.Diagonals.diagonal_divisibility",
+      "ModularHyperbolas.Order.strictMotion_of_expansions",
+      "ModularHyperbolas.Order.divisor_bound_of_strict"
+    ],
+    "detail": "Given the local charts, rank bounds and expansions, factor the diagonal minors, apply the contact bounds to each term, and pass to a divisor inequality. The geometric construction of the expansions is separate."
+  },
+  {
+    "id": "mhMissing",
+    "key": "MH §§3–10",
+    "status": "gap",
+    "name": "Original geometric alternative",
+    "deps": [
+      "mhOrder"
+    ],
+    "lean": [
+      "ModularHyperbolas.Support.RepetitionGeometry",
+      "ModularHyperbolas.Support.SupportTheory",
+      "ModularHyperbolas.ModelAlternative",
+      "ModularHyperbolas.Geometry"
+    ],
+    "detail": "The earlier route still needs repetition blowups, a theory of minimal supports, and a construction yielding either collision models or incidence models with the specified expansions. This is a project-specific gap in that route. The companion proof of the counting bounds avoids it."
+  },
+  {
+    "id": "mhOld",
+    "key": "MH §§1–11",
+    "status": "conditional",
+    "name": "Original translated-box deduction",
+    "deps": [
+      "mhMissing",
+      "mhEndpoint"
+    ],
+    "lean": [
+      "offset_form",
+      "ModularHyperbolas.TruncatedInequality",
+      "ModularHyperbolas.Support.minimal_family",
+      "ModularHyperbolas.no_collision_family",
+      "ModularHyperbolas.no_fibre_powers",
+      "ModularHyperbolas.strict_of_geometry",
+      "ModularHyperbolas.weighted_of_geometry",
+      "ModularHyperbolas.local_polynomial_bound"
+    ],
+    "detail": "Assuming the earlier geometric alternative and numerical height inequality, minimize the supporting family and rule out both outcomes. The original bound follows by partition. A separate companion argument gives the same conclusion via the path test."
+  },
+  {
+    "id": "mhFourth",
+    "key": "MH §12",
+    "status": "lean",
+    "name": "Fourth-power covering argument",
+    "deps": [],
+    "lean": [
+      "ModularHyperbolas.FourthPower.short_side",
+      "ModularHyperbolas.FourthPower.plane_quadratic",
+      "ModularHyperbolas.FourthPower.fibre_cover"
+    ],
+    "detail": "The short-side case fixes a coordinate. In the longer-side range a determinant gives a line or a plane with a quadratic equation and a derivative cover. This result supplies a cover only."
+  },
+  {
+    "id": "mhGap",
+    "key": "MH §13",
+    "status": "conditional",
+    "name": "Four-variable threshold gap",
+    "deps": [
+      "surface"
+    ],
+    "lean": [
+      "ModularHyperbolas.Threefold.Curve.degree_bound",
+      "ModularHyperbolas.Threefold.supremum_ratio",
+      "ModularHyperbolas.Companion.threefold",
+      "ModularHyperbolas.Companion.gap"
+    ],
+    "detail": "The degree calculation bounds the old interpolation ratio by one half and attains it. The supplied blowup and class data give threshold three quarters. Their difference limits this argument alone."
+  },
+  {
+    "id": "mhCube",
+    "key": "MH example",
+    "status": "lean",
+    "name": "Twelve tuples with one reduction",
+    "deps": [],
+    "lean": [
+      "ModularHyperbolas.Examples.fibre_512",
+      "ModularHyperbolas.Examples.count_512",
+      "ModularHyperbolas.Examples.reduction_512"
+    ],
+    "detail": "In the cube from 124 to 131, exactly twelve ordered products are congruent to 381 modulo 512. Lean checks the enumeration and the common reduction modulo two."
+  },
+  {
+    "id": "companion",
+    "key": "Companion",
+    "status": "conditional",
+    "name": "Translated boxes via polynomial paths",
+    "deps": [
+      "short",
+      "mhEndpoint"
+    ],
+    "lean": [
+      "ModularHyperbolas.Companion.offsets_of_bounded_degree",
+      "ModularHyperbolas.Companion.local_polynomials_of_bounded_degree",
+      "ModularHyperbolas.Companion.strict",
+      "ModularHyperbolas.Companion.weighted",
+      "ModularHyperbolas.Companion.products",
+      "ModularHyperbolas.Companion.local_polynomials",
+      "ModularHyperbolas.Companion.offsets"
+    ],
+    "detail": "The older local condition excludes all nonconstant polynomial paths. Apply the bounded path test to a rectangle and partition the box. The bounded-degree versions use the upstream height proposition and compatible resolution and curve data. They bypass the earlier ModelAlternative step."
+  },
+  {
+    "id": "mixed",
+    "key": "Open scope",
+    "status": "limit",
+    "name": "Sharp bounds in all mixed cases",
+    "deps": [
+      "conductors",
+      "triple",
+      "periods",
+      "cubes"
+    ],
+    "lean": [],
+    "detail": "The estimates proved here retain a possible loss outside the explicit sharp regimes. No claim settles every mixture. The period examples limit particular proof methods and do not disprove a sharp inequality."
+  }
+]

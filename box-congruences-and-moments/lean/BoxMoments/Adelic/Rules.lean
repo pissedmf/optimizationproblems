@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Certificates
-import BoxMoments.Analysis.Profile
+module
+
+public import BoxMoments.Adelic.Certificates
+public import BoxMoments.Analysis.Profile
 
 /-!
 # Local rules for stratifying the event
@@ -8,6 +10,8 @@ A rule has a finite range of ordinary stratum codes. Each code has its
 own triangular labelling. The latter has no size bound and incurs no cost.
 The certificate is required only on sets with fixed code, labels and target.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -118,7 +122,7 @@ def largeRule (hp : p.Prime) (ho : ∀ i, addOrderOf (c i) = p^(b i))
   intro u F t _ hf h ht
   by_cases he : u = 0
   · have heq : J.sup b - start u = (J.sup b + 1)/2 := by
-      simp only [start, he, if_true, B]
+      simp only [start, he, ite_true, B]
       omega
     exact h.truncated.weaken (by rw [heq])
   · have : NeZero p := ⟨hp.ne_zero⟩
@@ -129,7 +133,7 @@ def largeRule (hp : p.Prime) (ho : ∀ i, addOrderOf (c i) = p^(b i))
       intro h0
       apply he
       rw [← (mem_filter.mp (hf hx)).2]
-      exact if_pos h0
+      exact ite_eq_left h0
     have hlt : B / 2 < exponent p (part c J x) := by
       by_contra! hl
       exact hne (addOrderOf_dvd_iff_nsmul_eq_zero.mp (by

@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Paths
+module
+
+public import BoxMoments.Polynomial.Paths
 
 /-!
 # The moving coordinates of a polynomial path
@@ -8,6 +10,8 @@ can contribute only if it uses the full exponent in every moving
 coordinate. Its coefficient is therefore the corresponding partial top
 coefficient times a nonzero product of leading coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -52,17 +56,17 @@ theorem coeff_factor (d e : ι → ℕ) (u : ι → Polynomial S) (he : e ∈ re
       factor d (moving u) (fun j => (u j).eval 0) i (e i) * principal d u i := by
   rw [factor, principal]
   by_cases hm : i ∈ moving u
-  · rw [if_pos hm, if_pos hm]
+  · rw [ite_eq_left hm, ite_eq_left hm]
     by_cases hi : e i = d i
-    · rw [if_pos hi, hi, one_mul, ← natDegree_pow, coeff_natDegree, leadingCoeff_pow]
-    · rw [if_neg hi, zero_mul]
+    · rw [ite_eq_left hi, hi, one_mul, ← natDegree_pow, coeff_natDegree, leadingCoeff_pow]
+    · rw [ite_eq_right hi, zero_mul]
       exact coeff_eq_zero_of_natDegree_lt (by
         rw [natDegree_pow]
         exact Nat.mul_lt_mul_of_pos_right (lt_of_le_of_ne (mem_rect.mp he i) hi)
           (mem_filter.mp hm).2)
   · have hz : (u i).natDegree = 0 := Nat.eq_zero_of_not_pos fun h =>
       hm (mem_filter.mpr ⟨mem_univ _, h⟩)
-    rw [if_neg hm, if_neg hm, hz, mul_zero, mul_one, coeff_zero_eq_eval_zero, eval_pow]
+    rw [ite_eq_right hm, ite_eq_right hm, hz, mul_zero, mul_one, coeff_zero_eq_eval_zero, eval_pow]
 
 theorem substituted_top (d : ι → ℕ) (c : Coeff ι R) (φ : R →+* S) (u : ι → Polynomial S) :
     (value (rect d) c (C.comp φ) u).coeff (∑ i, d i * (u i).natDegree) =

@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Separate
+module
+
+public import BoxMoments.Poles.Separate
 
 /-!
 # Choosing all the evaluations before visiting any pole
@@ -8,6 +10,8 @@ One more condition on each block removes every point in those loci
 other than the original tuple. In an infinite locus the next pole may
 be taken anywhere, so no control of its isolated points is necessary.
 -/
+
+@[expose] public section
 
 noncomputable section
 

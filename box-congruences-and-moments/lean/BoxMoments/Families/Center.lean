@@ -1,5 +1,7 @@
-import BoxMoments.Families.Reindex
-import BoxMoments.LocalHeights.Chart
+module
+
+public import BoxMoments.Families.Reindex
+public import BoxMoments.LocalHeights.Chart
 
 /-!
 # The ideal of the relative small diagonal
@@ -8,6 +10,8 @@ The equation from any pair of sites is taken over the original
 coordinate ring. The quotient identifies with the one-site family.
 This computes the kernel as an ideal, without taking radicals.
 -/
+
+@[expose] public section
 
 noncomputable section
 

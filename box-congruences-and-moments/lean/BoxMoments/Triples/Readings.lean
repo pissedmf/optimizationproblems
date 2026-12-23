@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Amount
+module
+
+public import BoxMoments.Triples.Amount
 
 /-!
 # Four signed readings and the three ways to pair them
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Amount
 Reading zero uses positive signs. The remaining readings each flip
 one input. Two distinct readings differ by one flip up to reversal.
 -/
+
+@[expose] public section
 
 open Finset
 

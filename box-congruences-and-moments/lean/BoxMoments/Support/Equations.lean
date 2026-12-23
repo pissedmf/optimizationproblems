@@ -1,4 +1,6 @@
-import BoxMoments.Support.Coordinates
+module
+
+public import BoxMoments.Support.Coordinates
 
 /-!
 # Finite equations of the generic support
@@ -6,6 +8,8 @@ import BoxMoments.Support.Coordinates
 Finite generation and clearing denominators suffice. All the orders
 of growth here are fixed before the number of copies is chosen.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,9 +26,9 @@ def specialize (F : MvPolynomial ι S.source) (i : ℕ) :=
   MvPolynomial.map (S.read i) F
 
 theorem coefficient_bound (F : MvPolynomial ι S.source) :
-    ∃ b : ℕ, ∀ᶠ i in U, ∀ m, (coeff m (specialize F i)).natAbs ≤ S.N i^b := by
+    ∃ b : ℕ, ∀ᶠ i in U, ∀ m, ((specialize F i).coeff m).natAbs ≤ S.N i^b := by
   classical
-  choose e he using fun m => Scale.bounds (coeff m F)
+  choose e he using fun m => Scale.bounds (F.coeff m)
   refine ⟨F.support.sup e,?_⟩
   filter_upwards [(eventually_all_finite F.support.finite_toSet).mpr
     (fun m _ => he m)] with i hi m

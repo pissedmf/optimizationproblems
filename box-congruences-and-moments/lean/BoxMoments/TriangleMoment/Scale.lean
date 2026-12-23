@@ -1,4 +1,6 @@
-import BoxMoments.EdgeWidths.Uniform
+module
+
+public import BoxMoments.EdgeWidths.Uniform
 
 /-!
 # Choosing the auxiliary integer from the strict exponent
@@ -7,6 +9,8 @@ Ceiling instead of floor avoids a constant in the comparison with
 a power of the auxiliary integer. The factor eight includes all three
 roundings inside the residue classes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

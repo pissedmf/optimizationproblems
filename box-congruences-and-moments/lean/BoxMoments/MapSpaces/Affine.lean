@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Basis
-import BoxMoments.Deformations.Conditions
+module
+
+public import BoxMoments.MapSpaces.Basis
+public import BoxMoments.Deformations.Conditions
 
 /-!
 # Regular functions on an affine chart of maps
@@ -8,6 +10,8 @@ Use polynomial representatives on one affine open. Functions are only
 evaluated on actual maps. This keeps the deformation conditions
 separate from arbitrary values outside the affine variety.
 -/
+
+@[expose] public section
 
 noncomputable section
 

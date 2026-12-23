@@ -1,6 +1,8 @@
-import BoxMoments.Deformations.Orders
-import BoxMoments.Deformations.Partial
-import BoxMoments.Sections.Cone
+module
+
+public import BoxMoments.Deformations.Orders
+public import BoxMoments.Deformations.Partial
+public import BoxMoments.Sections.Cone
 
 /-!
 # Amplifying one reduced covering curve
@@ -10,6 +12,8 @@ each power we supply a chart of maps, the tangent data and the regular
 coordinate evaluations. We derive all the amplified numerical data
 and the unbounded sequence of degrees.
 -/
+
+@[expose] public section
 
 noncomputable section
 

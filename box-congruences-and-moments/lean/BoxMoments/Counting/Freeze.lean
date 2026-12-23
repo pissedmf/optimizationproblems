@@ -1,4 +1,6 @@
-import BoxMoments.Counting.Leading
+module
+
+public import BoxMoments.Counting.Leading
 
 /-!
 # Freezing the short sides of a box
@@ -7,6 +9,8 @@ The surviving variables are a subtype of the original index type.
 The proof keeps track of the projected site count, the change in each
 partial coefficient and the gain in the nonempty subset budgets.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -76,7 +80,7 @@ theorem cut_cost (hH : ∀ i, 0 < H i) (ht : 0 ≤ τ) :
   have hp (i : ι) : 0 < sides H i := zero_lt_one.trans_le (sides_ge_one hH i)
   calc
     _ ≤ ∏ i, volume H ^ τ * sides H i ^ τ := by
-      refine prod_le_prod (fun i _ => div_nonneg (hp i).le ?_) (fun i _ => ?_)
+      refine prod_le_prod₀ (fun i _ => div_nonneg (hp i).le ?_) (fun i _ => ?_)
       · unfold cut
         split <;> first | exact zero_le_one | exact Real.rpow_nonneg (hp i).le _
       · have hh := Real.one_le_rpow (sides_ge_one hH i) ht
@@ -126,7 +130,7 @@ theorem cut_budget (hH : ∀ i, 0 < H i) (ht : τ ≤ 1)
   apply budget_le (fun _ => Nat.cast_nonneg _)
   intro i
   have h := Tiles.width_le (cut_lower hH ht) i.val
-  rw [cut, if_pos i.property] at h
+  rw [cut, ite_eq_left i.property] at h
   exact h
 
 theorem cut_strong {q : ℕ} {c : Coeff ι (ZMod q)} {a x : ι → ℤ}

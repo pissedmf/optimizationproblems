@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Parallel
+module
+
+public import BoxMoments.Secants.Parallel
 
 /-!
 # A single squared ratio modulo the larger modulus
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Parallel
 The shorter divided component is a nonzero integer of size below
 the smaller prime. The slope equation makes both components units.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

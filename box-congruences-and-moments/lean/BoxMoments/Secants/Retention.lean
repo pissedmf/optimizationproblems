@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Moduli
+module
+
+public import BoxMoments.Secants.Moduli
 
 /-!
 # Precision in the regular readings
@@ -7,6 +9,8 @@ Every odd prime retains its entire exponent on a good reading.
 Dropping at most one digit at two works simultaneously on all
 nonempty subsets of a pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,8 +28,8 @@ theorem recover (hl : 0 < q.factorization l) :
     l^q.factorization l = (if l = 2 then 2 else 1)*l^keep q l := by
   unfold keep
   by_cases h : l = 2
-  · rw [if_pos h,if_pos h,← h,← pow_succ',Nat.sub_add_cancel hl]
-  rw [if_neg h,if_neg h,one_mul,Nat.sub_zero]
+  · rw [ite_eq_left h,ite_eq_left h,← h,← pow_succ',Nat.sub_add_cancel hl]
+  rw [ite_eq_right h,ite_eq_right h,one_mul,Nat.sub_zero]
 
 theorem Moduli.retain (U : Moduli p r q) :
     q ≤ 2 * ∏ l ∈ q.primeFactors, l^keep q l := by
@@ -68,7 +72,7 @@ theorem compare (U : Moduli p r q) (hc : ∀ i, IsUnit (c i)) (hl : l ∈ q.prim
     J.sup (levels c l) ≤ request q l J * 2 ∧ request q l J ≤ J.sup (levels c l) := by
   rcases J.eq_empty_or_nonempty with rfl | hJ
   · simp [request]
-  rw [flat hc hJ,request,if_neg hJ.ne_empty]
+  rw [flat hc hJ,request,ite_eq_right hJ.ne_empty]
   have hh := U.range hl
   unfold keep
   split <;> omega
@@ -81,7 +85,7 @@ theorem capacity {H : Pair → ℕ} (U : Moduli p r q) (hh : ∀ i, 0 < H i)
   refine (vol_mono (sides_ge_one hh) (subset_univ J)).trans ?_
   change volume H ≤ _
   rw [← volume_cast]
-  simp only [request,if_neg hJ.ne_empty]
+  simp only [request,ite_eq_right hJ.ne_empty]
   exact_mod_cast hv.trans U.retain
 
 variable [NeZero q]
@@ -99,7 +103,7 @@ theorem supported (U : Moduli p r q) (hc : ∀ i, IsUnit (c i)) (hl : l ∈ q.pr
   · simp [request]
   have hd : distance J (levels c l) = J.sup (levels c l) := distance_eq fun i _ => by
     rw [flat hc hJ,levels,exponent,conductor_unit (hc i)]
-  rw [Triples.budget,hd,flat hc hJ,request,if_neg hJ.ne_empty]
+  rw [Triples.budget,hd,flat hc hJ,request,ite_eq_right hJ.ne_empty]
   have ht : (∃ i, J = {i}) ∨ J = univ := by
     clear hd
     revert hJ

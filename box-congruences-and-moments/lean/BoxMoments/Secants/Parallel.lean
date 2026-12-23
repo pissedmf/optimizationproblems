@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Direction
+module
+
+public import BoxMoments.Secants.Direction
 
 /-!
 # The same rational slope for secants from different fibres
@@ -7,6 +9,8 @@ The smaller modulus fixes the two coefficients of the linear relation.
 The determinant of two divided secants is too small for a nonzero
 multiple of that modulus.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

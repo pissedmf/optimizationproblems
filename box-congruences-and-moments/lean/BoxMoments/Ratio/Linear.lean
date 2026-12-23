@@ -1,4 +1,6 @@
-import BoxMoments.Ratio.Universal
+module
+
+public import BoxMoments.Ratio.Universal
 
 /-!
 # The recurrence when one factor is linear
@@ -7,6 +9,8 @@ In the ideal of nonconstant coefficients of FG, if F = a + bT,
 the coefficient of degree n of G satisfies aⁿ gₙ = (−b)ⁿ g₀.
 This gives a linear polynomial in the leading quotient for every n.
 -/
+
+@[expose] public section
 
 noncomputable section
 

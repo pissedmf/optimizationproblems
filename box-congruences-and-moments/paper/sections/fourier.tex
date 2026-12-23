@@ -31,15 +31,27 @@ products instead.
 For any $J$, indicator weights with $N_j$ unit inputs give
 $\cM/W\ge\prod_{j\in J}N_j/m_J$ when the $N_j$ are positive.
 Indeed the sum on $J$ lives in a subgroup of size $m_J$. Count pairs there
-by Cauchy--Schwarz and use identical inputs elsewhere. Each interval can
-be placed with $N_j\gg_\ep H_j^{1-\ep}$. For primes $p\mid q$ above
-$H_j$, set the shift before the first entry equal to zero modulo $p$.
-For smaller primes choose it uniformly by CRT. The expected count is
-$H_j\prod_{p\mid q,\,p\le H_j}(1-1/p)$, of the required size by
-$\sum_{p\le X}1/p=O(\log\log(3X))$ (bound the Euler product at
-$1+1/\log X$ using the integral test). For a prime power one can take at
-least half the interval. This proves necessity in the uniform problem,
-up to subpower factors.
+by Cauchy--Schwarz and use identical inputs elsewhere. One choice of shifts works simultaneously for every subset and
+every choice of coefficients. We give the elementary uniform estimate
+used in the formal proof.
+
+Start with $1,\ldots,H$. For each $p\mid q$ with $p\le H$, remove a
+least occupied residue class among the remaining entries, keeping at
+least the fraction $1-1/p$. Choose the shift to be the negative of that
+class modulo $p$, and zero modulo every $p\mid q$ with $p>H$. The Chinese
+remainder theorem gives a single shift making all survivors units.
+For a prime power at least half of the interval survives.
+
+To bound the total loss, choose an integer $L\ge\exp(4/\ep)$.
+The factors $p/(p-1)$ from $p<L$ cost at most $2^L$. For $L\le p\le H$
+use $\vp(H!)\ge\floor{H/p}\ge H/(2p)$ to obtain
+\[
+ H\log\frac p{p-1}\le\frac H{p-1}\le 4\vp(H!)
+ \le \ep\,\vp(H!)\log p .
+\]
+Summing and using $\log(H!)\le H\log H$ bounds the remaining product by
+$H^\ep$. Thus $N_j\ge 2^{-L}H_j^{1-\ep}$ independently of $q$.
+This proves necessity in the uniform problem up to subpower factors.
 
 \subsection{Orientation at a single prime}
 Set $D_0=(2n)^n$. For at most $n$ fractions $y_j\in\R/\Z$ of additive
@@ -151,7 +163,11 @@ positive integers $r,s$,
  \ll_{r,s,\ep}(HK)^\ep
  \big[q(H^{-r}+q^{-1})(K^{-s}+q^{-1})\big]^{1/(2rs)} .
 \end{equation}
-For related reciprocal-sum methods see \cite{BG}. Normalize the squared norms to $H,K$ and put $W_0=B_c/(HK)$.
+For reciprocal sumsets and multilinear estimates in prime fields and
+residue rings see \cite{BG}. Chen \cite{Chen} studies a related problem of
+convolution and entropy for reciprocal subset sums. Our argument here
+uses a fixed number of interval inputs and their collision counts.
+Normalize the squared norms to $H,K$ and put $W_0=B_c/(HK)$.
 Use averages on the entire intervals with zero weights at nonunits.
 Weighted Hölder and $\mathbb E|\beta|\le1$ give
 \[

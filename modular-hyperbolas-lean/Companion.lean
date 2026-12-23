@@ -1,6 +1,9 @@
-import ModularHyperbolas
-import BoxMoments.Relative.Counting
-import BoxMoments.Surface.Primes
+module
+
+public import ModularHyperbolas
+public import BoxMoments.Relative.Counting
+public import BoxMoments.Vojta.Finite
+public import BoxMoments.Surface.Primes
 
 /-!
 # The translated-box theorems via the clustered interpolation proof
@@ -14,6 +17,8 @@ paper. The proof of the strict bound uses no `ModelAlternative`, smooth
 incidence hypothesis or differential expansion from the earlier argument.
 The fixed-pair inequality and resolution and curve inputs are explicit.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -252,6 +257,31 @@ theorem gap (G : Classes B) (k : Type) [Field k] :
 
 end Threefold
 
+/-- Theorem 1.3 from the upstream inequality for bounded degree. -/
+theorem local_polynomials_of_bounded_degree [NeZero n] (hd : ∀ i, 0 < d i)
+    (v : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+    (h : Inputs BoxMoments.Vojta.compatible d) (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ q : ℕ, 2 ≤ q → ∀ (a : Fin n → ℤ) (H : Fin n → ℕ),
+      (∀ i, 0 < H i) →
+      ∀ (G : ∀ p : ℕ, MvPolynomial (Fin n) (ZMod (p ^ q.factorization p)))
+        (S : Finset (Fin n → ℤ)), (↑S : Set _) ⊆ box a H →
+        (∀ x ∈ S, ResidueConditions q d G x) →
+        (S.card : ℝ) ≤ C * (volume H : ℝ) ^ ε * (1 + (weightedVolume d H : ℝ) / q) :=
+  local_polynomials hd (BoxMoments.Vojta.fixed_pairs v) h ε hε
+
+/-- Theorem 1.1 with the upstream proposition and compatible models exposed. -/
+theorem offsets_of_bounded_degree (v : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+    (h₂ : Inputs BoxMoments.Vojta.compatible (fun _ : Fin 2 => 1))
+    (h₃ : Inputs BoxMoments.Vojta.compatible (fun _ : Fin 3 => 1))
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, n = 2 ∨ n = 3 →
+      ∀ q : ℕ, 2 ≤ q → ∀ (a : Fin n → ℤ) (H : Fin n → ℕ), (∀ i, 0 < H i) →
+        ∀ c : (ZMod q)ˣ,
+          (((Fintype.piFinset fun i => Finset.Ioc (0 : ℤ) (H i : ℤ)).filter
+            (fun x => (∏ i, ((a i + x i : ℤ) : ZMod q)) = (c : ZMod q))).card : ℝ) ≤
+          C * ((∏ i, H i : ℕ) : ℝ) ^ ε * (1 + ((∏ i, H i : ℕ) : ℝ) / q) :=
+  offsets (BoxMoments.Vojta.fixed_pairs v) h₂ h₃ ε hε
+
 end ModularHyperbolas.Companion
 
 #print axioms ModularHyperbolas.Companion.value
@@ -270,3 +300,5 @@ end ModularHyperbolas.Companion
 #print axioms ModularHyperbolas.Companion.pole_class
 #print axioms ModularHyperbolas.Companion.threefold
 #print axioms ModularHyperbolas.Companion.gap
+#print axioms ModularHyperbolas.Companion.local_polynomials_of_bounded_degree
+#print axioms ModularHyperbolas.Companion.offsets_of_bounded_degree

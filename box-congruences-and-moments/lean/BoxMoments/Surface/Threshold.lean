@@ -1,6 +1,8 @@
-import BoxMoments.Surface.Jacobian
-import Mathlib.Topology.Algebra.Order.Archimedean
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import BoxMoments.Surface.Jacobian
+public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
 # The threshold in boundary coordinates
@@ -12,6 +14,8 @@ orders of a defining polynomial. In the generic charts these are
 degrees in the inverse parameter. We allow arbitrary nonnegative real
 combinations of such vectors and of the individual boundary primes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

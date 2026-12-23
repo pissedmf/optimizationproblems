@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Numerical
-import BoxMoments.Sections.Cone
+module
+
+public import BoxMoments.Surface.Numerical
+public import BoxMoments.Sections.Cone
 
 /-!
 # The closed effective cone in the numerical space
@@ -9,6 +11,8 @@ the coordinate vectors and each horizontal prime has nonnegative
 coordinates. The inverse coordinate map is continuous, so passing to
 the closure of the cone introduces no new inequalities.
 -/
+
+@[expose] public section
 
 noncomputable section
 

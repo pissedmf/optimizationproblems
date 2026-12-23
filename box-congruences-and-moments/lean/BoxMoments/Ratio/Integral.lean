@@ -1,4 +1,6 @@
-import BoxMoments.Ratio.Uniform
+module
+
+public import BoxMoments.Ratio.Uniform
 
 /-!
 # A monic equation over powers of an ideal
@@ -7,6 +9,8 @@ The coefficient of degree j in a monic equation of degree n lies in
 I^(n-j). On specializing to integers this gives the same divisibility
 at every prime as membership in I.
 -/
+
+@[expose] public section
 
 noncomputable section
 

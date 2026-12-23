@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Local
+module
+
+public import BoxMoments.Rees.Local
 
 /-!
 # From the height-one tests to a single equation
@@ -7,6 +9,8 @@ The exceptional factors need only be collected at the finitely many
 height-one primes over uv. Normalization and integral descent keep
 the resulting polynomial independent of any later specialization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

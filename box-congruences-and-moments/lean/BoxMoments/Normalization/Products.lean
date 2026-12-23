@@ -1,4 +1,6 @@
-import BoxMoments.Clustered.Exclusion
+module
+
+public import BoxMoments.Clustered.Exclusion
 
 /-!
 # Coordinates of the scaled embedding
@@ -8,6 +10,8 @@ block. Choosing the extra entry one means dropping that block,
 as allowed by downward closure of the support. The coordinate
 axes recover all entries of the original vector.
 -/
+
+@[expose] public section
 
 noncomputable section
 

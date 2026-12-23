@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Original
+module
+
+public import BoxMoments.MapSpaces.Original
 
 /-!
 # Choosing all sample points before shrinking the Hom chart
@@ -7,6 +9,8 @@ The projective line coordinates of the base are fixed using twice
 their degrees plus one. On the constrained family one more point
 than the pole bound suffices for each site coordinate.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +37,7 @@ variable {U : Original S Z ι r} (P : Selection U e)
 
 theorem Selection.base_regular (he : 0 < e) (i l) :
     (U.C.place (P.base i l)).atLeast 0 (U.z i ^ e) :=
-  MapSpaces.regular U.C (e • U.B i) (by rw [Finsupp.smul_apply,P.regular,smul_zero]) (U.powers (U.base i) he)
+  MapSpaces.regular U.C (e • U.B i) (by rw [smul_apply,P.regular,smul_zero]) (U.powers (U.base i) he)
 
 theorem Selection.site_regular (he : 0 < e) (j i l) :
     (U.C.place (P.site j i l)).atLeast 0 (U.x j i ^ e) :=

@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Amount
+module
+
+public import BoxMoments.Triples.Amount
 
 /-!
 # Profile estimates on an arbitrary subset of a box
@@ -7,6 +9,8 @@ The same selection theorem handles the two-prime tests in §10.6,
 fixed order data for triples at ordinary moduli
 and a uniform half-precision guarantee at large moduli.
 -/
+
+@[expose] public section
 
 noncomputable section
 

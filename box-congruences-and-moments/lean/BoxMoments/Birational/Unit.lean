@@ -1,5 +1,7 @@
-import BoxMoments.Birational.Product
-import BoxMoments.Birational.Generators
+module
+
+public import BoxMoments.Birational.Product
+public import BoxMoments.Birational.Generators
 
 /-!
 # Removing an ideal which is a unit on the reduction open
@@ -9,6 +11,8 @@ unit. At a good prime the norm of its ideal is one. At an excluded
 prime the quotient of the two continuous ratios is strictly positive
 on a compact product. The argument is uniform in all orders.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -54,9 +58,11 @@ def Ratio.divide {h : Ω → Prop} {a b : Ω → ℝ} (hp : p.Prime)
   K := F.K ×ˢ H.K
   compact := F.compact.prod H.compact
   ratio z := F.ratio z.1 / H.ratio z.2
-  cont := (F.cont.comp continuous_fst.continuousOn (fun _ hz => hz.1)).div
-    (H.cont.comp continuous_snd.continuousOn (fun _ hz => hz.2))
-    (fun _ hz => (H.pos _ hz.2).ne')
+  cont := by
+    apply ContinuousOn.div
+    · exact F.cont.comp continuous_fst.continuousOn (fun _ hz => hz.1)
+    · exact H.cont.comp continuous_snd.continuousOn (fun _ hz => hz.2)
+    · exact fun _ hz => (H.pos _ hz.2).ne'
   pos _ hz := div_pos (F.pos _ hz.1) (H.pos _ hz.2)
   represents z hz := by
     obtain ⟨x,hx,i,he,hi⟩ := F.represents z trivial

@@ -1,6 +1,8 @@
-import BoxMoments.Divisors.Residue
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Tactic.LinearCombination
+module
+
+public import BoxMoments.Divisors.Residue
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The two-variable derivative identity in the coefficient ring
@@ -8,6 +10,8 @@ import Mathlib.Tactic.LinearCombination
 The coefficient derivation and the Euler derivative in the polynomial
 variable play different roles. Both use only the product rule.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,7 +71,7 @@ theorem cancel_constant {z : R} {P : R[X]} (hf : F.coeff 0 = 1)
     rw [coeff_map,coeff_zero,he]
     exact (C_dvd_iff_dvd_coeff _ _).mp h i
   rw [Polynomial.map_mul] at hz
-  have hr := mem_nonzeroDivisors_of_coeff_mem (p := F.map φ) 0 (by
+  have hr := mem_nonZeroDivisors_of_coeff_mem (p := F.map φ) 0 (by
     rw [coeff_map,hf,map_one]; exact one_mem _)
   have hp := mem_nonZeroDivisors_iff_right.mp hr _ hz
   refine (C_dvd_iff_dvd_coeff _ _).mpr fun i => ?_

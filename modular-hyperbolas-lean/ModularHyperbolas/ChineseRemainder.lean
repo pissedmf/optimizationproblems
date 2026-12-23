@@ -1,5 +1,7 @@
-import ModularHyperbolas.Local
-import Mathlib.Data.ZMod.QuotientRing
+module
+
+public import ModularHyperbolas.Local
+public import Mathlib.Data.ZMod.QuotientRing
 
 /-!
 # Combining the local equations
@@ -9,6 +11,8 @@ the support lemma of §3. We combine whole coefficient lists, bounding each
 chosen integer coefficient and the degree in every variable. The resulting
 polynomial has the specified congruences and smooth reductions at every site.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 
@@ -21,17 +25,17 @@ A monomial used by the representative already occurs in some local support. -/
 theorem crt_polynomial (hq : q ≠ 0)
     (G : ∀ p : ℕ, MvPolynomial (Fin n) (ZMod (p ^ q.factorization p))) :
     ∃ P : MvPolynomial (Fin n) ℤ,
-      (∀ m, 0 ≤ coeff m P ∧ coeff m P < q) ∧
+      (∀ m, 0 ≤ P.coeff m ∧ P.coeff m < q) ∧
       (∀ m ∈ P.support, ∃ p ∈ q.primeFactors, m ∈ (G p).support) ∧
       ∀ p ∈ q.primeFactors,
         MvPolynomial.map (Int.castRingHom (ZMod (p ^ q.factorization p))) P = G p := by
   have : NeZero q := ⟨hq⟩
   let e := ZMod.equivPi q hq
   let t := q.primeFactors.biUnion fun p => (G p).support
-  let b (m : Fin n →₀ ℕ) := e.symm (fun p => coeff m (G p))
+  let b (m : Fin n →₀ ℕ) := e.symm (fun p => (G p).coeff m)
   let P : MvPolynomial (Fin n) ℤ := ∑ m ∈ t, monomial m ((b m).val : ℤ)
-  have hcoeff (m) : coeff m P = if m ∈ t then ((b m).val : ℤ) else 0 := by
-    simp only [P, coeff_sum, coeff_monomial, Finset.sum_ite_eq']
+  have hcoeff (m) : P.coeff m = if m ∈ t then ((b m).val : ℤ) else 0 := by
+    simp only [P, coeff_sum, coeff_monomial, Finset.sum_ite_eq]
   refine ⟨P, ?_, ?_, ?_⟩
   · intro m
     rw [hcoeff]
@@ -41,17 +45,17 @@ theorem crt_polynomial (hq : q ≠ 0)
   · intro m hm
     suffices m ∈ t from Finset.mem_biUnion.mp this
     by_contra h
-    exact mem_support_iff.mp hm ((hcoeff m).trans (if_neg h))
+    exact mem_support_iff.mp hm ((hcoeff m).trans (ite_eq_right h))
   · intro p hp
     ext m
     rw [coeff_map, hcoeff]
     by_cases h : m ∈ t
-    · rw [if_pos h, map_natCast]
-      have hb := e.apply_symm_apply (fun i => coeff m (G i))
+    · rw [ite_eq_left h, map_natCast]
+      have hb := e.apply_symm_apply (fun i => (G i).coeff m)
       change e (b m) = _ at hb
       rw [← ZMod.natCast_zmod_val (b m), map_natCast] at hb
       exact congrFun hb ⟨p, hp⟩
-    · rw [if_neg h, map_zero, eq_comm, ← notMem_support_iff]
+    · rw [ite_eq_right h, map_zero, eq_comm, ← notMem_support_iff]
       exact fun hm => h (Finset.mem_biUnion.mpr ⟨p, hp, hm⟩)
 
 /-- Reduction modulo a divisor factors through the first reduction. -/
@@ -69,13 +73,13 @@ prime divisor at all the given sites. -/
 theorem crt_sites (hq : 2 ≤ q) (d : Fin n → ℕ) (F : ℕ → MvPolynomial (Fin n) ℤ)
     (S : Finset (Fin n → ℤ)) (hS : ∀ x ∈ S, LocalConditions q d F x) :
     ∃ P : MvPolynomial (Fin n) ℤ, P.totalDegree ≤ ∑ i, d i ∧
-      (∀ i, P.degreeOf i ≤ d i) ∧ (∀ m, 0 ≤ coeff m P ∧ coeff m P < q) ∧
+      (∀ i, P.degreeOf i ≤ d i) ∧ (∀ m, 0 ≤ P.coeff m ∧ P.coeff m < q) ∧
       ∀ x ∈ S, (eval x P : ZMod q) = 0 ∧
         ∀ p : ℕ, p.Prime → p ∣ q → ∃ i, (eval x (pderiv i P) : ZMod p) ≠ 0 := by
   rcases S.eq_empty_or_nonempty with rfl | ⟨x₀, hx₀⟩
   · refine ⟨0, by simp, by simp, ?_, by simp⟩
     intro m
-    rw [coeff_zero]
+    simp only [AddMonoidAlgebra.coeff_zero, zero_apply]
     exact ⟨le_rfl, by exact_mod_cast (show 0 < q by omega)⟩
   have hq' : q ≠ 0 := by omega
   let G (p : ℕ) := MvPolynomial.map (Int.castRingHom (ZMod (p ^ q.factorization p))) (F p)

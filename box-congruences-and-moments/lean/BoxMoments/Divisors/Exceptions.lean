@@ -1,10 +1,14 @@
-import BoxMoments.Divisors.Local
-import BoxMoments.Ratio.Boundary
-import Mathlib.RingTheory.Localization.Integral
+module
+
+public import BoxMoments.Divisors.Local
+public import BoxMoments.Ratio.Boundary
+public import Mathlib.RingTheory.Localization.Integral
 
 /-!
 # One squarefree polynomial for finitely many algebraic residues
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Pullbacks.Witness
+module
+
+public import BoxMoments.Pullbacks.Witness
 
 /-!
 # Reading the clustered path list on each covering curve
@@ -8,6 +10,8 @@ Every term of the comparison therefore comes from the data on that
 one curve. Amplification uses a separate calculation on the universal
 family for each power, keeping only the common contact condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,10 +34,10 @@ variable (Y : Curve A c)
 theorem allowance (p) :
     Y.W.pull.eff (Relative.Paths.allowance A.J K N) p =
       N * MapSpaces.Paths.allowance Y.rows K p := by
-  rw [Relative.Paths.allowance,Y.W.pull.scale _ (A.J.positive K),Finsupp.smul_apply,
+  rw [Relative.Paths.allowance,Y.W.pull.scale _ (A.J.positive K),smul_apply,
     smul_eq_mul,Relative.Paths.Orders.A,Y.W.pull.add (Relative.Paths.Orders.nonnegative _)
       (sum_nonneg (fun i _ => A.J.effective K i)),
-    Y.W.pull.sum _ _ (A.J.effective K),Finsupp.add_apply,Finsupp.finsetSum_apply,Y.poles]
+    Y.W.pull.sum _ _ (A.J.effective K),add_apply,sum_apply,Y.poles]
   simp only [MapSpaces.Paths.allowance,Y.W.pull.atPoint,Y.site]
 
 theorem degree (j : Fin r) :

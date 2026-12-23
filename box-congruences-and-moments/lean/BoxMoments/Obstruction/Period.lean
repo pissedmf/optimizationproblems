@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Counting
+module
+
+public import BoxMoments.Obstruction.Counting
 
 /-!
 # Polynomial translations of an affine bilinear form
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Counting
 Divisibility in the universal integer polynomial ring is equivalent
 to three integer congruences. The equivalence works for composite moduli.
 -/
+
+@[expose] public section
 
 noncomputable section
 

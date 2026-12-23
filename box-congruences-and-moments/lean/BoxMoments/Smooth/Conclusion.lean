@@ -1,10 +1,14 @@
-import BoxMoments.Smooth.Height
-import BoxMoments.Moments.Three
-import BoxMoments.Widths.Conclusion
+module
+
+public import BoxMoments.Smooth.Height
+public import BoxMoments.Moments.Three
+public import BoxMoments.Widths.Conclusion
 
 /-!
 # From the incidence height and the strict counts to the moment bounds
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Families.Diagonal
+module
+
+public import BoxMoments.Families.Diagonal
 
 /-!
 # Maps between the affine powers
@@ -7,6 +9,8 @@ A map of the site indices can repeat or forget copies. Its pullback
 on the total coordinate rings respects every rational relation,
 including relations among the shared parameters.
 -/
+
+@[expose] public section
 
 noncomputable section
 

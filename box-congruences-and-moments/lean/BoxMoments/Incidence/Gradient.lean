@@ -1,9 +1,13 @@
-import BoxMoments.Incidence.Universal
-import BoxMoments.Incidence.Factor
+module
+
+public import BoxMoments.Incidence.Universal
+public import BoxMoments.Incidence.Factor
 
 /-!
 # A diagonal Jacobian minor and the gradient open
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -60,9 +64,9 @@ theorem determinant (p : ℕ) (c : Slot d → ℤ) (x : Fin r → ℤ × ℤ) (k
   rw [RingHom.mapMatrix_apply,Matrix.map_apply,minor,Matrix.of_apply,Matrix.diagonal_apply]
   by_cases he : i = j
   · subst j
-    rw [if_pos rfl,reduce,RingHom.comp_apply]
+    rw [ite_eq_left rfl,reduce,RingHom.comp_apply]
     exact (congrArg (Int.castRingHom (ZMod p)) (read_own c x i (k i))).trans (cast_sub ..)
-  rw [if_neg he,reduce,RingHom.comp_apply]
+  rw [ite_eq_right he,reduce,RingHom.comp_apply]
   exact (congrArg (Int.castRingHom (ZMod p)) (read_other c x he (k i))).trans (map_zero _)
 
 theorem on_open (h : ∀ i, Patch.smooth N (equation c) (x i)) (hp : p.Prime) (hn : p ∣ N) :

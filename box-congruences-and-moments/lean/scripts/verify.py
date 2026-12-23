@@ -1,8 +1,10 @@
 """Run the build, check independent target statements and replay all modules."""
 from pathlib import Path
 import os
+import sys
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -22,22 +24,68 @@ def run(*args):
     return result.stdout
 
 
+def check_declarations(expected):
+    # In Lean's module system, a public interface may present a theorem as
+    # an opaque placeholder. Import the complete bodies of every source
+    # file, including private declarations, before inspecting constants.
+    imports = "\n".join(f"import all {m}" for m in sorted(expected))
+    source = """module
+
+import Lean.Util.CollectAxioms
+""" + imports + """
+
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let header := (← getEnv).header
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut total : Nat := 0
+  for i in [:header.moduleNames.size] do
+    let mod := header.moduleNames[i]!
+    if (`BoxMoments).isPrefixOf mod then
+      let mut count : Nat := 0
+      for ci in header.moduleData[i]!.constants do
+        if let .axiomInfo _ := ci then
+          throwError "Unexpected axiom {ci.name} in {mod}"
+        let deps ← collectAxioms ci.name
+        for dep in deps do
+          unless allowed.contains dep do
+            throwError "Unexpected dependency {dep} in {ci.name}"
+        if ci.isTheorem && !ci.name.isInternal && !isPrivateName ci.name then
+          count := count + 1
+      total := total + count
+      logInfo m!"AUDIT {mod} {count}"
+  logInfo m!"TOTAL {total}"
+"""
+    with TemporaryDirectory(dir=ROOT / ".lake", prefix="audit-") as tmp:
+        target = Path(tmp) / "ProofAudit.lean"
+        target.write_text(source, encoding="utf-8")
+        return run("lake", "env", "lean", str(target))
+
+
 def main():
+    print(run(sys.executable, "scripts/verify_upstream.py").strip())
     print(run("lake", "env", "lean", "--version").strip())
     print(run("lake", "build").strip())
+    print(run("lake", "build", "Solution").strip())
     sources = sorted((ROOT / "BoxMoments").rglob("*.lean"))
     expected = {".".join(p.relative_to(ROOT).with_suffix("").parts) for p in sources}
     expected.add("BoxMoments")
     audit = run("lake", "env", "lean", "Audit.lean")
-    counts = re.findall(r"(?m)^AUDIT (\S+) (\d+)$", audit)
+    full = check_declarations(expected)
+    counts = re.findall(r"(?m)^AUDIT (\S+) (\d+)$", full)
     observed = {name for name, _ in counts}
     if observed != expected or len(counts) != len(expected):
-        raise SystemExit(f"Unexpected module audit {sorted(observed ^ expected)}\n{audit}")
+        raise SystemExit(f"Unexpected module audit {sorted(observed ^ expected)}\n{full}")
     total = sum(int(n) for _, n in counts)
-    if f"TOTAL {total}" not in audit or total == 0:
+    if f"TOTAL {total}" not in full or total == 0:
         raise SystemExit("Missing audit summary")
     reports = re.findall(r"(?m)^'Audit\.([\w]+)' depends on axioms: \[([^\]]*)\]", audit)
     if {name for name, _ in reports} != {
+        "moving_example_check", "volume_check", "four_inputs_check",
+        "averages_check",
+        "canonical_count_check", "canonical_pair_check",
+        "specialization_check", "product_specialization_check", "necessity_check",
         "power_check", "hyperbola_check", "repeated_check", "adelic_check", "bilinear_check",
         "field_check", "values_check",
         "pair_check",
@@ -82,11 +130,13 @@ def main():
     text = "\n".join(p.read_text(encoding="utf-8") for p in sources)
     written = len(re.findall(r"(?m)^(?:@\[.*?\] )?(?:theorem|lemma) ", text))
     print(f"Source files contain {written} explicit theorem or lemma statements.")
-    log = run("lake", "env", "leanchecker", "-v", "BoxMoments")
+    # Comparator checks Solution against the independent Challenge targets.
+    log = run("lake", "env", "leanchecker", "-v", "BoxMoments", "Solution")
+    expected.add("Solution")
     replayed = set(re.findall(r"(?m)^replaying (\S+)", log))
     if replayed != expected:
         raise SystemExit(f"Unexpected replay set {sorted(replayed ^ expected)}\n{log}")
-    print(f"Kernel replay passed for all {len(expected)} library modules, including the root.")
+    print(f"Kernel replay passed for all {len(expected)} proof modules, including the root and Solution.")
 
 
 if __name__ == "__main__":

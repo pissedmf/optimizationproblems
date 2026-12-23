@@ -1,5 +1,7 @@
-import BoxMoments.Reductions.Higher
-import BoxMoments.Pairing.Curve
+module
+
+public import BoxMoments.Reductions.Higher
+public import BoxMoments.Pairing.Curve
 
 /-!
 # From reciprocal frequencies to the three edge targets
@@ -7,6 +9,8 @@ import BoxMoments.Pairing.Curve
 We can use the same integer representative of the frequency on all
 three edges. The omitted coefficient vanishes at the respective edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 

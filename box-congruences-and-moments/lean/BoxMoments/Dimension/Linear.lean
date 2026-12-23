@@ -1,5 +1,7 @@
-import BoxMoments.Dimension.Coordinates
-import BoxMoments.Poles.Schedule
+module
+
+public import BoxMoments.Dimension.Coordinates
+public import BoxMoments.Poles.Schedule
 
 /-!
 # Counting the linear equations in a slice
@@ -7,6 +9,8 @@ import BoxMoments.Poles.Schedule
 There is one condition per block and per round of evaluations. Even
 zero-dimensional blocks and repeated tests need no special case.
 -/
+
+@[expose] public section
 
 noncomputable section
 

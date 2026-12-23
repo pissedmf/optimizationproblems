@@ -1,7 +1,9 @@
-import BoxMoments.Relative.Ideals
-import BoxMoments.Relative.GeneratorProducts
-import BoxMoments.Relative.Products
-import BoxMoments.Relative.Leading
+module
+
+public import BoxMoments.Relative.Ideals
+public import BoxMoments.Relative.GeneratorProducts
+public import BoxMoments.Relative.Products
+public import BoxMoments.Relative.Leading
 
 /-!
 # The centres used before blowing up the small diagonal
@@ -11,6 +13,8 @@ one site to the original list. For paths they add all the products
 of the witness ideal generators. All the ideals are units on the same
 principal open, regardless of the exponent of the product.
 -/
+
+@[expose] public section
 
 noncomputable section
 

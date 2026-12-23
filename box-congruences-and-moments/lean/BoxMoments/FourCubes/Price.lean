@@ -1,8 +1,12 @@
-import BoxMoments.FourCubes.Target
+module
+
+public import BoxMoments.FourCubes.Target
 
 /-!
 # Each of the four readings loses its assigned prime
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -40,7 +44,7 @@ theorem bad_only (r : Reading) :
     mem_equalPairs.mpr ⟨⟨hx,hx⟩,rfl⟩
   have hp : P.p r ∈ P.Q.primeFactors := P.factors.symm ▸ mem_image_of_mem _ (mem_univ r)
   have hh := separated hp hs hu he
-  rw [extra,if_neg (show P.p r ≠ 2 by have := P.big r; omega)] at hh
+  rw [extra,ite_eq_right (show P.p r ≠ 2 by have := P.big r; omega)] at hh
   apply bad_single hh
   · exact mem_bad.mpr (show 0 < deficit _ (columns P.coeff pair (P.p r) r) by
       rw [P.deficit_one]; decide)

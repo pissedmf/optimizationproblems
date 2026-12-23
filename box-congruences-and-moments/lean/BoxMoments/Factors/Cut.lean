@@ -1,8 +1,12 @@
-import BoxMoments.Factors.Family
+module
+
+public import BoxMoments.Factors.Family
 
 /-!
 # Freezing one scalar coefficient of each factor at each marked place
 -/
+
+@[expose] public section
 
 noncomputable section
 

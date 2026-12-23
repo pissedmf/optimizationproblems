@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Curves
-import Mathlib.Data.Complex.Basic
+module
+
+public import BoxMoments.Surface.Curves
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 # Fourth roots of unity and the family with common contact
@@ -8,6 +10,8 @@ Write the four coordinates in the order 1, −1, i, −i. At the special
 point every polynomial path in the product fibre is constant. Varying
 the coefficients of z gives an injective family of polynomial maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

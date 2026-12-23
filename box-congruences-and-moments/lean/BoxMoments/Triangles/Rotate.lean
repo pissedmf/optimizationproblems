@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Fixed
+module
+
+public import BoxMoments.Triangles.Fixed
 
 /-!
 # Rotating coordinates and the three volume inequalities
 -/
+
+@[expose] public section
 
 noncomputable section
 

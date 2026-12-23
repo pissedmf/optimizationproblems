@@ -1,6 +1,8 @@
-import BoxMoments.Separate.Profile
-import BoxMoments.Patches.Values
-import BoxMoments.Pairing.Short
+module
+
+public import BoxMoments.Separate.Profile
+public import BoxMoments.Patches.Values
+public import BoxMoments.Pairing.Short
 
 /-!
 # The strict two-list estimate with separate coordinate costs
@@ -8,6 +10,8 @@ import BoxMoments.Pairing.Short
 The inputs are the integral patch theorem in dimension two and a
 strict bound on the volume multiplied by the explicit local losses.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import BoxMoments.Geometry.Choice
-import BoxMoments.Modulus.Leading
+module
+
+public import BoxMoments.Geometry.Choice
+public import BoxMoments.Modulus.Leading
 
 /-!
 # Partial coefficients as the tests defining the finite open
 -/
+
+@[expose] public section
 
 noncomputable section
 

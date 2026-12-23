@@ -1,5 +1,7 @@
-import BoxMoments.Divisors.Components
-import Mathlib.NumberTheory.Padics.PadicNorm
+module
+
+public import BoxMoments.Divisors.Components
+public import Mathlib.NumberTheory.Padics.PadicNorm
 
 /-!
 # Uniform denominators in a family of rational evaluations
@@ -7,6 +9,8 @@ import Mathlib.NumberTheory.Padics.PadicNorm
 The prime can vary with the evaluation. Only the finitely many coefficients
 in the monic equations must have a common clearing factor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

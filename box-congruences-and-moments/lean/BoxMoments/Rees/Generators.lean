@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Descend
+module
+
+public import BoxMoments.Rees.Descend
 
 /-!
 # Finite generation without a finiteness assumption on the ambient ring
@@ -7,6 +9,8 @@ We work in the Laurent algebra over the full fraction field. Only
 the supports of F, G, FG and a fixed list of homogeneous elements
 will be needed to impose the relations in Raw.
 -/
+
+@[expose] public section
 
 noncomputable section
 

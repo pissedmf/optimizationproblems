@@ -1,6 +1,8 @@
-import BoxMoments.Surface.Horizontal
-import BoxMoments.Surface.Transform
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import BoxMoments.Surface.Horizontal
+public import BoxMoments.Surface.Transform
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 /-!
 # Principal relations from factorization
@@ -10,6 +12,8 @@ primes. Both its horizontal multiplicities and its degrees in the
 eleven charts add. Thus the boundary vector of every principal divisor
 is recovered from its horizontal part.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ theorem part_apply {f : Affine} (hf : f ≠ 0) (P : Horizontal) : part hf P = (m
 theorem part_mul {f g : Affine} (hf : f ≠ 0) (hg : g ≠ 0) :
     part (mul_ne_zero hf hg) = part hf + part hg := by
   ext P
-  rw [Finsupp.add_apply,part_apply,part_apply,part_apply,mult,
+  rw [add_apply,part_apply,part_apply,part_apply,mult,
     multiplicity_mul P.prime (FiniteMultiplicity.of_prime_left P.prime (mul_ne_zero hf hg)),
     Nat.cast_add]
   rfl
@@ -35,8 +39,8 @@ theorem part_mul {f g : Affine} (hf : f ≠ 0) (hg : g ≠ 0) :
 theorem part_unit {f : Affine} (hf : IsUnit f) : part hf.ne_zero = 0 := by
   ext P
   have hz : mult f P = 0 :=
-    multiplicity_eq_zero.mpr (fun h => P.prime.not_isUnit (isUnit_of_dvd_unit h hf))
-  rw [part_apply,hz,Nat.cast_zero,Finsupp.zero_apply]
+    multiplicity_eq_zero_of_not_dvd (fun h => P.prime.not_isUnit (isUnit_of_dvd_unit h hf))
+  rw [part_apply,hz,Nat.cast_zero,zero_apply]
 
 theorem part_generator (P : Horizontal) : part P.prime.ne_zero = Finsupp.single P 1 := by
   ext Q

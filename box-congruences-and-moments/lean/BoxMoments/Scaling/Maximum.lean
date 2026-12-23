@@ -1,4 +1,6 @@
-import BoxMoments.Scaling.Residue
+module
+
+public import BoxMoments.Scaling.Residue
 
 /-!
 # Largest pole in one finite table of coefficients
@@ -6,6 +8,8 @@ import BoxMoments.Scaling.Residue
 The extra entry is one. It accounts for the convention that pole
 orders are clipped below at zero, even for an empty block.
 -/
+
+@[expose] public section
 
 noncomputable section
 

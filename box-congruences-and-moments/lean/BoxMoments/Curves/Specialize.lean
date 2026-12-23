@@ -1,5 +1,7 @@
-import BoxMoments.Curves.Comparison
-import Mathlib.RingTheory.Jacobson.Ring
+module
+
+public import BoxMoments.Curves.Comparison
+public import Mathlib.RingTheory.Jacobson.Ring
 
 /-!
 # Specializing a moving path
@@ -7,6 +9,8 @@ import Mathlib.RingTheory.Jacobson.Ring
 The field containing the path can be arbitrarily large. Adjoin its
 coefficients and one inverse, and specialize at a maximal ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

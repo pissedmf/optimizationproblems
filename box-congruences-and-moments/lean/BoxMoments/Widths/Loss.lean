@@ -1,8 +1,12 @@
-import BoxMoments.Widths.Signs
+module
+
+public import BoxMoments.Widths.Signs
 
 /-!
 # The cost of choosing a reading and discarding failing subsets
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Norm
+module
+
+public import BoxMoments.Separate.Norm
 
 /-!
 # Separate lower bounds on the two leading valuations
@@ -7,6 +9,8 @@ If all positive coefficients of the product vanish modulo p^A, the
 largest admissible common radius is at least p^λ, where λ is the
 available precision divided by the degree of the product.
 -/
+
+@[expose] public section
 
 noncomputable section
 

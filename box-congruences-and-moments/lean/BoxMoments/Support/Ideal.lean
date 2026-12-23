@@ -1,6 +1,8 @@
-import BoxMoments.Support.Many
-import Mathlib.RingTheory.KrullDimension.Polynomial
-import Mathlib.RingTheory.KrullDimension.Field
+module
+
+public import BoxMoments.Support.Many
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.KrullDimension.Field
 
 /-!
 # Prime support of a large set
@@ -10,6 +12,8 @@ specified cardinality scale. The binary partition argument makes the
 ideal prime. Two distinct internal points show that its height is
 strictly smaller than the number of coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -98,10 +102,10 @@ theorem dim_bound (h : Many S t T) (ht : 0 ≤ t) (he : Within T E)
     have eq := hle hm y hy
     simpa using (sub_eq_zero.mp (by simpa using eq : R.value y i - R.value x i = 0)).symm
   have ha := (add_le_add_left hk 1).trans (Ideal.height_add_one_le_of_lt_of_isPrime hi)
-  have hd : (I.height : WithBot ℕ∞) ≤ (↑(Fintype.card ι) : WithBot ℕ∞) := by
+  have hd : (I.height : WithBot ℕ∞) ≤ (↑(Fintype.card ι : ℕ∞) : WithBot ℕ∞) := by
     simpa only [MvPolynomial.ringKrullDim_of_isNoetherianRing,ringKrullDim_eq_zero_of_field,
-      zero_add,Nat.card_eq_fintype_card] using (Ideal.height_le_ringKrullDim_of_isPrime (I := I))
-  have hb : I.height ≤ (Fintype.card ι : ℕ∞) := WithBot.coe_le_coe.mp (by simpa using hd)
+      zero_add,ENat.card_eq_coe_fintype_card] using (Ideal.height_le_ringKrullDim_of_isPrime (I := I))
+  have hb : I.height ≤ (Fintype.card ι : ℕ∞) := WithBot.coe_le_coe.mp hd
   exact_mod_cast ha.trans hb
 
 end Reading

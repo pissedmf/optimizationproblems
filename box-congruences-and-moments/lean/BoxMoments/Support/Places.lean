@@ -1,4 +1,6 @@
-import BoxMoments.Support.Collision
+module
+
+public import BoxMoments.Support.Collision
 
 /-!
 # Linear tests at the auxiliary prime
@@ -7,6 +9,8 @@ Along any integral line on which the constant or the slope is a
 unit at the auxiliary primes, at most one fixed integer can fail.
 The primes need only tend to infinity along the ultrafilter.
 -/
+
+@[expose] public section
 
 noncomputable section
 

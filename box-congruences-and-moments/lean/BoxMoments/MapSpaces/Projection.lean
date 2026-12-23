@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Recover
+module
+
+public import BoxMoments.MapSpaces.Recover
 
 /-!
 # The recovery morphism into a product of pole spaces
@@ -7,6 +9,8 @@ Given the pole bounds, the regular samples and the distinguishing
 coordinates, construct the map used in the dimension argument. Only
 membership in the target loci depends on the equations under study.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +40,7 @@ def sites (z : Fin A.m → k) (j : Fin r) : Variables (W j).n → k := by
 
 theorem at_site (z : A.Point) (j : Fin r) :
     L.sites W z.val j = pack ((W j).vector (L.x z j)) := by
-  rw [sites,dif_pos z.property]
+  rw [sites,dite_eq_left z.property]
 
 theorem read (z : A.Point) (hz : D.Meets z) (j : Fin r) (i : ι) :
     ((W j).coordinate i (L.sites W z.val j)).val = L.x z j i := by

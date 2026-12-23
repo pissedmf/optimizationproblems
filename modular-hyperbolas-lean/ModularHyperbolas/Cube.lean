@@ -1,4 +1,6 @@
-import ModularHyperbolas.Counting
+module
+
+public import ModularHyperbolas.Counting
 
 /-!
 # Prime powers and the balanced cube
@@ -6,6 +8,8 @@ import ModularHyperbolas.Counting
 Corollary 1.2 follows from the uniform estimate for unit fibres. The proof of
 the first assertion uses the exact floor of the real power, for every prime.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

@@ -1,5 +1,7 @@
-import BoxMoments.Systems.Normalize
-import BoxMoments.Systems.Transfer
+module
+
+public import BoxMoments.Systems.Normalize
+public import BoxMoments.Systems.Transfer
 
 /-!
 # Polynomial paths with universal parameters
@@ -8,6 +10,8 @@ Each point in parameter space specifies a square matrix of coefficients
 and a base point. Everything is defined over the integers. The parameters
 include the base point, so the same equations apply in every fibre.
 -/
+
+@[expose] public section
 
 noncomputable section
 

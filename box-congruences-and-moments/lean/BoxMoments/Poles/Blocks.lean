@@ -1,5 +1,7 @@
-import BoxMoments.Poles.Normalize
-import BoxMoments.Poles.Specialize
+module
+
+public import BoxMoments.Poles.Normalize
+public import BoxMoments.Poles.Specialize
 
 /-!
 # A boundary point of a product of affine spaces
@@ -9,6 +11,8 @@ the product of the projective completions. Each factor is normalized
 separately so that finite specializations can be distinguished from
 escaping coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

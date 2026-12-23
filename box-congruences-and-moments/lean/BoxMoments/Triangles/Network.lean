@@ -1,8 +1,12 @@
-import BoxMoments.Periods.Wide
+module
+
+public import BoxMoments.Periods.Wide
 
 /-!
 # Triangles of congruences and their singleton constraints
 -/
+
+@[expose] public section
 
 noncomputable section
 

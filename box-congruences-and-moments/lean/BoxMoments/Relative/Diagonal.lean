@@ -1,6 +1,8 @@
-import BoxMoments.Relative.Points
-import BoxMoments.Relative.Lists
-import BoxMoments.Discrepancy.Chart
+module
+
+public import BoxMoments.Relative.Points
+public import BoxMoments.Relative.Lists
+public import BoxMoments.Discrepancy.Chart
 
 /-!
 # The logarithmic discrepancy of the small diagonal
@@ -10,6 +12,8 @@ the quotient tangent space. The other charts contribute only regular
 logarithmic volume ratios. Apply the divisor rules to the resulting
 effective difference.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Order.Filter.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Filter.Basic
 
 /-!
 # The numerical height inequality
@@ -10,6 +12,8 @@ displayed height functions. No claim that an arbitrary datum comes from a
 variety is implicit in the definition. The predicate on data in the reduction
 must be instantiated with an appropriate class of models.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

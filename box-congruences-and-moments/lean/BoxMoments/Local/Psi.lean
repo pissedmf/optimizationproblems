@@ -1,4 +1,6 @@
-import BoxMoments.Local.Numerator
+module
+
+public import BoxMoments.Local.Numerator
 
 /-!
 # The local function at a tied prime
@@ -7,6 +9,8 @@ After clearing x and y the function of (10.8) has numerator
 T₀^b y^(2c) and denominator T₀^c x^(2b), where T₀ is the stripped
 numerator of the target. The two powers are kept nonnegative.
 -/
+
+@[expose] public section
 
 noncomputable section
 

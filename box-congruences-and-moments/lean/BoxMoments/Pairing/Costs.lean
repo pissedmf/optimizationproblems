@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Quotients
+module
+
+public import BoxMoments.Pairing.Quotients
 
 /-!
 # The three finite costs of one round
@@ -6,6 +8,8 @@ import BoxMoments.Pairing.Quotients
 Split the exponent evenly among the degree and divisor pairs, the
 finite local alphabets and the number of exact rational quotients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

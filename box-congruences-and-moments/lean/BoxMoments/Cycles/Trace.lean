@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Cross
+module
+
+public import BoxMoments.Analysis.Cross
 
 /-!
 # A triangle of weight norms
@@ -6,6 +8,8 @@ import BoxMoments.Analysis.Cross
 The dimensions may differ and no counting factor occurs. Summing first
 over the common label of the first two matrices leaves a tensor product.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Support.Density
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import BoxMoments.Support.Density
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # Tensor evaluation on a fixed support
@@ -8,6 +10,8 @@ Replace blocks successively inside a principal open. Each replacement
 also avoids every site already selected. Additional affine parameters
 are kept free until all the sites are fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Successive
-import BoxMoments.Geometry.Height
+module
+
+public import BoxMoments.Geometry.Successive
+public import BoxMoments.Geometry.Height
 
 /-!
 # Amplifying degrees by Frobenius
@@ -9,6 +11,8 @@ deformation estimate, the local pole data and constancy of the source
 genus. The bound for the dimension at each site is independent of the
 Frobenius power.
 -/
+
+@[expose] public section
 
 noncomputable section
 

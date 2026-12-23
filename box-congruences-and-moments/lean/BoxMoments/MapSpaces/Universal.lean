@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Selection
+module
+
+public import BoxMoments.MapSpaces.Selection
 
 /-!
 # Geometric data of a universal map on an affine neighborhood
@@ -9,6 +11,8 @@ marks, finite restrictions of local equations, and the background
 dimension theorems. No projection to a polynomial solution locus or
 data on the dimension after cutting are required.
 -/
+
+@[expose] public section
 
 noncomputable section
 

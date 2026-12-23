@@ -1,5 +1,7 @@
-import BoxMoments.CubeRatios.Values
-import BoxMoments.Secants.Square
+module
+
+public import BoxMoments.CubeRatios.Values
+public import BoxMoments.Secants.Square
 
 /-!
 # Passing from rational squares to tags modulo the prime square
@@ -7,6 +9,8 @@ import BoxMoments.Secants.Square
 Keeping the square of the rational quotient avoids deciding the
 sign of an integer leading coefficient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

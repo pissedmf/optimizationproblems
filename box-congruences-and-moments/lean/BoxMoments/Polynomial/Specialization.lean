@@ -1,7 +1,9 @@
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.MvPolynomial.Localization
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.MvPolynomial.Localization
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # Specialization of polynomial implications
@@ -11,6 +13,8 @@ algebraic closure of the rationals holds in every field of sufficiently
 large characteristic. We obtain an integer multiplier by localizing
 the coefficient ring in the radical membership certificate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

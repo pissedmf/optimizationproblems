@@ -1,5 +1,7 @@
-import BoxMoments.Birational.Spread
-import BoxMoments.Sections.Height
+module
+
+public import BoxMoments.Birational.Spread
+public import BoxMoments.Sections.Height
 
 /-!
 # Background rules for rational divisor classes
@@ -13,6 +15,8 @@ The rules below apply to arbitrary rational divisor classes. No class
 list for a comparison, and no estimate on any member of a list, occurs
 in the hypotheses.
 -/
+
+@[expose] public section
 
 noncomputable section
 

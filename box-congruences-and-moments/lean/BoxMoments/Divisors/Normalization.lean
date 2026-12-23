@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.NoetherNormalization
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import Mathlib.RingTheory.NoetherNormalization
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.Algebraic.Integral
 
 /-!
 # Normalization of a finite type domain over the rationals
@@ -8,6 +10,8 @@ import Mathlib.RingTheory.Algebraic.Integral
 Apply Noether normalization and use finiteness of the integral closure
 of the polynomial ring in the resulting finite separable field extension.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Coordinates
-import BoxMoments.LocalHeights.Models
+module
+
+public import BoxMoments.Relative.Coordinates
+public import BoxMoments.LocalHeights.Models
 
 /-!
 # Realizing the single comparison class for exact equations
@@ -8,6 +10,8 @@ The coefficient of the sum of the coordinate poles is rational. There
 is no coefficient grid or evaluation divisor. The curve argument uses
 the open constructed in Families.Patch.exact_open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

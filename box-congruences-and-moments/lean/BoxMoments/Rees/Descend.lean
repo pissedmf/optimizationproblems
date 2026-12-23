@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Extract
+module
+
+public import BoxMoments.Rees.Extract
 
 /-!
 # Clearing the equation over the original ring
@@ -7,6 +9,8 @@ Degree (N−j)(1,1,w) supplies (IJL^w)^(N−j). Multiplication
 of the root by D puts D^(N−j) on the jth coefficient, so a
 single denominator that works linearly suffices in every degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Smooth.Avoid
+module
+
+public import BoxMoments.Smooth.Avoid
 
 /-!
 # The height estimate for the universal smooth incidence
@@ -7,6 +9,8 @@ The remaining geometric input for the supporting equation is an
 inequality on integer tuples. The exceptional polynomial and the
 additive constant are fixed before the modulus and the coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

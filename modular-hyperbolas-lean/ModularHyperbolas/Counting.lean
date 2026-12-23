@@ -1,8 +1,10 @@
-import ModularHyperbolas.Basic
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import ModularHyperbolas.Basic
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Unit fibres and the uniform estimate
@@ -10,6 +12,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 The integer point `x` below corresponds to the paper's `a + x`.
 Using the actual translated point keeps all local conditions unchanged on subboxes.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

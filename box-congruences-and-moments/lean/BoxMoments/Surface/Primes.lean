@@ -1,4 +1,6 @@
-import BoxMoments.Surface.Global
+module
+
+public import BoxMoments.Surface.Global
 
 /-!
 # Names of the eleven strict boundary classes
@@ -7,6 +9,8 @@ Identify the coordinate vectors individually in the two-stage
 description. In particular the strict plane loses the exceptional
 divisor of each centre exactly once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

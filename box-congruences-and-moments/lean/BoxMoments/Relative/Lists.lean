@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Polarization
+module
+
+public import BoxMoments.Relative.Polarization
 
 /-!
 # Forming a list of metrized divisor classes
@@ -7,6 +9,8 @@ All comparisons for the three applications will be constructed by
 rational linear operations on integral divisors. A single section rule
 for one arbitrary rational class suffices for all combinations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

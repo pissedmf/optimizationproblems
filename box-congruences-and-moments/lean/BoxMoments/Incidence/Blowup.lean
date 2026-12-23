@@ -1,6 +1,8 @@
-import BoxMoments.Incidence.Factor
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import BoxMoments.Incidence.Factor
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # The ordinary blowup chart in normal coordinates
@@ -9,6 +11,8 @@ There are n+1 normal variables. The untouched tangent variables would
 add an identity block. The centre ideal becomes principal and the
 Jacobian contributes n copies of the exceptional divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -42,17 +46,17 @@ theorem triangular : (jac n).IsUpperTriangular := by
   have hi := (Fin.zero_le j).trans_lt hij
   change pderiv i (pull n j) = 0
   by_cases hj : j = 0
-  · rw [pull,if_pos hj,pderiv_X_of_ne hi.ne]
-  rw [pull,if_neg hj,pderiv_mul,pderiv_X_of_ne hi.ne,pderiv_X_of_ne hij.ne,zero_mul,mul_zero,add_zero]
+  · rw [pull,ite_eq_left hj,pderiv_X_of_ne hi.ne]
+  rw [pull,ite_eq_right hj,pderiv_mul,pderiv_X_of_ne hi.ne,pderiv_X_of_ne hij.ne,zero_mul,mul_zero,add_zero]
 
 theorem determinant : (jac n).det = X 0 ^ n := by
   rw [Matrix.det_of_isUpperTriangular (triangular n),Fin.prod_univ_succ]
   have h0 : jac n 0 0 = 1 := by
     change pderiv 0 (pull n 0) = _
-    rw [pull,if_pos rfl,pderiv_X_self]
+    rw [pull,ite_eq_left rfl,pderiv_X_self]
   have hs (i : Fin n) : jac n i.succ i.succ = X 0 := by
     change pderiv i.succ (pull n i.succ) = _
-    rw [pull,if_neg (Fin.succ_ne_zero _),pderiv_mul,pderiv_X_of_ne (Fin.succ_ne_zero _).symm,
+    rw [pull,ite_eq_right (Fin.succ_ne_zero _),pderiv_mul,pderiv_X_of_ne (Fin.succ_ne_zero _).symm,
       pderiv_X_self,zero_mul,mul_one,zero_add]
   simp only [h0,hs,prod_const,card_univ,Fintype.card_fin,one_mul]
 

@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Shared
-import BoxMoments.Modulus.Leading
+module
+
+public import BoxMoments.MapSpaces.Shared
+public import BoxMoments.Modulus.Leading
 
 /-!
 # Partial-coefficient problems on the original and amplified curves
@@ -8,6 +10,8 @@ The same power is applied to the shared coefficients, the initial
 function tuple and each contact multiplicity. The basis of the larger
 space is constructed afresh and need not consist of powers.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -70,8 +74,8 @@ theorem coefficients_eq (he : 0 < e) (y : M.A.Point) (hy : B.cut.Meets y) :
     coefficients a (M.z y) = fun t => (coefficients a U.z t)^e := by
   funext t
   by_cases ht : t ∈ Grid.rect d
-  · simpa only [coefficients,Modulus.extend,dif_pos ht,Function.comp_apply] using
+  · simpa only [coefficients,Modulus.extend,dite_eq_left ht,Function.comp_apply] using
       B.shared y hy (a ⟨t,ht⟩)
-  simp only [coefficients,Modulus.extend,dif_neg ht,zero_pow he.ne']
+  simp only [coefficients,Modulus.extend,dite_eq_right ht,zero_pow he.ne']
 
 end BoxMoments.MapSpaces.Leading

@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Codes
+module
+
+public import BoxMoments.Pairing.Codes
 
 /-!
 # Applying the rational-value estimate uniformly in bounded degrees
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Polynomial.Embedding
-import BoxMoments.Combinatorics.Scale
+module
+
+public import BoxMoments.Polynomial.Embedding
+public import BoxMoments.Combinatorics.Scale
 
 /-!
 # Products in arbitrary bases of a finite extension
@@ -8,6 +10,8 @@ One allocation of lengths on the factor index set serves all its
 coordinate copies. This also handles the case of a product smaller
 than the characteristic without introducing logarithms.
 -/
+
+@[expose] public section
 
 noncomputable section
 

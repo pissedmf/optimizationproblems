@@ -1,6 +1,8 @@
-import BoxMoments.Asymptotic.Clearing
-import BoxMoments.Asymptotic.Generic
-import BoxMoments.Curves.Specialize
+module
+
+public import BoxMoments.Asymptotic.Clearing
+public import BoxMoments.Asymptotic.Generic
+public import BoxMoments.Curves.Specialize
 
 /-!
 # Polynomial identities on almost all fibres
@@ -9,6 +11,8 @@ All polynomial degrees here are ordinary natural numbers. A polynomial
 whose coefficients are sequences is zero after passage to the limit
 exactly when it is zero on almost all fibres.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,16 +31,16 @@ theorem stack (f : ℕ → R[X]) (h : ∀ i, (f i).natDegree ≤ D) :
   rw [coeff_map,finsetSum_coeff]
   by_cases hn : n ≤ D
   · rw [sum_eq_single_of_mem n (mem_range.mpr (Nat.lt_succ_of_le hn))]
-    · rw [coeff_C_mul_X_pow, if_pos rfl]; rfl
+    · rw [coeff_C_mul_X_pow, ite_eq_left rfl]; rfl
     · intro j _ hj
-      rw [coeff_C_mul_X_pow, if_neg (Ne.symm hj)]
+      rw [coeff_C_mul_X_pow, ite_eq_right (Ne.symm hj)]
   · rw [coeff_eq_zero_of_natDegree_lt ((h i).trans_lt (lt_of_not_ge hn))]
     have he : (∑ j ∈ range (D+1),
         (C (fun i => (f i).coeff j) * X^j).coeff n) = 0 := by
       apply sum_eq_zero
       intro j hj
       rw [mem_range] at hj
-      rw [coeff_C_mul_X_pow, if_neg (by omega)]
+      rw [coeff_C_mul_X_pow, ite_eq_right (by omega)]
     rw [he,_root_.map_zero]
 
 variable {T A : Type*} [CommRing T] [CommRing A] {φ : R →+* A} {ψ : ℕ → R →+* T}

@@ -1,9 +1,13 @@
-import BoxMoments.Parameters.Taylor
-import BoxMoments.Expansion.Clearing
+module
+
+public import BoxMoments.Parameters.Taylor
+public import BoxMoments.Expansion.Clearing
 
 /-!
 # Arithmetic of finite Taylor approximations
 -/
+
+@[expose] public section
 
 noncomputable section
 

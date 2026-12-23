@@ -1,5 +1,7 @@
-import BoxMoments.Birational.Affine
-import Mathlib.RingTheory.Localization.Away.Basic
+module
+
+public import BoxMoments.Birational.Affine
+public import Mathlib.RingTheory.Localization.Away.Basic
 
 /-!
 # Converting an exceptional set into one equation downstairs
@@ -7,6 +9,8 @@ import Mathlib.RingTheory.Localization.Away.Basic
 Start with the isomorphic principal open of a birational model.
 All denominators are powers of its fixed equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

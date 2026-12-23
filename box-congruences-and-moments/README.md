@@ -1,24 +1,31 @@
 # Box congruences and reciprocal moments
 
-[Read the paper](paper/BoxCongruences.pdf) · [Browse the Lean proofs](lean/BoxMoments) · [Check the proof map](PROOF_MAP.md)
+[Read the 60-page paper](paper/BoxCongruences.pdf) · [Follow the proofs](guide) · [Download the interactive graph](https://github.com/pissedmf/optimizationproblems/raw/refs/heads/modular-hyperbolas-lean/box-congruences-and-moments/guide/ProofGraph.html) · [Inspect four independent statements](lean/Challenge.lean)
 
-How many points in a translated integer box can give the same product, or the same sum of reciprocals, modulo an integer? In the reciprocal problem each subset of the lists can force an obstruction. This collection develops the two counting tests, derives their applications to moments and studies the interaction of these obstructions at different primes.
+How many points of a translated integer box can have the same product modulo $q$? What changes if one counts sums of reciprocals instead? In a box of volume $M$ the product problem has scale $1+M/q$. For reciprocal sums every subset of the lists can produce a different obstruction. The paper develops a common geometric argument and tracks these obstructions prime by prime.
 
-The [57-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
+**The geometric upper bounds are conditional.** Lean proves the deductions with the hypotheses shown in the [expanded statements](lean/Audit.lean). The four results [compared separately](lean) use Mathlib alone. The sharp bound for all mixed conductors remains open in this work.
+
+## Choose a route
+
+| Goal | Where to look |
+| --- | --- |
+| Understand the proof in a few minutes | Page 2 of the [paper](paper/BoxCongruences.pdf) and the [proof sketches](guide#proof-sketches) |
+| Check one result | [All 37 numbered items](guide#numbered-results) with source links and hypotheses |
+| See what is still needed | [Geometric inputs and the unfinished alternative proof](guide#what-remains-outside-lean) |
+| Review the four comparison targets | [Plain-language statements](lean), [Challenge](lean/Challenge.lean), [Solution](lean/Solution.lean) and [local verification record](lean/VERIFICATION.txt) |
+| Trace details across modules | [Proof map](PROOF_MAP.md) and [instructions to regenerate the graph](guide#regenerating-the-graph) |
+| Compare the earlier translated-box manuscript | [Two counting arguments](../modular-hyperbolas-lean/PROOF_MAP.md) and [their dependencies](guide#comparing-the-two-translated-box-proofs) |
+
+Save the interactive graph and open it in a browser. The paper view shows a proof sketch at each step. The Lean view follows actual references in declarations and proof terms. **Trace to inputs** displays the shortest chains to named inputs. Browsing works offline. Source links open on GitHub.
 
 ## What Lean verifies
 
-The project builds on **(V)** and the cited geometric results. These are explicit inputs. The main counting and moment estimates also require the indicated resolution and curve data. The expanded statements in the audit start from those inputs and construct the arithmetic models. Section 2.5 gives the finite version of the clustered interpolation proof used in Lean. The [proof map](PROOF_MAP.md#remaining-proof-boundary) distinguishes those inputs from the deductions checked in Lean. [Audit.lean](lean/Audit.lean) checks the principal statements with their hypotheses visible.
+The library proves the [degree-one specialization](lean/BoxMoments/Vojta/Specialization.lean) from the [OpenAI bounded-degree theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean) supplied as a hypothesis. It proves [finiteness of boundary reductions](lean/BoxMoments/Vojta/Finite.lean), exact normalization of the prime count and the effect of omitting finitely many primes. The [upstream verification report](https://math.mit.edu/~drew/vojta/) concerns the separate OpenAI development.
 
-The finite path criterion, the large-modulus passage to exact equations, the leading-ratio bound in every positive bidegree and the fifth-power obstruction are unconditional. In the interpolation arguments Lean proves the local dimension bounds for separate factors, general polynomials and exact equations. For [clustered contacts](lean/BoxMoments/Clustered/Conclusion.lean) Lean constructs the normalization and Taylor expansions from a basis of bounded sections, the product formula and local parameters at the marks. The [simultaneous proof](lean/BoxMoments/Normalization/Simultaneous.lean) counts the fixed equations once.
+For [clustered interpolation](lean/BoxMoments/Clustered/Conclusion.lean) Lean constructs the normalization and Taylor expansions from the curve, pole-space and local parameter data. The [simultaneous proof](lean/BoxMoments/Normalization/Simultaneous.lean) counts the fixed equations once. The [arithmetic models](lean/BoxMoments/Relative/Realization.lean) and [incidence model](lean/BoxMoments/Incidence/Realization.lean) are constructed from the specified geometric inputs. Lean proves the resulting comparisons, point counts and moment bounds with those inputs.
 
-For §§3–5 Lean [constructs the three arithmetic models](lean/BoxMoments/Relative/Realization.lean) from the affine family, resolution data and reduced curves. This includes the [three numerical comparisons](lean/BoxMoments/Pullbacks/Comparison.lean), divisor lists, inverse formulas, simultaneous lifts and local height calculations. The [proof map](PROOF_MAP.md#realizing-the-three-comparison-lists) gives the individual steps and the remaining geometric inputs.
-
-For §6.2 Lean [computes the divisor presentation](lean/BoxMoments/Surface/Quotient.lean) of the four-variable example. The [numerical class formula and threshold of 3/4](lean/BoxMoments/Surface/Global.lean) use the standard pushforward and intersection identities for the blowups, generation by prime classes and numerical triviality of principal divisors. This calculation is independent of (V).
-
-For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is constructed in Lean from [general resolution and metric data](PROOF_MAP.md#the-smooth-incidence-inequality). This step is independent of (V). The height estimate then uses (V) on the resulting fixed pair.
-
-The [original modular-hyperbolas library](../modular-hyperbolas-lean) also has a [companion proof](../modular-hyperbolas-lean/Companion.lean) that applies these constructions to its counting statements and the four-variable example. Both libraries build independently.
+The [assumption guide](INPUTS.md) separates known general research results from the task of exhibiting compatible data on each concrete scheme. That last task is not fully mechanized. A proof with no extra axioms may still have substantial mathematical hypotheses.
 
 ## Find a manuscript
 
@@ -36,6 +43,10 @@ The [original modular-hyperbolas library](../modular-hyperbolas-lean) also has a
 
 | Start here | What it gives |
 | --- | --- |
+| [Fixed pairs](lean/BoxMoments/Vojta) | Degree-one specialization, exact normalization and finiteness. |
+| [Unit density](lean/BoxMoments/Sharpness) | One choice of shifts witnessing all subset scales. |
+| [Finite curve comparison](lean/BoxMoments/Positivity) | The alternative volume proof in §3. |
+| [Nonzero-target averages](lean/BoxMoments/Counting/Averages.lean) | The two mean-value computations in §6.1. |
 | [Path counts](lean/BoxMoments/PathGeometry/Applications.lean) | Theorems 1.1, 1.2 and 6.1 with the [path model assumptions](lean/BoxMoments/PathGeometry/Model.lean). |
 | [Systems](lean/BoxMoments/Systems) | A common square system and the exact equations at large moduli. |
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
@@ -89,9 +100,9 @@ The [original modular-hyperbolas library](../modular-hyperbolas-lean) also has a
 
 </details>
 
-## Reproduce the results
+## Reproduce
 
-Start in this directory. The Lean project has its own toolchain and Lake manifest. It can be used independently of the other folders in this repository.
+From this directory, with Git, elan and Python 3.10 or newer, run
 
 ```sh
 cd lean
@@ -99,31 +110,22 @@ lake exe cache get
 python3 scripts/verify.py
 ```
 
-The verifier builds the library, checks independently expanded theorem statements, audits axiom dependencies and runs `leanchecker` over the project modules. It needs Lean via elan and Python 3.10 or later. The [audit file](lean/Audit.lean) can also be read by itself. The [project metadata](formalization.yaml) lists the main declarations and their scope. Kernel replay uses one worker by default to limit memory use. Set `BOX_REPLAY_THREADS` to change it.
+Lean 4.37.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) are pinned. The script checks the adapted statement source, builds the library and solution, checks 71 expanded statements, audits private and public declarations, and replays the proof modules. To run Comparator in a separate checkout see the [comparison instructions](lean#reproduce). See the [companion instructions](../modular-hyperbolas-lean#reproduce) for the earlier manuscript.
 
-For the numerical tables, the off-diagonal examples and the fifth-power period enumeration, run the following from this directory.
+To reproduce the numerical examples and compile the paper, start in the directory containing this README.
 
 ```sh
 python3 checks/examples.py --full
-```
-
-These are exact finite computations using the Python standard library. The proof of an asymptotic bound does not depend on them.
-
-## Edit the paper
-
-The [main TeX file](paper/BoxCongruences.tex) imports the section files. The diagram is included as a vector PDF. To rebuild, run the following commands from this directory.
-
-```sh
 cd paper
-tectonic BoxCongruences.tex
+pdflatex -no-shell-escape -halt-on-error BoxCongruences.tex
+pdflatex -no-shell-escape -halt-on-error BoxCongruences.tex
+pdflatex -no-shell-escape -halt-on-error BoxCongruences.tex
 ```
 
-The optional [figure script](paper/route.py) uses ReportLab. Running it is necessary only to edit the diagram.
+The example calculations use exact integers. The included [vector figure](paper/route.pdf) needs no additional setup. To edit it, use [route.py](paper/route.py) with ReportLab.
 
 ## Provenance
 
-The paper is a synthesis of the six drafts identified in its concordance. The exposition, formalization and checks were prepared with AI assistance. The [pinned mathlib revision](lean/lakefile.toml) provides the underlying algebra, analysis, finite combinatorics and number theory.
+Aditya ([@pissedmf](https://github.com/pissedmf)) supplied the six drafts and directed the project. OpenAI Codex prepared the integrated exposition, Lean proofs, audit scripts and reader guide. The supplied drafts do not name authors. No priority or independent human review is claimed. See the [source concordance](paper/sections/notes.tex), [project metadata](formalization.yaml) and [comparison metadata](lean/formalization.yaml).
 
-* The normalization and clustered interpolation arguments occur in *Polynomial Congruences*, Lemmas 2.1 and 2.2. Sections 2.4–2.5 of the synthesis give the version with finite local expansions used here.
-* The concrete choices of families, ideals and divisors follow §6 of *Interpolating Surfaces*, *Polynomial Congruences* and *Reciprocal Moments* and §§7–8 of *Joint Collisions*. The [proof map](PROOF_MAP.md#remaining-proof-boundary) records the geometric hypotheses behind those constructions.
-* The bibliography credits the general results used in the drafts, including resolution, cone duality, deformation theory and the theory of heights. These source references describe the origin of each argument in the collection. They make no claim of priority.
+The normalization and clustered interpolation come from *Polynomial congruences in short boxes*, Lemmas 2.1 and 2.2. The geometric choices follow §6 of the first three drafts and §§7–8 of *Joint reciprocal collisions*. The [reference list](paper/sections/notes.tex) and [guide to inputs](INPUTS.md) identify external mathematics. The adapted statement file is credited in [Upstream.lean](lean/BoxMoments/Vojta/Upstream.lean) under the [Apache-2.0 license](../LICENSE).

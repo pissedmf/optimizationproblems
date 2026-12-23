@@ -1,5 +1,7 @@
-import ModularHyperbolas.Height
-import ModularHyperbolas.Support
+module
+
+public import ModularHyperbolas.Height
+public import ModularHyperbolas.Support
 
 /-!
 # Height comparison for repeated polynomial equations
@@ -12,6 +14,8 @@ smooth congruences to every lift, sum the full prime powers, and bound the
 coordinate heights explicitly. The chart and the exceptional polynomial are
 chosen before any restriction on the sizes of the lifted coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -82,8 +86,8 @@ def coordinateHeight (a : ↥(exponents n D) → ℕ) (x : Fin r → Fin n → �
 
 theorem coordinateHeight_nonneg (a : ↥(exponents n D) → ℕ) (x : Fin r → Fin n → ℤ) :
     0 ≤ coordinateHeight a x :=
-  add_nonneg (Finset.sum_nonneg' fun _ => Real.log_natCast_nonneg _)
-    (Finset.sum_nonneg' fun _ => Finset.sum_nonneg' fun _ => Real.log_natCast_nonneg _)
+  add_nonneg (Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _)
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _)
 
 /-- The size of the lifts contributes only an additive term. -/
 theorem coordinateHeight_le {a : ↥(exponents n D) → ℕ} {x : Fin r → Fin n → ℤ}

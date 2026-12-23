@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Parameters
-import Mathlib.Tactic.Ring
+module
+
+public import BoxMoments.Surface.Parameters
+public import Mathlib.Tactic.Ring
 
 /-!
 # The sharp interpolation rate for polynomial curves
@@ -8,6 +10,8 @@ The projections of independently general points to either coordinate
 pair are algebraically independent. We only need these two projections.
 A separate argument using the hyperplane equation covers a single mark.
 -/
+
+@[expose] public section
 
 noncomputable section
 

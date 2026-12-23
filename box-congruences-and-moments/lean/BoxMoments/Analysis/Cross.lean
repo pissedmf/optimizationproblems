@@ -1,5 +1,7 @@
-import BoxMoments.Analysis.Profile
-import BoxMoments.Analysis.Collisions
+module
+
+public import BoxMoments.Analysis.Profile
+public import BoxMoments.Analysis.Collisions
 
 /-!
 # Two profiles at a common target
@@ -7,6 +9,8 @@ import BoxMoments.Analysis.Collisions
 The permitted event can be a proper subset of the collision set. Taking
 the absolute values before discarding conditions permits changing readings.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Sections
-import BoxMoments.MapSpaces.Taylor
+module
+
+public import BoxMoments.MapSpaces.Sections
+public import BoxMoments.MapSpaces.Taylor
 
 /-!
 # Finite sampling on the source curve
@@ -8,6 +10,8 @@ Choose the samples away from any prescribed finite set. The degree
 bound and the residue maps prove finite dimensionality and give a
 concrete separating set of evaluations for the later recovery argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 

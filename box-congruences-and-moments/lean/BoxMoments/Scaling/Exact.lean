@@ -1,8 +1,12 @@
-import BoxMoments.Scaling.Gauge
+module
+
+public import BoxMoments.Scaling.Gauge
 
 /-!
 # Finite orders, leading terms and cancellation
 -/
+
+@[expose] public section
 
 noncomputable section
 

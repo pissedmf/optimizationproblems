@@ -1,6 +1,8 @@
-import ModularHyperbolas.Center
-import ModularHyperbolas.Extraction
-import ModularHyperbolas.Estimates
+module
+
+public import ModularHyperbolas.Center
+public import ModularHyperbolas.Extraction
+public import ModularHyperbolas.Estimates
 
 /-!
 # From a supported sequence to a uniform bound
@@ -9,6 +11,8 @@ The analytic reduction only needs to exclude sequences of power-sized
 configurations admitting equations of one bounded degree. This module
 makes the passage to uniform constants independent of the geometric argument.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

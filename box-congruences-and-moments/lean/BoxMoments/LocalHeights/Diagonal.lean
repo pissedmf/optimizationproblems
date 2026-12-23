@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Lift
-import Mathlib.Tactic.GCongr
+module
+
+public import BoxMoments.LocalHeights.Lift
+public import Mathlib.Tactic.GCongr
 
 /-!
 # Summing the comparisons on the diagonal
@@ -8,6 +10,8 @@ The ample slope is fixed with the inverse. Every later change of open
 affects only the additive error. That error may be enlarged to include
 the finitely many errors specific to the chosen comparison list.
 -/
+
+@[expose] public section
 
 noncomputable section
 

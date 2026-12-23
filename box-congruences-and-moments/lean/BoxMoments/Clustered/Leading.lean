@@ -1,5 +1,7 @@
-import BoxMoments.Clustered.Specialization
-import BoxMoments.Poles.Specialize
+module
+
+public import BoxMoments.Clustered.Specialization
+public import BoxMoments.Poles.Specialize
 
 /-!
 # The leading direction in the original pole space
@@ -9,6 +11,8 @@ residue block. Any coefficient nonzero after descent was already
 nonzero before descent. This is the direction needed for a degree
 bound, so no extension of the divisor theory is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 

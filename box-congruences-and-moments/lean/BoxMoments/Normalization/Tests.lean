@@ -1,9 +1,13 @@
-import BoxMoments.Normalization.Vector
-import BoxMoments.Normalization.Powers
+module
+
+public import BoxMoments.Normalization.Vector
+public import BoxMoments.Normalization.Powers
 
 /-!
 # The additional linear equations over the parameter line
 -/
+
+@[expose] public section
 
 noncomputable section
 

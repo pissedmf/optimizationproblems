@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Extraction
+module
+
+public import BoxMoments.Pairing.Extraction
 
 /-!
 # Top coefficient and its exact divisibility
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ theorem centred_degree (P : ℤ[X]) : (centred P).natDegree = P.natDegree := nat
 theorem centred_leading (h : 0 < (centred P).natDegree) :
     (centred P).leadingCoeff = P.leadingCoeff := by
   rw [centred_degree] at h
-  rw [leadingCoeff,centred_degree,centred,coeff_sub,coeff_C,if_neg h.ne',sub_zero]
+  rw [leadingCoeff,centred_degree,centred,coeff_sub,coeff_C,ite_eq_right h.ne',sub_zero]
   rfl
 
 theorem top_identity {u : ZMod q} (hm : 0 < P.natDegree) (hn : 0 < Q.natDegree)

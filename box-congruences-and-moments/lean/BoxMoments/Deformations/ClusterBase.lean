@@ -1,5 +1,7 @@
-import BoxMoments.Deformations.ClusterPower
-import BoxMoments.PathGeometry.Movement
+module
+
+public import BoxMoments.Deformations.ClusterPower
+public import BoxMoments.PathGeometry.Movement
 
 /-!
 # The clustered comparison classes on a reduced source curve
@@ -9,6 +11,8 @@ The shared contact condition on the Hom chart is paid once. Its
 remaining cost after amplification is the explicit term in the
 first comparison class.
 -/
+
+@[expose] public section
 
 noncomputable section
 

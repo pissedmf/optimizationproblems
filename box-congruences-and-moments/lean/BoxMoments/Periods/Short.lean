@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Linear
+module
+
+public import BoxMoments.Secants.Linear
 
 /-!
 # A short direction on a prescribed pair of coordinates
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Linear
 Two sides strictly below the modulus prevent axis solutions. The
 volume test only uses the product of the two unrounded side lengths.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods
 

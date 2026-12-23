@@ -1,5 +1,7 @@
-import BoxMoments.Secants.Collisions
-import BoxMoments.Secants.Regular
+module
+
+public import BoxMoments.Secants.Collisions
+public import BoxMoments.Secants.Regular
 
 /-!
 # Two-list estimate for exponents three and four
@@ -7,6 +9,8 @@ import BoxMoments.Secants.Regular
 This proof uses the two-variable leading estimate directly, without
 integral patch extraction or a leading-ratio estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

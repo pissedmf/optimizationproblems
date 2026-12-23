@@ -1,4 +1,6 @@
-import BoxMoments.Families.Relations
+module
+
+public import BoxMoments.Families.Relations
 
 /-!
 # A single specialization set for the whole ideal
@@ -6,6 +8,8 @@ import BoxMoments.Families.Relations
 Clear denominators for a single relation and use Noetherianity to choose
 the indices on which every rational relation holds simultaneously.
 -/
+
+@[expose] public section
 
 noncomputable section
 

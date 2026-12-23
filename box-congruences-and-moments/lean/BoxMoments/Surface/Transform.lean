@@ -1,4 +1,6 @@
-import BoxMoments.Surface.Stages
+module
+
+public import BoxMoments.Surface.Stages
 
 /-!
 # Passing from pullback classes to strict transforms
@@ -9,6 +11,8 @@ one. No line centre is contained in a point exceptional divisor.
 Thus each exceptional coefficient in pullback coordinates is the
 corresponding strict coefficient minus the plane coefficient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

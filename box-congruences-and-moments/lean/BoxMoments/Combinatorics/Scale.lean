@@ -1,5 +1,7 @@
-import BoxMoments.Combinatorics.Allocation
-import Mathlib.NumberTheory.Divisors
+module
+
+public import BoxMoments.Combinatorics.Allocation
+public import Mathlib.NumberTheory.Divisors
 
 /-!
 # Least common multiples and the subset scale
@@ -7,6 +9,8 @@ import Mathlib.NumberTheory.Divisors
 The formulas for D are over actual finite sets. No choice of a logarithm
 or a rounding convention enters the allocation.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -120,7 +124,7 @@ theorem scale_mono {K : ι → ℝ} (hH : ∀ i, 0 ≤ H i) (h : ∀ i, H i ≤ 
   apply scale_le.mpr
   intro J
   refine le_trans ?_ (le_scale K m J)
-  exact div_le_div_of_nonneg_right (prod_le_prod (fun i _ => hH i) (fun i _ => h i))
+  exact div_le_div_of_nonneg_right (prod_le_prod₀ (fun i _ => hH i) (fun i _ => h i))
     (Nat.cast_nonneg _)
 
 theorem scale_transfer {m' : ι → ℕ} (hH : ∀ i, 0 ≤ H i)

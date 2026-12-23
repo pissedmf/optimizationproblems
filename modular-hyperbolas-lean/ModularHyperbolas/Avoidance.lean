@@ -1,5 +1,7 @@
-import ModularHyperbolas.Support
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import ModularHyperbolas.Support
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Avoiding a polynomial exception on a product
@@ -8,6 +10,8 @@ The finite argument of Lemma 4.2, once the exceptional polynomial is known
 to be nonzero somewhere on the fibre and nonconcentration is available.
 We can require distinct sites without first partitioning the available sets.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Support
 

@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Panel
+module
+
+public import BoxMoments.Secants.Panel
 
 /-!
 # One or two independent digit tests
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Panel
 At most two first-coordinate labels occur for each test. If one
 label or a pair of labels determines the input, count the fibre.
 -/
+
+@[expose] public section
 
 open Finset
 

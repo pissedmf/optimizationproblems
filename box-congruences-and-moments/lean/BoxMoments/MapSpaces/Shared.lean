@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Conditions
+module
+
+public import BoxMoments.MapSpaces.Conditions
 
 /-!
 # The common divisor on a moving tuple
@@ -7,6 +9,8 @@ When an evaluation has a zero divisor above the common pullback,
 its order at every point of the original support is at least the
 amplified multiplicity. A zero multiplicity imposes no constraint.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,7 +59,7 @@ theorem vanishes (he : 0 < e) (y : M.A.Point) (hy : B.cut.Meets y)
     (f : S.F) (hz : ∀ p, B.E y p ≤ zeros U.C f p) (i) :
     (U.C.place (marks D i)).atLeast (e * D (marks D i)) f := by
   have h := hz (marks D i)
-  rw [B.common_eq y hy,Finsupp.smul_apply,smul_eq_mul,zeros] at h
+  rw [B.common_eq y hy,smul_apply,smul_eq_mul,zeros] at h
   have hp := Nat.mul_pos he (marked_pos D i)
   apply (U.C.place (marks D i)).atLeast_iff.mpr
   exact .inr (by omega)

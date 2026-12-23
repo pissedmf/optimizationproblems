@@ -1,4 +1,6 @@
-import BoxMoments.Projection.System
+module
+
+public import BoxMoments.Projection.System
 
 /-!
 # Content of a shortest period
@@ -6,6 +8,8 @@ import BoxMoments.Projection.System
 On each edge the surviving modulus is m / gcd(m,g). Their product is
 exactly N/g, since a shortest displacement cannot have excess content.
 -/
+
+@[expose] public section
 
 noncomputable section
 

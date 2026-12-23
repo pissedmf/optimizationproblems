@@ -1,10 +1,14 @@
-import BoxMoments.Discrepancy.Integral
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import BoxMoments.Discrepancy.Integral
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.Tactic.Ring
 
 /-!
 # The polar part of a pullback of a logarithmic differential
 -/
+
+@[expose] public section
 
 noncomputable section
 

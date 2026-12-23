@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Models
-import BoxMoments.PathGeometry.Applications
+module
+
+public import BoxMoments.LocalHeights.Models
+public import BoxMoments.PathGeometry.Applications
 
 /-!
 # The two counting estimates with local geometric data
@@ -7,6 +9,8 @@ import BoxMoments.PathGeometry.Applications
 There are no global height bounds among the model fields here. The
 remaining geometric inputs are spelled out in the project proof map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

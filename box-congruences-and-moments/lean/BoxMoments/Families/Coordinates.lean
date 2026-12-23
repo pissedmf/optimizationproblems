@@ -1,5 +1,7 @@
-import BoxMoments.Families.Transfer
-import BoxMoments.Birational.Spread
+module
+
+public import BoxMoments.Families.Transfer
+public import BoxMoments.Birational.Spread
 
 /-!
 # The parameter point and its affine coordinates
@@ -7,6 +9,8 @@ import BoxMoments.Birational.Spread
 Freeze only the shared integral germs. The other coordinates remain
 indeterminates, separated into copies of the support and a free grid.
 -/
+
+@[expose] public section
 
 noncomputable section
 

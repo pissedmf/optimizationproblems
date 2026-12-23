@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Clusters
+module
+
+public import BoxMoments.MapSpaces.Clusters
 
 /-!
 # Mapping the constrained family into the clustered loci
@@ -8,6 +10,8 @@ the original ideals. Once the common equations are imposed, all rows
 are in the required vanishing subspaces. The residual divisor does
 not enter the imposed equations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Edges
+module
+
+public import BoxMoments.Analysis.Edges
 
 /-!
 # From a restricted profile to a collision estimate
@@ -7,6 +9,8 @@ The pair of first-list labels determines the pair of second-list labels
 and conversely. This condition permits parallel and crossed matches at
 different primes. All labels need only be defined on actual inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

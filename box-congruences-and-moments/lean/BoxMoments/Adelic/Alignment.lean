@@ -1,6 +1,8 @@
-import BoxMoments.Adelic.Construction
-import BoxMoments.Combinatorics.Forest
-import BoxMoments.Arithmetic.Orientation
+module
+
+public import BoxMoments.Adelic.Construction
+public import BoxMoments.Combinatorics.Forest
+public import BoxMoments.Arithmetic.Orientation
 
 /-!
 # Alignment on the high levels
@@ -10,6 +12,8 @@ each subsum. A common reversal of that part preserves its order. The
 low terms have order at most p², so they cost only a bounded factor
 at small primes and nothing at all above the orientation cutoff.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Generators
+module
+
+public import BoxMoments.Rees.Generators
 
 /-!
 # The finite coefficient algebra for a pair of polynomials
@@ -6,6 +8,8 @@ import BoxMoments.Rees.Generators
 The inverse monomials record the three factors u, v and w. The
 positive monomials multiply generators of the corresponding ideals.
 -/
+
+@[expose] public section
 
 noncomputable section
 

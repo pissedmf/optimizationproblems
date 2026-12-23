@@ -1,8 +1,12 @@
-import BoxMoments.Ratio.RootCount
+module
+
+public import BoxMoments.Ratio.RootCount
 
 /-!
 # Homogeneous evaluation and the affine root obtained by division
 -/
+
+@[expose] public section
 
 noncomputable section
 

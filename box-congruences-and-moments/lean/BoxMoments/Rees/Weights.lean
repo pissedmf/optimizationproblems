@@ -1,5 +1,7 @@
-import BoxMoments.Rees.Units
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+module
+
+public import BoxMoments.Rees.Units
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 
 /-!
 # Three independent ideal filtrations
@@ -8,6 +10,8 @@ A Laurent monomial of degree (i,j,k) is charged to the positive
 parts of the degrees. Coefficients may have denominators that are
 positive integers times powers of one designated ring element.
 -/
+
+@[expose] public section
 
 noncomputable section
 

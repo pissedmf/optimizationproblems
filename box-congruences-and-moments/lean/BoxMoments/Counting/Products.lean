@@ -1,5 +1,7 @@
-import BoxMoments.Counting.PathEndpoint
-import BoxMoments.Polynomial.Clearing
+module
+
+public import BoxMoments.Counting.PathEndpoint
+public import BoxMoments.Polynomial.Clearing
 
 /-!
 # Separate factors, modular hyperbolas and distinct products
@@ -8,6 +10,8 @@ The two local tests both apply to a product equation with unit target.
 The path proof works in all dimensions. The partial-coefficient proof
 uses the complementary product directly.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,13 +26,13 @@ omit [DecidableEq ι] in
 theorem volume_le_budget (hd : ∀ i, 0 < d i) (hh : ∀ i, 0 < H i) :
     volume H ≤ budget d (sides H) univ := by
   rw [← show budget (fun _ : ι => 1) (sides H) univ = volume H from budget_one _ _]
-  exact prod_le_prod (fun i _ => pow_nonneg (Nat.cast_nonneg _) _)
+  exact prod_le_prod₀ (fun i _ => pow_nonneg (Nat.cast_nonneg _) _)
     (fun i _ => pow_le_pow_right₀ (sides_ge_one hh i) (hd i))
 
 theorem fits_rect {L : ι → ℝ} (hl : ∀ i, 1 ≤ L i) (h : budget d L univ ≤ Q) :
     Path.Fits (Grid.rect d) L Q := by
   intro e he
-  exact le_trans (prod_le_prod (fun i _ => pow_nonneg (zero_le_one.trans (hl i)) _)
+  exact le_trans (prod_le_prod₀ (fun i _ => pow_nonneg (zero_le_one.trans (hl i)) _)
     (fun i _ => pow_le_pow_right₀ (hl i) (Grid.mem_rect.mp he i))) h
 
 /-- Real lengths with the sharper maximum version of the cost in Corollary 1.2. -/
@@ -92,7 +96,7 @@ theorem product_top {P : ι → Polynomial (ZMod q)} {c : ZMod q} (hd : ∀ i, 0
   have hz := coeff_eq_zero_of_natDegree_lt
     (p := (1 : Polynomial (ZMod q))) (n := d i) (by simpa using hd i)
   have hz' : (∏ j, if j ∈ J then (1 : Polynomial (ZMod q)).coeff (d j) else
-      (1 : Polynomial (ZMod q)).eval (x j)) = 0 := prod_eq_zero (mem_univ i) (by rw [if_pos hi, hz])
+      (1 : Polynomial (ZMod q)).eval (x j)) = 0 := prod_eq_zero (mem_univ i) (by rw [ite_eq_left hi, hz])
   rw [hz', mul_zero, sub_zero, ← univ_inter Jᶜ,
     ← prod_ite_mem]
   refine prod_congr rfl fun j _ => ?_
@@ -116,7 +120,7 @@ theorem products_of_leading (hd : ∀ i, 0 < d i) (h : Leading.Tiled d 1 ε A) :
   have hunit := product_unit Jᶜ (fun i => (P i).eval (x i : ZMod q))
     (fun i _ => isUnit_of_dvd_unit (dvd_prod_of_mem (fun j => (P j).eval (x j : ZMod q)) (mem_univ i)) hp')
   rw [conductor_unit hunit, one_mul]
-  exact (prod_le_prod_of_subset_of_one_le (subset_univ J)
+  exact (prod_le_prod_of_subset_of_one_le₀ (subset_univ J)
     (fun i _ => pow_nonneg (zero_le_one.trans (hl i)) _)
     (fun i _ _ => one_le_pow₀ (hl i))).trans hu
 

@@ -1,8 +1,12 @@
-import BoxMoments.Triples.Loss
+module
+
+public import BoxMoments.Triples.Loss
 
 /-!
 # Selecting a full target with sufficient precision
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +41,7 @@ theorem star_le {m : Index → ℕ} (hm : ∀ i, 0 < m i) : lossStar m ≤ ((uni
   have hq : 0 < Q := lcm_pos hm _
   have hh : paid Q.primeFactors (table m) ≤ Q := by
     refine le_trans ?_ (Nat.prod_primeFactors_pow_factorization hq.ne').ge
-    refine prod_le_prod' fun p hp => Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).pos ?_
+    refine prod_le_prod fun p hp => Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hp).pos ?_
     exact (fee_le _).trans (table_max m hm p univ).le
   have h1 : 1 ≤ (Q:ℝ) := Nat.one_le_cast.mpr hq
   apply le_of_pow_le_pow_left₀ (n := 4) (by decide) (Nat.cast_nonneg _)

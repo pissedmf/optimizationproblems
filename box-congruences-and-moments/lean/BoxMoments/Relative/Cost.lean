@@ -1,5 +1,7 @@
-import BoxMoments.Parameters.Order
-import Mathlib.Algebra.MvPolynomial.Degrees
+module
+
+public import BoxMoments.Parameters.Order
+public import Mathlib.Algebra.MvPolynomial.Degrees
 
 /-!
 # Clearing poles of an integral polynomial
@@ -8,6 +10,8 @@ If each coordinate has pole order at most s, a polynomial of total
 degree b has pole order at most bs. The valuation of zero is infinite,
 so zero coefficients and zero evaluations require no exclusions.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,10 +41,10 @@ theorem polynomial_order (x : ι → F) (f : MvPolynomial ι ℤ) {s : ℤ} (hs 
     (hx : ∀ i, ↑(-s) ≤ P.v (x i)) {b : ℕ} (hb : f.totalDegree ≤ b) :
     ↑(-((b:ℤ) * s)) ≤ P.v (eval₂Hom (Int.castRingHom F) x f) := by
   have ht (d : ι →₀ ℕ) (hd : d ∈ f.support) :
-      ↑(-((b:ℤ) * s)) ≤ P.v ((Int.castRingHom F) (coeff d f) *
+      ↑(-((b:ℤ) * s)) ≤ P.v ((Int.castRingHom F) (f.coeff d) *
         ∏ i ∈ d.support, x i ^ d i) := by
-    have hc : 0 ≤ P.v ((Int.castRingHom F) (coeff d f)) := by
-      simpa [Place.atLeast] using P.atLeast_const ((coeff d f : ℤ) : k)
+    have hc : 0 ≤ P.v ((Int.castRingHom F) (f.coeff d)) := by
+      simpa [Place.atLeast] using P.atLeast_const ((f.coeff d : ℤ) : k)
     have hd' : (∑ i ∈ d.support, (d i:ℤ)) ≤ (b:ℤ) := by
       exact_mod_cast (le_totalDegree hd).trans hb
     rw [P.v.map_mul]
@@ -51,7 +55,7 @@ theorem polynomial_order (x : ι → F) (f : MvPolynomial ι ℤ) {s : ℤ} (hs 
     exact mul_le_mul_of_nonneg_right hd' hs
   rw [coe_eval₂Hom,eval₂_eq]
   suffices he : ∀ t : Finset (ι →₀ ℕ), t ⊆ f.support →
-      ↑(-((b:ℤ) * s)) ≤ P.v (∑ d ∈ t, (Int.castRingHom F) (coeff d f) *
+      ↑(-((b:ℤ) * s)) ≤ P.v (∑ d ∈ t, (Int.castRingHom F) (f.coeff d) *
         ∏ i ∈ d.support, x i ^ d i) from he _ (Subset.refl _)
   classical
   intro t

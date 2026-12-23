@@ -1,4 +1,6 @@
-import BoxMoments.EdgeWidths.High
+module
+
+public import BoxMoments.EdgeWidths.High
 
 /-!
 # The union of all two-deep events
@@ -6,6 +8,8 @@ import BoxMoments.EdgeWidths.High
 A choice with all three depths equal to two is permitted. Disjoint
 assignment of each collision avoids any assumption on overlaps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

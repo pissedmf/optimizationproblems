@@ -1,4 +1,6 @@
-import BoxMoments.Support.Lifts
+module
+
+public import BoxMoments.Support.Lifts
 
 /-!
 # Tests on a tuple of integral sites
@@ -7,6 +9,8 @@ The coefficient variables occur linearly. Each test has a coefficient
 one. The result applies to the evaluations of a full polynomial system
 and also to the entire list of partial leading coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

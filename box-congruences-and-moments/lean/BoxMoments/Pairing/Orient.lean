@@ -1,6 +1,8 @@
-import BoxMoments.Pairing.Depth
-import BoxMoments.Arithmetic.Strata
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
+module
+
+public import BoxMoments.Pairing.Depth
+public import BoxMoments.Arithmetic.Strata
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
 /-!
 # Choosing the reading before estimating a profile
@@ -8,6 +10,8 @@ import Mathlib.NumberTheory.ArithmeticFunction.Misc
 The only numerical ordering used here is that of the two gcds. It is
 equivalent to comparing the two logarithmically weighted depths in (10.3).
 -/
+
+@[expose] public section
 
 noncomputable section
 

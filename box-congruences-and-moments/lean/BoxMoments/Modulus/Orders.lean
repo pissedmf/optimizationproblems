@@ -1,9 +1,13 @@
-import BoxMoments.Modulus.Replacement
-import BoxMoments.Counting.Leading
+module
+
+public import BoxMoments.Modulus.Replacement
+public import BoxMoments.Counting.Leading
 
 /-!
 # Polynomial cost and preservation of truncated orders
 -/
+
+@[expose] public section
 
 noncomputable section
 

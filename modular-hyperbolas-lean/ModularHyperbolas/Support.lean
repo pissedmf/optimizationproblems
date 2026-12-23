@@ -1,9 +1,11 @@
-import ModularHyperbolas.Counting
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Combinatorics.Nullstellensatz
+module
+
+public import ModularHyperbolas.Counting
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Combinatorics.Nullstellensatz
 
 /-!
 # Evaluation on products and extraction of a single-site equation
@@ -13,6 +15,8 @@ at a time. For the final step of §3 the exceptional polynomial is an input.
 Its construction by the height inequality and birational geometry lies outside
 these results.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Support
 
@@ -48,7 +52,7 @@ theorem eq_zero_of_grid [Finite σ] (P : MvPolynomial σ K) (grid : σ → Finse
   by_contra hP
   obtain ⟨d, hd, heq⟩ :=
     P.support.exists_mem_eq_sup (support_nonempty.mpr hP) (fun d => d.degree)
-  obtain ⟨x, hx, hne⟩ := combinatorial_nullstellensatz_exists_eval_nonzero P d
+  obtain ⟨x, hx, hne⟩ := combinatorial_nullstellensatz_exists_eval_ne_zero P d
     (mem_support_iff.mp hd) heq grid (fun i => (monomial_le_degreeOf i hd).trans_lt (hsize i))
   exact hne (hzero x hx)
 
@@ -323,7 +327,7 @@ theorem support_of_cost (hn : 0 < n) {γ : ℝ} (hg : 0 < γ) (hg' : γ < 1 / 2)
     have hM : volume H ≤ q := by
       exact_mod_cast hvol.trans (Real.rpow_le_self_of_one_le hq₁ (by linarith))
     have hside : H i ≤ volume H :=
-      Finset.single_le_prod' (fun j _ => hH j) (Finset.mem_univ i)
+      Finset.single_le_prod (fun j _ => hH j) (Finset.mem_univ i)
     exact equation_of_short_side i
       (hside.trans (hM.trans (hsmall.trans (le_max_left ..)))) (fun _ hx => hx.1)
   · have hm : 0 < (volume H : ℝ) := by

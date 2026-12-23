@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Mixed
+module
+
+public import BoxMoments.Analysis.Mixed
 
 /-!
 # Collision sets, reduction and the sumset inequality
@@ -6,6 +8,8 @@ import BoxMoments.Analysis.Mixed
 The comparison works between unrelated finite target spaces. This makes
 it possible to keep the old supports when reducing a modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

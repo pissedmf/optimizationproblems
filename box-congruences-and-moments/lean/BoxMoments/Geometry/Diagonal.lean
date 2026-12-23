@@ -1,8 +1,12 @@
-import BoxMoments.Geometry.Model
+module
+
+public import BoxMoments.Geometry.Model
 
 /-!
 # Choosing the number of sites and bounding the first height
 -/
+
+@[expose] public section
 
 noncomputable section
 

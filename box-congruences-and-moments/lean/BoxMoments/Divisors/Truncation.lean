@@ -1,10 +1,14 @@
-import BoxMoments.Divisors.Smooth
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+module
+
+public import BoxMoments.Divisors.Smooth
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 /-!
 # Coefficient fields modulo a power of a uniformizer
 -/
+
+@[expose] public section
 
 noncomputable section
 

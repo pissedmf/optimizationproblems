@@ -1,5 +1,7 @@
-import BoxMoments.PathGeometry.Exclude
-import BoxMoments.Geometry.Leading
+module
+
+public import BoxMoments.PathGeometry.Exclude
+public import BoxMoments.Geometry.Leading
 
 /-!
 # The strict path estimate from fixed geometric models
@@ -8,6 +10,8 @@ The split at the polynomial bound for q takes place after choosing
 the support. The tests for small moduli use lifts avoiding the final
 exceptional open. Large moduli supply exact equations of bounded height.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Families.Smooth
-import BoxMoments.LocalHeights.Lift
+module
+
+public import BoxMoments.Families.Smooth
+public import BoxMoments.LocalHeights.Lift
 
 /-!
 # Integral points on the common affine chart
@@ -8,6 +10,8 @@ Here the parameter is any integral tuple, not necessarily a specialization
 of our sequence. The metric data and divisor classes can therefore be
 fixed before any index, exceptional set or auxiliary prime is selected.
 -/
+
+@[expose] public section
 
 noncomputable section
 

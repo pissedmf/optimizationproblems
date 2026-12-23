@@ -1,5 +1,7 @@
-import BoxMoments.Triples.Tiling
-import BoxMoments.Divisors.Padic
+module
+
+public import BoxMoments.Triples.Tiling
+public import BoxMoments.Divisors.Padic
 
 /-!
 # The three-list bound and the sharp cases of Theorem 11.1
@@ -7,6 +9,8 @@ import BoxMoments.Divisors.Padic
 The loss only enters the full-volume term. The two counting inputs have
 dimensions two and three. The remaining inputs enter via the two-list theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 

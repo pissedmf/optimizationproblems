@@ -1,4 +1,6 @@
-import BoxMoments.Deformations.ClusterBase
+module
+
+public import BoxMoments.Deformations.ClusterBase
 
 /-!
 # Simultaneous comparison for the polynomial path classes
@@ -7,6 +9,8 @@ The original curve and its reductions determine the degree vector.
 There is no hypothesis on the growth of escaping vectors or on
 local dimensions of individual projected loci.
 -/
+
+@[expose] public section
 
 noncomputable section
 

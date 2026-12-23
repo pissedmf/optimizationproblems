@@ -1,4 +1,6 @@
-import BoxMoments.Jets.Survival
+module
+
+public import BoxMoments.Jets.Survival
 
 /-!
 # The universal rescaled Taylor series
@@ -7,6 +9,8 @@ Its coefficients are actual polynomials in the weighted table. At
 a point of the family it is the rescaled local section. At infinity
 it is a polynomial path of degree at most K.
 -/
+
+@[expose] public section
 
 noncomputable section
 

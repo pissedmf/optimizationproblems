@@ -1,4 +1,6 @@
-import BoxMoments.Reductions.Frequencies
+module
+
+public import BoxMoments.Reductions.Frequencies
 
 /-!
 # Three necessary congruences for a short period at level five
@@ -7,6 +9,8 @@ The edges in cyclic order are p on 12, r on 23 and s on 31.
 All primes exceed or equal P. After removing the compulsory powers
 from the period the two long coordinates are at most P T in magnitude.
 -/
+
+@[expose] public section
 
 noncomputable section
 

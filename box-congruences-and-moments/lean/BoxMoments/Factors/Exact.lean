@@ -1,5 +1,7 @@
-import BoxMoments.Factors.Boundary
-import BoxMoments.Factors.Specialize
+module
+
+public import BoxMoments.Factors.Boundary
+public import BoxMoments.Factors.Specialize
 
 /-!
 # Lemma 2.1 for an exact identity
@@ -8,6 +10,8 @@ Only linear independence of each block and the field structure are
 needed. A single nonzero projection of each original value suffices,
 so no divisor theory on a finite extension is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Obstruction.Period
+module
+
+public import BoxMoments.Obstruction.Period
 
 /-!
 # Removing the compulsory powers from a polynomial period
 -/
+
+@[expose] public section
 
 noncomputable section
 

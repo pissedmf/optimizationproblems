@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Normalize
+module
+
+public import BoxMoments.Divisors.Normalize
 
 /-!
 # One family for each oriented degree pair
@@ -7,6 +9,8 @@ The index includes the prime, every available precision and the two input
 polynomials. Consequently the clearing factor in the conclusion is uniform
 in all these variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

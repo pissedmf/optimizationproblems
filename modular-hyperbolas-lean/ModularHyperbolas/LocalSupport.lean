@@ -1,5 +1,7 @@
-import ModularHyperbolas.Support
-import ModularHyperbolas.ChineseRemainder
+module
+
+public import ModularHyperbolas.Support
+public import ModularHyperbolas.ChineseRemainder
 
 /-!
 # Uniform support for local equations on translated boxes
@@ -9,6 +11,8 @@ Both the congruence and the gradient are transferred by translating the
 polynomial before imposing the height estimate. The rational equation is
 then translated back to the original integer sites.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Support
 
@@ -105,7 +109,7 @@ theorem uniformSupport_of_cost (hn : 0 < n) {d : Fin n → ℕ} (hd : ∀ i, 0 <
   have hM : (volume H : ℝ) ≤ (q : ℝ) ^ (1 - γ) := by
     apply le_trans _ hvol
     apply Nat.cast_le.mpr
-    apply Finset.prod_le_prod' (s := Finset.univ)
+    apply Finset.prod_le_prod (s := Finset.univ)
     intro i _
     simpa only [pow_one] using Nat.pow_le_pow_right (hH i) (show 1 ≤ d i from hd i)
   refine transfer_equation (a := a) ?_

@@ -1,4 +1,6 @@
-import BoxMoments.Curves.Poles
+module
+
+public import BoxMoments.Curves.Poles
 
 /-!
 # A polynomial form of Lüroth's theorem
@@ -6,6 +8,8 @@ import BoxMoments.Curves.Poles
 For an intermediate field containing a nonconstant polynomial, choose
 a polynomial generator. Its polynomial elements are compositions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

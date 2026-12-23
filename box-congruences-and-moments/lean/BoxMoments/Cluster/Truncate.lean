@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Filtration
+module
+
+public import BoxMoments.Cluster.Filtration
 
 /-!
 # Normalizing the jet controls the whole series
@@ -8,6 +10,8 @@ one of the first K has order exactly -g. Normalize just this finite
 table. The scale has order at least g/K, which suffices to discard
 every higher coefficient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

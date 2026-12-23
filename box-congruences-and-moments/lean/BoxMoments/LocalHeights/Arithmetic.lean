@@ -1,5 +1,7 @@
-import BoxMoments.Sections.Comparison
-import BoxMoments.Metrics.Size
+module
+
+public import BoxMoments.Sections.Comparison
+public import BoxMoments.Metrics.Size
 
 /-!
 # Metrized relations between divisor classes
@@ -8,6 +10,8 @@ An identification of rational frames allows a nonzero rational change of
 generator and a change of metric. An inequality also carries an effective
 remainder represented by its canonical section off the support.
 -/
+
+@[expose] public section
 
 noncomputable section
 

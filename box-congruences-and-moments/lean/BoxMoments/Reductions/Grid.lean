@@ -1,8 +1,12 @@
-import BoxMoments.Reductions.Edge
+module
+
+public import BoxMoments.Reductions.Edge
 
 /-!
 # Original coordinates, three class moduli and three reduced equations
 -/
+
+@[expose] public section
 
 noncomputable section
 

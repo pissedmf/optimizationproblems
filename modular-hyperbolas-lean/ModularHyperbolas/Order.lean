@@ -1,5 +1,7 @@
-import ModularHyperbolas.LargeR
-import ModularHyperbolas.Contact
+module
+
+public import ModularHyperbolas.LargeR
+public import ModularHyperbolas.Contact
 
 /-!
 # From contact profiles to component orders
@@ -10,6 +12,8 @@ a family of depths as in Lemma 8.1. The separate hypothesis `Motion` is the
 weighted estimate from Section 9. Constructing these data from the algebraic
 curves and proving that estimate are geometric steps outside this module.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -51,7 +55,7 @@ theorem threshold_spec {T : Finset α} {E : ℕ} {m : ℝ} (hm : 0 < m)
     (∑ a, min (p.threshold m i) (p.D.val (p.z i) (p.root a))) = m ∧
     ∀ t < p.threshold m i, (∑ a, min t (p.D.val (p.z i) (p.root a))) < m := by
   have h := (Contact.exists_threshold p.D (p.z i) p.root hm (hv.2 i hi)).choose_spec
-  rw [threshold, dif_pos ⟨hm, hv.2 i hi⟩]
+  rw [threshold, dite_eq_left ⟨hm, hv.2 i hi⟩]
   exact ⟨h.1, h.2.2⟩
 
 /-- The full contribution of site `i` moved with partners `P` held fixed. -/

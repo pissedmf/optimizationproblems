@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Strict
+module
+
+public import BoxMoments.Pairing.Strict
 
 /-!
 # Shortening a tile at a polynomially bounded modulus
 -/
+
+@[expose] public section
 
 noncomputable section
 

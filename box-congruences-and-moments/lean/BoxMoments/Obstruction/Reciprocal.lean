@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.CRT
+module
+
+public import BoxMoments.Obstruction.CRT
 
 /-!
 # The local laws are the reduced reciprocal equations
@@ -8,6 +10,8 @@ second has residue 1. The phases are 1 and p−1. A relative sign
 σ gives the indicated target, with exactly one factor p divided
 out of the cleared equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Birational.Divisors
+module
+
+public import BoxMoments.Birational.Divisors
 
 /-!
 # Tensor product metric of canonical sections
@@ -7,6 +9,8 @@ To read a quotient of nested ideals use metrics on the smaller divisor
 and the effective difference. Their product is a metric on the larger
 divisor. Division then recovers the chosen difference metric exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,8 +36,8 @@ def product : Section Ω where
     bad := M.effective.bad ∪ N.effective.bad
     upper p hp x := by
       rw [Finset.mem_union,not_or] at hp
-      exact mul_le_one₀ (M.effective.upper p hp.1 x) (N.effective.positive x |>.2 p).le
-        (N.effective.upper p hp.2 x)
+      exact (mul_le_of_le_one_left (N.effective.positive x |>.2 p).le
+        (M.effective.upper p hp.1 x)).trans (N.effective.upper p hp.2 x)
     other p _ := by
       have hb (A : Section Ω) : ∃ C, ∀ z, A.norm p z ≤ C := by
         by_cases hp : p ∈ A.effective.bad

@@ -1,5 +1,7 @@
-import BoxMoments.Moments.Adelic
-import BoxMoments.Moments.Two
+module
+
+public import BoxMoments.Moments.Adelic
+public import BoxMoments.Moments.Two
 
 /-!
 # The last record at the top order
@@ -7,6 +9,8 @@ import BoxMoments.Moments.Two
 The first index reaching the highest level has a large increment.
 This gives both tests in Section 11 using the same order of the inputs.
 -/
+
+@[expose] public section
 
 open Finset BoxMoments.Adelic
 
@@ -45,7 +49,7 @@ variable [LinearOrder ι]
 
 theorem first_peak (hr : r < J.sup b) :
     ∃ i ∈ J, b i = J.sup b ∧ (earlier J i).sup b ≤ below J b := by
-  have hj : J.Nonempty := nonempty_iff_ne_empty.mpr (by rintro rfl; simp at hr)
+  have hj : J.Nonempty := ne_empty_iff_nonempty.mp (by rintro rfl; simp at hr)
   obtain ⟨u,hu,hm⟩ := exists_mem_eq_sup J hj b
   let T := J.filter (fun i => b i = J.sup b)
   have ht : T.Nonempty := ⟨u,mem_filter.mpr ⟨hu,hm.symm⟩⟩

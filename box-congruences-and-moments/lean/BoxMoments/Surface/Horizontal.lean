@@ -1,7 +1,9 @@
-import BoxMoments.Surface.Orders
-import Mathlib.RingTheory.Ideal.UFD
-import Mathlib.RingTheory.Multiplicity
-import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+module
+
+public import BoxMoments.Surface.Orders
+public import Mathlib.RingTheory.Ideal.UFD
+public import Mathlib.RingTheory.Multiplicity
+public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 /-!
 # Prime divisors meeting the affine chart
@@ -11,6 +13,8 @@ Use its height-one prime ideals as the horizontal prime divisors.
 A generator has multiplicity one at its own prime and zero at
 every other one.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,10 +47,11 @@ theorem eq_of_dvd (Q : Horizontal) (h : P.equation ∣ Q.equation) : P = Q :=
 
 def mult (f : Affine) (P : Horizontal) := multiplicity P.equation f
 
-theorem self : mult P.equation P = 1 := multiplicity_self
+theorem self : mult P.equation P = 1 :=
+  multiplicity_self (FiniteMultiplicity.of_prime_left P.prime P.prime.ne_zero)
 
 theorem other {P Q : Horizontal} (h : Q ≠ P) : mult P.equation Q = 0 :=
-  multiplicity_eq_zero.mpr (fun he => h (Q.eq_of_dvd P he))
+  multiplicity_eq_zero_of_not_dvd (fun he => h (Q.eq_of_dvd P he))
 
 theorem finite {f : Affine} (hf : f ≠ 0) : (Function.support (mult f)).Finite := by
   classical
@@ -56,7 +61,7 @@ theorem finite {f : Affine} (hf : f ≠ 0) : (Function.support (mult f)).Finite 
     (normalizedFactors f).toFinset.finite_toSet.image _
   apply (h.preimage (f := Subtype.val) Subtype.val_injective.injOn).subset
   intro Q hQ
-  have hd := not_not.mp (mt multiplicity_eq_zero.mpr hQ)
+  have hd := not_not.mp (mt multiplicity_eq_zero_of_not_dvd hQ)
   obtain ⟨g,hg,ha⟩ := exists_mem_normalizedFactors_of_dvd hf (prime Q).irreducible hd
   exact ⟨g,Multiset.mem_toFinset.mpr hg,
     (Ideal.span_singleton_eq_span_singleton.mpr ha.symm).trans (span Q).symm⟩

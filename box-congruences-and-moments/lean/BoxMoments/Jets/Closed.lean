@@ -1,8 +1,12 @@
-import BoxMoments.Jets.Curve
+module
+
+public import BoxMoments.Jets.Curve
 
 /-!
 # Equations over the function field cut out a closed set
 -/
+
+@[expose] public section
 
 noncomputable section
 

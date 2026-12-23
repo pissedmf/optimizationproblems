@@ -1,5 +1,7 @@
-import BoxMoments.Counting.Leading
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import BoxMoments.Counting.Leading
+public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # Transport of local polynomial tests
@@ -9,6 +11,8 @@ Q/h. It is additive and injective, and commutes with partial extraction
 at integer points. Orthogonal prime components can then be added and
 their orders multiply.
 -/
+
+@[expose] public section
 
 noncomputable section
 

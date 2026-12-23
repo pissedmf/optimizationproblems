@@ -1,6 +1,8 @@
-import BoxMoments.Clustered.Conclusion
-import BoxMoments.Deformations.Estimate
-import BoxMoments.Deformations.Recovery
+module
+
+public import BoxMoments.Clustered.Conclusion
+public import BoxMoments.Deformations.Estimate
+public import BoxMoments.Deformations.Recovery
 
 /-!
 # Clustered interpolation on a chart of maps
@@ -8,6 +10,8 @@ import BoxMoments.Deformations.Recovery
 One polynomial projection recovers every site. The simultaneous
 height bound needs finite fibres only at the initial tuple.
 -/
+
+@[expose] public section
 
 noncomputable section
 

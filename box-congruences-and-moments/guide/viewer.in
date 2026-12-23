@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Read the proof sketches and explore the dependencies of the Lean declarations for Box congruences and reciprocal moments.">
+<title>Proof graph · Box congruences and reciprocal moments</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f6;--paper:#fff;--ink:#162c40;--soft:#526675;--quiet:#f1f4f5;--rule:#d4dcdf;--edge:#849ba4;--link:#00685d;--lean:#006c5d;--conditional:#235fa2;--ref:#764b96;--model:#98500f;--limit:#a43943;--hover:#f4f9fa;--focus:#337dba;--radius:10px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#11191e;--paper:#17242d;--ink:#edf3f5;--soft:#afbec8;--quiet:#1d303b;--rule:#354651;--edge:#718692;--link:#78ddce;--lean:#70d7bf;--conditional:#88bbf7;--ref:#d8aae9;--model:#f3bc7a;--limit:#ff929d;--hover:#233b48;--focus:#7cb9ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid var(--rule);background:var(--paper);border-radius:7px;padding:8px 10px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover,summary:hover{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,p,h3{margin:0}
+h1{font:500 clamp(24px,3.1vw,38px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:4px 0 9px}
+h2{font:500 clamp(22px,2.1vw,28px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+h3{font-size:15px;font-weight:650}
+header{background:var(--paper);border-bottom:1px solid var(--rule)}
+.shell{max-width:1510px;padding:0 4vw;margin:auto}
+.headrow,.bar,.links,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.headrow{padding:25px 0 23px}
+.eyebrow,.caption{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--soft);font-weight:700}
+.eyebrow{color:var(--link)}
+.small,#stats,.hint,footer{font-size:13px;color:var(--soft)}
+#stats,.counter{font-variant-numeric:tabular-nums}
+.links{justify-content:flex-start;font-size:14px;gap:17px}
+nav[aria-label="View"]{display:flex;gap:4px;background:var(--quiet);border-radius:10px;padding:4px;flex-wrap:wrap}
+nav button{font-size:14px;font-weight:600;border:none;background:transparent;padding:8px 14px}
+nav button[aria-pressed="true"]{background:var(--paper);box-shadow:0 1px 3px #0001;color:var(--link)}
+.bar{padding:17px 0}
+.legend{justify-content:flex-start;gap:14px;font-size:12px}
+[data-kind="lean"]{--t:var(--lean)}
+[data-kind="conditional"]{--t:var(--conditional)}
+[data-kind="ref"]{--t:var(--ref)}
+[data-kind="model"]{--t:var(--model)}
+[data-kind="limit"],[data-kind="gap"]{--t:var(--limit)}
+.kind[data-kind="gap"]::before{border-radius:1px;transform:rotate(45deg)}
+.chain{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+.chain summary{padding:6px 0}
+.chain ol{padding:0 0 0 22px;margin:6px 0 10px}
+.chain li{padding:3px 0;overflow-wrap:anywhere}
+.chain small{font-size:12px;color:var(--soft);margin-left:9px}
+.traces{margin-top:18px}
+.kind{color:var(--t,var(--soft));display:inline-flex;gap:6px;align-items:center;font-weight:600}
+.kind::before{content:"";height:8px;width:8px;display:inline-block;background:var(--t,var(--edge));border-radius:50%;flex:none}
+.kind[data-kind="conditional"]::before{background:transparent;border:2px solid var(--t);height:6px;width:6px}
+.kind[data-kind="model"]::before,.kind[data-kind="ref"]::before{border-radius:1px}
+.kind[data-kind="model"]::before{transform:rotate(45deg)}
+.kind[data-kind="limit"]::before{background:none;border:1.5px dashed var(--t);border-radius:1px}
+.workspace{display:grid;grid-template-columns:minmax(232px,280px) minmax(0,1fr);gap:22px;align-items:start}
+aside,main{min-width:0}
+aside{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding-bottom:6px}
+.tools{display:grid;gap:8px}
+.tools input,.tools select{width:100%;padding:10px 11px;font-size:14px}
+.search-result{display:flex;justify-content:space-between;align-items:center;padding:12px 1px 8px;font-size:12px}
+#catalog{overflow-y:auto;scrollbar-width:thin;padding:2px 6px 5px 3px;scroll-padding:5px}
+#catalog a{display:flex;padding:9px 8px 10px;gap:8px;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid transparent;border-radius:7px;line-height:1.4;min-width:0;border-bottom-color:var(--rule)}
+#catalog a:hover{background:var(--hover)}
+#catalog a[aria-current]{background:var(--paper);border-color:var(--t,var(--link));box-shadow:inset 3px 0 var(--t,var(--link));font-weight:600}
+#catalog small{color:var(--t,var(--soft));font-weight:650;min-width:29px}
+#catalog span{min-width:0;overflow-wrap:anywhere}
+#catalog button{width:100%;font-size:13px;margin-top:9px}
+.box{background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);margin-bottom:14px}
+.graph-head{border-bottom:1px solid var(--rule);padding:15px 21px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.graph-head button{font-size:13px;padding:6px 12px}
+#network{position:relative;padding:20px;isolation:isolate}
+#flow{position:absolute;inset:0;pointer-events:none;z-index:-1}
+#columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);column-gap:5%;align-items:center;min-height:220px}
+.lane{display:flex;flex-direction:column;gap:9px;min-width:0}
+.lane .caption{margin:0 0 3px}
+.node{display:block;position:relative;background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--t,var(--edge));border-radius:7px;padding:11px 12px;color:var(--ink);text-decoration:none;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+a.node:hover{background:var(--hover);border-color:var(--t,var(--link))}
+.node b,.node code{display:block;margin-top:4px;font-size:14px;font-weight:600}
+code{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word}
+.node small{font-size:11px;color:var(--t,var(--soft));font-weight:600}
+#current{padding:18px 16px;border:1.5px solid var(--t,var(--link));background:color-mix(in srgb,var(--t,var(--link)) 6%,var(--paper));box-shadow:0 3px 9px #00000008;border-radius:var(--radius)}
+#current .kind{font-size:12px}
+#current h2,#current code{margin-top:10px}
+#current code{font-size:16px;display:block}
+#current .paper-no{font-size:14px;color:var(--soft);margin-top:4px}
+.lane button{font-size:13px;padding:7px 8px}
+#detail{border-top:1px solid var(--rule);padding:17px 21px 20px}
+#detail p{max-width:80ch;margin:8px 0 12px}
+#detail .links{font-size:13.5px}
+.section{padding:18px 21px}
+.section .hint{margin:6px 0 12px}
+.taglist{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.taglist a{border-radius:6px;padding:6px 9px;color:var(--t,var(--ink));text-decoration:none;background:color-mix(in srgb,var(--t,var(--soft)) 7%,var(--paper));font-size:13px;font-weight:550}
+.taglist a:hover{text-decoration:underline}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 0;border-top:1px solid var(--rule)}
+.proof:last-child{padding-bottom:0}
+.proof .small{display:block;overflow-wrap:anywhere;font-size:12px}
+.proof>a:last-child{font-size:13px}
+details{font-size:14px}
+details p{margin:9px 0 0;max-width:85ch}
+summary{font-weight:600}
+footer{padding:20px 0 35px}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+ .shell{padding:0 2.5vw}.workspace{grid-template-columns:225px minmax(0,1fr);gap:14px}
+ #network{padding:16px}.node{padding:9px}.node b,.node code{font-size:13px}#current{padding:12px}#current code{font-size:14px}
+}
+@media(max-width:930px){
+ .workspace{display:flex;flex-direction:column}.workspace>*{width:100%}
+ aside{position:static;max-height:none}
+ .tools{grid-template-columns:3fr 2fr}
+ #catalog{max-height:172px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+ #catalog a{padding:9px;min-height:43px}
+}
+@media(max-width:660px){
+ .headrow{padding:18px 0}.shell{padding:0 14px}
+ .tools{grid-template-columns:1fr}.tools input,.tools select{font-size:16px}
+ .bar{gap:10px;padding:12px 0}.legend{gap:6px 12px}#catalog{display:flex;flex-direction:column;max-height:141px}
+ #columns{display:flex;flex-direction:column;align-items:stretch;gap:26px}
+ .lane{gap:6px}#current{padding:14px}.node{padding:10px 11px}.node b{margin-top:3px;font-size:14px}
+ .graph-head{padding:12px;gap:9px}.graph-head .hint{width:100%}
+ .section,#detail{padding:14px}
+ .proof{gap:9px}nav[aria-label="View"]{width:100%}nav button{flex:1;padding:9px 6px;font-size:13px}
+ #network{padding:12px}.taglist a{padding:9px}
+}
+@media print{
+ aside,nav,header .links,.graph-head button,.bar .legend{display:none!important}
+ .workspace{display:block} .box{break-inside:avoid} #columns{display:grid} *{color:#162c40!important;background:white!important}
+}
+</style>
+</head>
+<body>
+<header><div class="shell"><div class="headrow"><div>
+<div class="eyebrow">Number theory &nbsp; / &nbsp; Proof graph</div>
+<h1>Box congruences and reciprocal moments</h1>
+<p id="stats"></p>
+</div><div class="links"><a id="paper">Read paper ↗</a><a id="repo">Proof map ↗</a></div></div></div></header>
+<div class="shell">
+<div class="bar"><nav aria-label="View"><button id="guide" type="button" aria-pressed="true">Paper results</button><button id="terms" type="button" aria-pressed="false">Lean declarations</button></nav><div id="legend" class="legend"></div></div>
+<div class="workspace">
+<aside aria-label="Index">
+<div class="tools"><input type="search" id="query" aria-label="Find a result or declaration" autocomplete="off" placeholder="Find a name or number">
+<select id="filter" aria-label="Filter by proof status"></select></div>
+<div class="search-result"><span id="found" class="small" aria-live="polite"></span><span class="caption">Index</span></div>
+<div id="catalog"></div>
+</aside>
+<main>
+<div class="box">
+<div class="graph-head"><h3 id="viewtitle">Proof route</h3><span class="hint" id="hint">Follow a node to inspect the next step.</span><button id="back" type="button" hidden>← Previous</button></div>
+<div id="network"><svg id="flow" aria-hidden="true"></svg><div id="columns">
+<div id="parents" class="lane"></div>
+<div id="current" aria-live="polite"></div>
+<div id="children" class="lane"></div>
+</div></div>
+<div id="detail"></div>
+</div>
+<div id="assumptions" class="box section"></div>
+<div id="anchors" class="box section"></div>
+<details class="box section">
+<summary>What the arrows mean</summary>
+<p>The paper view is a curated proof sketch. Arrows run from ingredients to consequences. “Data to supply” marks a geometric construction or identification that the Lean model takes as input. “Unfinished step” marks a missing construction in the older proof. The companion argument bypasses it. “Open scope” marks a stronger statement the paper does not claim.</p>
+<p>The Lean view reads references in types and proof terms or definitions. It follows generated helpers to the next named declaration in either project. It omits external library internals and the challenge template. A link may come from a definition used to state the result, even when its proof has no extra assumptions.</p>
+<p>Successful checking proves the stated implication, including any premises in its type. Mathematical accuracy of the identification with a paper claim still calls for human review.</p>
+</details>
+</main>
+</div><footer>Generated from the paper outline and Lean’s compiled declarations. No connection is needed to explore the graph. Source links open on GitHub.</footer>
+</div>
+<noscript>Open the accompanying guide in README.md for links and proof sketches without JavaScript.</noscript>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const D = JSON.parse($('data').textContent);
+const statuses = D.statuses;
+const K = {t:'Theorem or lemma',d:'Definition',i:'Type or structure',o:'Opaque declaration'};
+const byId = new Map(D.nodes.map(n=>[n.id,n]));
+const byName = new Map(D.decls.map((d,i)=>[d[0],i]));
+const short = n => n.replace(/^_private\..+?\.0\./,'').replace(/^BoxMoments\./,'');
+const wrap = n => n.replace(/([._])/g,'$1\u200b');
+const mk = (tag,cls='',txt='') => {
+  const e = document.createElement(tag);
+  if (cls) e.className=cls;
+  e.textContent=txt;
+  return e;
+};
+const link = (url,label,cls='') => {
+  const el = mk('a',cls,label);
+  el.href=url;
+  if(!url.startsWith('#')){el.target='_blank';el.rel='noopener noreferrer'}
+  return el;
+};
+const uniq = a => Array.from(new Set(a));
+const raw = n => D.decls[n];
+const term = n => '#term/'+encodeURIComponent(raw(n)[0]);
+const paper = n => '#paper/'+n;
+const site = 'box-congruences-and-moments/';
+const loc = n => {
+  const [,m,l]=raw(n),[path,mod]=D.modules[m];
+  return D.paths[path]+'/'+mod.replaceAll('.','/')+'.lean#L'+l;
+};
+const src = n => D.base+loc(n);
+const flags = (t,name) => {
+  const d=mk('span','kind',name||statuses[t]);d.dataset.kind=t;return d;
+};
+const expanded = {parents:false,children:false};
+const targets = new Map(D.nodes.map(n=>[n.id,[]]));
+const readers = D.decls.map(()=>[]);
+const into = D.decls.map(()=>[]);
+const from = D.decls.map(row=>uniq([...row[4],...row[5]]));
+D.nodes.forEach(n=>{
+  n.deps.forEach(dep=>targets.get(dep).push(n.id));
+  n.ids.forEach(i=>readers[i].push(n.id));
+});
+from.forEach((xs,i)=>xs.forEach(j=>into[j].push(i)));
+const termId = i=>raw(i)[0];
+const declarationList = D.decls.map((_,i)=>i).sort((a,b)=>short(termId(a)).localeCompare(short(termId(b)),'en'));
+const guideList = D.nodes.slice().sort((a,b)=>{
+  const compare=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+  const priority=k=>/^\d+\./.test(k)?0:k.startsWith('§')?1:2;
+  return priority(a.key)-priority(b.key)||compare(a.key,b.key);
+});
+const words=D.decls.map(([name,m])=>(name+' '+D.modules[m][1]).toLowerCase());
+let mode='paper',selected='short',lastPaper='short',lastTerm=byName.get('Audit.paths_check');
+let trail=[],limit=180;
+const initialSettings = () => ({query:'',filter:''});
+const settings = {paper:initialSettings(),term:initialSettings()};
+$('stats').textContent=D.stats;
+$('paper').href=D.base+site+'paper/BoxCongruences.pdf';
+$('repo').href=D.base+site+'PROOF_MAP.md';
+for(const el of [$('repo'),$('paper')]){el.target='_blank';el.rel='noopener noreferrer'}
+function setMode(m){
+  mode=m;
+  const docs=m==='paper';
+  $('guide').setAttribute('aria-pressed',String(docs));
+  $('terms').setAttribute('aria-pressed',String(!docs));
+  $('legend').replaceChildren(...(docs?Object.keys(statuses).map(k=>flags(k)):
+    ['In type','In body','In both'].map(t=>mk('span','small',t))));
+  const filter=$('filter');
+  filter.replaceChildren(new Option(docs?'All statuses':'All declarations',''));
+  for(const [k,v] of Object.entries(docs?statuses:K))filter.add(new Option(v,k));
+  filter.setAttribute('aria-label',docs?'Filter by proof status':'Filter by kind of declaration');
+  filter.value=settings[m].filter;
+  $('query').value=settings[m].query;
+  $('query').placeholder=docs?'Find a name or number':'Find a declaration';
+  $('viewtitle').textContent=docs?'Proof route':'Compiled references';
+  $('hint').textContent=docs?'Arrows lead from inputs to consequences.':'Project references in types and bodies.';
+  limit=180;
+}
+function list(auto=false){
+  const q=$('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const f=$('filter').value;
+  settings[mode]={query:$('query').value,filter:f};
+  const docs=mode==='paper';
+  const keys=docs?guideList.filter(n=>(!f||f===n.status)&&q.every(w=>
+    (n.key+' '+n.name+' '+n.detail+' '+n.lean.join(' ')).toLowerCase().includes(w))).map(n=>n.id):
+    declarationList.filter(i=>(!f||raw(i)[3]===f)&&q.every(w=>words[i].includes(w)));
+  const root=$('catalog');
+  const saved=root.scrollTop;
+  root.replaceChildren();
+  $('found').textContent=keys.length.toLocaleString('en')+(keys.length===1?' match':' matches');
+  let order=keys.slice(0,limit);
+  if(keys.includes(selected)&&!order.includes(selected))order.unshift(selected);
+  for(const id of order){
+    const item=link(docs?paper(id):term(id),'');
+    if(docs){
+      const n=byId.get(id);
+      item.dataset.kind=n.status;
+      item.append(mk('small','',n.key),mk('span','',n.name));
+    }else{
+      item.append(mk('span','',(termId(id).startsWith('_private.')?'Private · ':'')+short(termId(id))));
+    }
+    if(id===selected)item.setAttribute('aria-current','true');
+    root.append(item);
+  }
+  if(!keys.length)root.append(mk('p','small','No match in this view.'));
+  if(keys.length>limit){
+    const more=mk('button','','Show more');
+    more.onclick=()=>{limit+=180;list()};
+    root.append(more);
+  }
+  root.scrollTop=saved;
+  const active=root.querySelector('[aria-current]');
+  if(auto&&active){
+    const rect=active.getBoundingClientRect(),bounds=root.getBoundingClientRect();
+    if(rect.top<bounds.top||rect.bottom>bounds.bottom)root.scrollTop+=rect.top-bounds.top-(bounds.height-rect.height)/2;
+  }
+}
+function relation(i,j){
+  const r=raw(i),sig=r[4].includes(j),body=r[5].includes(j);
+  return sig&&body?'In both':sig?'In type':'In body';
+}
+function lane(id,keys){
+  const root=$(id),left=id==='parents',docs=mode==='paper';
+  root.replaceChildren();
+  root.append(mk('div','caption',(left?'Uses':'Used by')+' · '+keys.length));
+  if(!keys.length)root.append(mk('div','small',docs?(left?'Starting point':'End of this route'):'No project links'));
+  const max=docs?5:4;
+  for(const key of (expanded[id]?keys:keys.slice(0,max))){
+    const a=link(docs?paper(key):term(key),'','node');
+    if(docs){
+      const n=byId.get(key);
+      a.dataset.kind=n.status;
+      a.append(mk('small','',n.key+' · '+statuses[n.status]),mk('b','',n.name));
+    }else{
+      a.append(mk('small','',left?relation(selected,key):relation(key,selected)),mk('code','',wrap(short(termId(key)))));
+    }
+    root.append(a);
+  }
+  if(keys.length>max){
+    const b=mk('button','',expanded[id]?'Show fewer':'Show '+(keys.length-max)+' more');
+    b.onclick=()=>{expanded[id]=!expanded[id];lane(id,keys);draw()};
+    root.append(b);
+  }
+}
+function draw(){
+  const network=$('network'),svg=$('flow'),bounds=network.getBoundingClientRect();
+  if(!bounds.width)return;
+  const rect=el=>el.getBoundingClientRect();
+  const put=(tag,attrs,to=svg)=>{
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));
+    to.append(node);return node;
+  };
+  svg.replaceChildren();svg.setAttribute('width',bounds.width);svg.setAttribute('height',bounds.height);
+  const def=put('defs',{}),mark=put('marker',{id:'arrow',markerWidth:7,markerHeight:7,refX:6,refY:3,orient:'auto',markerUnits:'userSpaceOnUse'},def);
+  put('path',{d:'M0 0L6 3L0 6Z',fill:'var(--edge)'},mark);
+  const line=d=>put('path',{d,stroke:'var(--edge)','stroke-width':1.35,fill:'none','marker-end':'url(#arrow)'});
+  const mid=rect($('current'));
+  const cx=mid.left+mid.width/2-bounds.left,cy=mid.top+mid.height/2-bounds.top;
+  for(const id of ['parents','children']){
+    const left=id==='parents',els=Array.from($(id).querySelectorAll('a.node'));
+    if(els.length===0)continue;
+    if(window.matchMedia('(max-width:660px)').matches){
+      const y1=left?rect($(id)).bottom:mid.bottom;
+      line('M'+cx+' '+(y1-bounds.top+3)+'v19');
+    }else{
+      els.forEach((el,i)=>{
+        const box=rect(el);
+        const dy=Math.min(mid.height*.65,(els.length-1)*17)*(i/(els.length-1||1)-(els.length===1?0:.5));
+        const x1=(left?box.right:mid.right)-bounds.left, x2=(left?mid.left:box.left)-bounds.left-1;
+        const a=box.top+box.height/2-bounds.top;
+        const y1=left?a:cy+dy, y2=left?cy+dy:a;
+        const dx=(x2-x1)*.52;
+        line(['M',x1,y1,'C',x1+dx,y1,x2-dx,y2,x2,y2].join(' '));
+      });
+    }
+  }
+}
+function allInputs(key,seen=new Set()){
+  for(const dep of byId.get(key).deps){
+    if(!seen.has(dep)){seen.add(dep);allInputs(dep,seen)}
+  }
+  return seen;
+}
+function tags(arr){
+  const box=mk('div','taglist');
+  for(const key of arr){
+    const n=byId.get(key),a=link(paper(key),n.key+' · '+n.name);
+    a.dataset.kind=n.status;
+    box.append(a);
+  }
+  return box;
+}
+function traceReferences(root,place){
+  const queue=[root],prev=new Map([[root,null]]),found=new Map();
+  for(let pos=0;pos<queue.length;pos++){
+    const j=queue[pos];
+    for(const id of readers[j]){
+      const n=byId.get(id);
+      if(j!==root&&['ref','model','gap'].includes(n.status)&&!found.has(id))found.set(id,j);
+    }
+    for(const dep of from[j])if(!prev.has(dep)){prev.set(dep,j);queue.push(dep)}
+  }
+  const box=mk('div',place.children.length?'traces':'');
+  box.append(mk('h3','','Trace to inputs'));
+  const total=(prev.size-1).toLocaleString('en');
+  const message=found.size?'Each row shows a shortest chain to a named input in the guide.':
+    'No named input from the guide occurs among those references.';
+  box.append(mk('p','hint',total+' other project declarations reachable. '+message+' A reference can come from a type or definition. Read the theorem for its hypotheses.'));
+  for(const [id,end] of found){
+    const n=byId.get(id),trail=[];
+    for(let j=end;j!==null;j=prev.get(j))trail.push(j);
+    trail.reverse();
+    const row=mk('details','chain'),head=mk('summary');
+    const steps=trail.length-1;
+    head.append(flags(n.status,n.name),mk('small','small',' · '+steps+(steps===1?' step':' steps')));
+    row.append(head);
+    const ol=mk('ol');
+    for(let j=0;j<trail.length;j++){
+      const i=trail[j],li=mk('li'),a=link(term(i),'');
+      a.append(mk('code','',wrap(short(termId(i)))));
+      li.append(a);
+      if(j){
+        const r=raw(trail[j-1]),t=r[4].includes(i),b=r[5].includes(i);
+        li.append(mk('small','',t&&b?'type and body':t?'type':'body'));
+      }
+      ol.append(li);
+    }
+    row.append(ol,link(paper(id),'Read the proof guide →'));
+    box.append(row);
+  }
+  place.append(box);
+}
+function render(){
+  const docs=mode==='paper',cur=$('current'),lower=$('detail'),inputs=$('assumptions'),refs=$('anchors');
+  cur.replaceChildren();lower.replaceChildren();inputs.replaceChildren();refs.replaceChildren();
+  $('back').hidden=!trail.length;
+  const sortRefs=(a,b)=>Number(raw(b)[3]==='t')-Number(raw(a)[3]==='t')||short(termId(a)).localeCompare(short(termId(b)),'en');
+  lane('parents',docs?byId.get(selected).deps:from[selected].slice().sort(sortRefs));
+  lane('children',docs?targets.get(selected):into[selected].slice().sort(sortRefs));
+  if(docs){
+    const n=byId.get(selected);
+    cur.dataset.kind=n.status;
+    cur.append(flags(n.status),mk('h2','',n.name),mk('div','paper-no',n.key));
+    lower.append(mk('h3','',n.status==='model'?'What the application supplies':n.status==='ref'?'Background input':n.status==='limit'?'Boundary of the result':n.status==='gap'?'What remains unproved':'Proof sketch'),mk('p','',n.detail));
+    const links=mk('div','links');
+    if(n.paper)links.append(link(D.base+site+'paper/sections/'+n.paper[0]+'.tex#L'+n.paper[1],'Manuscript source ↗'));
+    if(n.url)links.append(link(n.url,'Published reference ↗'));
+    links.append(link(D.base+site+'guide/README.md#step-'+n.id.toLowerCase(),'Proof guide ↗'));
+    lower.append(links);
+    const deps=Array.from(allInputs(selected));
+    const models=deps.filter(k=>byId.get(k).status==='model'),ext=deps.filter(k=>byId.get(k).status==='ref');
+    const gaps=deps.filter(k=>byId.get(k).status==='gap');
+    if(models.length||ext.length||gaps.length){
+      inputs.append(mk('h3','','Inputs on this route'));
+      for(const [title,group] of [['Unfinished steps',gaps],['Data to supply',models],['Published inputs',ext]]){
+        if(group.length){
+          const h=mk('div','caption',title);h.style.marginTop='14px';
+          inputs.append(h,tags(group));
+        }
+      }
+    }
+    if(n.ids.length){
+      refs.append(mk('h3','','Lean sources'),mk('div','hint','Select a name to inspect its compiled references.'));
+      for(const i of n.ids){
+        const line=mk('div','proof'),cell=mk('div');
+        const anchor=link(term(i),'');
+        anchor.append(mk('code','',short(termId(i))));
+        const r=raw(i),file=D.modules[r[1]][1].split('.').at(-1);
+        cell.append(anchor,mk('span','small',K[r[3]]+' · '+file+'.lean, line '+r[2]));
+        line.append(cell,link(src(i),'Source ↗'));refs.append(line);
+      }
+    }
+  }else{
+    delete cur.dataset.kind;
+    const r=raw(selected),[project,mod]=D.modules[r[1]];
+    cur.append(mk('div','caption',(r[0].startsWith('_private.')?'Private · ':'')+K[r[3]]),mk('code','',wrap(short(r[0]))));
+    const desc=mk('p','');
+    desc.append(mk('code','',r[0]),mk('span','small',' · '+mod.replaceAll('.','/')+'.lean, line '+r[2]));
+    const links=mk('div','links');
+    links.append(link(src(selected),'Open Lean source ↗'));
+    lower.append(mk('h3','','Declaration'),desc,links);
+    if(readers[selected].length)inputs.append(mk('h3','','In the paper guide'),tags(readers[selected]));
+    traceReferences(selected,inputs);
+    refs.append(mk('h3','','Reading this declaration'),
+      mk('p','hint','“Uses” lists names referenced here. “Used by” lists declarations that reference this one. A reference may occur in the statement, in the body, or in both. Select the source to inspect the quantifiers and hypotheses.'));
+  }
+  refs.hidden=!refs.children.length;inputs.hidden=!inputs.children.length;
+  list(true);draw();
+}
+function currentHash(){return mode==='paper'?paper(selected):term(selected)}
+function go(h,track=true){
+  let [tag,id]=h.replace(/^#/,'').split('/');
+  try{id=decodeURIComponent(id||'')}catch(e){id=''}
+  if(tag==='term'&&byName.has(id))id=byName.get(id);
+  else if(tag!=='paper'||!byId.has(id)){tag='paper';id='short'}
+  if(track&&(tag!==mode||id!==selected))trail.push(currentHash());
+  expanded.parents=false;expanded.children=false;
+  if(mode!==tag||!$('filter').options.length)setMode(tag);
+  selected=id;
+  if(mode==='paper')lastPaper=id;else lastTerm=id;
+  render();
+}
+$('guide').onclick=()=>location.hash=paper(lastPaper);
+$('terms').onclick=()=>location.hash=term(lastTerm);
+$('query').oninput=$('filter').onchange=()=>{limit=180;list();$('catalog').scrollTop=0};
+$('back').onclick=()=>{if(trail.length){const target=trail.pop();history.replaceState(null,'',target);go(target,false)}};
+window.addEventListener('hashchange',()=>{
+  go(location.hash);
+  const y=$('network').getBoundingClientRect().top;
+  if(y<0||y>innerHeight-90)$('network').scrollIntoView({block:'start'});
+});
+go(location.hash,false);
+new ResizeObserver(draw).observe($('network'));
+window.addEventListener('resize',draw);
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

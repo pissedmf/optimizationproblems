@@ -1,9 +1,11 @@
-import Mathlib.RingTheory.Polynomial.Wronskian
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.RingTheory.Polynomial.Wronskian
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.Polynomial.Content
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Logarithmic derivatives of two powers
@@ -12,6 +14,8 @@ The modular cancellation works over every commutative ring. A single
 unit coefficient makes a polynomial a non-zero-divisor by McCoy's theorem.
 Constancy is proved separately in characteristic zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,7 +51,7 @@ theorem bracket_of_relation {P Q : R[X]} {b c : ℕ} {u : R}
   have hd := congrArg derivative h
   rw [derivative_mul, derivative_C, zero_mul, zero_add] at hd
   have hreg := (nonZeroDivisors R[X]).pow_mem
-    (mem_nonzeroDivisors_of_coeff_mem 0 hP.mem_nonZeroDivisors) b
+    (mem_nonZeroDivisors_of_coeff_mem 0 hP.mem_nonZeroDivisors) b
   apply mem_nonZeroDivisors_iff_right.mp hreg
   calc
     _ = derivative (P ^ b) * P * Q - C (c : R) * (derivative Q * P) * P ^ b := by

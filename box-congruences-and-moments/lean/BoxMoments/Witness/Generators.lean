@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Chart
+module
+
+public import BoxMoments.Witness.Chart
 
 /-!
 # Finite integral witnesses and identities
@@ -7,6 +9,8 @@ Use the intersection of the contracted chart ideals without passing
 to its radical. This gives exactly the same geometric zero locus and
 identities with exponent one on the left hand side.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -38,7 +42,7 @@ theorem path_iff [IsAlgClosed L] : Admits φ K ↔ obstruction Λ K ≤ RingHom.
   refine ⟨vanishes,fun h => ?_⟩
   by_contra hn
   have ht (s : Index ι K) : ∃ b ∈ (ideal Λ s).comap C, b ∉ RingHom.ker φ :=
-    SetLike.not_le_iff_exists.mp (fun he => hn (projects s he))
+    not_le_iff_exists_mem_notMem.mp (fun he => hn (projects s he))
   choose b hb he using ht
   have hh : (∏ s, b s) ∈ obstruction Λ K := by
     rw [obstruction,Ideal.mem_iInf]

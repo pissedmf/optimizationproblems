@@ -1,8 +1,12 @@
-import BoxMoments.Patches.Span
+module
+
+public import BoxMoments.Patches.Span
 
 /-!
 # Widths independent of interval origins
 -/
+
+@[expose] public section
 
 noncomputable section
 

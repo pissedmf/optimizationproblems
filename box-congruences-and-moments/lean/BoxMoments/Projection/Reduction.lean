@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Gram
+module
+
+public import BoxMoments.Projection.Gram
 
 /-!
 # Reducing the dual basis
@@ -7,6 +9,8 @@ Minimize the sum of the squared row lengths. Adding or subtracting
 one row from the other keeps the oriented normal fixed, so neither
 operation can decrease the sum.
 -/
+
+@[expose] public section
 
 noncomputable section
 

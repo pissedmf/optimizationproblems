@@ -1,9 +1,13 @@
-import BoxMoments.Obstruction.Readings
-import Mathlib.NumberTheory.Bertrand
+module
+
+public import BoxMoments.Obstruction.Readings
+public import Mathlib.NumberTheory.Bertrand
 
 /-!
 # Proposition 13.2, with an explicit margin and no geometric input
 -/
+
+@[expose] public section
 
 noncomputable section
 

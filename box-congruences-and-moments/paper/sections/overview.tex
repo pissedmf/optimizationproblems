@@ -5,7 +5,11 @@
 Box congruences and\\[2pt] reciprocal moments\par}
 \vspace{.65em}
 \noindent{\large\color{quiet}Interpolation, partial leading coefficients and conductor cycles}\par
-\vspace{1.1em}
+\vspace{.85em}
+\noindent{\sffamily\bfseries Aditya}\enspace
+{\small\sffamily\color{quiet}\href{https://github.com/pissedmf}{@pissedmf}
+\quad $\cdot$ \quad 23 December 2026 \quad $\cdot$ \quad \leansource\ and \proofguide}\par
+\vspace{.7em}
 \noindent{\color{teal}\rule{\linewidth}{1pt}}\par
 \vspace{1.1em}
 \noindent
@@ -27,6 +31,15 @@ result for prime powers, forests of conductor incidences, all pairs of lists
 and specified families of triples.
 
 \medskip\noindent
+For instance, for a unit $c$ and a translated box of $M$ integer tuples in
+fixed dimension $n$, our product estimate is
+\[
+ \#\{x\text{ in the box}:\ x_1\cdots x_n\equiv c\pmod q\}
+ \ll_{n,\ep} M^\ep(1+M/q).
+\]
+The length and position of each side may vary independently.
+
+\medskip\noindent
 All counting estimates obtained from the geometric argument are conditional on
 \V. The general mixed problem retains a possible loss. The final sections
 locate that loss and describe a limitation of one projection method.
@@ -41,8 +54,8 @@ weights. The subset scale below predicts precisely this factor.
 
 \vfill
 \noindent{\color{quiet}\small\sffamily
-Consolidated research text \quad $\cdot$ \quad Based on six drafts dated 22--23 December 2026\\[3pt]
-2020 Mathematics Subject Classification \quad 11D79 \quad 11G50 \quad 11L05 \quad 14C20\par}
+AI-assisted manuscript and Lean development. See Section~\ref{sec:checks} for scope and credits.\\[3pt]
+2020 Mathematics Subject Classification \quad 11D79 \quad 11G50 \quad 11L07 \quad 14C20\par}
 \clearpage
 \thispagestyle{plain}
 \tableofcontents
@@ -56,7 +69,8 @@ For the arithmetic applications one can start with the boxed hypothesis and
 the statements in Section~\ref{sec:results}. The local geometric arguments use
 no height conjecture. The passage to integer points uses \V\ on fixed pairs,
 with constants chosen only after the pair and the error have been fixed.
-The concordance at the end gives the original theorem numbers.
+The \proofguide\ links each numbered statement to the checked deductions
+and lists the data needed to apply them.
 \partline{I \quad THE COUNTING PROBLEM}
 \section{Two tests for small fibres}\label{sec:results}
 \subsection{Boxes and precision}
@@ -89,10 +103,11 @@ Use absolute logarithmic heights. In a fixed proper model away from a fixed
 finite set, count $\log p$ once if $y$ reduces into $D$ at $p$. The exceptional
 set and constant may depend on the fixed data and $\eta$.
 \end{minipage}}\par\endgroup\medskip
-We retain this precise input throughout. It is motivated by the
-bounded-degree truncated inequality in \cite{OAI,verification}. No uniform
-choice over families of pairs is assumed. Section~\ref{sec:height} explains
-the conventions and the standard geometric results used alongside it.
+We use this fixed-pair form of the bounded-degree truncated inequality
+in \cite{OAI,verification}. Section~\ref{sec:height} gives the degree-one
+specialization. The Lean arguments take the upstream theorem and geometric
+model data explicitly as inputs. No uniform choice over families of pairs
+is assumed.
 
 \subsection{A test by polynomial paths}
 Fix a finite down-set $\Lambda\subset\Z_{\ge0}^n$ containing all the unit
@@ -147,7 +162,7 @@ in \eqref{eq:tiling}. Since $M\le U$, the loss is at most $U/q$.
 This also treats unit leading coefficients after division.
 \end{proof}
 For example four sides $h\le q^{1/4}$ give $O_\ep(h^\ep)$ by starting
-with $\ep/4$. For unit intervals of volume $M\le q$, division by the
+with $\ep/4$. For boxes consisting entirely of units and of volume $M\le q$, division by the
 largest fibre gives $\gg_{n,\ep}M^{1-\ep}$ distinct products. No smoothness
 condition at primes dividing a degree was used. For the short-product
 context see \cite{CG,BGKS}.

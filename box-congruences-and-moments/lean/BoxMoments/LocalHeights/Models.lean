@@ -1,6 +1,8 @@
-import BoxMoments.LocalHeights.Leading
-import BoxMoments.LocalHeights.Identity
-import BoxMoments.Deformations.Reduction
+module
+
+public import BoxMoments.LocalHeights.Leading
+public import BoxMoments.LocalHeights.Identity
+public import BoxMoments.Deformations.Reduction
 
 /-!
 # Building all three height inputs
@@ -13,6 +15,8 @@ The identity case uses Taylor maps at regular points. For clustered
 contacts the expansion is constructed from the projected pole spaces,
 marked parameters and contact equations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

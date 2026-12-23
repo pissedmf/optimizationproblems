@@ -1,4 +1,6 @@
-import BoxMoments.Dimension.Family
+module
+
+public import BoxMoments.Dimension.Family
 
 /-!
 # Equations imposed on an affine chart of the space of maps
@@ -8,6 +10,8 @@ three lists. Each parameter map to the projective line contributes
 twice its pulled-back degree plus one. A fixed source subscheme contributes
 its length. The third list is empty for identities.
 -/
+
+@[expose] public section
 
 noncomputable section
 

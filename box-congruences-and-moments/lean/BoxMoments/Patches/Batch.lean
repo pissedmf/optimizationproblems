@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Merge
+module
+
+public import BoxMoments.Patches.Merge
 
 /-!
 # One planar extraction with several composite tests
@@ -6,6 +8,8 @@ import BoxMoments.Patches.Merge
 The regular equation can depend on the prime. The list of identities
 requested in the output can include singular equations as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 

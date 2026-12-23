@@ -1,4 +1,6 @@
-import BoxMoments.Sections.Cone
+module
+
+public import BoxMoments.Sections.Cone
 
 /-!
 # Closed effective cones and changes of model
@@ -7,6 +9,8 @@ For a continuous linear map of numerical spaces it suffices to check
 the images of the generators of the cone. This applies to both pullback
 and proper pushforward, including prime divisors that are contracted.
 -/
+
+@[expose] public section
 
 noncomputable section
 

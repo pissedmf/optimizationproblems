@@ -1,5 +1,7 @@
-import BoxMoments.Patches.Real
-import Mathlib.RingTheory.Polynomial.RationalRoot
+module
+
+public import BoxMoments.Patches.Real
+public import Mathlib.RingTheory.Polynomial.RationalRoot
 
 /-!
 # Clearing rational parameters uniformly
@@ -8,6 +10,8 @@ The rational root theorem applied after subtracting each integral value
 gives one common multiplier, the absolute leading coefficient. Scaling
 the roots costs at most its D-th power in the common denominator.
 -/
+
+@[expose] public section
 
 noncomputable section
 

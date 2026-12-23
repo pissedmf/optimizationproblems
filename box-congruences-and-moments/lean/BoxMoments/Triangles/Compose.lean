@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.PairSites
+module
+
+public import BoxMoments.Triangles.PairSites
 
 /-!
 # Composition for a short pair and its missing coordinate
 -/
+
+@[expose] public section
 
 noncomputable section
 

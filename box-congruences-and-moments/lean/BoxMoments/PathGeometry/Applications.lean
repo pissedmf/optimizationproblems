@@ -1,8 +1,10 @@
-import BoxMoments.PathGeometry.Strict
-import BoxMoments.Geometry.Applications
-import BoxMoments.Counting.Products
-import BoxMoments.Moments.PrimeField
-import BoxMoments.Smooth.Conclusion
+module
+
+public import BoxMoments.PathGeometry.Strict
+public import BoxMoments.Geometry.Applications
+public import BoxMoments.Counting.Products
+public import BoxMoments.Moments.PrimeField
+public import BoxMoments.Smooth.Conclusion
 
 /-!
 # Consequences of the path comparison on fixed projective pairs
@@ -11,6 +13,8 @@ The path estimate, product theorem and prime-field result here have
 no counting inputs. The plane instances can also be used directly in
 the parametrization of smooth congruences.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Incidence.Height
-import BoxMoments.PathGeometry.Applications
+module
+
+public import BoxMoments.Incidence.Height
+public import BoxMoments.PathGeometry.Applications
 
 /-!
 # Parametrization and moments with the geometric inputs exposed
@@ -7,6 +9,8 @@ import BoxMoments.PathGeometry.Applications
 The same class of fixed projective pairs is used for the incidence
 construction, the path comparison and the partial-coefficient comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 

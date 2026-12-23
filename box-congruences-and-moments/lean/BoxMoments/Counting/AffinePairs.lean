@@ -1,5 +1,7 @@
-import BoxMoments.Polynomial.Systems
-import Mathlib.Data.Matrix.Mul
+module
+
+public import BoxMoments.Polynomial.Systems
+public import Mathlib.Data.Matrix.Mul
 
 /-!
 # A simultaneous system of products after an affine change
@@ -9,6 +11,8 @@ variables may appear in every equation. Rigidity uses the invertible
 matrix over the residue ring and transports it through arbitrary base
 change. Each transformed coordinate of a polynomial path is a unit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

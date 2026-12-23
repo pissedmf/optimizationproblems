@@ -1,4 +1,6 @@
-import BoxMoments.Expansion.Equation
+module
+
+public import BoxMoments.Expansion.Equation
 
 /-!
 # Clearing an arbitrary integral witness
@@ -7,6 +9,8 @@ The clearing rule is independent of the coefficient field. The
 degree is an upper bound and can exceed the total degree. No
 uniform bound on the number of Taylor coefficients is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

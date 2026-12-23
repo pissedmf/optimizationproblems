@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Mixed
+module
+
+public import BoxMoments.Triangles.Mixed
 
 /-!
 # Two deeper cancellations at fifth powers
@@ -7,6 +9,8 @@ After reduction the first edge is linear and the edge at r
 has mixed term of exact order two. In the wide case this last
 edge is the centre of the projection.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods.Triangle
 

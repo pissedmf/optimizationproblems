@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Combine
+module
+
+public import BoxMoments.Pairing.Combine
 
 /-!
 # A finite local labelling criterion
@@ -7,6 +9,8 @@ Within a common degree and gcd group, the first implication gives
 the reduced power quotient. After fixing that exact rational quotient,
 the second implication says that the two input residues match.
 -/
+
+@[expose] public section
 
 noncomputable section
 

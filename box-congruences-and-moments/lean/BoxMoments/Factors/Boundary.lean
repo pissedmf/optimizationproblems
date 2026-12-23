@@ -1,4 +1,6 @@
-import BoxMoments.Factors.Cut
+module
+
+public import BoxMoments.Factors.Cut
 
 /-!
 # At infinity the constant term disappears
@@ -6,6 +8,8 @@ import BoxMoments.Factors.Cut
 The leading product has a pure power in every escaping block. On
 the other blocks we have the original univariate evaluations.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,15 +38,15 @@ theorem at_nonempty (x : Vector D.n k) (A : Finset ι) (hA : A.Nonempty) :
   have hz : (∏ i, if i ∈ A then (1 : Polynomial F).coeff (D.d i)
       else (1 : Polynomial F).eval (value D.b x i)) = 0 := by
     apply prod_eq_zero (mem_univ j)
-    rw [if_pos hj,Polynomial.coeff_one,if_neg (show D.d j ≠ 0 from (D.positive j).ne')]
+    rw [ite_eq_left hj,Polynomial.coeff_one,ite_eq_right (show D.d j ≠ 0 from (D.positive j).ne')]
   rw [hz,mul_zero,sub_zero]
   let f i := if i ∈ A then (D.P i).coeff (D.d i) else D.term x i
   change ∏ i, f i = _
   rw [← prod_mul_prod_compl A f,prod_eq_one (fun i hi => by
     unfold f
-    rw [if_pos hi]
+    rw [ite_eq_left hi]
     exact (D.monic i).coeff_natDegree),one_mul]
-  exact prod_congr rfl fun i hi => if_neg (mem_compl.mp hi)
+  exact prod_congr rfl fun i hi => ite_eq_right (mem_compl.mp hi)
 
 variable {L : Submodule k F} {g : J → ι → F →ₗ[k] k}
     {y : Slots D.n → k}

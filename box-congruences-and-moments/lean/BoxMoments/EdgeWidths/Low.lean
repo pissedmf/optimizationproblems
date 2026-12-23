@@ -1,8 +1,12 @@
-import BoxMoments.EdgeWidths.Level
+module
+
+public import BoxMoments.EdgeWidths.Level
 
 /-!
 # Every costly collision on a strict tile at levels three and four
 -/
+
+@[expose] public section
 
 noncomputable section
 

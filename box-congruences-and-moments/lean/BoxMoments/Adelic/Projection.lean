@@ -1,4 +1,6 @@
-import BoxMoments.Adelic.Local
+module
+
+public import BoxMoments.Adelic.Local
 
 /-!
 # Projection to exact prime powers
@@ -6,6 +8,8 @@ import BoxMoments.Adelic.Local
 The order at the p-component is precisely the p-part of the original
 additive order. This includes the zero coefficient, whose order is one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.EdgeWidths.Rounding
+module
+
+public import BoxMoments.EdgeWidths.Rounding
 
 /-!
 # Choosing the central edge before choosing the signs
 -/
+
+@[expose] public section
 
 noncomputable section
 

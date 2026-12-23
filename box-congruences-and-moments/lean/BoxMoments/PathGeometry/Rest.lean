@@ -1,8 +1,12 @@
-import BoxMoments.PathGeometry.First
+module
+
+public import BoxMoments.PathGeometry.First
 
 /-!
 # The remaining heights at the same point
 -/
+
+@[expose] public section
 
 noncomputable section
 

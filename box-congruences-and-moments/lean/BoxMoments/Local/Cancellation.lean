@@ -1,8 +1,12 @@
-import BoxMoments.Local.Factors
+module
+
+public import BoxMoments.Local.Factors
 
 /-!
 # Cancelling fixed units and exact rational quotients
 -/
+
+@[expose] public section
 
 noncomputable section
 

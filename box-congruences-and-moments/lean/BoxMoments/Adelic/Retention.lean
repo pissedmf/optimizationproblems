@@ -1,4 +1,6 @@
-import BoxMoments.Adelic.Projection
+module
+
+public import BoxMoments.Adelic.Projection
 
 /-!
 # The conductor exponents retained in Theorem 8.1
@@ -8,6 +10,8 @@ tied levels at least as large as that exponent. Flat positive levels use
 the two-thirds threshold. The exceptional primes selected for sign
 alignment will keep their entire exponents.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Families.Parameters
+module
+
+public import BoxMoments.Families.Parameters
 
 /-!
 # Relative equations and one-site opens in the total coordinate ring
@@ -7,6 +9,8 @@ The same expressions in the base coordinates cut out each projected
 tuple. Reading them at the tuple is polynomial substitution, including
 after specialization at an integer parameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 

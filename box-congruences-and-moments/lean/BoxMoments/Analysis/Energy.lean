@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Fourier energy on a finite list
@@ -9,6 +11,8 @@ The list is a finite set of indices. In particular there is no injectivity
 condition on its map to the residue ring. This is needed for intervals longer
 than a period. The positive character convention agrees with section 7.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,7 +71,7 @@ theorem parseval (g : ZMod q → ℂ) :
   rw [sum_comm]
   refine sum_congr rfl fun x _ => ?_
   rw [sum_comm]
-  simp only [character_cross, sum_ite_eq', mem_univ, if_true]
+  simp only [character_cross, sum_ite_eq', mem_univ, ite_true]
 
 theorem wave_profile (s : Finset α) (z : α → ZMod q) (w : α → ℂ) (u : ZMod q) :
     wave s z w u = ∑ t : ZMod q, profile s z w t * ZMod.stdAddChar (t * u) := by

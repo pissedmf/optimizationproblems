@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Order.Floor.Div
-import Mathlib.Algebra.BigOperators.Group.List.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Floor.Div
+public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # The record scan and retained precision
@@ -12,6 +14,8 @@ An entry is recorded only when its order exponent strictly exceeds
 the running level. The list of increments determines the best
 order obtained by the disjoint-variable product tests.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Records
 

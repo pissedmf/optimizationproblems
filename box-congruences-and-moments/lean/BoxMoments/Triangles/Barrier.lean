@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Short
+module
+
+public import BoxMoments.Triangles.Short
 
 /-!
 # Excluding a moving triple by its top coefficients
 -/
+
+@[expose] public section
 
 noncomputable section
 

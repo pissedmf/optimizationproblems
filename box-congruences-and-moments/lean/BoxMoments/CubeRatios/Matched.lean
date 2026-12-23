@@ -1,5 +1,7 @@
-import BoxMoments.CubeRatios.Direction
-import BoxMoments.Analysis.Contraction
+module
+
+public import BoxMoments.CubeRatios.Direction
+public import BoxMoments.Analysis.Contraction
 
 /-!
 # Grouping three lists by a finite set of ratios
@@ -8,6 +10,8 @@ On one ratio the first two input residues determine each other.
 The third input stays free. The small exceptional set is bounded
 by ordinary Cauchy–Schwarz.
 -/
+
+@[expose] public section
 
 noncomputable section
 

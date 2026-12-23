@@ -1,7 +1,9 @@
-import BoxMoments.Moments.Four
-import BoxMoments.Moments.Three
-import BoxMoments.Analysis.Groups
-import BoxMoments.Moments.Repeated
+module
+
+public import BoxMoments.Moments.Four
+public import BoxMoments.Moments.Three
+public import BoxMoments.Analysis.Groups
+public import BoxMoments.Moments.Repeated
 
 /-!
 # Unit coefficients and subset moments
@@ -9,6 +11,8 @@ import BoxMoments.Moments.Repeated
 The order of every coefficient is the modulus. The natural scale is
 therefore the maximum of one and the ratio of volume to modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -69,7 +73,7 @@ def moment [NeZero q] (f : ι → Input q) (J : Finset ι) :=
   (∑ u : ZMod q, ∏ i ∈ J, (f i).value u) / (q : ℝ)
 
 theorem width_one (f : ι → Input q) (J : Finset ι) : 1 ≤ widths f J :=
-  one_le_prod fun i _ => (f i).length_one
+  one_le_prod₀ fun i _ => (f i).length_one
 
 theorem square_nonneg (f : ι → Input q) (J : Finset ι) : 0 ≤ squares f J :=
   prod_nonneg fun i _ => (f i).square_nonneg

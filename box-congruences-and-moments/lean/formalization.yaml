@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Four results on box congruences and reciprocal moments"
+  description: >-
+    We give a finite integral test for bounded polynomial paths, a uniform p-adic
+    leading-ratio bound, a simultaneous subset lower bound for reciprocal moments,
+    and a three-prime example forcing long periods at exponent five. These four
+    statements have Lean proofs over Mathlib. The conditional counting theorems
+    in the accompanying paper are outside the comparison.
+  authors: ["Aditya", "OpenAI Codex (automated formalization)"]
+  responsible_maintainers: ["Aditya"]
+  license: "Apache-2.0"
+sources:
+  - title: "Box congruences and reciprocal moments"
+    type: "research manuscript"
+    id: "box-congruences-and-moments/paper/BoxCongruences.pdf"
+    location: "Section 2, Section 7.1, Lemma 10.3 and Proposition 13.2"
+    relationship: "formalizes"
+    note: >-
+      Consolidation of six supplied research drafts. The four selected statements
+      use the same normalization as the paper, with the qualifications in the
+      project README. This is a source-based formalization. No priority claim
+      or independent endorsement is made.
+  - title: "Polynomial congruences in short boxes"
+    type: "source manuscript"
+    location: "Section 2.1, A finite algebraic test"
+    relationship: "adapts"
+    note: "22 December 2026. The supplied draft has no named author. The source used for this comparison is the consolidated text."
+  - title: "Joint reciprocal collisions"
+    type: "source manuscript"
+    location: "Lemma 4.1, Leading ratio"
+    relationship: "adapts"
+    note: "23 December 2026. The supplied draft has no named author. The source used for this comparison is the consolidated text."
+  - title: "Mixed reciprocal moments"
+    type: "source manuscript"
+    location: "Section 1.2, Why the scale is necessary"
+    relationship: "adapts"
+    note: "22 December 2026. The supplied draft has no named author. The source used for this comparison is the consolidated text."
+  - title: "Three reciprocal lists"
+    type: "source manuscript"
+    location: "Proposition 11.1, long periods at fifth powers"
+    relationship: "adapts"
+    note: "23 December 2026. The supplied draft has no named author. The source used for this comparison is the consolidated text."
+classification:
+  arxiv: ["math.NT", "math.AG"]
+  msc2020: ["11D79", "11S05", "11L07", "11B30"]
+status:
+  scope: >-
+    Exactly the four declarations below. The Solution module proves these without
+    the truncated height inequality, extra axioms, or any assumed geometric model.
+    The wider library uses explicit geometric hypotheses. The four deliberate
+    Challenge statement placeholders are excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BoxCongruences.path_locus"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "BoxCongruences.leading_ratio"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "BoxCongruences.subset_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "BoxCongruences.long_periods"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4.37.1 and Mathlib with Lake. Codex wrote and revised the formal
+        statements and proof scripts, reconciled the drafts, and ran independent
+        statement, axiom and kernel checks.
+      prompting_notes: >-
+        Aditya supplied the manuscripts, directed the scope and requested an
+        audit of external results. Published work was to be cited and used as
+        input where needed. Codex carried out the automated Lean development.
+  notes: >-
+    The human contributor is the project owner and proposed maintainer on GitHub
+    (pissedmf). The AI credit describes automated work and does not imply an
+    endorsement by OpenAI. The origin of the drafts before this project
+    has not been independently established.
+fidelity:
+  divergences: >-
+    The interval proof uses an elementary estimate in place of a prime product
+    asymptotic. The period theorem states a numerical bound and a modular
+    translation test directly. It concerns an obstruction to one method and
+    does not imply an excess in the moment. The four claims exclude every
+    estimate that requires the fixed-pair height inequality.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The preparation included automated statement and dependency checks and
+    proof replay. No independent human verification of the mathematical
+    correspondence or novelty is claimed.
+alignment:
+  namespace: "BoxCongruences"
+  statements:
+    - source: "§2, A finite test for paths"
+      lean: "BoxCongruences.path_locus"
+      module: "Solution"
+      status: "proved"
+      note: "The common path test is exposed over algebraically closed fields in arbitrary characteristic using the square universal coefficient table."
+    - source: "Lemma 10.3"
+      lean: "BoxCongruences.leading_ratio"
+      module: "Solution"
+      status: "proved"
+      note: "The bound and a fixed denominator depend only on the two degrees. The finite set precedes both polynomials and the precision data i and j."
+    - source: "§7.1, the necessity of subset scales"
+      lean: "BoxCongruences.subset_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "The translates are uniform over all coefficients and subsets for fixed lengths and modulus. The proof supplies an elementary prime-deletion estimate for the shifts."
+    - source: "Proposition 13.2"
+      lean: "BoxCongruences.long_periods"
+      module: "Solution"
+      status: "proved"
+      note: "The comparison isolates the quantitative period obstruction. The formula quantifies over large P and all triples in [P,CP]. The tests use integral translations of the edge laws."
+acknowledgements: "Built with Lean and Mathlib. See the project README for scope and the manuscript for references."

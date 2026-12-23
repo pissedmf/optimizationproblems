@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Generic
-import Mathlib.FieldTheory.RatFunc.Valuation
+module
+
+public import BoxMoments.Surface.Generic
+public import Mathlib.FieldTheory.RatFunc.Valuation
 
 /-!
 # The place at infinity in the eleven generic charts
@@ -9,6 +11,8 @@ the boundary component. Its order in the local parameter is the
 negative of the degree in the inverse parameter. We also compute the
 multiplicative valuation supplied by Mathlib.
 -/
+
+@[expose] public section
 
 noncomputable section
 

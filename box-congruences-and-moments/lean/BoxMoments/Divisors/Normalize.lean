@@ -1,8 +1,12 @@
-import BoxMoments.Divisors.Family
+module
+
+public import BoxMoments.Divisors.Family
 
 /-!
 # Normalizing integer polynomial families and their leading ratios
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,8 +47,8 @@ theorem pack_coeff {F : α → ℤ[X]} (h : ∀ a, (F a).natDegree = m)
   rw [pack,finsetSum_coeff]
   simp only [coeff_C_mul_X_pow,sum_ite_eq,mem_range]
   by_cases hi : i < m+1
-  · rw [if_pos hi]
-  · rw [if_neg hi,coeff_eq_zero_of_natDegree_lt (by rw [h]; omega)]
+  · rw [ite_eq_left hi]
+  · rw [ite_eq_right hi,coeff_eq_zero_of_natDegree_lt (by rw [h]; omega)]
     simp
 
 theorem pack_bound {F : α → ℤ[X]} (h : ∀ a, (F a).natDegree = m) :

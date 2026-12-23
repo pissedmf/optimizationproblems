@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Packet
+module
+
+public import BoxMoments.Cluster.Packet
 
 /-!
 # Clustered interpolation from the local expansion data
@@ -7,6 +9,8 @@ The normalization is a statement about a positive-dimensional locus
 after the evaluations. In particular it assumes no bound on its
 dimension and makes no choice of escaping coordinate or contact point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Moments.Two
+module
+
+public import BoxMoments.Moments.Two
 
 /-!
 # Four independent inputs at a prescribed target
 -/
+
+@[expose] public section
 
 noncomputable section
 

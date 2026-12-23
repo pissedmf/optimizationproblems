@@ -1,4 +1,6 @@
-import BoxMoments.Reductions.Residues
+module
+
+public import BoxMoments.Reductions.Residues
 
 /-!
 # Cube equations in the original variables
@@ -6,6 +8,8 @@ import BoxMoments.Reductions.Residues
 The central tag is constant in each target fibre and both outer
 coefficient triples are fixed across target fibres.
 -/
+
+@[expose] public section
 
 noncomputable section
 

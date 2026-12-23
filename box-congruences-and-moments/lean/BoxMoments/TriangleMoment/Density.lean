@@ -1,8 +1,12 @@
-import BoxMoments.TriangleMoment.Joint
+module
+
+public import BoxMoments.TriangleMoment.Joint
 
 /-!
 # The five terms in the triangle density
 -/
+
+@[expose] public section
 
 noncomputable section
 

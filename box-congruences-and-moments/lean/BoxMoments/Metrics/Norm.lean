@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.Padics.PadicNorm
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.NumberTheory.Padics.PadicNorm
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Order.Compact
 
 /-!
 # Prime-power divisibility as a local metric bound
@@ -8,6 +10,8 @@ import Mathlib.Topology.Order.Compact
 The p-adic absolute value is the one on rational numbers normalized
 by |p| = 1/p. These statements include the zero value of a generator.
 -/
+
+@[expose] public section
 
 noncomputable section
 

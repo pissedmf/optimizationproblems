@@ -1,8 +1,12 @@
-import BoxMoments.Clustered.Site
+module
+
+public import BoxMoments.Clustered.Site
 
 /-!
 # Evaluating a row of Taylor polynomials over an extension
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Deformation
-import BoxMoments.Geometry.Precision
+module
+
+public import BoxMoments.Geometry.Deformation
+public import BoxMoments.Geometry.Precision
 
 /-!
 # Geometric inputs for the partial-coefficient argument
@@ -10,6 +12,8 @@ solution set and no prescribed modulus. It sees the actual integral
 evaluations, including their full common content. Construction of the
 model is an external geometric obligation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

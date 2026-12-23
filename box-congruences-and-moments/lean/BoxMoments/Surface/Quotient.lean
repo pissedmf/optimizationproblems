@@ -1,4 +1,6 @@
-import BoxMoments.Surface.Principal
+module
+
+public import BoxMoments.Surface.Principal
 
 /-!
 # The real divisor presentation
@@ -9,6 +11,8 @@ has a unique representative on the strict boundary. It suffices to
 take nonzero affine polynomials for the relations, since any rational
 function is a ratio of two such polynomials.
 -/
+
+@[expose] public section
 
 noncomputable section
 

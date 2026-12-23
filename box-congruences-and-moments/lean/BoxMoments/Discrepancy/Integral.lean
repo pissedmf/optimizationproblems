@@ -1,5 +1,7 @@
-import BoxMoments.Discrepancy.RankOne
-import Mathlib.Tactic.FieldSimp
+module
+
+public import BoxMoments.Discrepancy.RankOne
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Clearing one local parameter from the determinant
@@ -8,6 +10,8 @@ The determinant lemma is applied in the fraction field. We exhibit
 an element of the ground ring, so no completeness or characteristic
 assumption is needed for the pole estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

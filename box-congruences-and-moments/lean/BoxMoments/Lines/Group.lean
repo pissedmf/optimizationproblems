@@ -1,9 +1,13 @@
-import BoxMoments.Lines.Quadratic
-import BoxMoments.Projection.System
+module
+
+public import BoxMoments.Lines.Quadratic
+public import BoxMoments.Projection.System
 
 /-!
 # One divisor class for all edges at once
 -/
+
+@[expose] public section
 
 noncomputable section
 

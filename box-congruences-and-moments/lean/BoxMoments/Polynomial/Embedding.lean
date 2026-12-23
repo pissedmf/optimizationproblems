@@ -1,6 +1,8 @@
-import BoxMoments.Polynomial.Blocks
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.FieldTheory.Perfect
+module
+
+public import BoxMoments.Polynomial.Blocks
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.FieldTheory.Perfect
 
 /-!
 # Splitting a product over a finite separable extension
@@ -8,6 +10,8 @@ import Mathlib.FieldTheory.Perfect
 The trace-dual basis recovers the original coordinates from the values
 under all embeddings. We apply it to each positive-degree coefficient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

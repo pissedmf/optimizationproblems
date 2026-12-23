@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Scale
+module
+
+public import BoxMoments.Periods.Scale
 
 /-!
 # Simultaneously small boxes for projection and lift
@@ -7,6 +9,8 @@ Both projection widths are controlled. At least one of the two
 components of the shortest period on the ray is large enough for
 lifting the corresponding coordinate with the third coordinate.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods.Frame
 

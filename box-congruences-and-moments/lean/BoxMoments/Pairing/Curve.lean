@@ -1,9 +1,13 @@
-import BoxMoments.Pairing.Refinement
-import BoxMoments.Patches.Chart
+module
+
+public import BoxMoments.Pairing.Refinement
+public import BoxMoments.Patches.Chart
 
 /-!
 # The planar equation of a two-list fibre
 -/
+
+@[expose] public section
 
 noncomputable section
 

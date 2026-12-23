@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Product
+module
+
+public import BoxMoments.Patches.Product
 
 /-!
 # Univariate parameters in a planar test
@@ -7,6 +9,8 @@ A parameter polynomial is independent of the second variable.
 Substitution is compatible with any homomorphism from the
 polynomial ring, in particular evaluation and composition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

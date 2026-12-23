@@ -1,7 +1,9 @@
-import BoxMoments.Deformations.Estimate
-import BoxMoments.Deformations.Recovery
-import BoxMoments.Poles.Conclusion
-import BoxMoments.Geometry.Deformation
+module
+
+public import BoxMoments.Deformations.Estimate
+public import BoxMoments.Deformations.Recovery
+public import BoxMoments.Poles.Conclusion
+public import BoxMoments.Geometry.Deformation
 
 /-!
 # The deformation data for the partial-coefficient comparison
@@ -11,6 +13,8 @@ contribution to the upper bound is the minimum size of a finite cut.
 If that number exceeds the square of the number of variables then
 the successive-pole argument supplies the motion used in Section 3.
 -/
+
+@[expose] public section
 
 noncomputable section
 

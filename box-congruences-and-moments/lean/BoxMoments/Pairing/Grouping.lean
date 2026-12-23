@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.Costs
-import BoxMoments.Moments.Four
+module
+
+public import BoxMoments.Pairing.Costs
+public import BoxMoments.Moments.Four
 
 /-!
 # Reduction of the sharp two-list and four-input estimates to local labels
@@ -8,6 +10,8 @@ The two applications of the patch theorem are distinct. The first finds
 certificates in each large fibre, the second bounds the number of rational
 quotients across the entire group.
 -/
+
+@[expose] public section
 
 noncomputable section
 

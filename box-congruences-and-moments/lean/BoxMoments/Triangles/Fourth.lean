@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Mixed
+module
+
+public import BoxMoments.Triangles.Mixed
 
 /-!
 # A fourth-power cancellation, with cubes or fourth powers on the other edges
@@ -6,6 +8,8 @@ import BoxMoments.Triangles.Mixed
 The cancelled edge is 12 at p. The other two edges are 13 at s
 and 23 at r. Their reduced moduli are s times u and r times v.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods.Triangle
 

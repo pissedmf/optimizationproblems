@@ -1,6 +1,8 @@
-import BoxMoments.Relative.Polarization
-import BoxMoments.LocalHeights.Evaluations
-import BoxMoments.Birational.Product
+module
+
+public import BoxMoments.Relative.Polarization
+public import BoxMoments.LocalHeights.Evaluations
+public import BoxMoments.Birational.Product
 
 /-!
 # Zero divisors and principalized sums of ideals
@@ -10,6 +12,8 @@ prime divisor is the smallest order of its generators. This file deals
 with the resulting divisors and their metrizations. Evaluation on a
 curve will require the ideal itself to be principalized.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,7 +33,7 @@ def minimum [Fintype J] (z : J → Div n) : Div n := by
 
 theorem minimum_le [Fintype J] (z : J → Div n) (j : J) : minimum z ≤ z j := by
   intro i
-  rw [minimum,dif_pos (show (univ : Finset J).Nonempty from ⟨j,mem_univ j⟩)]
+  rw [minimum,dite_eq_left (show (univ : Finset J).Nonempty from ⟨j,mem_univ j⟩)]
   exact inf'_le _ (mem_univ _)
 
 theorem minimum_nonneg [Fintype J] {z : J → Div n} (h : ∀ j, 0 ≤ z j) :

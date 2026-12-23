@@ -1,4 +1,6 @@
-import BoxMoments.EdgeWidths.Level
+module
+
+public import BoxMoments.EdgeWidths.Level
 
 /-!
 # Fifth powers with two specified depth-two cancellations
@@ -6,6 +8,8 @@ import BoxMoments.EdgeWidths.Level
 The smaller of the two primes is taken at the central edge.
 The other prime reaches the improved leading-product exponent.
 -/
+
+@[expose] public section
 
 noncomputable section
 

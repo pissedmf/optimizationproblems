@@ -1,5 +1,7 @@
-import BoxMoments.Analysis.Powers
-import Mathlib.Analysis.MeanInequalitiesPow
+module
+
+public import BoxMoments.Analysis.Powers
+public import Mathlib.Analysis.MeanInequalitiesPow
 
 /-!
 # Amplifying a bilinear character sum
@@ -8,6 +10,8 @@ We move a complex phase into a weight once. The second application of
 the power mean is followed by Cauchy on the actual residue profiles.
 All sums here use counting measure.
 -/
+
+@[expose] public section
 
 noncomputable section
 

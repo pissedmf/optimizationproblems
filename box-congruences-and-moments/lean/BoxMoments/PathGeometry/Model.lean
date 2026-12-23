@@ -1,8 +1,10 @@
-import BoxMoments.Deformations.ExactComparison
-import BoxMoments.Deformations.ClusterComparison
-import BoxMoments.PathGeometry.Gain
-import BoxMoments.PathGeometry.Equations
-import BoxMoments.Geometry.Diagonal
+module
+
+public import BoxMoments.Deformations.ExactComparison
+public import BoxMoments.Deformations.ClusterComparison
+public import BoxMoments.PathGeometry.Gain
+public import BoxMoments.PathGeometry.Equations
+public import BoxMoments.Geometry.Diagonal
 
 /-!
 # Geometric realization assumptions for the two path comparisons
@@ -12,6 +14,8 @@ must handle arbitrary integral tuples in the indicated opens. All
 constants except the height cost of the shared base may depend on the
 number of copies of the support.
 -/
+
+@[expose] public section
 
 noncomputable section
 

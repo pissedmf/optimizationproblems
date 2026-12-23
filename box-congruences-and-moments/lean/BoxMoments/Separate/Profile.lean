@@ -1,6 +1,8 @@
-import BoxMoments.Separate.Product
-import BoxMoments.Pairing.Extraction
-import BoxMoments.Pairing.Blocks
+module
+
+public import BoxMoments.Separate.Product
+public import BoxMoments.Pairing.Extraction
+public import BoxMoments.Pairing.Blocks
 
 /-!
 # Extracting a patch in either reading
@@ -8,6 +10,8 @@ import BoxMoments.Pairing.Blocks
 For each pair of occupied depths the input labels fix both classes
 modulo their lcm. Only the first depth is supplied to extraction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

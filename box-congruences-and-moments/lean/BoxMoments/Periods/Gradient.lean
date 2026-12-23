@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Degrees
+module
+
+public import BoxMoments.Periods.Degrees
 
 /-!
 # Local regularity of the lift
@@ -8,6 +10,8 @@ mixed factor is cut off, the reduced linear coefficient is a unit.
 After that cut the modulus has just one central prime left.
 The derivative itself is a smooth equation on its zero set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

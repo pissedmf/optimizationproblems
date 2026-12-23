@@ -1,5 +1,7 @@
-import ModularHyperbolas.Order
-import Mathlib.Analysis.Normed.Field.Ultra
+module
+
+public import ModularHyperbolas.Order
+public import Mathlib.Analysis.Normed.Field.Ultra
 
 /-!
 # The weighted coefficient comparison in Section 9
@@ -10,6 +12,8 @@ diagonal factor, each differential quotient, all tensor factors, and finally
 the sum of the terms. Neither the construction of the Gauss norm nor the
 geometric divisibility and change-of-basis identities are assumed to be automatic.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ private theorem prod_bound {ι : Type*} (s : Finset ι) (f : ι → K) (u : ι �
     (h : ∀ i ∈ s, ‖f i‖ ≤ exp (-u i)) :
     ‖∏ i ∈ s, f i‖ ≤ exp (-(∑ i ∈ s, u i)) := by
   rw [norm_prod, ← sum_neg_distrib, exp_sum]
-  exact prod_le_prod (fun _ _ => norm_nonneg _) h
+  exact prod_le_prod₀ (fun _ _ => norm_nonneg _) h
 
 /-- The weighted field and the finite coefficient expansion may vary with the
 chosen weights. Each term has an integral signed quotient, the common factor
@@ -94,7 +98,7 @@ theorem comparison (e : Expansion K I P d b v k) :
     have h := prod_bound univ (fun t : Fin k => ∏ i ∈ I, e.η a t i / e.B i)
       (fun _ => z) (fun t _ => prod_bound I _ b (fun i hi => e.quotient_bound a t hi))
     simpa only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_neg,
-      exp_nat_mul] using h
+      exp_natCast_mul] using h
   have hc : ‖e.c‖ ≤ exp (-u) ^ k * exp (-z) ^ k := by
     rw [e.expansion]
     apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity)
@@ -104,7 +108,7 @@ theorem comparison (e : Expansion K I P d b v k) :
     exact (mul_le_of_le_one_left (by positivity) (e.integral a)).trans
       (pow_le_pow_left₀ (norm_nonneg _) hq k)
   have h := e.constant_term.trans hc
-  rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add, exp_le_exp] at h
+  rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, exp_le_exp] at h
   rw [sum_add_distrib]
   change (k : ℝ) * (z + u) ≤ v + k
   linarith

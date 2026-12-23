@@ -1,9 +1,13 @@
-import BoxMoments.Lines.Piece
-import BoxMoments.Pairing.Orient
+module
+
+public import BoxMoments.Lines.Piece
+public import BoxMoments.Pairing.Orient
 
 /-!
 # Absorbing the divisor count in the size of the line
 -/
+
+@[expose] public section
 
 noncomputable section
 

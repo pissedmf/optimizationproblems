@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Compose
+module
+
+public import BoxMoments.Triangles.Compose
 
 /-!
 # Extracting a curve when one edge has small area
 -/
+
+@[expose] public section
 
 noncomputable section
 

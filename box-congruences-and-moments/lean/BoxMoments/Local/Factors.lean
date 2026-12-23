@@ -1,8 +1,12 @@
-import BoxMoments.Local.Leading
+module
+
+public import BoxMoments.Local.Leading
 
 /-!
 # The two normalized factors attached to a certified point
 -/
+
+@[expose] public section
 
 noncomputable section
 

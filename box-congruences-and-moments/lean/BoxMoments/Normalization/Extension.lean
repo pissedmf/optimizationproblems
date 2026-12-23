@@ -1,9 +1,13 @@
-import BoxMoments.Normalization.Generic
-import BoxMoments.Clustered.Equations
+module
+
+public import BoxMoments.Normalization.Generic
+public import BoxMoments.Clustered.Equations
 
 /-!
 # The generic coordinates leave every finite fibre
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Systems
+module
+
+public import BoxMoments.Polynomial.Systems
 
 /-!
 # Block-multiaffine product equations
@@ -7,6 +9,8 @@ The variables are grouped by factors. A monomial can choose at most
 one coordinate in each block. The output coefficients of a product
 in an extension field can be projected onto any basis.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,7 +47,7 @@ theorem fits {L : ι → ℝ} {Q : ℝ} (hl : ∀ i, 1 ≤ L i) (h : ∏ i, L i 
     Path.Fits (window ι κ) (fun a => L a.1) Q := by
   intro e he
   rw [budget, Fintype.prod_prod_type]
-  refine (prod_le_prod (fun i _ => prod_nonneg fun _ _ => pow_nonneg
+  refine (prod_le_prod₀ (fun i _ => prod_nonneg fun _ _ => pow_nonneg
     (zero_le_one.trans (hl i)) _) ?_).trans h
   intro i _
   rw [prod_pow_eq_pow_sum]
@@ -76,11 +80,11 @@ theorem equation_value (v : ι → κ → R) (c : R) (φ : R →+* S) (x : ι ×
   rw [Fintype.prod_sum]
   simp only [Grid.value, equation, map_sub, map_sum, apply_ite φ, map_prod, map_zero,
     sub_mul, sum_sub_distrib, sum_mul, ite_mul, zero_mul]
-  rw [sum_comm, sum_ite_eq' _ 0, if_pos hz]
+  rw [sum_comm, sum_ite_eq' _ 0, ite_eq_left hz]
   simp only [Pi.zero_apply, pow_zero, prod_const_one, mul_one]
   congr 1
   exact sum_congr rfl fun t _ => by
-    rw [sum_ite_eq', if_pos (shape_mem t), prod_mul_distrib, shape_prod]
+    rw [sum_ite_eq', ite_eq_left (shape_mem t), prod_mul_distrib, shape_prod]
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K]
 

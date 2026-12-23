@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Cut
-import BoxMoments.Deformations.Recovery
+module
+
+public import BoxMoments.MapSpaces.Cut
+public import BoxMoments.Deformations.Recovery
 
 /-!
 # Separating regular evaluations on the constrained family
@@ -9,6 +11,8 @@ fixed pole divisor. At each site the sample points need only avoid
 these poles. The evaluation functions on the ambient Hom chart
 separate every nonzero coefficient vector.
 -/
+
+@[expose] public section
 
 noncomputable section
 

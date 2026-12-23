@@ -1,5 +1,7 @@
-import BoxMoments.Families.Extension
-import BoxMoments.Asymptotic.Coordinates
+module
+
+public import BoxMoments.Families.Extension
+public import BoxMoments.Asymptotic.Coordinates
 
 /-!
 # Reading a finite polynomial at a sequence of points
@@ -8,6 +10,8 @@ The input coordinates may have arbitrary size. The coefficients specialize
 to integers, or they can be fixed rational numbers. Only finite operations
 occur in comparing the polynomial with the germ of its evaluations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

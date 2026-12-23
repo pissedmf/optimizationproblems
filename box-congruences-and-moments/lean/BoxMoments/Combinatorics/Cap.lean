@@ -1,4 +1,6 @@
-import BoxMoments.Combinatorics.Scale
+module
+
+public import BoxMoments.Combinatorics.Scale
 
 /-!
 # An additional cap on the total volume
@@ -7,6 +9,8 @@ Truncating a monotone multiplicatively submodular capacity preserves
 submodularity. The resulting allocation has just one extra term in its
 cost, even though the capacity has been truncated on every subset.
 -/
+
+@[expose] public section
 
 noncomputable section
 

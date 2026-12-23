@@ -1,5 +1,7 @@
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+module
+
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 /-!
 # A prime with a finite affine zero set is maximal
@@ -8,6 +10,8 @@ If no point ideal is contained in the prime, multiply one separating
 polynomial for every point. The Nullstellensatz puts that product in
 the prime, but none of the factors belongs to it.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Paths
+module
+
+public import BoxMoments.Witness.Paths
 
 /-!
 # Descending a normalized path to a geometric point
@@ -8,6 +10,8 @@ share the fraction field of the corresponding integral quotient.
 A path normalized to have a coefficient equal to one descends along
 this field by a finite-type specialization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

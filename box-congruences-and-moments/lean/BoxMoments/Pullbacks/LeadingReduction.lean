@@ -1,4 +1,6 @@
-import BoxMoments.Pullbacks.Leading
+module
+
+public import BoxMoments.Pullbacks.Leading
 
 /-!
 # Partial-coefficient reductions from pullbacks
@@ -8,6 +10,8 @@ family, domination by each full zero divisor follows from monotonicity.
 These two facts supply the numerical reduction and the amplified
 comparison at every power.
 -/
+
+@[expose] public section
 
 noncomputable section
 

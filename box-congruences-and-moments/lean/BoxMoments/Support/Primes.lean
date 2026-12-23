@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # A prime and a large residue class
@@ -9,6 +11,8 @@ The first three lemmas are adapted from the companion modular-hyperbolas
 project, file ModularHyperbolas/Collision.lean. Here the ambient dimension
 is arbitrary and sites are integral.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -46,7 +50,7 @@ theorem bad_primes {T D a : ℕ} (hT : 1 < T) (ha : 0 < a) (hab : a ≤ T ^ D)
     exact Nat.mem_primeFactors.mpr ⟨(hp p hm).1, hd, ha.ne'⟩
   have hle : T ^ #S ≤ ∏ p ∈ S, p := by
     rw [← prod_const]
-    exact prod_le_prod' fun p h => (hp p (mem_filter.mp h).1).2.le
+    exact prod_le_prod fun p h => (hp p (mem_filter.mp h).1).2.le
   by_contra! h
   exact (Nat.pow_lt_pow_right hT h).not_ge (hle.trans ((Nat.le_of_dvd ha hd).trans hab))
 

@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Points
-import BoxMoments.Families.Diagonal
+module
+
+public import BoxMoments.Relative.Points
+public import BoxMoments.Families.Diagonal
 
 /-!
 # Affine input to simultaneous resolution
@@ -8,6 +10,8 @@ The point on the diagonal need not lie on the graph of the inverse
 map. It lies in the smooth fibre with all tests active. Away from the
 diagonal a single coordinate separates all copies generically.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Patches.Integral
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Polynomial.BigOperators
+module
+
+public import BoxMoments.Patches.Integral
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.Polynomial.BigOperators
 
 /-!
 # Substitution and local tests on a parametrized set
@@ -8,6 +10,8 @@ import Mathlib.Algebra.Polynomial.BigOperators
 For an integral form the value at an integral pair can be checked in the
 integers, in a residue ring or at the corresponding prime using its norm.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +40,6 @@ theorem degree_substitute (hg : G.totalDegree ≤ d) (hp : P.natDegree ≤ D)
     · exact hq
   refine natDegree_mul_le.trans ?_
   rw [Int.coe_castRingHom]
-  dsimp only
   rw [natDegree_intCast, zero_add]
   refine (natDegree_prod_le _ _).trans (le_trans ?_
     (Nat.mul_le_mul_right D ((MvPolynomial.le_totalDegree hm).trans hg)))
@@ -52,7 +55,9 @@ theorem identity_iff :
     identityMod N G U V ↔ ∀ i, (N : ℤ) ∣ (substitute U V G).coeff i := by
   have he : reduce N (substitute U V G) = substitute (reduce N U) (reduce N V) G :=
     map_substitute (mapRingHom (Int.castRingHom (ZMod N))) _ _ _
-  rw [identityMod, ← he, Polynomial.ext_iff]
+  have eq_iff (p q : Polynomial (ZMod N)) : p = q ↔ ∀ i, p.coeff i = q.coeff i :=
+    by simp [AddMonoidAlgebra.ext_iff, DFunLike.ext_iff]
+  rw [identityMod, ← he, eq_iff]
   simp only [reduce,coeff_map,coeff_zero,Int.coe_castRingHom,ZMod.intCast_zmod_eq_zero_iff_dvd]
 
 theorem assemble_identity (hn : 0 < N)

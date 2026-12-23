@@ -1,5 +1,7 @@
-import BoxMoments.Separate.Short
-import BoxMoments.Pairing.Selection
+module
+
+public import BoxMoments.Separate.Short
+public import BoxMoments.Pairing.Selection
 
 /-!
 # Choice of a divisor above the volume squared
@@ -7,6 +9,8 @@ import BoxMoments.Pairing.Selection
 At a new modulus the tied primes may change. The fourth-power bound
 controls their entire loss, without comparing the two sets of ties.
 -/
+
+@[expose] public section
 
 noncomputable section
 

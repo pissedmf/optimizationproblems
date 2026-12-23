@@ -1,5 +1,7 @@
-import BoxMoments.Arithmetic.Bands
-import BoxMoments.Analysis.Partition
+module
+
+public import BoxMoments.Arithmetic.Bands
+public import BoxMoments.Analysis.Partition
 
 /-!
 # Simultaneous orientation at a prime power
@@ -8,6 +10,8 @@ This proves Lemma 7.1. The label stores the pattern for every possible
 lower endpoint of the high band. It uses a slightly larger finite alphabet
 than necessary, but its size depends only on the number of lists.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Orientation
 
@@ -84,7 +88,7 @@ theorem orient_band [Nonempty ι] (hp : p.Prime) (hq : q = p^a)
             order_of_scaled _ hp.pos (hz v _ (mem_box.mp hx₀ v)) hg (he.trans_le htop)
           obtain ⟨sg, hsg⟩ := hk v hlarge
           have hm : record p g b (z v (x₀ v)) j k = some sg := hsg
-          have hσ : σ v = sg := by simp only [σ, if_pos htop, hm, Option.getD_some]
+          have hσ : σ v = sg := by simp only [σ, ite_eq_left htop, hm, Option.getD_some]
           rw [hσ]
           apply small_of_mark
           change record p g b (z v (x v)) j k = some sg

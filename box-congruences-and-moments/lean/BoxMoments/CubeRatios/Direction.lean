@@ -1,8 +1,12 @@
-import BoxMoments.CubeRatios.Membership
+module
+
+public import BoxMoments.CubeRatios.Membership
 
 /-!
 # The central linear equation recovers the squared input ratio
 -/
+
+@[expose] public section
 
 noncomputable section
 

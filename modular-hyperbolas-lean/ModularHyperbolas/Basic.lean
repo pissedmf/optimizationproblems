@@ -1,5 +1,7 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Integer sites in translated boxes
@@ -7,6 +9,8 @@ import Mathlib.Data.Real.Basic
 Translations are separate from lengths. All counting is on integer tuples, even when
 the corresponding map to residues is many-to-one.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

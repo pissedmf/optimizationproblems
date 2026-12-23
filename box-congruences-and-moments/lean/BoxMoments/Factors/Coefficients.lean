@@ -1,4 +1,6 @@
-import BoxMoments.Factors.Order
+module
+
+public import BoxMoments.Factors.Order
 
 /-!
 # The poles of a polynomial with variable coefficients
@@ -6,6 +8,8 @@ import BoxMoments.Factors.Order
 The leading coefficient contributes nothing. Lower coefficients are
 charged only at their poles, with multiplicity.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Arithmetic.Conductor
-import BoxMoments.Polynomial.Grid
+module
+
+public import BoxMoments.Arithmetic.Conductor
+public import BoxMoments.Polynomial.Grid
 
 /-!
 # Clearing denominators
@@ -7,6 +9,8 @@ import BoxMoments.Polynomial.Grid
 The coefficient calculation works for all degrees and composite moduli.
 Inverses are used only at inputs where the corresponding evaluation is a unit.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -108,7 +112,7 @@ theorem top_term (J : Finset ι) (x : ι → ℤ) (i : ι)
   let u := if i ∈ Jᶜ then (D.P i).eval (x i : ZMod q) * ((D.Q i).eval (x i : ZMod q))⁻¹
            else 0
   have he : (∏ j, if j = i then u else 1) = u := by
-    rw [prod_ite_eq' univ i (fun _ => u), if_pos (mem_univ i)]
+    rw [prod_ite_eq' univ i (fun _ => u), ite_eq_left (mem_univ i)]
   rw [Grid.top_separate _ _ h, ← D.top_den, Grid.top_separate _ _ D.bound]
   change _ = u * _
   rw [← he, ← prod_mul_distrib]

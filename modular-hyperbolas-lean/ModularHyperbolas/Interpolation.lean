@@ -1,7 +1,9 @@
-import Mathlib.Topology.KrullDimension
-import Mathlib.Topology.NoetherianSpace
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Mathlib.Topology.KrullDimension
+public import Mathlib.Topology.NoetherianSpace
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Incidence cuts for interpolation (Section 6)
@@ -17,6 +19,8 @@ This gives a finite common locus, which suffices for the marked evaluation
 argument. Constructing the parameter variety with the required dimension
 and applying the algebraic fibre dimension theorem are separate inputs.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Interpolation
 
@@ -166,7 +170,7 @@ theorem dim_drop {D : ℕ} (hd : topologicalKrullDim Z ≤ D)
     rw [WithBot.coe_natCast]
     exact (height_le_krullDim U).trans hd
   refine krullDim_lt_coe_iff.mpr fun l => ?_
-  let f := IrreducibleCloseds.map (Subtype.val : C → Z) continuous_subtype_val
+  let f := IrreducibleCloseds.map (Subtype.val : C → Z) continuous_subtypeVal
   have hf : StrictMono f :=
     IrreducibleCloseds.map_strictMono_of_isInducing .subtypeVal
   have hsub : (f l.last : Set Z) ⊆ C := by

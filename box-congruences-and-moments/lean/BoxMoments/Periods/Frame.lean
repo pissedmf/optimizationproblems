@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Short
+module
+
+public import BoxMoments.Periods.Short
 
 /-!
 # Periods with a vanishing third coordinate
@@ -7,6 +9,8 @@ The central equation has modulus TF and mixed coefficient divisible
 by T. The other equations have moduli L and R. We prescribe periods
 divisible by L and R on the corresponding two coordinates.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Periods
 

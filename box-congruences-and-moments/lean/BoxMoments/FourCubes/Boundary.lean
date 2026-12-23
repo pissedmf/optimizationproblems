@@ -1,8 +1,12 @@
-import BoxMoments.FourCubes.Price
+module
+
+public import BoxMoments.FourCubes.Price
 
 /-!
 # Independent lengths with product the full conductor
 -/
+
+@[expose] public section
 
 noncomputable section
 

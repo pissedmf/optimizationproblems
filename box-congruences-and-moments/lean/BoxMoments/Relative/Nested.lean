@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Minima
-import BoxMoments.LocalHeights.Minimum
+module
+
+public import BoxMoments.Relative.Minima
+public import BoxMoments.LocalHeights.Minimum
 
 /-!
 # A quotient of nested ideal metrics
@@ -9,6 +11,8 @@ adjoining a single function, use the product metric on the first
 principalization and divide out the second. The resulting metric is
 the canonical metric of the effective residual divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

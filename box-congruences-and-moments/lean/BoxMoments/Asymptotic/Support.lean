@@ -1,10 +1,14 @@
-import BoxMoments.Asymptotic.Along
+module
+
+public import BoxMoments.Asymptotic.Along
 
 /-!
 # A uniform bound for the supporting equations suffices
 
 No bound is imposed on the heights of their coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,22 +21,23 @@ theorem stack_two {D : ℕ} (f : ℕ → Geo[X][X]) (h : ∀ i, Size (f i) D) :
   choose p hp using fun j : ℕ => stack (fun i => (f i).coeff j) (fun i => (h i).inner j)
   let P := ∑ j ∈ range (D+1), C (p j) * X^j
   refine ⟨P,fun i => ?_⟩
+  apply AddMonoidAlgebra.ext
   ext1 n
   rw [changeBase,coe_mapRingHom,coeff_map]
   unfold P
   rw [finsetSum_coeff]
   by_cases hn : n ≤ D
   · rw [sum_eq_single_of_mem n (mem_range.mpr (Nat.lt_succ_of_le hn))]
-    · rw [coeff_C_mul_X_pow, if_pos rfl]
+    · rw [coeff_C_mul_X_pow, ite_eq_left rfl]
       exact hp n i
     · intro j _ hj
-      rw [coeff_C_mul_X_pow, if_neg (Ne.symm hj)]
+      rw [coeff_C_mul_X_pow, ite_eq_right (Ne.symm hj)]
   · rw [coeff_eq_zero_of_natDegree_lt ((h i).outer.trans_lt (lt_of_not_ge hn))]
     have he : (∑ j ∈ range (D+1), (C (p j)*X^j).coeff n) = 0 := by
       apply sum_eq_zero
       intro j hj
       rw [mem_range] at hj
-      rw [coeff_C_mul_X_pow, if_neg (by omega)]
+      rw [coeff_C_mul_X_pow, ite_eq_right (by omega)]
     rw [he,_root_.map_zero]
 
 def Supported (E : Finset (ℤ × ℤ)) (D : ℕ) :=

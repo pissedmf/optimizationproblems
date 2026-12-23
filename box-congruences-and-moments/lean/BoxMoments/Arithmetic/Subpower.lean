@@ -1,9 +1,13 @@
-import BoxMoments.Counting.Tiles
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import BoxMoments.Counting.Tiles
+public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # Subpower costs and a divisor near a prescribed scale
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ theorem factor_per_prime {B η : ℝ} (hB : 1 ≤ B) (he : 0 < η) :
         (Nat.le_ceil (B ^ η⁻¹)).trans (Nat.cast_le.mpr hnp)
       have ht := Real.rpow_le_rpow (by positivity) hl he.le
       rwa [Real.rpow_inv_rpow hb.le he.ne'] at ht
-  have ht := prod_le_prod (s := s) (fun _ _ => hb.le) h
+  have ht := prod_le_prod₀ (s := s) (fun _ _ => hb.le) h
   rw [prod_const, prod_mul_distrib, prod_ite_mem s (range N) (fun _ => B), prod_const,
     prod_rpow _ _ (fun p => Nat.cast_nonneg p), ← Nat.cast_prod] at ht
   have hc : (s ∩ range N).card ≤ N := (card_le_card inter_subset_right).trans_eq (card_range N)

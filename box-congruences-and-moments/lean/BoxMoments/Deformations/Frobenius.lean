@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Problem
+module
+
+public import BoxMoments.Poles.Problem
 
 /-!
 # Multiplicities and supports under powers of Frobenius
@@ -8,6 +10,8 @@ p^b. An iterate of its Frobenius raises their images to the corresponding
 power. This calculation also handles the truncation of an infinite zero
 order to the multiplicity of the contact divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,11 +33,11 @@ theorem powers (hp : p.Prime) (hb : 0 < b) {P : ℕ → Prop}
 theorem support (he : 0 < e) (B : α →₀ ℕ) : (e • B).support = B.support := by
   classical
   ext p
-  simp only [Finsupp.mem_support_iff,Finsupp.smul_apply,smul_eq_mul,mul_ne_zero_iff]
+  simp only [Finsupp.mem_support_iff,smul_apply,smul_eq_mul,mul_ne_zero_iff]
   exact and_iff_right he.ne'
 
 theorem degree (he : 0 < e) (B : α →₀ ℕ) : Curve.degree (e • B) = e * Curve.degree B := by
-  simp only [Curve.degree,support he,Finsupp.smul_apply,smul_eq_mul,mul_sum]
+  simp only [Curve.degree,support he,smul_apply,smul_eq_mul,mul_sum]
 
 theorem positive_part (e : ℕ) (z : ℤ) : ((e:ℤ)*z).toNat = e * z.toNat := by
   by_cases h : 0 ≤ z
@@ -47,7 +51,7 @@ theorem cap (he : 0 < e) (P : Place k F) (x : F) (m : ℕ) :
   by_cases hx : x = 0
   · rw [hx,zero_pow he.ne']
     simp [Place.cap]
-  rw [Place.cap,Place.cap,if_neg (pow_ne_zero _ hx),if_neg hx,P.pow hx,positive_part]
+  rw [Place.cap,Place.cap,ite_eq_right (pow_ne_zero _ hx),ite_eq_right hx,P.pow hx,positive_part]
   rcases le_total m (P.ord x).toNat with h|h
   · rw [min_eq_left h,min_eq_left (Nat.mul_le_mul_left e h)]
   rw [min_eq_right h,min_eq_right (Nat.mul_le_mul_left e h)]

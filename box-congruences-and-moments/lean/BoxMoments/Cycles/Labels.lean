@@ -1,4 +1,6 @@
-import BoxMoments.Cycles.Layout
+module
+
+public import BoxMoments.Cycles.Layout
 
 /-!
 # Label pairs in a chosen signed reading
@@ -6,6 +8,8 @@ import BoxMoments.Cycles.Layout
 The sign in the central label of the second input accounts for the
 parallel cancellation. Both outer matches identify labels across copies.
 -/
+
+@[expose] public section
 
 noncomputable section
 

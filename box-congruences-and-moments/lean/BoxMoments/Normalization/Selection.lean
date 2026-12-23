@@ -1,4 +1,6 @@
-import BoxMoments.Normalization.Tests
+module
+
+public import BoxMoments.Normalization.Tests
 
 /-!
 # Choosing the site where the normalization is sharp
@@ -6,6 +8,8 @@ import BoxMoments.Normalization.Tests
 A finite fibre over the initial coordinates is sufficient. All
 fixed equations of the family will be counted just once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

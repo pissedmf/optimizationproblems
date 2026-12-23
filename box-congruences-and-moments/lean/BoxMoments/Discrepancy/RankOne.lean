@@ -1,4 +1,6 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # A determinant with a common polar part
@@ -7,6 +9,8 @@ In a top exterior product, at most one row can contribute a multiple
 of the same differential. This identity works over a commutative ring
 and does not require the regular matrix to be invertible.
 -/
+
+@[expose] public section
 
 open Finset Matrix
 
@@ -28,7 +32,7 @@ theorem rows_insert (s : Finset I) (i : I) :
   by_cases h : j = i <;> simp [rows,h,Matrix.updateRow_apply]
 
 theorem outside {s : Finset I} {i : I} (hi : i ∉ s) : rows A u v s i = A i :=
-  if_neg hi
+  ite_eq_right hi
 
 variable [Fintype I]
 

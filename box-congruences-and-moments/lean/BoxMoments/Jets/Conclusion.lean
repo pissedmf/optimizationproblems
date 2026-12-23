@@ -1,5 +1,7 @@
-import BoxMoments.Jets.Closed
-import BoxMoments.Jets.Detection
+module
+
+public import BoxMoments.Jets.Closed
+public import BoxMoments.Jets.Detection
 
 /-!
 # Identity interpolation, Lemma 2.5
@@ -7,6 +9,8 @@ import BoxMoments.Jets.Detection
 The finite cut, the bound on the number of tests and the local
 dimension bound follow from the same table of simultaneous jets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

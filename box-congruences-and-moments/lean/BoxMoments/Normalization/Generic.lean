@@ -1,5 +1,7 @@
-import BoxMoments.Normalization.Height
-import BoxMoments.Witness.Closed
+module
+
+public import BoxMoments.Normalization.Height
+public import BoxMoments.Witness.Closed
 
 /-!
 # A moving point over a polynomial parameter
@@ -9,6 +11,8 @@ of the dimension bound gives a strictly smaller prime of the
 polynomial ring. Its kernel on the original coordinates is also
 strictly smaller than the point ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

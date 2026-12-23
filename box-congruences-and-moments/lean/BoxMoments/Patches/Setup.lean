@@ -1,7 +1,9 @@
-import BoxMoments.Patches.Ratio
-import BoxMoments.Arithmetic.Conductor
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import BoxMoments.Patches.Ratio
+public import BoxMoments.Arithmetic.Conductor
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Planar congruences and the integral-patch input
@@ -12,6 +14,8 @@ here are divisibilities of integral polynomial values at primes of N.
 Their exponents are unrestricted. The output remembers the integer
 parameters, the base point and the full coefficientwise congruences.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -105,7 +109,7 @@ theorem restore {P : ℤ[X]} {D C₀ U : ℕ}
     (h : Small (P - C (P.eval 0)) D C₀) (hC : C₀ ≤ U) (h0 : (P.eval 0).natAbs ≤ U) :
     Small P D U := by
   have hi (i : ℕ) (hne : i ≠ 0) : P.coeff i = (P - C (P.eval 0)).coeff i := by
-    rw [coeff_sub, coeff_C, if_neg hne, sub_zero]
+    rw [coeff_sub, coeff_C, ite_eq_right hne, sub_zero]
   refine ⟨natDegree_le_iff_coeff_eq_zero.mpr fun i he => ?_, fun i => ?_⟩
   · rw [hi i (by omega)]
     exact coeff_eq_zero_of_natDegree_lt (h.degree.trans_lt he)

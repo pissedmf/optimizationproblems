@@ -1,5 +1,7 @@
-import BoxMoments.Birational.Spread
-import BoxMoments.Discrepancy.Poles
+module
+
+public import BoxMoments.Birational.Spread
+public import BoxMoments.Discrepancy.Poles
 
 /-!
 # Smooth-centre opens in affine space
@@ -8,6 +10,8 @@ Fix any list of equations over the integers. All Jacobian charts use
 the given list as normal parameters, in the order of its indices. Here
 the allowed residue classes are defined using the integral chart itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 

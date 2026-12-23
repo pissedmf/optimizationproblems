@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Scale
+module
+
+public import BoxMoments.Separate.Scale
 
 /-!
 # Shortening at a polynomially bounded modulus
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Scale
 This version permits moduli up to the fourth power of the volume.
 It leaves enough room to select a divisor above the volume squared.
 -/
+
+@[expose] public section
 
 noncomputable section
 

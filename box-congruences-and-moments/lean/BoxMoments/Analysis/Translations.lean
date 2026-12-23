@@ -1,8 +1,12 @@
-import BoxMoments.Analysis.Mixed
+module
+
+public import BoxMoments.Analysis.Mixed
 
 /-!
 # Invariance under translations of phases and removal of zero weights
 -/
+
+@[expose] public section
 
 noncomputable section
 

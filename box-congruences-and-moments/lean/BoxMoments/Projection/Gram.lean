@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Size
+module
+
+public import BoxMoments.Projection.Size
 
 /-!
 # The area estimate in the weighted metric
@@ -7,6 +9,8 @@ Binet–Cauchy in dimension three and elementary norm comparisons suffice.
 The factor six includes both the sum of the row widths and the passage
 to a maximum on the complementary minors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Lengths
+module
+
+public import BoxMoments.Obstruction.Lengths
 
 /-!
 # Explicit constants for comparable primes
@@ -7,6 +9,8 @@ A long period has normalized size at least P^(1/12)/(4 C^18).
 Every pair area exceeds its edge modulus by a factor of at least
 P^(11/6)/(4 C^8). Both estimates are uniform across the orientations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

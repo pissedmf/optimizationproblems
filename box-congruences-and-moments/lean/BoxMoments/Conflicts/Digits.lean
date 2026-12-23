@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Levels
+module
+
+public import BoxMoments.Conflicts.Levels
 
 /-!
 # Target valuations from additive orders
@@ -6,6 +8,8 @@ import BoxMoments.Conflicts.Levels
 Only the truncated depth is read. A digit above the known depth
 is used only when it belongs to the modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,7 @@ theorem depth_order (p : ℕ) (z : ZMod q) :
     exact Nat.mul_div_cancel' (depth_dvd _)
   have he := congrArg (fun n : ℕ => n.factorization p) hd
   simpa only [Nat.factorization_mul (depth_pos z).ne' (addOrderOf_pos z).ne',
-    Finsupp.add_apply,exponent] using he
+    add_apply,exponent] using he
 
 theorem vanish (hp : p.Prime) (he : q.factorization p = a)
     (ht : h ≤ a - exponent p z) : red (p^h) z = 0 := by

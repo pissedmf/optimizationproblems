@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Witness
+module
+
+public import BoxMoments.MapSpaces.Witness
 
 /-!
 # Constructing the clustered problems on one source
@@ -8,6 +10,8 @@ The bases at a Frobenius power are those of the complete enlarged
 pole spaces, with the powers of the starting functions represented
 in these bases.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Obstruction.Site
+module
+
+public import BoxMoments.Obstruction.Site
 
 /-!
 # Rotating a diagonal site and reading the three signed phases
 -/
+
+@[expose] public section
 
 noncomputable section
 

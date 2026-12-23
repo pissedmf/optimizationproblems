@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Evaluations
-import BoxMoments.PathGeometry.Model
+module
+
+public import BoxMoments.LocalHeights.Evaluations
+public import BoxMoments.PathGeometry.Model
 
 /-!
 # Path congruences on the lifted tuple
@@ -8,6 +10,8 @@ The local generators are used only on the open where each site has
 a nonzero witness. No lower bound at a prime outside that open is
 required beyond the one for an effective divisor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

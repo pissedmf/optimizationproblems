@@ -1,4 +1,6 @@
-import BoxMoments.Smooth.Height
+module
+
+public import BoxMoments.Smooth.Height
 
 /-!
 # One universal equation per site
@@ -7,6 +9,8 @@ The variables consist of the shared coefficients and two independent
 coordinates per site. Holding all but the i-th site fixed commutes
 with both derivatives in that site's variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

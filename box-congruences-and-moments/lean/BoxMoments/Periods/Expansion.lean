@@ -1,4 +1,6 @@
-import BoxMoments.Periods.System
+module
+
+public import BoxMoments.Periods.System
 
 /-!
 # Expansion in the coordinate along the period
@@ -7,6 +9,8 @@ Divide the nonconstant terms by the cut before solving for the
 constant term. The quotient of a direction coefficient is a unit
 at every prime of the complementary modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

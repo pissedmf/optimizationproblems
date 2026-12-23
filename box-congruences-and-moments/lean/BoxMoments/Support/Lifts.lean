@@ -1,5 +1,7 @@
-import BoxMoments.Support.Places
-import BoxMoments.Support.Tensor
+module
+
+public import BoxMoments.Support.Places
+public import BoxMoments.Support.Tensor
 
 /-!
 # Choosing lifts after the open has been fixed
@@ -9,6 +11,8 @@ Each linear test can then be imposed by moving a single coefficient.
 Previous tests exclude at most one integer each along that line, and
 the exceptional polynomial excludes only finitely many.
 -/
+
+@[expose] public section
 
 noncomputable section
 

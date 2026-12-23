@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Mixed
+module
+
+public import BoxMoments.Triangles.Mixed
 
 /-!
 # Extraction at three cubes
@@ -7,6 +9,8 @@ The central prime is the least one. The product needed for the
 fixed-coordinate argument still holds at every edge, even though
 the central linear equation forces no leading divisor by itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Mate
+module
+
+public import BoxMoments.Conflicts.Mate
 
 /-!
 # Selecting the position of the cancellation
@@ -6,6 +8,8 @@ import BoxMoments.Conflicts.Mate
 Make the two outer targets units in succession. Each move uses
 a vertex opposite the other edge and hence preserves its order.
 -/
+
+@[expose] public section
 
 noncomputable section
 

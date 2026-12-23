@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Primitive
+module
+
+public import BoxMoments.Pairing.Primitive
 
 /-!
 # Opposite phases
@@ -7,6 +9,8 @@ At each prime compare the canonical representatives of a residue and
 its negative. One additional comparison modulo four accounts for the
 only possible shared digit of the two targets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

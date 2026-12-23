@@ -1,8 +1,12 @@
-import BoxMoments.Clustered.Equations
+module
+
+public import BoxMoments.Clustered.Equations
 
 /-!
 # The original contact and witness conditions at an extension point
 -/
+
+@[expose] public section
 
 noncomputable section
 

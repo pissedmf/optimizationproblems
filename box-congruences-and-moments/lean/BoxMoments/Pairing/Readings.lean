@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Rectangle
+module
+
+public import BoxMoments.Pairing.Rectangle
 
 /-!
 # Two readings of one collision
@@ -7,6 +9,8 @@ Exchanging the second inputs and negating their phase is an involution.
 It preserves the summand after taking absolute values and exchanges
 the roles of the two targets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

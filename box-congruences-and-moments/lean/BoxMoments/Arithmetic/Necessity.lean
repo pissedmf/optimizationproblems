@@ -1,4 +1,6 @@
-import BoxMoments.Arithmetic.Conductor
+module
+
+public import BoxMoments.Arithmetic.Conductor
 
 /-!
 # Necessity of every subset constraint
@@ -8,6 +10,8 @@ least common multiple of the corresponding orders. The entries outside
 J are retained as part of a label. Cauchy's inequality on these labels
 gives the lower bound without any independence assumption on residues.
 -/
+
+@[expose] public section
 
 noncomputable section
 

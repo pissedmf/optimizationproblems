@@ -1,8 +1,12 @@
-import BoxMoments.Widths.Loss
+module
+
+public import BoxMoments.Widths.Loss
 
 /-!
 # Reduction to the selected modulus and absorption of all grouping costs
 -/
+
+@[expose] public section
 
 noncomputable section
 

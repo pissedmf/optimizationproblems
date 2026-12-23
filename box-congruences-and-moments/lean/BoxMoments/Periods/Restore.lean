@@ -1,8 +1,12 @@
-import BoxMoments.Periods.Lift
+module
+
+public import BoxMoments.Periods.Lift
 
 /-!
 # Recovering integral parametrizations in three coordinates
 -/
+
+@[expose] public section
 
 noncomputable section
 

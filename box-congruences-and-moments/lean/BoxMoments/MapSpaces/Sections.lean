@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Divisors
-import BoxMoments.Parameters.Order
+module
+
+public import BoxMoments.MapSpaces.Divisors
+public import BoxMoments.Parameters.Order
 
 /-!
 # Sections of an effective divisor on the source
@@ -8,6 +10,8 @@ The pole condition is a vector space condition. A nonzero section cannot
 vanish to positive order at more than deg D distinct points. The same argument applies to
 the difference of two maps with different pole divisors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

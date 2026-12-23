@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Small
+module
+
+public import BoxMoments.Secants.Small
 
 /-!
 # Arithmetic of the two sixth powers
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Small
 The base modulus records both depths. Paired secants are divided
 by the step, leaving the larger modulus at which slopes are tested.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

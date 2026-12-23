@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Powers
+module
+
+public import BoxMoments.Analysis.Powers
 
 /-!
 # Averaging an even power over a cover of constant multiplicity
@@ -7,6 +9,8 @@ The cost depends on the ratio between the number of sets and the
 multiplicity. The remaining factor in the frequency sum can be any
 fixed nonnegative function.
 -/
+
+@[expose] public section
 
 noncomputable section
 

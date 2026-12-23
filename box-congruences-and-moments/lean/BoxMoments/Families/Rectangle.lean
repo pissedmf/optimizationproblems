@@ -1,5 +1,7 @@
-import BoxMoments.Witness.Integral
-import BoxMoments.Polynomial.Grid
+module
+
+public import BoxMoments.Witness.Integral
+public import BoxMoments.Polynomial.Grid
 
 /-!
 # Passing a finite relative system to the universal path test
@@ -8,6 +10,8 @@ Choose one rectangular support containing every monomial and enough
 rows for the equations. Zero rows do not change the solution functor.
 The coefficient ring can itself be a polynomial ring in parameters.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,7 +45,7 @@ def pack [Fintype J] [Nonempty ι] : Rectangle Q := by
     obtain ⟨k⟩ := ‹Nonempty ι›
     exact (Fintype.equivFin J).injective (Fin.ext (congrFun (congrArg Subtype.val he) k))
   let row (j : Λ) := if h : ∃ i, s i = j then Q h.choose else 0
-  let c (j : Entries Λ) := coeff (Finsupp.equivFunOnFinite.symm j.2.val) (row j.1)
+  let c (j : Entries Λ) := (row j.1).coeff (Finsupp.equivFunOnFinite.symm j.2.val)
   have hr (j : Λ) : row j = 0 ∨ ∃ i, row j = Q i := by
     unfold row
     split
@@ -58,10 +62,10 @@ def pack [Fintype J] [Nonempty ι] : Rectangle Q := by
     refine Eq.trans ?_ (Grid.poly_coeff _ _ hd)
     apply sum_congr rfl
     intro e he
-    simp only [dif_pos he,c]
+    simp only [dite_eq_left he,c]
   refine ⟨s i,?_⟩
   have h : ∃ l, s l = s i := ⟨i,rfl⟩
-  simp only [row,dif_pos h,hs h.choose_spec]
+  simp only [row,dite_eq_left h,hs h.choose_spec]
 
 namespace Rectangle
 
@@ -72,7 +76,7 @@ theorem reads (φ : A →+* R) (x : ι → R) (j : D.Λ) :
   rw [← D.representation,Grid.eval_poly,Grid.value,← sum_attach]
   apply sum_congr rfl
   intro e _
-  rw [dif_pos e.property]
+  rw [dite_eq_left e.property]
   rfl
 
 theorem common (φ : A →+* R) (x : ι → R) :

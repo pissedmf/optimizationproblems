@@ -1,8 +1,12 @@
-import BoxMoments.Conflicts.Transfer
+module
+
+public import BoxMoments.Conflicts.Transfer
 
 /-!
 # Summing the four possible choices at the selected edge
 -/
+
+@[expose] public section
 
 noncomputable section
 

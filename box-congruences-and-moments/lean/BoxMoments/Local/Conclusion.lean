@@ -1,4 +1,6 @@
-import BoxMoments.Local.Alphabet
+module
+
+public import BoxMoments.Local.Alphabet
 
 /-!
 # From the leading-ratio estimate to the sharp two-list result
@@ -7,6 +9,8 @@ The fixed integer lost in precision absorbs the exceptional primes in
 Lemma 10.3, the dyadic digit and the divisors of nonzero differences
 of the two reduced exponents.
 -/
+
+@[expose] public section
 
 noncomputable section
 

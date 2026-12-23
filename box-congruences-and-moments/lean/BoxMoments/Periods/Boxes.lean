@@ -1,9 +1,13 @@
-import BoxMoments.Periods.Restore
-import BoxMoments.Patches.Fibres
+module
+
+public import BoxMoments.Periods.Restore
+public import BoxMoments.Patches.Fibres
 
 /-!
 # Widths and cardinalities of the two planar sets
 -/
+
+@[expose] public section
 
 noncomputable section
 

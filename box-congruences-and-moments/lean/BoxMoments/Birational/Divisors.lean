@@ -1,4 +1,6 @@
-import BoxMoments.LocalHeights.Arithmetic
+module
+
+public import BoxMoments.LocalHeights.Arithmetic
 
 /-!
 # Finite families of divisors and the height machine
@@ -9,6 +11,8 @@ divisor. We use the usual tensor, dual, change-of-metric and canonical
 section rules for *arbitrary* such divisors. The hypotheses contain no
 order comparisons specific to a birational construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

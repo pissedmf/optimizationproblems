@@ -1,6 +1,8 @@
-import BoxMoments.Arithmetic.Conductor
-import BoxMoments.Combinatorics.Scale
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import BoxMoments.Arithmetic.Conductor
+public import BoxMoments.Combinatorics.Scale
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Translated integer boxes and real allocations
@@ -8,6 +10,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 Every tile has the same integral side lengths, including a possible
 overhang at the right edge. We always intersect with the old set of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -48,7 +52,7 @@ theorem volume_nonneg (H : ι → ℕ) : 0 ≤ volume H :=
 
 omit [DecidableEq ι] in
 theorem volume_mono {H K : ι → ℕ} (h : ∀ i, H i ≤ K i) : volume H ≤ volume K :=
-  prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ => Nat.cast_le.mpr (h i))
+  prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => Nat.cast_le.mpr (h i))
 
 omit [Fintype ι] in
 theorem prod_rpow (s : Finset ι) (f : ι → ℝ) (hf : ∀ i, 0 ≤ f i) (r : ℝ) :
@@ -122,7 +126,7 @@ theorem count {H : ι → ℕ} {L : ι → ℝ} (hl : ∀ i, 1 ≤ L i) (hh : �
     ((index H (width L)).card : ℝ) ≤ 3 ^ Fintype.card ι * ∏ i, sides H i / L i := by
   rw [index, card_box, Nat.cast_prod]
   simp only [card_range]
-  have ht := prod_le_prod (s := univ) (fun i _ => Nat.cast_nonneg (α := ℝ) (H i ⌈/⌉ width L i))
+  have ht := prod_le_prod₀ (s := univ) (fun i _ => Nat.cast_nonneg (α := ℝ) (H i ⌈/⌉ width L i))
     (fun i _ => count_one (H := H i) (hl i) (hh i))
   simpa only [prod_mul_distrib, prod_const, card_univ, sides] using ht
 

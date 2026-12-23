@@ -1,4 +1,6 @@
-import BoxMoments.Discrepancy.Chart
+module
+
+public import BoxMoments.Discrepancy.Chart
 
 /-!
 # The logarithmic canonical divisor of a product of projective lines
@@ -7,6 +9,8 @@ At infinity use w = 1/x. In a logarithmic frame the coefficient of dx is
 -1/w. At a prime upstairs the zero of w may have arbitrary multiplicity.
 Taking products gives the negative of the sum of the pulled back poles.
 -/
+
+@[expose] public section
 
 noncomputable section
 

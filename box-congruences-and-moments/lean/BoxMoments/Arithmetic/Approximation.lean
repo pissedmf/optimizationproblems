@@ -1,4 +1,6 @@
-import BoxMoments.Arithmetic.Conductor
+module
+
+public import BoxMoments.Arithmetic.Conductor
 
 /-!
 # Simultaneous dilation and small signed representatives
@@ -7,6 +9,8 @@ A finite pigeonhole argument proves (7.2) using integer residue
 representatives. The record of each entry is ternary, and distinguishes
 a failed multiplier from both possible readings.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Orientation
 
@@ -37,8 +41,8 @@ omit [NeZero q] in
 theorem mark_success {x : ZMod q} (h : Small B x ∨ Small B (-x)) :
     ∃ σ, mark B x = some σ := by
   by_cases hp : Small B x
-  · exact ⟨false, if_pos hp⟩
-  exact ⟨true, by rw [mark, if_neg hp, if_pos (h.resolve_left hp)]⟩
+  · exact ⟨false, ite_eq_left hp⟩
+  exact ⟨true, by rw [mark, ite_eq_right hp, ite_eq_left (h.resolve_left hp)]⟩
 
 def bucket (B : ℕ) (x : ZMod q) := x.val * B / q
 

@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Paths
+module
+
+public import BoxMoments.Polynomial.Paths
 
 /-!
 # The path estimate at the endpoint
@@ -7,6 +9,8 @@ Both the strict to short step and the arbitrary real-length tiling
 are proved at the same degree cutoff. Translation of the box does
 not change the polynomial system in this formulation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

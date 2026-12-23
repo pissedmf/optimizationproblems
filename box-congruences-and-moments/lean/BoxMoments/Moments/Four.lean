@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Four
+module
+
+public import BoxMoments.Pairing.Four
 
 /-!
 # The minimum over the three pairings
 -/
+
+@[expose] public section
 
 noncomputable section
 

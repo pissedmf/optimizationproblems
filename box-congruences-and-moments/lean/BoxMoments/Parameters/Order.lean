@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Place
+module
+
+public import BoxMoments.Poles.Place
 
 /-!
 # Finite-order neighborhoods of a rational point
@@ -6,6 +8,8 @@ import BoxMoments.Poles.Place
 Unlike a contact constraint of length zero, order at least zero
 means regularity. We use the underlying additive valuation at zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

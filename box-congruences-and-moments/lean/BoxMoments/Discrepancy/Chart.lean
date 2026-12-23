@@ -1,4 +1,6 @@
-import BoxMoments.Discrepancy.Prime
+module
+
+public import BoxMoments.Discrepancy.Prime
 
 /-!
 # Relative logarithmic volume in local coordinates
@@ -9,6 +11,8 @@ of the exceptional divisor on the prescribed open the normal coordinates
 are those of the ordinary blowup, up to a unit and étale parameters.
 The integer n is one less than the codimension of the centre.
 -/
+
+@[expose] public section
 
 noncomputable section
 

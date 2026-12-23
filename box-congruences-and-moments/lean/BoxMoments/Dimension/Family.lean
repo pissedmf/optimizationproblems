@@ -1,4 +1,6 @@
-import BoxMoments.Dimension.Tests
+module
+
+public import BoxMoments.Dimension.Tests
 
 /-!
 # One affine family mapping to several solution sets
@@ -7,6 +9,8 @@ The equations fixed on the source family are charged once. Pull back
 the finitely many further equations from each target and use finite
 fibres to obtain a finite cut on the original affine family.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,8 +57,8 @@ variable {V : ∀ i, Set (σ i → k)} {a : ∀ i, σ i → k} (H : Projection D
 def point := readAll (D := D) H.coord
 
 theorem compose (i) (z) (P : MvPolynomial (σ i) k) :
-    eval z (bind₁ (H.coord i) P) = eval (H.point z i) P := by
-  have h := aeval_bind₁ z (H.coord i) P
+    eval z (aeval (H.coord i) P) = eval (H.point z i) P := by
+  have h := comp_aeval_apply (H.coord i) (aeval z) P
   simp only [aeval_eq_eval] at h
   exact h
 
@@ -63,12 +67,12 @@ variable {b : I → ℕ} (T : ∀ i, Tests (V i) (a i) (Fin (b i)))
 abbrev Index (D : Family k) (b : I → ℕ) := Fin D.count ⊕ (Σ i, Fin (b i))
 
 def pull : Index D b → MvPolynomial (Fin D.vars) k :=
-  Sum.elim D.equations fun j => bind₁ (H.coord j.1) ((T j.1).eqn j.2)
+  Sum.elim D.equations fun j => aeval (H.coord j.1) ((T j.1).eqn j.2)
 
 theorem initial (j) : eval D.origin (H.pull T j) = 0 := by
   rcases j with j|⟨i,j⟩
   · exact D.fixed j
-  change eval _ (bind₁ _ _) = _
+  change eval _ (aeval _ _) = _
   rw [H.compose,point,H.origin]
   exact (T i).initial j
 

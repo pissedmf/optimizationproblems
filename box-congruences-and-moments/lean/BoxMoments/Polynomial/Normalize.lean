@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Clearing
+module
+
+public import BoxMoments.Polynomial.Clearing
 
 /-!
 # Subtracting the value at infinity
@@ -8,6 +10,8 @@ polynomials with numerator degree at most the denominator degree. Nonzero
 constant multiples of the denominator would yield constant functions, and
 the zero multiple is excluded as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 

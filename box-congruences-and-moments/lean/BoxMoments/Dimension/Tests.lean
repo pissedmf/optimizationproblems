@@ -1,4 +1,6 @@
-import BoxMoments.Dimension.Linear
+module
+
+public import BoxMoments.Dimension.Linear
 
 /-!
 # The number of equations needed to isolate finitely many points
@@ -7,6 +9,8 @@ This auxiliary number is used to combine several loci in one application
 of the height theorem. No identification with geometric dimension is
 needed. The coordinate equations always supply a finite list.
 -/
+
+@[expose] public section
 
 noncomputable section
 

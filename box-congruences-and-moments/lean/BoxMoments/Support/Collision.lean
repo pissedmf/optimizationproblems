@@ -1,4 +1,6 @@
-import BoxMoments.Support.Chart
+module
+
+public import BoxMoments.Support.Chart
 
 /-!
 # Selecting a single good prime
@@ -6,6 +8,8 @@ import BoxMoments.Support.Chart
 The selected class has the same polynomial relations as the support.
 Only a fixed power bound for the chart values is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

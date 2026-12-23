@@ -1,16 +1,20 @@
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # From individual curves to simultaneous comparison
 
 The geometric inputs are a closed convex pseudo-effective cone and
-the approximation of dual classes by positive multiples of individual
-curves on the chosen open. Strong separation then puts a convex
+the passage from strict separation to one individual curve on the
+chosen open. Strong separation then puts a convex
 combination of the entire list in the cone.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,8 +23,8 @@ open Finset
 namespace BoxMoments.Geometry
 
 /-- Finite numerical coordinates and the degrees of individual curves.
-The approximation property is where cone duality and the density of
-individual covering rays enter. -/
+The witness property is obtained by density in `Sections.Cone` or
+from volume and intersection theory in `Positivity.Comparison`. -/
 structure Numerical (I : Type*) where
   dim : ℕ
   cls : I → Fin dim → ℝ
@@ -30,8 +34,9 @@ structure Numerical (I : Type*) where
   zero : 0 ∈ eff
   scale : ∀ a : ℝ, 0 ≤ a → ∀ z ∈ eff, a • z ∈ eff
   ray : Set (I → ℝ)
-  approach : ∀ f : (Fin dim → ℝ) →L[ℝ] ℝ, (∀ z ∈ eff, 0 ≤ f z) →
-    ∀ δ : ℝ, 0 < δ → ∃ d ∈ ray, ∃ c : ℝ, 0 < c ∧ ∀ i, |c * d i - f (cls i)| < δ
+  witness : ∀ f : (Fin dim → ℝ) →L[ℝ] ℝ, (∀ z ∈ eff, 0 ≤ f z) →
+    ∀ u : ℝ, u < 0 → (∀ z ∈ convexHull ℝ (Set.range cls), f z < u) →
+    ∃ d ∈ ray, ∀ i, d i < 0
 
 namespace Numerical
 
@@ -60,12 +65,8 @@ theorem comparison [Finite I] (h : ∀ d ∈ N.ray, ¬∀ i, d i < 0) : N.Meets 
       N.convex N.closed hd
     have hv := hc _ N.zero
     rw [map_zero] at hv
-    obtain ⟨d,hm,c,hp,he⟩ := N.approach f (N.dual hc) (-u) (neg_pos.mpr (hb.trans hv))
-    apply h d hm
-    intro i
-    have hi := ha _ (subset_convexHull ℝ _ (Set.mem_range_self i))
-    have hl := (abs_lt.mp (he i)).2
-    exact neg_of_mul_neg_right (by linarith : c * d i < 0) hp.le
+    obtain ⟨d,hm,he⟩ := N.witness f (N.dual hc) u (hb.trans hv) ha
+    exact h d hm he
   obtain ⟨z,hz,he⟩ := Set.not_disjoint_iff.mp hh
   rw [convexHull_range_eq_exists_affineCombination] at hz
   obtain ⟨s,w,hw,hs,rfl⟩ := hz

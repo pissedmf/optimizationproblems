@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Leading
+module
+
+public import BoxMoments.MapSpaces.Leading
 
 /-!
 # Mapping the constrained family into all partial-coefficient loci
@@ -7,6 +9,8 @@ Pullback of the inclusion of the full evaluation ideals in the
 common principal ideal is the only contact input. No partial
 coefficient is fixed on the moving family.
 -/
+
+@[expose] public section
 
 noncomputable section
 

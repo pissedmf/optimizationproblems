@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Deficits
+module
+
+public import BoxMoments.Triples.Deficits
 
 /-!
 # When one reading avoids every unbounded loss
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Deficits
 On three vertices a forest of double ties without parallel edges is
 exactly a collection of at most two distinct two-element subsets.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Affine
+module
+
+public import BoxMoments.MapSpaces.Affine
 
 /-!
 # Conditions from a pulled-back effective Cartier divisor
@@ -9,6 +11,8 @@ coefficients of this equation have to be regular in the Hom chart.
 Their vanishing forces equality of the entire pulled-back divisor by
 constancy of degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

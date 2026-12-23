@@ -1,5 +1,7 @@
-import BoxMoments.Cycles.Steps
-import BoxMoments.Cycles.Fixed
+module
+
+public import BoxMoments.Cycles.Steps
+public import BoxMoments.Cycles.Fixed
 
 /-!
 # Passing from the three input intervals to the reduced region
@@ -7,6 +9,8 @@ import BoxMoments.Cycles.Fixed
 For each layout, one short interval suffices for a singleton. In the
 other case an upper bound on each rounded width gives the region.
 -/
+
+@[expose] public section
 
 noncomputable section
 

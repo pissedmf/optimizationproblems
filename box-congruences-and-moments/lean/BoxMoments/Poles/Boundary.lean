@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Functions
+module
+
+public import BoxMoments.Poles.Functions
 
 /-!
 # Escaping coordinates and finite specializations
@@ -7,6 +9,8 @@ A block fixed throughout the family cannot escape. Every linear
 evaluation retained throughout the family is retained by every
 non-escaping block after division by its denominator.
 -/
+
+@[expose] public section
 
 noncomputable section
 

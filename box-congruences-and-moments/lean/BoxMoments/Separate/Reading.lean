@@ -1,8 +1,12 @@
-import BoxMoments.Separate.Charge
+module
+
+public import BoxMoments.Separate.Charge
 
 /-!
 # Applying the coordinate costs to actual reciprocal fibres
 -/
+
+@[expose] public section
 
 noncomputable section
 

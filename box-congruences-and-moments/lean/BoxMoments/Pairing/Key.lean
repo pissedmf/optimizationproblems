@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Groups
+module
+
+public import BoxMoments.Pairing.Groups
 
 /-!
 # Grouping by degrees and the two gcds of leading coefficients
 -/
+
+@[expose] public section
 
 noncomputable section
 

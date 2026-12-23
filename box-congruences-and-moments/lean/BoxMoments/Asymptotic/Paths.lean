@@ -1,4 +1,6 @@
-import BoxMoments.Asymptotic.Plane
+module
+
+public import BoxMoments.Asymptotic.Plane
 
 /-!
 # From a short-box count to a moving first coordinate
@@ -6,6 +8,8 @@ import BoxMoments.Asymptotic.Plane
 One nonzero coefficient in the second variable excludes every vertical
 path through a chosen site.
 -/
+
+@[expose] public section
 
 noncomputable section
 

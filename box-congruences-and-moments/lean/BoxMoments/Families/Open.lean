@@ -1,5 +1,7 @@
-import BoxMoments.Families.Ring
-import BoxMoments.LocalHeights.Chart
+module
+
+public import BoxMoments.Families.Ring
+public import BoxMoments.LocalHeights.Chart
 
 /-!
 # A principal test and a rational point in every required open
@@ -8,6 +10,8 @@ Start with any fixed principal smooth chart on the one-site fibre. The
 additional tuple polynomial may depend on the generic condition upstairs.
 The list of parameters and the inverse chart are independent of it.
 -/
+
+@[expose] public section
 
 noncomputable section
 

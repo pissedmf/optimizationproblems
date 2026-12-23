@@ -1,7 +1,9 @@
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Localization.Submodule
+module
+
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Localization.Submodule
 
 /-!
 # A finite divisibility test in a normal Noetherian domain
@@ -10,6 +12,8 @@ For a nonzero t it suffices to localize at the associated primes of R/(t).
 At each of them, the determinant trick gives a generator of the localized
 maximal ideal. Hence these localizations are discrete valuation rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -106,7 +110,7 @@ theorem support_dvr (ht : t ≠ 0) (p : Support t) :
       ((he _).mpr (dvd_mul_right _ _))
     rw [h,Ideal.mem_bot] at hm
     exact hf hm
-  apply ((IsDiscreteValuationRing.TFAE A hn).out 0 4).mpr
+  apply ((IsDiscreteValuationRing.TFAE A hn).out 1 5).mpr
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal p.val A]
   refine ⟨f a,le_antisymm (Ideal.map_le_iff_le_comap.mpr ?_)
     (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (Ideal.mem_map_of_mem _ ha)))⟩

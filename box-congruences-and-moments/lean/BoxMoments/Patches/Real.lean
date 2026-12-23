@@ -1,5 +1,7 @@
-import BoxMoments.Patches.Step
-import BoxMoments.Patches.Setup
+module
+
+public import BoxMoments.Patches.Step
+public import BoxMoments.Patches.Setup
 
 /-!
 # Real coefficient control after rescaling
@@ -7,6 +9,8 @@ import BoxMoments.Patches.Setup
 Choose the same minimizing node for both coordinates, using any d+1
 retained parameters. No partition at the real critical points is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

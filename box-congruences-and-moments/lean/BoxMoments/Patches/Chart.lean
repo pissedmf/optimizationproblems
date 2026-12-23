@@ -1,5 +1,7 @@
-import BoxMoments.Patches.Roots
-import BoxMoments.Patches.Supply
+module
+
+public import BoxMoments.Patches.Roots
+public import BoxMoments.Patches.Supply
 
 /-!
 # Rational parametrizations imply integral patches
@@ -8,6 +10,8 @@ There is no height restriction on the integer translations of the box.
 Only the common denominator and one nonconstant leading numerator need
 to be controlled. Heights of the rational parameters are unnecessary.
 -/
+
+@[expose] public section
 
 noncomputable section
 

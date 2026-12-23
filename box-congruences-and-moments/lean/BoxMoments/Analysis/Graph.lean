@@ -1,9 +1,13 @@
-import BoxMoments.Analysis.Cover
-import BoxMoments.Analysis.Edges
+module
+
+public import BoxMoments.Analysis.Cover
+public import BoxMoments.Analysis.Edges
 
 /-!
 # One refinement of a weighted two-input profile
 -/
+
+@[expose] public section
 
 noncomputable section
 

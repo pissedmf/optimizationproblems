@@ -1,4 +1,6 @@
-import BoxMoments.Sections.Places
+module
+
+public import BoxMoments.Sections.Places
 
 /-!
 # Comparing two metrics and summing effective local heights
@@ -8,6 +10,8 @@ of a continuous positive ratio on a compact set. At all other places
 the two frames agree. A change of rational generator is handled
 separately by the product formula.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -58,7 +62,7 @@ theorem Comparison.bounded (h : Comparison f g) :
   have hs : (f x-g x).2.support ⊆ h.bad := by
     intro p hp
     by_contra hn
-    rw [Finsupp.mem_support_iff,Prod.snd_sub,Finsupp.sub_apply,h.good p hn x,sub_self] at hp
+    rw [Finsupp.mem_support_iff,Prod.snd_sub,sub_apply,h.good p hn x,sub_self] at hp
     exact hp rfl
   rw [← map_sub,total_formula _ _ hs]
   exact (abs_add_le _ _).trans (add_le_add (ha x)

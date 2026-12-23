@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Exclusion
-import BoxMoments.Counting.Endpoint
+module
+
+public import BoxMoments.Geometry.Exclusion
+public import BoxMoments.Counting.Endpoint
 
 /-!
 # The partial-coefficient theorem from fixed geometric inputs
@@ -9,6 +11,8 @@ failures of polynomial modulus, with volume as scale. The negative
 height argument excludes it. This removes the strict counting assumption
 from subsequent applications whenever the model hypotheses are supplied.
 -/
+
+@[expose] public section
 
 noncomputable section
 

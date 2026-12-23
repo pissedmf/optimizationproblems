@@ -1,7 +1,9 @@
-import BoxMoments.Counting.Leading
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import BoxMoments.Counting.Leading
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # Local polynomial paths
@@ -11,6 +13,8 @@ to Z/q. Only their images in Z/(p^a) and in the algebraic closure of
 the residue field enter the tests. Paths are arbitrary polynomials,
 including inseparable substitutions in positive characteristic.
 -/
+
+@[expose] public section
 
 noncomputable section
 

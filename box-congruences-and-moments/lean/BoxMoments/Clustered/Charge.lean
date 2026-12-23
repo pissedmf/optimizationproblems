@@ -1,8 +1,12 @@
-import BoxMoments.Clustered.Leading
+module
+
+public import BoxMoments.Clustered.Leading
 
 /-!
 # The degree budget for a moving coordinate
 -/
+
+@[expose] public section
 
 noncomputable section
 

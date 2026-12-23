@@ -1,7 +1,9 @@
-import ModularHyperbolas.Avoidance
-import ModularHyperbolas.Height
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Combinatorics.Pigeonhole
+module
+
+public import ModularHyperbolas.Avoidance
+public import ModularHyperbolas.Height
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Section 5. The auxiliary prime and the diagonal
@@ -13,6 +15,8 @@ bounded ratio. This changes the implied constant but preserves the exponent.
 The geometry of the diagonal blowup, relative positivity, specialization to a
 polynomial exception and the local height estimates are explicit inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -52,7 +56,7 @@ theorem bad_primes {T D a : ℕ} (hT : 1 < T) (ha : 0 < a) (hab : a ≤ T ^ D)
     exact Nat.mem_primeFactors.mpr ⟨(hp p hm).1, hd, ha.ne'⟩
   have hle : T ^ #S ≤ ∏ p ∈ S, p := by
     rw [← prod_const]
-    exact prod_le_prod' fun p h => (hp p (mem_filter.mp h).1).2.le
+    exact prod_le_prod fun p h => (hp p (mem_filter.mp h).1).2.le
   by_contra! h
   exact (Nat.pow_lt_pow_right hT h).not_ge (hle.trans ((Nat.le_of_dvd ha hd).trans hab))
 

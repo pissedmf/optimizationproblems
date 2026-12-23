@@ -1,4 +1,6 @@
-import BoxMoments.Clustered.Linear
+module
+
+public import BoxMoments.Clustered.Linear
 
 /-!
 # Choosing a finite precision separately at each point
@@ -6,6 +8,8 @@ import BoxMoments.Clustered.Linear
 There are three cutoffs. They cover the equations, the divisor
 budget for each basis space and the single surviving witness.
 -/
+
+@[expose] public section
 
 noncomputable section
 

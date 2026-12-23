@@ -1,5 +1,7 @@
-import BoxMoments.Discrepancy.Log
-import Mathlib.RingTheory.Valuation.Basic
+module
+
+public import BoxMoments.Discrepancy.Log
+public import Mathlib.RingTheory.Valuation.Basic
 
 /-!
 # Orders at a prime divisor
@@ -8,6 +10,8 @@ Work in the local ring at the prime and measure orders in its function
 field. Only regularity and normalization of the uniformizer are needed.
 Units from changing either of the two volume forms can be discarded.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Expansion.Witness
+module
+
+public import BoxMoments.Expansion.Witness
 
 /-!
 # A finite contact test implies the order estimates after translation
@@ -7,6 +9,8 @@ Poles in the moving terms are charged against the support function,
 so the entire unscaled equation costs at most one. The contact
 condition recovers the extra m steps after clearing denominators.
 -/
+
+@[expose] public section
 
 noncomputable section
 

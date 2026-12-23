@@ -1,8 +1,12 @@
-import BoxMoments.Periods.Passage
+module
+
+public import BoxMoments.Periods.Passage
 
 /-!
 # Exchanging the two coordinates of an edge
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Colours
+module
+
+public import BoxMoments.Pairing.Colours
 
 /-!
 # Classes for fixed depths
@@ -7,6 +9,8 @@ For an occupied cell, equality of a first or second label forces equality
 of the corresponding integer inputs modulo the lcm of the two depths.
 All arguments work on subsets of the original unit lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 

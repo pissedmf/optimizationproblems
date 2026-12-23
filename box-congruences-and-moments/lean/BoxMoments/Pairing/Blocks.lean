@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.FromProfiles
-import BoxMoments.Analysis.Cover
+module
+
+public import BoxMoments.Pairing.FromProfiles
+public import BoxMoments.Analysis.Cover
 
 /-!
 # Bounds on a fixed pair of depths
@@ -7,6 +9,8 @@ import BoxMoments.Analysis.Cover
 The reading can depend on the two depths. This version uses the full
 residue classes even if the smaller depth is on the other side.
 -/
+
+@[expose] public section
 
 noncomputable section
 

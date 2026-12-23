@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Germ
+module
+
+public import BoxMoments.Poles.Germ
 
 /-!
 # Normalizing one projective block at the chosen valuation
@@ -7,6 +9,8 @@ Include the denominator among the coordinates. At least one normalized
 entry is one. A coordinate outside the valuation ring forces the
 normalized denominator into the maximal ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Families.Rigidity
-import BoxMoments.Families.Equations
-import BoxMoments.PathGeometry.Equations
+module
+
+public import BoxMoments.Families.Rigidity
+public import BoxMoments.Families.Equations
+public import BoxMoments.PathGeometry.Equations
 
 /-!
 # Producing the path-free chart in the identity case
@@ -10,6 +12,8 @@ A finite list of integral tests then supplies a principal open in the
 generic fibre. On this open the same certificate works over any field,
 including residue fields of positive characteristic.
 -/
+
+@[expose] public section
 
 noncomputable section
 

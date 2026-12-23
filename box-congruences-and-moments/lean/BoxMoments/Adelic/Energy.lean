@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Global
-import BoxMoments.Counting.Endpoint
+module
+
+public import BoxMoments.Adelic.Global
+public import BoxMoments.Counting.Endpoint
 
 /-!
 # The simultaneous mixed-moment bound
@@ -8,6 +10,8 @@ Every admissible system of local precision targets gives an estimate
 with the specified lengths. Constants are independent of the modulus,
 selected primes, local levels, shifts, lengths, coefficients and weights.
 -/
+
+@[expose] public section
 
 noncomputable section
 

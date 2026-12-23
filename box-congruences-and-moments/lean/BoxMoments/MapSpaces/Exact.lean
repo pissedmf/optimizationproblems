@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Marks
-import BoxMoments.Families.Rigidity
+module
+
+public import BoxMoments.MapSpaces.Marks
+public import BoxMoments.Families.Rigidity
 
 /-!
 # The exact equations at a set of regular marks
@@ -8,6 +10,8 @@ Write the defining equations over the ring of functions regular at
 all the marks. Base change into the function field tests membership
 in the locus. Base change into the residue field tests path rigidity.
 -/
+
+@[expose] public section
 
 noncomputable section
 

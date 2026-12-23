@@ -1,8 +1,12 @@
-import BoxMoments.Ratio.Certificate
+module
+
+public import BoxMoments.Ratio.Certificate
 
 /-!
 # Uniformizing the certificate over all bounded degree pairs
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Triples.Joint
-import BoxMoments.Combinatorics.Cap
-import BoxMoments.Analysis.Tiling
+module
+
+public import BoxMoments.Triples.Joint
+public import BoxMoments.Combinatorics.Cap
+public import BoxMoments.Analysis.Tiling
 
 /-!
 # Returning to arbitrary moduli and arbitrary lengths
@@ -8,6 +10,8 @@ import BoxMoments.Analysis.Tiling
 The coefficient orders survive compression to their lcm. For a short
 tile the full-volume cap is the lcm divided by the selected loss.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,7 +63,7 @@ theorem tiled (hb : JointAt ε A) (hA : 1 ≤ A) (he : 0 ≤ ε) (c : Index → 
       (27 * A) * volume H ^ ε * delta H (indices c) (loss (indices c)) * weightMass s w := by
   obtain ⟨L,hf,hv,hc⟩ := cap (m := indices c) (fun i => addOrderOf_pos _) hh
   have hwidth (J : Finset Index) : vol (sides (Tiles.width L)) J ≤ vol L J :=
-    prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun _ _ => Tiles.width_le hf.lower _)
+    prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun _ _ => Tiles.width_le hf.lower _)
   have hJ (J : Finset Index) : size (Tiles.width L) J ≤ modulus c J := by
     apply Nat.cast_le (α := ℝ) |>.mp
     rw [size_cast]

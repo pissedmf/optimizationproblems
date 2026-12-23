@@ -1,5 +1,7 @@
-import BoxMoments.Asymptotic.Field
-import Mathlib.Algebra.Polynomial.Bivariate
+module
+
+public import BoxMoments.Asymptotic.Field
+public import Mathlib.Algebra.Polynomial.Bivariate
 
 /-!
 # Clearing denominators over sequences
@@ -8,6 +10,8 @@ A polynomial over the coefficient field can be cleared before passing
 to any particular modulus. Iterating the construction also clears
 polynomial relations in two variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

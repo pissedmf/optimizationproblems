@@ -1,5 +1,7 @@
-import BoxMoments.Periods.Area
-import BoxMoments.Patches.Batch
+module
+
+public import BoxMoments.Periods.Area
+public import BoxMoments.Patches.Batch
 
 /-!
 # Edge equations before and after a linear substitution
@@ -8,6 +10,8 @@ The two linear terms are units at all relevant primes. The mixed
 term has positive valuation, so the gradient modulo each such
 prime is constant.
 -/
+
+@[expose] public section
 
 noncomputable section
 

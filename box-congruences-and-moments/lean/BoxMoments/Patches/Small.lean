@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Differential
+module
+
+public import BoxMoments.Patches.Differential
 
 /-!
 # Lifting small logarithmic derivatives
@@ -7,6 +9,8 @@ With integral coefficient bounds U and V and degree at most D, the cost
 of lifting the congruence is at most (b+c)(2D+1)DUV. It is independent
 of the sizes of the coefficients of the powers themselves.
 -/
+
+@[expose] public section
 
 noncomputable section
 

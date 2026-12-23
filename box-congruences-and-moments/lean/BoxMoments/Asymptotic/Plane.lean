@@ -1,9 +1,13 @@
-import BoxMoments.Asymptotic.Polynomial
-import BoxMoments.Counting.Integral
+module
+
+public import BoxMoments.Asymptotic.Polynomial
+public import BoxMoments.Counting.Integral
 
 /-!
 # The integral path test in two variables
 -/
+
+@[expose] public section
 
 noncomputable section
 

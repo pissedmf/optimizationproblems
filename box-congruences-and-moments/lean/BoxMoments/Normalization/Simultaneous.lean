@@ -1,4 +1,6 @@
-import BoxMoments.Normalization.Selection
+module
+
+public import BoxMoments.Normalization.Selection
 
 /-!
 # Simultaneous clustered interpolation on an affine family
@@ -8,6 +10,8 @@ site. A failure of the bound gives one normalized deformation and
 one site violating the finite obstruction. No additivity of local
 dimensions under projection is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

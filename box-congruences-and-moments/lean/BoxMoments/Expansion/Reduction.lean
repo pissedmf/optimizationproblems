@@ -1,5 +1,7 @@
-import BoxMoments.Expansion.Shift
-import BoxMoments.Cluster.Roots
+module
+
+public import BoxMoments.Expansion.Shift
+public import BoxMoments.Cluster.Roots
 
 /-!
 # Reduction of a normalized displacement
@@ -8,6 +10,8 @@ Translate only after choosing a center in the residue field.
 Taylor coefficients of the normalized polynomial commute with both
 the inclusion of the valuation ring and the residue map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

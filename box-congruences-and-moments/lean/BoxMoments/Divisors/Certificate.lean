@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Samples
+module
+
+public import BoxMoments.Divisors.Samples
 
 /-!
 # Unconditional arithmetic certificates in every positive bidegree
@@ -6,6 +8,8 @@ import BoxMoments.Divisors.Samples
 The two possible orderings are covered by interchanging the polynomials.
 No resolution or geometric counting theorem enters the argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,7 +38,7 @@ theorem Sample.divides (a : Sample m n b c) {P : ℤ[X]} {D : ℕ}
     padicNorm.mul,padicNorm.mul,norm_of_unit a.h.unitF,norm_of_unit a.h.unitG,
     ← mul_div_assoc] at h
   have hp : 0 < padicNorm a.p (a.u*a.v) := lt_of_le_of_ne (padicNorm.nonneg _)
-    (padicNorm.nonzero (mul_ne_zero a.u_ne a.v_ne)).symm
+    (padicNorm.ne_zero (mul_ne_zero a.u_ne a.v_ne)).symm
   replace h := (div_le_one hp).mp h
   rw [norm_test,Int.cast_mul,Int.cast_mul,Int.cast_mul,Int.cast_natCast,
     hom_eval_rat,min_eq_right a.side,pow_add,pow_mul,pow_add]

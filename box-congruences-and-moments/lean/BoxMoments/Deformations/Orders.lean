@@ -1,4 +1,6 @@
-import BoxMoments.Deformations.Frobenius
+module
+
+public import BoxMoments.Deformations.Frobenius
 
 /-!
 # Scaling the partial coefficient comparison
@@ -7,6 +9,8 @@ The coordinates, coefficients and pole divisors are given after pullback.
 The top-coefficient evaluations, the two orders in each minimum, their
 difference and the pole budget all scale with the same exponent.
 -/
+
+@[expose] public section
 
 noncomputable section
 

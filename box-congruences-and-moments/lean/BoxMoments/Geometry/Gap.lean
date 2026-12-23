@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Height
-import BoxMoments.Asymptotic.Generic
+module
+
+public import BoxMoments.Geometry.Height
+public import BoxMoments.Asymptotic.Generic
 
 /-!
 # Incompatibility of negative heights with simultaneous comparison
@@ -7,6 +9,8 @@ import BoxMoments.Asymptotic.Generic
 The slope of the ample height is fixed before specifying the exceptional
 open. All bounded additive terms may depend on that open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Unique
+module
+
+public import BoxMoments.Obstruction.Unique
 
 /-!
 # Counting candidate vectors by short intervals
@@ -6,6 +8,8 @@ import BoxMoments.Obstruction.Unique
 With the third entry fixed, each of the two outer tests determines
 a residue of a long entry. One quotient per entry then suffices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Injective
+module
+
+public import BoxMoments.Pairing.Injective
 
 /-!
 # The sharp determinant bound in a translated box
@@ -6,6 +8,8 @@ import BoxMoments.Pairing.Injective
 Place the point with middle first coordinate at the vertex of the
 triangle. The two horizontal distances then add to at most H - 1.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

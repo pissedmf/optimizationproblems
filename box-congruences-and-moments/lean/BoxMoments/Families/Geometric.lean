@@ -1,4 +1,6 @@
-import BoxMoments.Families.Density
+module
+
+public import BoxMoments.Families.Density
 
 /-!
 # Geometric integrality of the affine family
@@ -7,6 +9,8 @@ After extending scalars, project a polynomial not in the extended ideal
 onto a basis coefficient outside the original ideal. Two such coefficients
 can be kept nonzero at the same rational point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

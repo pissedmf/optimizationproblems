@@ -1,7 +1,9 @@
-import Mathlib.RingTheory.Smooth.Field
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.DualNumber
-import Mathlib.RingTheory.Derivation.MapCoeffs
+module
+
+public import Mathlib.RingTheory.Smooth.Field
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.RingTheory.Derivation.MapCoeffs
 
 /-!
 # A tangent direction at a transcendental residue
@@ -10,6 +12,8 @@ Lift the identity to dual numbers using the chosen transcendental element as
 a coordinate. We use the same formal smoothness for coefficient sections
 of truncated discrete valuation rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 

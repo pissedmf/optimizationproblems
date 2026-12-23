@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Pair
+module
+
+public import BoxMoments.Triples.Pair
 
 /-!
 # The complementary input bound
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Pair
 Both the fixed-order case and the large-conductor case use this estimate.
 The hypotheses only require annihilators, not exact orders.
 -/
+
+@[expose] public section
 
 noncomputable section
 

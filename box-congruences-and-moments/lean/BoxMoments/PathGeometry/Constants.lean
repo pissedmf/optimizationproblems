@@ -1,5 +1,7 @@
-import BoxMoments.PathGeometry.Model
-import BoxMoments.Counting.PathEndpoint
+module
+
+public import BoxMoments.PathGeometry.Model
+public import BoxMoments.Counting.PathEndpoint
 
 /-!
 # The cutoff pays for interpolation
@@ -8,6 +10,8 @@ The same choice of cutoff works for strict boxes, the endpoint and
 general lengths. The shared part of the diagonal cost is independent
 of the number of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

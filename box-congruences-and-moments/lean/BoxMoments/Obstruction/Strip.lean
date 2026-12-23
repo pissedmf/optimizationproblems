@@ -1,8 +1,12 @@
-import BoxMoments.Obstruction.Mixed
+module
+
+public import BoxMoments.Obstruction.Mixed
 
 /-!
 # Necessary congruences on the rescaled period
 -/
+
+@[expose] public section
 
 noncomputable section
 

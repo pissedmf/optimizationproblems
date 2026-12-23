@@ -1,7 +1,9 @@
-import Mathlib.Order.Filter.FilterProduct
-import Mathlib.Order.Filter.Ultrafilter.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import Mathlib.Order.Filter.FilterProduct
+public import Mathlib.Order.Filter.Ultrafilter.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # The field of sequences of logarithmic height
@@ -11,6 +13,8 @@ the coefficient field when its numerator and denominator have polynomial
 size in this modulus. The surrounding field also permits sequences of
 algebraic numbers of unrestricted height.
 -/
+
+@[expose] public section
 
 noncomputable section
 

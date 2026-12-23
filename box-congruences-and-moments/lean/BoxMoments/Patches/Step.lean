@@ -1,5 +1,7 @@
-import BoxMoments.Patches.Thin
-import Mathlib.Algebra.GCDMonoid.Finset
+module
+
+public import BoxMoments.Patches.Thin
+public import Mathlib.Algebra.GCDMonoid.Finset
 
 /-!
 # The common parameter step
@@ -8,6 +10,8 @@ With integral nodes, the gcd of the differences from one base node has
 exactly the required local sizes. The base node can be chosen independently
 of the finite-place conditions.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -52,7 +56,7 @@ theorem step_local [Fact p.Prime] (hx : x ∈ s) (hs : 1 < s.card)
   have hj := h hx (mem_of_mem_erase hy) hn
   refine hj x (by simp [distAt,padicNorm.nonneg]) _ ?_
   have hr : distAt p x y = (p : ℚ) ^ (-(padicValInt p (x-y) : ℤ)) := by
-    rw [distAt, ← Int.cast_sub, padicNorm.eq_zpow_of_nonzero
+    rw [distAt, ← Int.cast_sub, padicNorm.eq_zpow_of_ne_zero
       (Int.cast_ne_zero.mpr (sub_ne_zero.mpr hn)), padicValRat.of_int]
   rw [hr, ← padicNorm.dvd_iff_norm_le]
   refine dvd_gcd fun z hz => ?_

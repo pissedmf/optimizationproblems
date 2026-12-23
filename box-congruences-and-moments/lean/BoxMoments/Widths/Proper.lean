@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Failure
+module
+
+public import BoxMoments.Widths.Failure
 
 /-!
 # Applying lower-dimensional estimates to a proper subsum
@@ -6,6 +8,8 @@ import BoxMoments.Widths.Failure
 The admissible widths are specified independently of the weights, which
 may change under the reduction to a complementary modulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -73,7 +77,7 @@ theorem bad_estimate {E : Finset (ι → ℤ)} (f : ι → Input q) (J : Finset 
   let hr := Nat.div_dvd_of_dvd hd
   let : NeZero (q/d) := ⟨(Nat.pos_of_dvd_of_pos hr (NeZero.pos q)).ne'⟩
   have h₁ := h J hj hj' q (dvd_refl q)
-  have h₂ := h Jᶜ (nonempty_iff_ne_empty.mpr (by simpa using hj')) (by simpa using hj.ne_empty) _ hr
+  have h₂ := h Jᶜ (ne_empty_iff_nonempty.mp (by simpa using hj')) (by simpa using hj.ne_empty) _ hr
   exact (bad_split f J he hd ho).trans ((mul_le_mul h₁ h₂ (moment_nonneg _ _)
     ((moment_nonneg _ _).trans h₁)).trans (bound_merge f J hr (Nat.mul_div_cancel' hd) hsmall ε B))
 

@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Graph
+module
+
+public import BoxMoments.Relative.Graph
 
 /-!
 # Generators of the powered witness ideal
@@ -7,6 +9,8 @@ Choose a generator at every site, independently in each of the
 prescribed factors. The resulting products generate the indicated
 ideal over any commutative ring, including over the integers.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,7 +32,7 @@ theorem product_span {n : ℕ} (f : Fin n → J → R) :
     rw [he,Ideal.span_singleton_one,Fin.prod_univ_zero]
     exact Ideal.one_eq_top.symm
   | succ n ih =>
-    rw [Fin.prod_univ_succ,← ih (fun i => f i.succ),Ideal.span_mul_span']
+    rw [Fin.prod_univ_succ,← ih (fun i => f i.succ),Ideal.span_mul_span]
     congr 1
     ext a
     constructor

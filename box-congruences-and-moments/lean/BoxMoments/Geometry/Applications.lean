@@ -1,6 +1,8 @@
-import BoxMoments.Geometry.Leading
-import BoxMoments.Geometry.Fixed
-import BoxMoments.Moments.Adelic
+module
+
+public import BoxMoments.Geometry.Leading
+public import BoxMoments.Geometry.Fixed
+public import BoxMoments.Moments.Adelic
 
 /-!
 # Applications using the fixed-pair formulation
@@ -9,6 +11,8 @@ The class of admissible pairs specifies the boundary and arithmetic
 height data. The geometric model input includes the movement, cone and
 pullback hypotheses listed in Geometry/Model.lean.
 -/
+
+@[expose] public section
 
 noncomputable section
 

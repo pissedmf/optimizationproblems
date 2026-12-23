@@ -1,4 +1,6 @@
-import BoxMoments.Ratio.Hensel
+module
+
+public import BoxMoments.Ratio.Hensel
 
 /-!
 # A finite alphabet for roots, uniform in the prime
@@ -6,6 +8,8 @@ import BoxMoments.Ratio.Hensel
 For a good prime label by a root over its residue field. For a divisor
 of Δ the entire initial residue space has size at most Δ².
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ theorem number {α : Type*} (s : Finset α) (hb : 0 < B) (hs : s.card ≤ B) :
   refine ⟨fun x => if hx : x ∈ s then e ⟨x,hx⟩ else ⟨0,hb⟩,?_⟩
   intro x hx y hy he
   rw [mem_coe] at hx hy
-  simp only [dif_pos hx,dif_pos hy] at he
+  simp only [dite_eq_left hx,dite_eq_left hy] at he
   exact congrArg Subtype.val (e.injective he)
 
 theorem polynomial_nonzero (hb : Bezout P Δ) (hd : ¬p ∣ Δ) :

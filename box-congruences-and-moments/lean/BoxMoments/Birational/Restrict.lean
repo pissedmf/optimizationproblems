@@ -1,8 +1,12 @@
-import BoxMoments.Birational.Generators
+module
+
+public import BoxMoments.Birational.Generators
 
 /-!
 # Restricting the metrized identities to a family of points
 -/
+
+@[expose] public section
 
 noncomputable section
 

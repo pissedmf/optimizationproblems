@@ -1,4 +1,6 @@
-import BoxMoments.Support.Ideal
+module
+
+public import BoxMoments.Support.Ideal
 
 /-!
 # The dimension drop
@@ -7,6 +9,8 @@ Choose the last threshold at which the height of the prime of
 relations has kept up with the number of steps. At the next threshold
 there can be no further equation on a relatively large subset.
 -/
+
+@[expose] public section
 
 noncomputable section
 

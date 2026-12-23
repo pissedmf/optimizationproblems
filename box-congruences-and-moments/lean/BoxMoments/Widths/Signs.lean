@@ -1,8 +1,12 @@
-import BoxMoments.Widths.Cover
+module
+
+public import BoxMoments.Widths.Cover
 
 /-!
 # Signed tuples for the two repeated estimates
 -/
+
+@[expose] public section
 
 noncomputable section
 

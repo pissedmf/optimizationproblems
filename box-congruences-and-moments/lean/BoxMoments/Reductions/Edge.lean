@@ -1,4 +1,6 @@
-import BoxMoments.CubeRatios.Profile
+module
+
+public import BoxMoments.CubeRatios.Profile
 
 /-!
 # Reducing a two-input reciprocal congruence about one solution
@@ -6,6 +8,8 @@ import BoxMoments.CubeRatios.Profile
 The class step contains P at this prime. Its other factors are
 units. The modulus after division is M.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Reductions
 

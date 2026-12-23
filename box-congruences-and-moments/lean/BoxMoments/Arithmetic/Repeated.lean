@@ -1,5 +1,7 @@
-import BoxMoments.Arithmetic.Bands
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import BoxMoments.Arithmetic.Bands
+public import Mathlib.Data.Nat.Factorization.Basic
 
 /-!
 # A single repeated list at arbitrary modulus
@@ -9,6 +11,8 @@ than the repeat count. The label of a unit is the vector of these
 local records. Any nonempty sum of at most k members of a common piece
 has gcd dividing k!, including sums with repetitions.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -53,7 +57,7 @@ theorem localMark_spec (hk : 0 < k) (hp : p.Prime) (hd : depth p k ∣ q)
   have ht : k < depth p k := Nat.lt_pow_succ_log_self hp.one_lt _
   have : NeZero (depth p k) := ⟨(hk.trans ht).ne'⟩
   unfold localMark
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   exact (exists_mark hk ht _).choose_spec (hz.map _)
 
 def label (hk : 0 < k) (z : ZMod q) : Label q k :=

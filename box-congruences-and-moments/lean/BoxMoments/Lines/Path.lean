@@ -1,8 +1,12 @@
-import BoxMoments.Lines.Group
+module
+
+public import BoxMoments.Lines.Group
 
 /-!
 # Restricting an edge to an integral line
 -/
+
+@[expose] public section
 
 noncomputable section
 

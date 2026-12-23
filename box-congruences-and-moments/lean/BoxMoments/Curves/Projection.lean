@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Projecting relations to the coefficient field
@@ -7,6 +9,8 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 Select a linear functional which detects a nonzero coefficient.
 Evaluation at ground-field points commutes with this projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,14 +30,14 @@ theorem project_coeff (f : A → B) (hf : f 0 = 0) (p : A[X]) (n : ℕ) :
   rw [project,finsetSum_coeff]
   by_cases hn : n ≤ p.natDegree
   · rw [sum_eq_single_of_mem n (mem_range.mpr (Nat.lt_succ_of_le hn))]
-    · rw [coeff_C_mul_X_pow, if_pos rfl]
+    · rw [coeff_C_mul_X_pow, ite_eq_left rfl]
     · intro j _ hj
-      rw [coeff_C_mul_X_pow, if_neg (Ne.symm hj)]
+      rw [coeff_C_mul_X_pow, ite_eq_right (Ne.symm hj)]
   · rw [coeff_eq_zero_of_natDegree_lt (lt_of_not_ge hn),hf]
     apply sum_eq_zero
     intro i hi
     rw [mem_range] at hi
-    rw [coeff_C_mul_X_pow,if_neg (by omega)]
+    rw [coeff_C_mul_X_pow,ite_eq_right (by omega)]
 
 theorem project_zero (f : A → B) (hf : f 0 = 0) : project f 0 = 0 := by
   ext n

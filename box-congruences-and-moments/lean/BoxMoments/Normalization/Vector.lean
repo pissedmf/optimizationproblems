@@ -1,5 +1,7 @@
-import BoxMoments.Normalization.Extension
-import BoxMoments.Normalization.Valuation
+module
+
+public import BoxMoments.Normalization.Extension
+public import BoxMoments.Normalization.Valuation
 
 /-!
 # Normalization of any finite system of coordinates
@@ -8,6 +10,8 @@ Subtract the initial values before forming the scaled closure.
 Restoring the initial values adds only terms of strictly positive
 order. This lets the coordinate list include constants.
 -/
+
+@[expose] public section
 
 noncomputable section
 

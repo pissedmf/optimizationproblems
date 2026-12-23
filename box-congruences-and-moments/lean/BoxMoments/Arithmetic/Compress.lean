@@ -1,5 +1,7 @@
-import BoxMoments.Analysis.Equivalence
-import BoxMoments.Arithmetic.Necessity
+module
+
+public import BoxMoments.Analysis.Equivalence
+public import BoxMoments.Arithmetic.Necessity
 
 /-!
 # Exact reduction of a reciprocal moment to a common multiple of its orders
@@ -7,6 +9,8 @@ import BoxMoments.Arithmetic.Necessity
 Every coefficient is divided by q/r before passing from modulus q to r.
 This preserves the entire collision relation, even with complex weights.
 -/
+
+@[expose] public section
 
 noncomputable section
 

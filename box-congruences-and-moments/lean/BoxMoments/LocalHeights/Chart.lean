@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Minimum
-import BoxMoments.LocalHeights.Inverse
+module
+
+public import BoxMoments.LocalHeights.Minimum
+public import BoxMoments.LocalHeights.Inverse
 
 /-!
 # Tuples on one fixed inverse chart
@@ -8,6 +10,8 @@ The restriction on the auxiliary prime is the original chart condition.
 A choice of the excluded points of the target may change the chart. It
 does not affect the homogeneous polynomials of the inverse.
 -/
+
+@[expose] public section
 
 noncomputable section
 

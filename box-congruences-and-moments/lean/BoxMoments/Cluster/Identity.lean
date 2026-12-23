@@ -1,4 +1,6 @@
-import BoxMoments.Cluster.Obstruction
+module
+
+public import BoxMoments.Cluster.Obstruction
 
 /-!
 # The identity interpolation bound
@@ -8,6 +10,8 @@ evaluation points. A degree count supplies a point where a coefficient
 of positive index at most K attains the maximal pole. The formal series
 argument excludes that expansion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

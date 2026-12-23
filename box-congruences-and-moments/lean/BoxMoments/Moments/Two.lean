@@ -1,5 +1,7 @@
-import BoxMoments.Pairing.Selection
-import BoxMoments.Arithmetic.Compress
+module
+
+public import BoxMoments.Pairing.Selection
+public import BoxMoments.Arithmetic.Compress
 
 /-!
 # The two-list estimate from the restricted profile and the prime case
@@ -7,6 +9,8 @@ import BoxMoments.Arithmetic.Compress
 All moduli are allowed. The moment is normalized, the intervals may be
 translated independently, and zero coefficients are allowed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

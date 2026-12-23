@@ -1,9 +1,13 @@
-import BoxMoments.Curves.Generator
-import Mathlib.Algebra.Polynomial.Bivariate
+module
+
+public import BoxMoments.Curves.Generator
+public import Mathlib.Algebra.Polynomial.Bivariate
 
 /-!
 # The rational inverse on a polynomial image
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Modulus.Columns
+module
+
+public import BoxMoments.Modulus.Columns
 
 /-!
 # One vector separating all bounded integer rows from zero
@@ -7,6 +9,8 @@ Append the next coordinate as the units digit in a base larger than
 every absolute entry. Reduction modulo the base detects that digit
 even when the entries have either sign.
 -/
+
+@[expose] public section
 
 noncomputable section
 

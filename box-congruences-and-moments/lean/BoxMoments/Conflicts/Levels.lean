@@ -1,4 +1,6 @@
-import BoxMoments.Conflicts.Powers
+module
+
+public import BoxMoments.Conflicts.Powers
 
 /-!
 # Local conductor levels and the exact loss of digits
@@ -6,6 +8,8 @@ import BoxMoments.Conflicts.Powers
 Only the two endpoint orders reach a given prime, so the distance
 from the top level to the next strictly smaller one is the whole level.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,20 +38,20 @@ theorem Powers.factors (N : Powers) : N.Q.primeFactors = {N.p,N.s,N.r} := by
 theorem Powers.Orders.edge (h : N.Orders D (indices c)) (he : q = N.Q) :
     Edge D c N.p N.a := by
   have hm : N.M.factorization N.p = N.a := by
-    rw [M,Nat.factorization_pow,Finsupp.smul_apply,N.hp.factorization_self,smul_eq_mul,mul_one]
+    rw [M,Nat.factorization_pow,smul_apply,N.hp.factorization_self,smul_eq_mul,mul_one]
   have hl : N.L.factorization N.p = 0 :=
     Nat.factorization_eq_zero_of_not_dvd (N.hp.coprime_iff_not_dvd.mp (N.copPS.pow_right _))
   have hr : N.R.factorization N.p = 0 :=
     Nat.factorization_eq_zero_of_not_dvd (N.hp.coprime_iff_not_dvd.mp (N.copPR.pow_right _))
   refine ⟨N.hp,N.ha,?_,?_,?_,?_⟩
   · rw [he,Q,Nat.factorization_mul (Nat.mul_pos N.posM N.posL).ne' N.posR.ne',
-      Nat.factorization_mul N.posM.ne' N.posL.ne',Finsupp.add_apply,Finsupp.add_apply,hm,hl,hr,add_zero,add_zero]
+      Nat.factorization_mul N.posM.ne' N.posL.ne',add_apply,add_apply,hm,hl,hr,add_zero,add_zero]
   · change (indices c D.i).factorization N.p = _
-    rw [h.i,Nat.factorization_mul N.posM.ne' N.posL.ne',Finsupp.add_apply,hm,hl,add_zero]
+    rw [h.i,Nat.factorization_mul N.posM.ne' N.posL.ne',add_apply,hm,hl,add_zero]
   · change (indices c D.j).factorization N.p = _
-    rw [h.j,Nat.factorization_mul N.posM.ne' N.posR.ne',Finsupp.add_apply,hm,hr,add_zero]
+    rw [h.j,Nat.factorization_mul N.posM.ne' N.posR.ne',add_apply,hm,hr,add_zero]
   change (indices c D.k).factorization N.p = _
-  rw [h.k,Nat.factorization_mul N.posL.ne' N.posR.ne',Finsupp.add_apply,hl,hr]
+  rw [h.k,Nat.factorization_mul N.posL.ne' N.posR.ne',add_apply,hl,hr]
 
 theorem Powers.Orders.right (h : N.Orders D (indices c)) (he : q = N.Q) :
     Edge D.turn c N.r N.d :=

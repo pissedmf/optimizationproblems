@@ -1,5 +1,7 @@
-import BoxMoments.Poles.Blocks
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import BoxMoments.Poles.Blocks
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Linear conditions on evaluations with function field coefficients
@@ -8,6 +10,8 @@ A contact condition is membership in a linear subspace over the ground
 field. We may test it by all linear forms annihilating that subspace,
 also when the function field has infinite dimension.
 -/
+
+@[expose] public section
 
 noncomputable section
 

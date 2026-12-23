@@ -1,5 +1,7 @@
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+module
+
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
 /-!
 # Interpolating algebraically independent points in the plane
@@ -7,6 +9,8 @@ import Mathlib.Algebra.Polynomial.Degree.Lemmas
 The two distinguished marks are normalized before counting parameters.
 This makes the bound exact even when only two points are prescribed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

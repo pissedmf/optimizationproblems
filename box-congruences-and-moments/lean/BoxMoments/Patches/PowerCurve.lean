@@ -1,8 +1,12 @@
-import BoxMoments.Patches.Setup
+module
+
+public import BoxMoments.Patches.Setup
 
 /-!
 # Smoothness and box conditions for the power congruence
 -/
+
+@[expose] public section
 
 noncomputable section
 

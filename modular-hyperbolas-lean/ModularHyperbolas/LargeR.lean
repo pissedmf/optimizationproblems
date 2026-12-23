@@ -1,4 +1,6 @@
-import ModularHyperbolas.Anchors
+module
+
+public import ModularHyperbolas.Anchors
 
 /-!
 # The large fibre power in Section 10
@@ -6,6 +8,8 @@ import ModularHyperbolas.Anchors
 The cost of fixing partners is sublinear. Thus one may fix the number of
 sites before the constants implicit in the height comparisons are chosen.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Anchors
 

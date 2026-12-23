@@ -1,5 +1,7 @@
-import BoxMoments.Analysis.Profile
-import BoxMoments.Counting.Tiles
+module
+
+public import BoxMoments.Analysis.Profile
+public import BoxMoments.Counting.Tiles
 
 /-!
 # Tiling a mixed moment
@@ -7,6 +9,8 @@ import BoxMoments.Counting.Tiles
 Product pieces are obtained by integer division. The Cauchy loss is
 the number of occupied product pieces and uses the original weights.
 -/
+
+@[expose] public section
 
 noncomputable section
 

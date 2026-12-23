@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Shared
+module
+
+public import BoxMoments.MapSpaces.Shared
 
 /-!
 # Choosing regular marks and a common ring of definition
@@ -8,6 +10,8 @@ many points as required away from its zeros and all prescribed poles.
 At these points the coefficients and every basis section are regular
 simultaneously.
 -/
+
+@[expose] public section
 
 noncomputable section
 

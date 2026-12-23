@@ -1,7 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Successive poles and the degree budget
@@ -11,6 +13,8 @@ supply in Lemma 2.2. The proof tracks contact at each point of the
 source curve, charges each escaping coordinate once, and terminates
 within the original number of evaluation conditions.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -84,7 +88,7 @@ theorem Motion.escape (G : C.Motion d) {b : ℕ} {J : Finset ι} {f : Fin C.poin
     (hf : ∑ p, (C.F p - f p) ≤ C.cost d J) :
     ∃ K : Finset ι, K.Nonempty ∧ C.degree K ≤ C.cost d K := by
   induction b using Nat.strong_induction_on generalizing J f with
-  | h b ih =>
+  | ind b ih =>
     obtain ⟨A,ha,hd,u,hu,hs⟩ := G.pole b J f hm
     have hh := C.update d hd u hu f hf
     have hk := card_union_of_disjoint hd

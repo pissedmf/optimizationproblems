@@ -1,5 +1,7 @@
-import BoxMoments.Deformations.ClusterCut
-import BoxMoments.Deformations.Reduction
+module
+
+public import BoxMoments.Deformations.ClusterCut
+public import BoxMoments.Deformations.Reduction
 
 /-!
 # Pulling the clustered site through a Frobenius power
@@ -8,6 +10,8 @@ Only the new basis and the coordinates of the powered initial
 section are needed. Integrality of the universal test polynomials
 ensures that the same witnesses survive the pullback.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -66,7 +70,7 @@ def pull (he : 0 < e) (φ : F →+* F) (hφ : ∀ x, φ x = x^e) : Site k F α �
   A p := e*S.A p
   parameter := S.parameter
   allowance p i := by
-    rw [Finsupp.smul_apply,smul_eq_mul]
+    rw [smul_apply,smul_eq_mul]
     exact Nat.mul_le_mul_left _ (S.allowance p i)
   regular p j := by
     rw [Function.comp_apply,hφ,order_power he,Nat.cast_mul,← mul_neg]

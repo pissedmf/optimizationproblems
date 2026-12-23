@@ -1,4 +1,6 @@
-import BoxMoments.Incidence.Gradient
+module
+
+public import BoxMoments.Incidence.Gradient
 
 /-!
 # Prime-power points on the smooth affine charts
@@ -7,6 +9,8 @@ The choice of minor can vary with the prime. It is a unit through
 every power of that prime. Repeated sites cause no issue because their
 two ambient variables are distinct.
 -/
+
+@[expose] public section
 
 noncomputable section
 

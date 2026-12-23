@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Rank
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import BoxMoments.Surface.Rank
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Why the clustered interpolation budget cannot be increased
@@ -8,6 +10,8 @@ For every positive enlargement the pole inequality and the failure
 of the proposed dimension bound occur for all large b. The parameters
 are chosen before considering the individual polynomials in the family.
 -/
+
+@[expose] public section
 
 noncomputable section
 

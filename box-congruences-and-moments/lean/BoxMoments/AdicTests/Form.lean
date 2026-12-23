@@ -1,5 +1,7 @@
-import BoxMoments.AdicTests.Scale
-import BoxMoments.Patches.Tests
+module
+
+public import BoxMoments.AdicTests.Scale
+public import BoxMoments.Patches.Tests
 
 /-!
 # Integral polynomial representatives of local tests
@@ -8,6 +10,8 @@ Both changes of coefficients preserve the total degree bound. None
 of the constants for the parametrization need depend on the new
 precision or on the chosen integral representatives.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,9 +39,9 @@ structure Representative (G : Local p) (B : ℝ) where
 
 theorem representative (G : Local p) {B : ℝ} (hB : 0 < B) : Nonempty (Representative G B) := by
   classical
-  obtain ⟨a,e,ha,he⟩ := clear (G.support.image fun m => coeff m G) hB
+  obtain ⟨a,e,ha,he⟩ := clear (G.support.image fun m => G.coeff m) hB
   let u (m : Fin 2 →₀ ℕ) : ℤ_[p] := if h : m ∈ G.support then
-    ⟨a * coeff m G,ha _ (mem_image_of_mem _ h)⟩ else 0
+    ⟨a * G.coeff m,ha _ (mem_image_of_mem _ h)⟩ else 0
   let v (m : Fin 2 →₀ ℕ) : ℤ := (PadicInt.toZModPow e (u m)).val
   let F := ∑ m ∈ G.support, monomial m (u m)
   let H := ∑ m ∈ G.support, monomial m (v m)
@@ -47,8 +51,8 @@ theorem representative (G : Local p) {B : ℝ} (hB : 0 < B) : Nonempty (Represen
     conv_rhs => rw [G.as_sum,mul_sum]
     refine sum_congr rfl fun m hm => ?_
     rw [map_monomial,C_mul_monomial]
-    have hu : u m = (⟨a * coeff m G,ha _ (mem_image_of_mem _ hm)⟩ : ℤ_[p]) :=
-      dif_pos hm
+    have hu : u m = (⟨a * G.coeff m,ha _ (mem_image_of_mem _ hm)⟩ : ℤ_[p]) :=
+      dite_eq_left hm
     rw [hu]
     rfl
   · unfold H F

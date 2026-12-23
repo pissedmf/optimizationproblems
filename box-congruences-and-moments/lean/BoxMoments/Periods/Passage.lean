@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Route
+module
+
+public import BoxMoments.Periods.Route
 
 /-!
 # Two planar extractions in the wide case
@@ -8,6 +10,8 @@ period. The first extraction is on the quotient by the primitive
 direction. The second is on the integer parameter and the original
 first coordinate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

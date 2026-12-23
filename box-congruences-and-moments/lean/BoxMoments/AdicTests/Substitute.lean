@@ -1,4 +1,6 @@
-import BoxMoments.AdicTests.Form
+module
+
+public import BoxMoments.AdicTests.Form
 
 /-!
 # Coefficientwise equivalence after a change of parameters
@@ -7,6 +9,8 @@ Evaluation at an integral point is the constant-polynomial case.
 The coefficient assertion also handles the high coefficients that
 vanish on reduction.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -66,11 +70,11 @@ theorem Representative.identity (r : Representative G B) (P Q : ℤ[X]) :
   rw [r.lifts,map_mul] at hlift
   rw [identity_iff]
   refine forall_congr' fun i => ?_
-  have hc := congrArg (fun f => coeff f i) hlift
+  have hc := congrArg (fun f : ℚ_[p][X] => f.coeff i) hlift
   have hC : pull ℚ_[p] P Q (MvPolynomial.C r.a) = C r.a := MvPolynomial.eval₂Hom_C _ _ _
   simp only [hC,coeff_C_mul,coeff_map] at hc
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd,r.scale,← hc]
-  have hr := congrArg (fun f => coeff f i) hred
+  have hr := congrArg (fun f : (ZMod (p^r.e))[X] => f.coeff i) hred
   simp only [coeff_map,Int.coe_castRingHom] at hr
   rw [hr]
   exact reduce_iff _ _

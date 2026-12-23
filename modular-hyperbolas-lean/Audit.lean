@@ -1,4 +1,6 @@
-import ModularHyperbolas
+module
+
+public import ModularHyperbolas
 
 /-!
 # Statement and axiom checks
@@ -7,6 +9,8 @@ The outer statement uses offsets as in the manuscript. Its formula does not
 use the project's definitions of the box, count, product map, or volume.
 The height and geometric inputs are visible in its type.
 -/
+
+@[expose] public section
 
 open ModularHyperbolas
 

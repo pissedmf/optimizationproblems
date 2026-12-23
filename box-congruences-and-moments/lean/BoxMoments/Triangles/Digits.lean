@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Cubes
+module
+
+public import BoxMoments.Triangles.Cubes
 
 /-!
 # The spare digits in a three-cube record
@@ -6,6 +8,8 @@ import BoxMoments.Triangles.Cubes
 Only one factor of each outer prime is possible. The parameter
 set injects into the residue field of the smallest prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 

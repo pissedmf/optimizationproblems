@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Place
+module
+
+public import BoxMoments.Poles.Place
 
 /-!
 # The degree paid at a pole
@@ -7,6 +9,8 @@ Use the product formula on the source curve. For a nonzero function in
 L(B), its order plus B is an effective divisor of degree deg B. Only its
 coefficients at the finitely many contact points will be charged.
 -/
+
+@[expose] public section
 
 noncomputable section
 

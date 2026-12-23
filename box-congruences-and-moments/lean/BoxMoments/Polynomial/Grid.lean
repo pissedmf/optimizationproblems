@@ -1,8 +1,10 @@
-import BoxMoments.Analysis.Mixed
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Monic
+module
+
+public import BoxMoments.Analysis.Mixed
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Monic
 
 /-!
 # Coefficient arrays, partial top coefficients and polynomial evaluation
@@ -11,6 +13,8 @@ Coordinates of an array outside the chosen exponent set are ignored.
 The link to mathlib's multivariate polynomials, including the individual
 degree bound and exact coefficient formula, is proved below.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,10 +39,10 @@ def poly (Λ : Finset (ι → ℕ)) (c : Coeff ι R) : MvPolynomial ι R :=
   ∑ e ∈ Λ, MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm e) (c e)
 
 theorem coeff_poly (Λ : Finset (ι → ℕ)) (c : Coeff ι R) (e : ι → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm e) (poly Λ c) =
+    (poly Λ c).coeff (Finsupp.equivFunOnFinite.symm e) =
       if e ∈ Λ then c e else 0 := by
   simp only [poly, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-    Equiv.apply_eq_iff_eq, sum_ite_eq']
+    Equiv.apply_eq_iff_eq, sum_ite_eq]
 
 theorem degree_poly (d : ι → ℕ) (c : Coeff ι R) (i : ι) :
     (poly (rect d) c).degreeOf i ≤ d i := by
@@ -136,7 +140,7 @@ theorem top_separate (d : ι → ℕ) (P : ι → Polynomial R)
       refine prod_congr rfl fun i _ => ?_
       by_cases hi : i ∈ J
       · simp [factor, hi, mul_ite]
-      · simp only [factor, if_neg hi, Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le (h i))]
+      · simp only [factor, ite_eq_right hi, Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le (h i))]
 
 end Grid
 

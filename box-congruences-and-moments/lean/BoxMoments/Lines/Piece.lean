@@ -1,9 +1,13 @@
-import BoxMoments.Lines.Path
-import BoxMoments.Projection.Usable
+module
+
+public import BoxMoments.Lines.Path
+public import BoxMoments.Projection.Usable
 
 /-!
 # An integral linear piece on a large projection fibre
 -/
+
+@[expose] public section
 
 noncomputable section
 

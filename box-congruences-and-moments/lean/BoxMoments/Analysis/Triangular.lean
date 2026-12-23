@@ -1,6 +1,8 @@
-import BoxMoments.Analysis.Partition
-import Mathlib.Data.Fin.Tuple.Finset
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import BoxMoments.Analysis.Partition
+public import Mathlib.Data.Fin.Tuple.Finset
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Recombining triangular labels
@@ -8,6 +10,8 @@ import Mathlib.Analysis.Real.Sqrt
 We work with unnormalized finite measures. The event is an arbitrary
 subset of the product. No independence after conditioning is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.MapSpaces.Taylor
-import BoxMoments.Relative.Orders
+module
+
+public import BoxMoments.MapSpaces.Taylor
+public import BoxMoments.Relative.Orders
 
 /-!
 # Restricting a principalized ideal to a curve
@@ -9,6 +11,8 @@ ideal, the quotients generate the unit ideal. Their images in the
 residue field cannot all vanish. This gives a generator realizing the
 smallest order on the curve, even when some generators vanish identically.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ theorem lower (i) : ↑m ≤ w i := by
 
 theorem residue (T : P.Parameter) : ∃ i, Taylor.residue T (G.f i) ≠ 0 := by
   by_contra! h
-  have he : Ideal.span (Set.range G.f) ≤ RingHom.ker (Taylor.residue T) := by
+  have he : Ideal.span (Set.range G.f) ≤ RingHom.ker (Taylor.residue T).toRingHom := by
     apply Ideal.span_le.mpr
     rintro _ ⟨i,rfl⟩
     exact RingHom.mem_ker.mpr (h i)

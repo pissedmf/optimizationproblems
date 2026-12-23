@@ -1,7 +1,9 @@
-import ModularHyperbolas.Height
-import ModularHyperbolas.Motion
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.FieldSimp
+module
+
+public import ModularHyperbolas.Height
+public import ModularHyperbolas.Motion
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # From orders and heights to the strict-range contradiction
@@ -10,6 +12,8 @@ The model and lifting properties below are the geometric inputs, specified
 before the error in the height inequality is chosen. We allow lifts on a
 subsequence. Only the base coefficient `C₁` must work for all fibre powers.
 -/
+
+@[expose] public section
 
 noncomputable section
 

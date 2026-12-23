@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Pairs
+module
+
+public import BoxMoments.Widths.Pairs
 
 /-!
 # A positive proportion of good dilations
@@ -7,6 +9,8 @@ Use all multipliers, including zero. At an odd prime, multiplication by
 the chosen phase permutes the field, so every unit input is retained
 the same number of times. At two there is no restriction.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -38,7 +42,7 @@ theorem retain_size [NeZero p] {z : ZMod p} (hz : p ≠ 2 → IsUnit z) :
   by_cases he : p = 2
   · simp [retain,he,ZMod.card,portion]
   have hu := hz he
-  rw [retain,portion,if_neg he,if_neg he]
+  rw [retain,portion,ite_eq_right he,ite_eq_right he]
   have ht : (centre p).card = p / 3 := by rw [centre,Nat.card_Ico]; omega
   rw [← ht]
   have hb : Function.Bijective (fun k => k*z) :=
@@ -74,7 +78,7 @@ theorem kept_pos (q : ℕ) : 0 < kept q := prod_pos fun p _ => portion_pos (prim
 theorem keep_sub (z : ZMod q) : keep z ⊆ choices q := subset_univ _
 
 theorem choices_le (q : ℕ) : (choices q).card ≤ 5^q.primeFactors.card * kept q := by
-  have h := prod_le_prod' (s := univ) (fun p (_ : p ∈ (univ : Finset (Primes q))) =>
+  have h := prod_le_prod (s := univ) (fun p (_ : p ∈ (univ : Finset (Primes q))) =>
     fraction (prime p))
   rw [prod_mul_distrib,prod_const,card_univ,Fintype.card_coe] at h
   unfold choices Dilations
@@ -102,7 +106,7 @@ theorem central {z : ZMod q} {k : Dilations q} (hk : k ∈ keep z) (p : Primes q
     (hp : p.val ≠ 2) :
     (k p * proj p z).val ∈ centre p.val := by
   have h := Fintype.mem_piFinset.mp hk p
-  rw [retain,if_neg hp] at h
+  rw [retain,ite_eq_right hp] at h
   exact (mem_filter.mp h).2
 
 end BoxMoments.Widths

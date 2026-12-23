@@ -1,4 +1,6 @@
-import BoxMoments.Ratio.Separation
+module
+
+public import BoxMoments.Ratio.Separation
 
 /-!
 # A homogeneous divisibility certificate for the leading ratio
@@ -7,6 +9,8 @@ The homogeneous value uses the two leading coefficients after normalizing
 the constant terms by cross multiplication. The power of p on the left
 is the valuation of the product of ideals in Section 10.3.
 -/
+
+@[expose] public section
 
 noncomputable section
 

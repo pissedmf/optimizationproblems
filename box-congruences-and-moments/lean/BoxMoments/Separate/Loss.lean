@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Costs
+module
+
+public import BoxMoments.Separate.Costs
 
 /-!
 # The loss 3 − 2√2 from comparing two coordinate bounds
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Costs
 It is enough to compare a linear function and a product. We keep
 the overlap of the two depths, which can cost one digit at two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

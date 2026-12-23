@@ -46,7 +46,8 @@ def main():
                 "Companion.lean", env=env)
     source = (ROOT / "Companion.lean").read_text(encoding="utf-8")
     names = set(re.findall(r"(?m)^(?:theorem|lemma) (\w+)", source)) | {"threefold"}
-    required = {"strict", "weighted", "products", "offsets", "local_polynomials", "gap"}
+    required = {"offsets_of_bounded_degree", "local_polynomials_of_bounded_degree",
+                "strict", "weighted", "products", "offsets", "local_polynomials", "gap"}
     reports = re.findall(
         r"(?m)^'ModularHyperbolas\.Companion\.(\w+)' "
         r"(?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit)

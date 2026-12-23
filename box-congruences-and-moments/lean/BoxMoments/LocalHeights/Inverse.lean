@@ -1,5 +1,7 @@
-import BoxMoments.LocalHeights.Parameters
-import BoxMoments.LocalHeights.Arithmetic
+module
+
+public import BoxMoments.LocalHeights.Parameters
+public import BoxMoments.LocalHeights.Arithmetic
 
 /-!
 # Homogeneous coordinates on the inverse chart
@@ -8,6 +10,8 @@ An ample line bundle need only have a positive very ample power. The
 polynomials representing its projective coordinates are fixed before
 the exceptional set of the height inequality is chosen.
 -/
+
+@[expose] public section
 
 noncomputable section
 

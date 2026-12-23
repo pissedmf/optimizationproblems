@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Diagonal
-import BoxMoments.Metrics.Size
+module
+
+public import BoxMoments.Geometry.Diagonal
+public import BoxMoments.Metrics.Size
 
 /-!
 # Cost of the fixed base and a projective inverse
@@ -8,6 +10,8 @@ The shared coordinates are chosen in the ring of integer sequences
 of polynomial growth before taking powers of the family. Only the cost
 of the projective inverse can depend on the number of copies.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Sections.Metric
-import BoxMoments.Sections.Cone
+module
+
+public import BoxMoments.Sections.Metric
+public import BoxMoments.Sections.Cone
 
 /-!
 # Deriving the lower height field from rational big divisors
@@ -9,6 +11,8 @@ and the finite-cover data of a section of a positive multiple for
 every rational big combination. The conclusion works for arbitrary
 real pseudo-effective combinations, even with negative coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

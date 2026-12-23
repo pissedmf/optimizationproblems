@@ -1,8 +1,12 @@
-import BoxMoments.CubeRatios.Targets
+module
+
+public import BoxMoments.CubeRatios.Targets
 
 /-!
 # A uniform set of possible quadratic quotients
 -/
+
+@[expose] public section
 
 noncomputable section
 

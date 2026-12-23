@@ -1,8 +1,10 @@
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
+
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 
 /-!
 # A place surviving the determinant
@@ -11,6 +13,8 @@ Cancel the integer gcd of the determinant and the modulus by Bézout.
 Any prime of the remaining modulus can be used, even if it divides
 the determinant. The same place works for every equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

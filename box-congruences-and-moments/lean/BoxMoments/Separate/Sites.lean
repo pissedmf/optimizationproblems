@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Loss
+module
+
+public import BoxMoments.Separate.Loss
 
 /-!
 # From the joint conductor to local exponents
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Loss
 The coefficient exponents are capped at the modulus exponent. At most
 one is positive, and whenever either is positive the target is a unit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

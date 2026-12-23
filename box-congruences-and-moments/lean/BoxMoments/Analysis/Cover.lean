@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Cross
+module
+
+public import BoxMoments.Analysis.Cross
 
 /-!
 # Weighted profiles on overlapping finite covers
@@ -6,6 +8,8 @@ import BoxMoments.Analysis.Cross
 Choose a single witness for each point and enlarge the resulting disjoint
 pieces after taking absolute values. Multiplicities in the cover are harmless.
 -/
+
+@[expose] public section
 
 noncomputable section
 

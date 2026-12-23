@@ -1,4 +1,6 @@
-import BoxMoments.LocalHeights.Evaluations
+module
+
+public import BoxMoments.LocalHeights.Evaluations
 
 /-!
 # Partial coefficients on the lifted tuple
@@ -6,6 +8,8 @@ import BoxMoments.LocalHeights.Evaluations
 The two ideal norms on the affine locus determine the entire local
 contribution. All comparison classes are evaluated on the same lift.
 -/
+
+@[expose] public section
 
 noncomputable section
 

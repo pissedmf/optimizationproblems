@@ -1,8 +1,12 @@
-import BoxMoments.PathGeometry.Constants
+module
+
+public import BoxMoments.PathGeometry.Constants
 
 /-!
 # The first height on each path list
 -/
+
+@[expose] public section
 
 noncomputable section
 

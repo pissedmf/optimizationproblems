@@ -1,4 +1,6 @@
-import BoxMoments.Curves.Recover
+module
+
+public import BoxMoments.Curves.Recover
 
 /-!
 # Transition functions between parametrizations
@@ -7,6 +9,8 @@ A rational change of parameter between two polynomial images is
 polynomial. Preserving the positive degree of one coordinate forces
 the change of parameter to be affine.
 -/
+
+@[expose] public section
 
 noncomputable section
 

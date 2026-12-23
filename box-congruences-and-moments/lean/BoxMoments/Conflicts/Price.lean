@@ -1,8 +1,12 @@
-import BoxMoments.Conflicts.Selection
+module
+
+public import BoxMoments.Conflicts.Selection
 
 /-!
 # The only costly case for cubes and fourth powers
 -/
+
+@[expose] public section
 
 noncomputable section
 

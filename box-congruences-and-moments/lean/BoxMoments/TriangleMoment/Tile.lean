@@ -1,9 +1,13 @@
-import BoxMoments.TriangleMoment.Strict
-import BoxMoments.Triples.Tiling
+module
+
+public import BoxMoments.TriangleMoment.Strict
+public import BoxMoments.Triples.Tiling
 
 /-!
 # Tiling with one optional reduction in total volume
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ theorem tile (hq : modulus c univ = q) (hh : ∀ i, 0 < H i)
   obtain ⟨L,hf,hv,he⟩ := allocate_cap (m := indices c) (fun i => addOrderOf_pos _)
     (sides_ge_one hh) ((one_le_div hR).mpr hr')
   have hwidth (J : Finset Index) : vol (sides (Tiles.width L)) J ≤ vol L J :=
-    prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun _ _ => Tiles.width_le hf.lower _)
+    prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun _ _ => Tiles.width_le hf.lower _)
   have hJ (J : Finset Index) : size (Tiles.width L) J ≤ modulus c J := by
     apply Nat.cast_le (α := ℝ) |>.mp
     rw [size_cast]

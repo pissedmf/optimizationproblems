@@ -1,5 +1,7 @@
-import BoxMoments.Dimension.Cut
-import Mathlib.RingTheory.KrullDimension.Polynomial
+module
+
+public import BoxMoments.Dimension.Cut
+public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 /-!
 # Prime ideals below a section
@@ -8,6 +10,8 @@ The two height arguments used in normalizing an escaping vector.
 A chain of two strict specializations suffices for the principal
 special-fibre cut, even when the family is not a curve.
 -/
+
+@[expose] public section
 
 noncomputable section
 

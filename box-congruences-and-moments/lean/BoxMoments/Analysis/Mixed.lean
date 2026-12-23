@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Energy
+module
+
+public import BoxMoments.Analysis.Energy
 
 /-!
 # Mixed sums, conjugation and signed fibres
@@ -7,6 +9,8 @@ All dependent choices of signs in this file are fixed before the tuple
 or the target is selected. No condition on the number of repetitions
 of a residue class is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

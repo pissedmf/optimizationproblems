@@ -1,8 +1,12 @@
-import BoxMoments.Ratio.Integral
+module
+
+public import BoxMoments.Ratio.Integral
 
 /-!
 # Specializing the ideals I, J and L of the differential argument
 -/
+
+@[expose] public section
 
 noncomputable section
 

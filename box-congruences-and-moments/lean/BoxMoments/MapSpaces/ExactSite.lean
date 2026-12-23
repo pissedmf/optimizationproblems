@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.ExactMarks
+module
+
+public import BoxMoments.MapSpaces.ExactMarks
 
 /-!
 # Exact sites selected on the amplified curve
@@ -7,6 +9,8 @@ The nonzero test is the same integer polynomial used to prepare the
 open before choosing the number of copies. Rigidity over arbitrary
 fields therefore applies directly to the residue maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

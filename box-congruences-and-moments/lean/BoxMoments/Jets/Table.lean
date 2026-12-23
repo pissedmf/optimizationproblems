@@ -1,5 +1,7 @@
-import BoxMoments.Jets.Weights
-import BoxMoments.Cluster.Products
+module
+
+public import BoxMoments.Jets.Weights
+public import BoxMoments.Cluster.Products
 
 /-!
 # A simultaneous table of Taylor coefficients
@@ -8,6 +10,8 @@ The entries of the original displacement have weight K. The entries
 of order h, for 1 ≤ h ≤ K, have weight h. Thus every higher coefficient
 can be reconstructed with a positive power of the scaling parameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 

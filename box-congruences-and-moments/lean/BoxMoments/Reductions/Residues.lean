@@ -1,8 +1,12 @@
-import BoxMoments.Reductions.Grid
+module
+
+public import BoxMoments.Reductions.Grid
 
 /-!
 # Dependence on fixed classes and on one extra digit
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Reductions
 

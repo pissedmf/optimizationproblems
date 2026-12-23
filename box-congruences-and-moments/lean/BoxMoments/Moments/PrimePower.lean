@@ -1,5 +1,7 @@
-import BoxMoments.Moments.Rational
-import BoxMoments.Arithmetic.Orientation
+module
+
+public import BoxMoments.Moments.Rational
+public import BoxMoments.Arithmetic.Orientation
 
 /-!
 # Prime-power rational and reciprocal moments
@@ -8,6 +10,8 @@ Only the strict partial-coefficient counting ranges are external to this
 chain. The constants are uniform in the prime, exponent, shifts, side
 lengths, polynomials, orders and complex weights.
 -/
+
+@[expose] public section
 
 noncomputable section
 

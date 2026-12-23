@@ -1,5 +1,7 @@
-import BoxMoments.Obstruction.Safe
-import BoxMoments.Conflicts.Digits
+module
+
+public import BoxMoments.Obstruction.Safe
+public import BoxMoments.Conflicts.Digits
 
 /-!
 # Realizing the selected parameters by units and coefficients
@@ -7,6 +9,8 @@ import BoxMoments.Conflicts.Digits
 For list one prescribe x and the coefficient at the powers of p,r,s.
 The next two lists are obtained by cycling the data.
 -/
+
+@[expose] public section
 
 noncomputable section
 

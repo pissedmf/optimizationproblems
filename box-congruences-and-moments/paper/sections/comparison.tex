@@ -140,12 +140,46 @@ In dimension zero the assertion is immediate and in dimension one use
 degree. Otherwise strict separation of a disjoint compact convex hull
 and the pseudo-effective cone gives a linear functional nonnegative on
 the cone and strictly negative on the whole list. By cone duality
-\cite{BDPP} it is movable. By the density theorem of Lehmann and Xiao
+\cite[Theorem 2.2]{BDPP} it is movable. By the density theorem of Lehmann and Xiao
 \cite[Corollary 3.15]{LX} rays of individual irreducible covering curves
 approximate it. Strictness puts all the inequalities on one ray. A general
 member meets the fixed chart, contradicting the curve argument. A sum of
 curves would not suffice for this last inference.
 \end{proof}
+
+\lead{An alternative finite curve test}
+The Lean files also give a direct argument from the volume properties
+in \cite{Laz,LazII,BFJ}. Here is the reason a single curve suffices.
+Let $K$ be the disjoint compact hull in dimension $d>0$, fix an ample
+class $A$ and let $\tau$ be the infimum of $t\ge0$ for which $K+tA$
+contains a big class. Strict separation gives $\tau>0$. Choose such a
+$t$ just above $\tau$, with $0<h\le t/(2d)$ and $t-h<\tau$.
+Maximize volume on $K+tA$ at $G$ and put $v=\vol(G)>0$. On a modification
+$\pi$ choose a rational ample Fujita approximant $M$ with $\pi^*G-M$
+pseudo-effective and $m=M^d$ arbitrarily close to $v$ from below.
+For real $G$, first subtract a small ample class to make the remainder
+rational, using continuity of volume. Apply Fujita approximation there
+and, if necessary, decrease the approximant slightly toward a rational
+ample class on the modification, keeping the small ample margin on
+the base. Write $c(X)=M^{d-1}\cdot\pi^*X$. By the algebraic Morse inequality,
+$0=\vol(G-hA)\ge m-dh\,c(A)$. If $c(Z)\ge0$ for any listed class $Z$,
+then $X=Z+tA$ satisfies $c(X)\ge 2m$.
+
+For clarity, choose $H$ ample with $H-G,H+X$ nef. Apply the same inequality
+to the difference of the nef classes $(1-s)M+s\pi^*(H+X)$ and $s\pi^*H$.
+For $0<s<1$ this gives
+\[
+ \vol((1-s)G+sX)\ \ge\ m+ds\bigl(c(X)-m\bigr)-O(s^2).
+\]
+The error is uniform in the approximation. Indeed $M$ and $\pi^*(H+X)$
+are dominated in pseudo-effective order by the pullback of a fixed
+sufficiently large ample class, so all the mixed products are bounded
+by its top power. There are only finitely many $Z$. Fix $s$ small and
+then take $m$ sufficiently close to $v$. The right side exceeds $v$,
+contrary to maximality. Thus $c$ is strictly negative on the list.
+General complete intersections of divisible multiples of $M$ give
+individual covering curves in this ray by Bertini. The preceding
+duality argument is the one used for the main applications.
 
 \lead{Symmetry}
 If permutations of the sites act birationally and preserve the shared

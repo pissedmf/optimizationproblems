@@ -1,8 +1,12 @@
-import BoxMoments.Ratio.Linear
+module
+
+public import BoxMoments.Ratio.Linear
 
 /-!
 # Explicit identities in all bidegrees with a linear factor
 -/
+
+@[expose] public section
 
 noncomputable section
 

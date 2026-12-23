@@ -1,6 +1,8 @@
-import BoxMoments.Surface.Boundary
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import BoxMoments.Surface.Boundary
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Differential in a generic boundary chart
@@ -9,6 +11,8 @@ In the first three coordinates the chart is triangular. The two
 remaining variables contribute one power of s each when their pencil
 has a pole. The substitution s = 1/v contributes −s².
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -79,8 +83,8 @@ def localJac (e : Fin 3) : Matrix (Fin 3) (Fin 3) Affine :=
 
 theorem local_order (e : Fin 3) : (localJac e).det = -X 0 ^ (4-e.val) := by
   rw [localJac,Matrix.det_mul_column,Fin.prod_univ_three,det]
-  simp only [if_true,if_neg (show (1:Fin 3) ≠ 0 by decide),
-    if_neg (show (2:Fin 3) ≠ 0 by decide),mul_one,neg_mul,← pow_add]
+  simp only [ite_true,ite_eq_right (show (1:Fin 3) ≠ 0 by decide),
+    ite_eq_right (show (2:Fin 3) ≠ 0 by decide),mul_one,neg_mul,← pow_add]
   congr 2
   omega
 

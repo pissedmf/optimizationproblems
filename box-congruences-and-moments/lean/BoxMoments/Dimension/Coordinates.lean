@@ -1,5 +1,7 @@
-import BoxMoments.Dimension.Cut
-import BoxMoments.Poles.Functions
+module
+
+public import BoxMoments.Dimension.Cut
+public import BoxMoments.Poles.Functions
 
 /-!
 # Affine coordinates and closed linear conditions over an extension
@@ -8,6 +10,8 @@ A polynomial with function field coefficients may be required to take
 values in a ground-field subspace. Scalar projections prove that the
 condition persists throughout the affine closure of a set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

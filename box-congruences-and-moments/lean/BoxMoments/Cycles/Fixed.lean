@@ -1,4 +1,6 @@
-import BoxMoments.Cycles.Layout
+module
+
+public import BoxMoments.Cycles.Layout
 
 /-!
 # A singleton in one of the three restricted lists
@@ -6,6 +8,8 @@ import BoxMoments.Cycles.Layout
 The last addition is injective on the occupied pairs when the
 last input is fixed. The remaining estimate is precisely a pair bound.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Orders
+module
+
+public import BoxMoments.Divisors.Orders
 
 /-!
 # The residue of a ratio with logarithmically small derivative
@@ -7,6 +9,8 @@ At a divisor with strict gain the ratio is a unit. Its residue is
 algebraic, and every integral polynomial killing that residue vanishes
 to the full order of the gain.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Pullbacks.Spread
+module
+
+public import BoxMoments.Pullbacks.Spread
 
 /-!
 # Restricting a shared ideal along the universal map
@@ -8,6 +10,8 @@ evaluation stays nonzero in the function field. Inclusion of the
 ideals gives the required bound on zeros by monotonicity of the
 pullback for each moving map, before imposing any conditions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

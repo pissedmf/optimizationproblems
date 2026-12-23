@@ -24,8 +24,11 @@ Taking $L_j=\min(H,\sqrt q)$ in \eqref{eq:tiling} yields
  \ll_{m,\ep} H^\ep(1+H^{2m}/q^m).
 \]
 Already with two pairs, either equation alone leaves two directions free.
-For prime $q$ with the identity change and $H<q$, the mean over targets
-is $H^{2m}/(q-1)^m$ and some target has a representation.
+For prime $q$ with the identity change and all intervals $[1,H]$,
+$H<q$, each input has exactly one tuple of nonzero targets. The mean
+over these targets is $H^{2m}/(q-1)^m$, and some target has a
+representation. For translated intervals the numerator instead counts
+tuples avoiding zero in every coordinate.
 
 For $m$ factors in $\F_{p^e}$ in arbitrary $\F_p$-bases, let each
 coordinate of factor $j$ range over an interval of length $H_j\le p$.
@@ -35,7 +38,10 @@ along a polynomial path. The support has degree at most one in each
 block. Put $U=\prod H_j$. If $U>p$, take lengths $H_j^{\log p/\log U}$
 throughout block $j$. The count is
 $\ll_{m,e,\ep} U^\ep(1+U^e/p^e)$.
-Averaging translations and nonzero targets gives $U^e(1-p^{-e})^m/(p^e-1)$.
+For any fixed input exactly $(p^e-1)^m$ of the $p^{em}$ independent
+translations keep all factors nonzero. Each such choice contributes to
+one target. Averaging translations and nonzero targets therefore gives
+$U^e(1-p^{-e})^m/(p^e-1)$.
 
 \subsection{Why a surface helps in four variables}
 Over $\C$ take $V=\{\sum_{j=1}^4x_j=0\}$. In its projective closure

@@ -1,5 +1,7 @@
-import BoxMoments.Cluster.Identity
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import BoxMoments.Cluster.Identity
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # The multiplicity budget
@@ -8,6 +10,8 @@ A polynomial of degree at most twice the contact multiplicity cannot
 have high multiplicity at every point of the chosen cluster. The count
 uses multiplicity in the residue field and works in any characteristic.
 -/
+
+@[expose] public section
 
 noncomputable section
 

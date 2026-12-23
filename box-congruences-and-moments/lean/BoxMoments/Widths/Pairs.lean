@@ -1,8 +1,12 @@
-import BoxMoments.Widths.Combine
+module
+
+public import BoxMoments.Widths.Combine
 
 /-!
 # One and two unit-frequency inputs
 -/
+
+@[expose] public section
 
 noncomputable section
 

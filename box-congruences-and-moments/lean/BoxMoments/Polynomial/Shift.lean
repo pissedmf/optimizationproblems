@@ -1,4 +1,6 @@
-import BoxMoments.Polynomial.Paths
+module
+
+public import BoxMoments.Polynomial.Paths
 
 /-!
 # Binomial translation inside a down-set
@@ -6,6 +8,8 @@ import BoxMoments.Polynomial.Paths
 The same coefficient transformation works for evaluation in any
 commutative algebra and for extracting partial leading coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,18 +59,18 @@ theorem factor_shift {d : ι → ℕ} (J : Finset ι) (x a : ι → R) (i : ι)
     (∑ k ∈ range (m+1), binomial (a i) m k * factor d J x i k) =
       factor d J (x+a) i m := by
   by_cases hj : i ∈ J
-  · simp only [factor,if_pos hj]
+  · simp only [factor,ite_eq_left hj]
     rcases hm.eq_or_lt with he|hl
     · subst m
       rw [sum_eq_single_of_mem (d i) (mem_range.mpr (Nat.lt_succ_self _))]
       · simp [binomial]
       · intro k _ hk
         simp [hk]
-    · rw [if_neg hl.ne]
+    · rw [ite_eq_right hl.ne]
       exact sum_eq_zero fun k hk => by
         have hs : k < d i := (Nat.le_of_lt_succ (mem_range.mp hk)).trans_lt hl
         simp [hs.ne]
-  simp only [factor,if_neg hj,Pi.add_apply,binomial_eval]
+  simp only [factor,ite_eq_right hj,Pi.add_apply,binomial_eval]
 
 theorem top_shift {d : ι → ℕ} (hd : ∀ i, 0 < d i) (c : Coeff ι R)
     (a : ι → R) (J : Finset ι) (x : ι → R) :

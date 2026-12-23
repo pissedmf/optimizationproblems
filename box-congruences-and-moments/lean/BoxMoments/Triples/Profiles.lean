@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Recovery
+module
+
+public import BoxMoments.Triples.Recovery
 
 /-!
 # Two uniform profile estimates
@@ -7,6 +9,8 @@ At a large joint conductor the threshold M² suffices. If the half-order
 test for a pair of width product U fails, its conductor times the remaining
 width is less than U M and hence less than M².
 -/
+
+@[expose] public section
 
 noncomputable section
 

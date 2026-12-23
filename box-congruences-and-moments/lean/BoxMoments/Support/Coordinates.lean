@@ -1,9 +1,13 @@
-import BoxMoments.Support.Minimal
-import BoxMoments.Support.Sequences
+module
+
+public import BoxMoments.Support.Minimal
+public import BoxMoments.Support.Sequences
 
 /-!
 # Integer points and their support over a field of bounded-height sequences
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,7 +59,7 @@ def coordinate (h : Bounded S E) (x : ℕ → ι → ℤ) : ι → S.ground := b
 
 theorem coordinate_eq {x : ℕ → ι → ℤ} (hx : On x E) :
     h.coordinate x = S.reduce ∘ h.row x hx := by
-  simp only [coordinate,dif_pos hx]
+  simp only [coordinate,dite_eq_left hx]
 
 variable [Fintype ι]
 

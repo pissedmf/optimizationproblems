@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Product
-import BoxMoments.Adelic.Record
+module
+
+public import BoxMoments.Adelic.Product
+public import BoxMoments.Adelic.Record
 
 /-!
 # Local exponents and the triangular labels
@@ -8,6 +10,8 @@ Labels are stored as scaled reciprocal phases. Equality of labels is
 precisely the residue congruence needed for the shifted linear factors.
 The scaled equation on the later variables is also proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -111,7 +115,7 @@ theorem tail_equation (ho : ∀ i, addOrderOf (c i) = p^(b i))
     obtain ⟨hj, hle⟩ := mem_filter.mp hj
     exact kills_term ho (hu j) (level_le hj (lt_of_le_of_ne hle hn))
   rw [partition J i, heq] at hh
-  simpa only [mark, if_pos hi, scaled_reciprocal] using hh
+  simpa only [mark, ite_eq_left hi, scaled_reciprocal] using hh
 
 theorem mark_eq (ho : ∀ i, addOrderOf (c i) = p^(b i))
     (hu : ∀ i, IsUnit (x i : ZMod q)) (hv : ∀ i, IsUnit (y i : ZMod q))
@@ -129,7 +133,7 @@ theorem mark_dvd [NeZero q] (hp : p.Prime) (ho : ∀ i, addOrderOf (c i) = p^(b 
     (hu : IsUnit (x i : ZMod q)) (hv : IsUnit (y i : ZMod q)) (hi : i ∈ J)
     (h : mark p b c J r i (x i) = mark p b c J r i (y i)) :
     (p : ℤ)^(step b r J i) ∣ x i - y i := by
-  rw [mark, mark, if_pos hi, if_pos hi] at h
+  rw [mark, mark, ite_eq_left hi, ite_eq_left hi] at h
   have he := (reciprocal_eq_iff _ hv hu).mp h.symm
   rwa [scaled_order hp _ (ho i), Int.natCast_pow] at he
 

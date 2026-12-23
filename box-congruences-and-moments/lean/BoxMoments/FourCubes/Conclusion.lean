@@ -1,4 +1,6 @@
-import BoxMoments.FourCubes.Boundary
+module
+
+public import BoxMoments.FourCubes.Boundary
 
 /-!
 # A limitation of the four-reading selection rule
@@ -6,6 +8,8 @@ import BoxMoments.FourCubes.Boundary
 Each reading pays an arbitrarily large factor at the volume boundary.
 This is a statement about the computed budget, not the actual moment.
 -/
+
+@[expose] public section
 
 noncomputable section
 

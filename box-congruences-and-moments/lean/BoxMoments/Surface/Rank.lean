@@ -1,7 +1,9 @@
-import BoxMoments.Surface.Dimension
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import BoxMoments.Surface.Dimension
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.Free
 
 /-!
 # The dimension of the family of maps
@@ -9,6 +11,8 @@ import Mathlib.LinearAlgebra.Dimension.Free
 Projection to the coefficients of degrees b through b+c of the
 first coordinate splits the linear part of the parametrization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

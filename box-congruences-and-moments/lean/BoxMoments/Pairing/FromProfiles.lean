@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Classes
+module
+
+public import BoxMoments.Pairing.Classes
 
 /-!
 # From the single restricted profile to a moment on a tile
@@ -6,6 +8,8 @@ import BoxMoments.Pairing.Classes
 All finite losses are displayed. Only the two ordered restricted-profile
 estimates enter. Each keeps a single target depth and two input classes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

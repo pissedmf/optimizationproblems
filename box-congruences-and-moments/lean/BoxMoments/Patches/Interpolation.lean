@@ -1,4 +1,6 @@
-import BoxMoments.Patches.Norm
+module
+
+public import BoxMoments.Patches.Norm
 
 /-!
 # Interpolation about a node with minimal denominator
@@ -8,6 +10,8 @@ At radii no larger than the nearest other node, the product of the
 numerator bounds in each Lagrange basis polynomial is at most the
 corresponding denominator. This avoids a choice of roots in a completion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

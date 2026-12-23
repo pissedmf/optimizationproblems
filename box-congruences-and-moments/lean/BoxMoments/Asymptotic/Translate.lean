@@ -1,9 +1,13 @@
-import BoxMoments.Asymptotic.Uniform
-import BoxMoments.Patches.Chart
+module
+
+public import BoxMoments.Asymptotic.Uniform
+public import BoxMoments.Patches.Chart
 
 /-!
 # Translating a bounded-height chart back to the original intervals
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Triangles.Forms
+module
+
+public import BoxMoments.Triangles.Forms
 
 /-!
 # Area savings from a compulsory leading divisor
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Geometry.Choice
-import BoxMoments.Systems.Exact
+module
+
+public import BoxMoments.Geometry.Choice
+public import BoxMoments.Systems.Exact
 
 /-!
 # Exact equations on the retained family
@@ -8,6 +10,8 @@ Insert the equations from the large-modulus case among the generators
 of the prime ideal of the support. This does not change the ideal. In
 each relevant specialization it gives a point outside the path locus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

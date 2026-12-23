@@ -1,4 +1,6 @@
-import BoxMoments.Poles.Cost
+module
+
+public import BoxMoments.Poles.Cost
 
 /-!
 # The successive specialization argument
@@ -7,6 +9,8 @@ The moving object is an infinite subset of a locus. Removing the last
 round of evaluations gives another such subset whenever a different
 tuple survived. Each step uses a boundary point of the whole locus.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,7 +38,7 @@ theorem motion (hl : D.Large) : Nonempty (D.data.Motion d) := by
     have hd := hy.outside J D.initial (fun _ hx => hx.1.1)
     refine ⟨escaping y,hy.escapes,hd,D.cost y,budget hy,hb,
       fun p => (Nat.sub_le _ _).trans (hf p),D.reset J y,⟨?_,?_⟩,?_⟩
-    · exact fun i hi => if_pos hi
+    · exact fun i hi => ite_eq_left hi
     · exact residual hy hd fun _ hx => hx.1.2
     exact retain hy (fun _ hx => hx.2)
   · rintro b J f ⟨hb,hf,x,hx⟩ hn _ hp

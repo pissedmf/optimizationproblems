@@ -1,4 +1,6 @@
-import BoxMoments.Normalization.Simultaneous
+module
+
+public import BoxMoments.Normalization.Simultaneous
 
 /-!
 # Clustered interpolation, Lemma 2.4
@@ -7,6 +9,8 @@ The input consists of the curve, pole spaces, local parameters,
 orders, and the test at the initial point. The normalization and
 all translated expansions are constructed in the proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 

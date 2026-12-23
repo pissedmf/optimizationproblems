@@ -1,7 +1,9 @@
-import BoxMoments.Factors.Boundary
-import BoxMoments.Factors.Specialize
-import BoxMoments.Factors.Coefficients
-import BoxMoments.Poles.Divisor
+module
+
+public import BoxMoments.Factors.Boundary
+public import BoxMoments.Factors.Specialize
+public import BoxMoments.Factors.Coefficients
+public import BoxMoments.Poles.Divisor
 
 /-!
 # Multiplicative contacts in Lemma 2.1
@@ -9,6 +11,8 @@ import BoxMoments.Poles.Divisor
 Every point in the support occurs once with a positive multiplicity.
 The coefficient divisor is evaluated directly from the polynomials.
 -/
+
+@[expose] public section
 
 noncomputable section
 

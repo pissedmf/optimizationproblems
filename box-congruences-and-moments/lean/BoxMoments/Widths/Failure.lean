@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Setup
+module
+
+public import BoxMoments.Widths.Setup
 
 /-!
 # A failing subset and the complementary modulus
@@ -7,6 +9,8 @@ The first subsum has order dividing d. Reducing modulo q/d kills it.
 The two natural volume factors already have the desired product bound
 for arbitrary lengths, including long boxes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Local.Gain
+module
+
+public import BoxMoments.Local.Gain
 
 /-!
 # A fixed alphabet for all auxiliary residue tests
 -/
+
+@[expose] public section
 
 noncomputable section
 

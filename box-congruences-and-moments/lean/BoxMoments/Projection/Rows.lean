@@ -1,4 +1,6 @@
-import BoxMoments.Obstruction.Period
+module
+
+public import BoxMoments.Obstruction.Period
 
 /-!
 # Integral quotient coordinates in dimension three
@@ -7,6 +9,8 @@ The vectors are rows unless they occur as columns of the inverse.
 Two ordinary Bézout identities give a primitive direction, its
 content and a dual basis, including the three coordinate axes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

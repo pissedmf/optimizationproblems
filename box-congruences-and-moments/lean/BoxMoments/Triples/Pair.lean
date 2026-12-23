@@ -1,8 +1,12 @@
-import BoxMoments.Triples.Cells
+module
+
+public import BoxMoments.Triples.Cells
 
 /-!
 # Applying the two-list theorem inside the three-list estimate
 -/
+
+@[expose] public section
 
 noncomputable section
 

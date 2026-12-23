@@ -1,4 +1,6 @@
-import BoxMoments.Secants.Retention
+module
+
+public import BoxMoments.Secants.Retention
 
 /-!
 # Passing the two-input restriction through the adelic design
@@ -6,6 +8,8 @@ import BoxMoments.Secants.Retention
 The constant is independent of the two primes, both translations,
 the two unit coefficients, the target depth and the subset selected.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Pairing.Readings
-import BoxMoments.Arithmetic.Conductor
-import Mathlib.NumberTheory.Divisors
+module
+
+public import BoxMoments.Pairing.Readings
+public import BoxMoments.Arithmetic.Conductor
+public import Mathlib.NumberTheory.Divisors
 
 /-!
 # Two depths and their residue matches
@@ -9,6 +11,8 @@ Recording the gcd with the whole modulus stores the truncated valuation
 at every prime. The first gcd gives parallel matches and the second gives
 crossed matches. The proof uses only projections of the phase values.
 -/
+
+@[expose] public section
 
 noncomputable section
 

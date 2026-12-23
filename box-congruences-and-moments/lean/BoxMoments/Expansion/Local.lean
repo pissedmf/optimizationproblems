@@ -1,4 +1,6 @@
-import BoxMoments.Expansion.Contact
+module
+
+public import BoxMoments.Expansion.Contact
 
 /-!
 # The clustered obstruction from finite polynomial data
@@ -7,6 +9,8 @@ Only the original low coefficients and the imposed linear evaluations
 are needed. In particular no leading polynomial, multiplicity,
 residue jet, or shifted order estimate is an input to this theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 

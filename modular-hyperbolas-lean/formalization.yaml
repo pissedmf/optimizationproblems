@@ -2,8 +2,9 @@ version: "v0.4"
 project:
   name: "Modular hyperbolas in translated boxes"
   description: "Lean proofs of local and combinatorial results and a conditional reduction of two counting bounds."
-  authors: ["OpenAI Codex (automated formalization)"]
-  license: "Apache-2.0 (existing repository license)"
+  authors: ["Aditya", "OpenAI Codex (automated formalization)"]
+  responsible_maintainers: ["Aditya"]
+  license: "Apache-2.0"
 sources:
   - title: "Modular hyperbolas in translated boxes at arbitrary moduli"
     type: "anonymous manuscript"
@@ -11,7 +12,7 @@ sources:
     relationship: "formalizes"
     note: "Partial coverage. See PROOF_MAP.md for hypotheses and scope."
   - title: "Diophantine problems. Formalization scope for family 383"
-    id: "https://github.com/openai/math/blob/main/lean/docs/383.md"
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md"
     type: "formalization documentation"
     relationship: "background"
 classification:
@@ -23,6 +24,14 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "ModularHyperbolas.Companion.offsets_of_bounded_degree"
+      file: "Companion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "ModularHyperbolas.Companion.local_polynomials_of_bounded_degree"
+      file: "Companion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
     - declaration: "ModularHyperbolas.Companion.offsets"
       file: "Companion.lean"
       sorry_count: 0
@@ -58,8 +67,9 @@ status:
 automation:
   methods:
     - method: "agent"
-      framework: "Codex"
-      tool_setup: "Parallel proof development with Lean 4.33.0, mathlib, Lake and leanchecker."
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Parallel proof development with Lean 4.37.1, mathlib, Lake and leanchecker."
 fidelity:
   divergences: "The original reduction assumes Geometry. The optional companion proof derives the two counting results by clustered interpolation under (V) and resolution and curve data. The numerical obstruction uses blowup and class identities."
 review:
@@ -68,6 +78,12 @@ review:
 alignment:
   namespace: "ModularHyperbolas"
   statements:
+    - source: "Theorem 1.1"
+      lean: "ModularHyperbolas.Companion.offsets_of_bounded_degree"
+      status: "conditional on the upstream theorem and compatible resolution and curve data"
+    - source: "Theorem 1.3"
+      lean: "ModularHyperbolas.Companion.local_polynomials_of_bounded_degree"
+      status: "conditional on the upstream theorem and compatible resolution and curve data"
     - source: "Theorem 1.1"
       lean: "ModularHyperbolas.Companion.offsets"
       status: "conditional on (V) and relative geometric inputs"

@@ -1,8 +1,10 @@
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Matrix.DotProduct
+module
+
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 /-!
 # A square list of generators for integral coefficient rows
@@ -11,6 +13,8 @@ The lattice spanned by the rows has a basis with at most as many
 vectors as coefficients. Pad its basis by zero columns. All linear
 evaluations have the same common kernel on either generating set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

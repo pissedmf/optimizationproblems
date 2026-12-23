@@ -1,6 +1,8 @@
-import BoxMoments.Analysis.RegularCover
-import BoxMoments.Widths.Pairs
-import BoxMoments.Widths.Target
+module
+
+public import BoxMoments.Analysis.RegularCover
+public import BoxMoments.Widths.Pairs
+public import BoxMoments.Widths.Target
 
 /-!
 # Conditioning both lists on the same local dilations
@@ -8,6 +10,8 @@ import BoxMoments.Widths.Target
 The first list chooses the dilations. Both lists are then split by their
 labels. The multiplicity of this cover is independent of the point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

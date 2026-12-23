@@ -1,8 +1,10 @@
-import ModularHyperbolas.Counting
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Group.Pointwise.Finset.Basic
-import Mathlib.Tactic.Choose
+module
+
+public import ModularHyperbolas.Counting
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Tactic.Choose
 
 /-!
 # Prime moduli
@@ -11,6 +13,8 @@ Both conclusions of Corollary 1.4 follow from the uniform unit-fibre
 estimate. The argument for the product set works in every dimension for
 which that estimate holds.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

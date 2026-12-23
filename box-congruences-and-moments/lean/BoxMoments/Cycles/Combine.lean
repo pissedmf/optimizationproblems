@@ -1,4 +1,6 @@
-import BoxMoments.Cycles.Estimate
+module
+
+public import BoxMoments.Cycles.Estimate
 
 /-!
 # Recombination of the six lists
@@ -6,6 +8,8 @@ import BoxMoments.Cycles.Estimate
 Any subset of the matched collision event is allowed. Extra restrictions
 can be dropped once the absolute values are in place.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ theorem combine (ha : D.Allowed g H G A) (hh : Supply G k H K)
   let J := fibre (s D.j) (D.snd g c) (l.1,l.2.2)
   let L := fibre (s D.k) (D.last g c) m.2
   let V : Index → Finset ℤ := fun a => if a = D.i then I else if a = D.j then J else L
-  have hi : V D.i = I := if_pos rfl
+  have hi : V D.i = I := ite_eq_left rfl
   have hj : V D.j = J := by simp [V,D.ij.symm]
   have hl : V D.k = L := by simp [V,D.ik.symm,D.jk.symm]
   have hu : ∀ a, V a ⊆ units q (u a) (H a) := by

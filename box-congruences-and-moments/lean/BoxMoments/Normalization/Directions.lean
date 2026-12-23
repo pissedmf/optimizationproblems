@@ -1,8 +1,12 @@
-import BoxMoments.Normalization.Products
+module
+
+public import BoxMoments.Normalization.Products
 
 /-!
 # Recovering the normalized pole orders of all blocks
 -/
+
+@[expose] public section
 
 noncomputable section
 

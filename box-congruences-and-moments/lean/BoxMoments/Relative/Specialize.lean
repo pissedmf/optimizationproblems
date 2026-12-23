@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Centres
+module
+
+public import BoxMoments.Relative.Centres
 
 /-!
 # Specializing the graph and its ideals
@@ -7,6 +9,8 @@ At an integral point, the functions used for the affine graph and
 the generators of the ideals give the actual lists used in the
 height comparisons, including the exceptional diagonal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Order
+module
+
+public import BoxMoments.Witness.Order
 
 /-!
 # A uniform order bound for the path test
@@ -7,6 +9,8 @@ Both the number of integral tests and the number of affine charts
 are finite. A single integer therefore works for all valuation
 filtrations and all specializations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

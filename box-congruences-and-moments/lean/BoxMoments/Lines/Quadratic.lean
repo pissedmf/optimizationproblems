@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Index
+module
+
+public import BoxMoments.Projection.Index
 
 /-!
 # A single gcd class for quadratic congruences
@@ -7,6 +9,8 @@ Relative to a fixed root z, group the other roots by gcd(m,y-z).
 On one class both nonconstant coefficients vanish after translating
 to a member and using the gcd of all differences as the step.
 -/
+
+@[expose] public section
 
 noncomputable section
 

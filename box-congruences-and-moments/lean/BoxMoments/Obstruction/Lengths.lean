@@ -1,8 +1,12 @@
-import BoxMoments.Obstruction.Exponents
+module
+
+public import BoxMoments.Obstruction.Exponents
 
 /-!
 # Exact length, volume, pair area and weighted period norm
 -/
+
+@[expose] public section
 
 noncomputable section
 

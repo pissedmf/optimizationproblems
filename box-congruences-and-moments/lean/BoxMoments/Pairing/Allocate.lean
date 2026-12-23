@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Tiles
+module
+
+public import BoxMoments.Pairing.Tiles
 
 /-!
 # The four-term scale from a short-box estimate
 -/
+
+@[expose] public section
 
 noncomputable section
 

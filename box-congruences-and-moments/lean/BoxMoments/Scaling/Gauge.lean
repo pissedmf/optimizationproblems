@@ -1,4 +1,6 @@
-import BoxMoments.Scaling.Orders
+module
+
+public import BoxMoments.Scaling.Orders
 
 /-!
 # Passing to the order used by the finite path criterion
@@ -7,6 +9,8 @@ Infinitesimal changes in valuation make no difference to the cut at
 a real level. The resulting ring of integral elements may be larger
 than the ring dominating the special fibre.
 -/
+
+@[expose] public section
 
 noncomputable section
 

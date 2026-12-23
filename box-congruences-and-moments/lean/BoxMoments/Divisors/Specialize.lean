@@ -1,8 +1,12 @@
-import BoxMoments.Divisors.Bounded
+module
+
+public import BoxMoments.Divisors.Bounded
 
 /-!
 # A single clearing factor for all coefficient functions
 -/
+
+@[expose] public section
 
 noncomputable section
 

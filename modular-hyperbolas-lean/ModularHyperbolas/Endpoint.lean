@@ -1,5 +1,7 @@
-import ModularHyperbolas.Estimates
-import ModularHyperbolas.Partition
+module
+
+public import ModularHyperbolas.Estimates
+public import ModularHyperbolas.Partition
 
 /-!
 # Restoring the endpoint
@@ -10,6 +12,8 @@ family unchanged throughout the partition. The specialization
 `unit_of_weighted` applies the local computations for the unit equation.
 -/
 
+@[expose] public section
+
 namespace ModularHyperbolas
 
 variable {n : ℕ}
@@ -19,7 +23,7 @@ private theorem weightedVolume_le_pow {d H : Fin n → ℕ} (hH : ∀ i, 0 < H i
     {D : ℕ} (hD : ∀ i, d i ≤ D) : weightedVolume d H ≤ volume H ^ D := by
   unfold weightedVolume volume
   rw [← Finset.prod_pow]
-  exact Finset.prod_le_prod (fun _ _ => Nat.zero_le _)
+  exact Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _)
     (fun i _ => Nat.pow_le_pow_right (hH i) (hD i))
 
 /-- Above the cap, the factor `q^γ` arising from the partition uses at most
@@ -76,7 +80,7 @@ theorem weighted_of_strict {d : Fin n → ℕ} (hd : ∀ i, 0 < d i) (h : Strict
     refine partition_bound hd hH hS hcap (by positivity) hbig ?_
     intro b K T hK hKH hT hTS hbound
     have hm : volume K ≤ volume H :=
-      Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun i _ => hKH i)
+      Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun i _ => hKH i)
     refine (hs q hq b K hK F T hT (fun x hx => hloc x (hTS hx)) hbound).trans ?_
     exact mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow (by positivity) (Nat.cast_le.mpr hm) (by positivity)) hC.le

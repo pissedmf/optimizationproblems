@@ -1,5 +1,7 @@
-import BoxMoments.Metrics.Size
-import Mathlib.NumberTheory.Height.NumberField
+module
+
+public import BoxMoments.Metrics.Size
+public import Mathlib.NumberTheory.Height.NumberField
 
 /-!
 # Compatibility with the logarithmic height over ℚ
@@ -7,6 +9,8 @@ import Mathlib.NumberTheory.Height.NumberField
 The elementary gcd formula used for integral boxes agrees exactly
 with the adelic height of the corresponding projective coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

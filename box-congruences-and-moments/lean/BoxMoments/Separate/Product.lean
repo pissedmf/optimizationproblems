@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Reading
+module
+
+public import BoxMoments.Separate.Reading
 
 /-!
 # Recombination over the primes
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Reading
 The ordered pair of shares is independent of p. The same two
 leading coefficients therefore pay for every prime power at once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

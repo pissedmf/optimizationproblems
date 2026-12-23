@@ -1,5 +1,7 @@
-import BoxMoments.Systems.Combine
-import BoxMoments.Support.Tests
+module
+
+public import BoxMoments.Systems.Combine
+public import BoxMoments.Support.Tests
 
 /-!
 # One universal test for a square system
@@ -7,6 +9,8 @@ import BoxMoments.Support.Tests
 The free parameters are the entries of the coefficient matrix. The
 tests at a site are the rows evaluated on the monomial vector.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ theorem evaluates (hz : (0 : ι → ℕ) ∈ Λ) (c : Entries Λ → ℤ)
     (tests Λ hz).eval j x c = evaluate Λ c j x := by
   rw [Tests.eval,Fintype.sum_prod_type,sum_eq_single_of_mem j (mem_univ _)]
   · unfold evaluate
-    simp only [tests,if_true,monomials,map_prod,map_pow,MvPolynomial.eval_X,linear,
+    simp only [tests,ite_true,monomials,map_prod,map_pow,MvPolynomial.eval_X,linear,
       LinearMap.coe_mk,AddHom.coe_mk]
     exact sum_congr rfl fun _ _ => mul_comm _ _
   · intro k _ hk

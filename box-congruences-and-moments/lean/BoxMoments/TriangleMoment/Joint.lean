@@ -1,4 +1,6 @@
-import BoxMoments.TriangleMoment.Tile
+module
+
+public import BoxMoments.TriangleMoment.Tile
 
 /-!
 # The small and large conductor ranges
@@ -7,6 +9,8 @@ The large range uses the square of the original volume. In the
 remaining range one power of q pays for the cap, another for
 the estimate on each tile.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -58,7 +62,7 @@ theorem far (hf : modulus c univ = q) (hq : 1 < q)
   have hu : size T univ ^ 2 ≤ modulus c univ := by
     rw [hf]
     refine le_trans (Nat.pow_le_pow_left ?_ _) hn
-    exact prod_le_prod' (fun i _ => hl i)
+    exact prod_le_prod (fun i _ => hl i)
   rw [mixed_profile]
   have hb' : EnergyBound 3 (↑(2:ℕ)) ε L := by simpa
   have hm := large_joint hb' (by decide) hq ht h hw hu he.le hA hp w

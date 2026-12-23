@@ -1,8 +1,12 @@
-import BoxMoments.Asymptotic.Coordinates
+module
+
+public import BoxMoments.Asymptotic.Coordinates
 
 /-!
 # Uniform rational parameters on a supported set
 -/
+
+@[expose] public section
 
 noncomputable section
 

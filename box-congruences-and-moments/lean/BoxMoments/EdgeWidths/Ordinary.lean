@@ -1,8 +1,12 @@
-import BoxMoments.EdgeWidths.Low
+module
+
+public import BoxMoments.EdgeWidths.Low
 
 /-!
 # Collision assignments when some reading costs at most two
 -/
+
+@[expose] public section
 
 noncomputable section
 

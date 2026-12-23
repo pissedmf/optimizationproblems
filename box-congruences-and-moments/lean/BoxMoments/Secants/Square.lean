@@ -1,8 +1,12 @@
-import BoxMoments.Secants.Sixth
+module
+
+public import BoxMoments.Secants.Sixth
 
 /-!
 # Square roots of a unit at the two odd prime powers
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import BoxMoments.Geometry.Fibre
-import BoxMoments.Geometry.Gap
+module
+
+public import BoxMoments.Geometry.Fibre
+public import BoxMoments.Geometry.Gap
 
 /-!
 # Bounded integral lifts of coefficient residues
 -/
+
+@[expose] public section
 
 noncomputable section
 

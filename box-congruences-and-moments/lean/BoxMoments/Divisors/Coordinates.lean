@@ -1,4 +1,6 @@
-import BoxMoments.Divisors.Truncation
+module
+
+public import BoxMoments.Divisors.Truncation
 
 /-!
 # Polynomial coordinates on a finite jet
@@ -6,6 +8,8 @@ import BoxMoments.Divisors.Truncation
 A coefficient section and the image of a uniformizer generate the quotient.
 The only relation is the indicated power of the variable.
 -/
+
+@[expose] public section
 
 noncomputable section
 

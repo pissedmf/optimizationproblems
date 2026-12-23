@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Affine
+module
+
+public import BoxMoments.MapSpaces.Affine
 
 /-!
 # Fixing a map to the projective line
@@ -7,6 +9,8 @@ Take the affine coordinate of the universal map at finitely many
 marks. These evaluations are regular on a common chart containing
 the distinguished map. Subtraction of its values gives the equations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

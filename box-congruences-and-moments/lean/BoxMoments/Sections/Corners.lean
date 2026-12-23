@@ -1,4 +1,6 @@
-import BoxMoments.Geometry.Height
+module
+
+public import BoxMoments.Geometry.Height
 
 /-!
 # Finitely many rational perturbations
@@ -8,6 +10,8 @@ small rational box. For any height vector at least one corner gives
 a scalar product no larger than its value at the central real vector.
 Every corner can therefore be handled on the same open set.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,9 +40,9 @@ theorem corners {w : I → ℝ} {U : Set (I → ℝ)} (h : U ∈ 𝓝 w) :
     constructor <;> linarith [hr i,hr' i]
   intro i
   by_cases hi : 0 ≤ a i
-  · simpa only [cast,f,decide_eq_true hi,if_true] using
+  · simpa only [cast,f,decide_eq_true hi,ite_true] using
       mul_le_mul_of_nonneg_right (hl' i).le hi
-  simpa only [cast,f,decide_eq_false hi,Bool.false_eq_true,if_false] using
+  simpa only [cast,f,decide_eq_false hi,Bool.false_eq_true,ite_false] using
     mul_le_mul_of_nonpos_right (hr i).le (le_of_not_ge hi)
 
 variable {X : Type*} {L : Filter X}

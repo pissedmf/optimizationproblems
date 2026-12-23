@@ -1,4 +1,6 @@
-import BoxMoments.Widths.Three
+module
+
+public import BoxMoments.Widths.Three
 
 /-!
 # Interpolation between the two endpoint volumes
@@ -6,6 +8,8 @@ import BoxMoments.Widths.Three
 If both endpoint volumes are on the same side of the modulus, taking
 their geometric mean commutes with the density cutoff.
 -/
+
+@[expose] public section
 
 noncomputable section
 

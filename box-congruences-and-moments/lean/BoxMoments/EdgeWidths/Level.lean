@@ -1,4 +1,6 @@
-import BoxMoments.EdgeWidths.Choice
+module
+
+public import BoxMoments.EdgeWidths.Choice
 
 /-!
 # Volume comparisons for all four reduced systems
@@ -6,6 +8,8 @@ import BoxMoments.EdgeWidths.Choice
 Each pair of incident step sizes is charged in the product of the
 three widths. The residual factors are those in the strict estimates.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.EdgeWidths
 

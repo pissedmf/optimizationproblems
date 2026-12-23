@@ -1,9 +1,13 @@
-import BoxMoments.TriangleMoment.Supply
-import BoxMoments.TriangleMoment.Small
+module
+
+public import BoxMoments.TriangleMoment.Supply
+public import BoxMoments.TriangleMoment.Small
 
 /-!
 # Cubes and fourth powers with an arbitrary strict exponent
 -/
+
+@[expose] public section
 
 noncomputable section
 

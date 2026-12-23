@@ -1,4 +1,6 @@
-import BoxMoments.Factors.Cut
+module
+
+public import BoxMoments.Factors.Cut
 
 /-!
 # The frozen values at a finite block of the limit
@@ -6,6 +8,8 @@ import BoxMoments.Factors.Cut
 Homogenize a single factor only in its own block. Other blocks can
 escape while the projected value in this one stays fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

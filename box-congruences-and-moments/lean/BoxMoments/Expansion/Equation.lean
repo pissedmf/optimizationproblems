@@ -1,8 +1,12 @@
-import BoxMoments.Expansion.Gain
+module
+
+public import BoxMoments.Expansion.Gain
 
 /-!
 # A common denominator for one row of the square system
 -/
+
+@[expose] public section
 
 noncomputable section
 

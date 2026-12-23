@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Parameters
+module
+
+public import BoxMoments.Projection.Parameters
 
 /-!
 # The least positive multiplier on any prescribed period ray
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Parameters
 Minimality on a single ray suffices. This also describes the period
 subgroup of that ray by divisibility.
 -/
+
+@[expose] public section
 
 noncomputable section
 

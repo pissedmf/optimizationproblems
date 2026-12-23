@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Descent
+module
+
+public import BoxMoments.Witness.Descent
 
 /-!
 # Closedness of the path condition by specialization
@@ -8,6 +10,8 @@ special prime and dominate its image by a valuation subring in the
 generic field. Normalize the path there and pass to the residue field.
 This argument also allows mixed characteristic.
 -/
+
+@[expose] public section
 
 noncomputable section
 

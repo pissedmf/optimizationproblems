@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Graph
+module
+
+public import BoxMoments.Analysis.Graph
 
 /-!
 # Contracting a profile before the last input
@@ -7,6 +9,8 @@ A group of inputs can be replaced by its whole absolute profile.
 Restrictions on the joint tuples are retained as a set of occupied pairs.
 For matched labels one then only pays for multiplicities inside a cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 

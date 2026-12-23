@@ -1,7 +1,9 @@
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.NumberTheory.Padics.PadicNorm
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.NumberTheory.Padics.PadicNorm
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Coefficient estimates for products of linear factors
@@ -9,6 +11,8 @@ import Mathlib.Tactic.Ring
 The same argument works at the real and finite places. The factor per
 addition is two for ordinary absolute value and one at a finite place.
 -/
+
+@[expose] public section
 
 noncomputable section
 

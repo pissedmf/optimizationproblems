@@ -1,8 +1,12 @@
-import BoxMoments.Local.Marks
+module
+
+public import BoxMoments.Local.Marks
 
 /-!
 # Local exponents of the two integer budgets
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ variable {p q h a b X Y C : ℕ}
 
 theorem ord_mul (p : ℕ) (hx : 0 < X) (hy : 0 < Y) :
     ord p (X*Y) = ord p X + ord p Y := by
-  rw [ord,Nat.factorization_mul hx.ne' hy.ne',Finsupp.add_apply]
+  rw [ord,Nat.factorization_mul hx.ne' hy.ne',add_apply]
   rfl
 
 theorem ord_le (p : ℕ) (hd : h ∣ q) (hq : 0 < q) : ord p h ≤ ord p q :=

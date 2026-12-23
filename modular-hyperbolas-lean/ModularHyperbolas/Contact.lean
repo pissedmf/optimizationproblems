@@ -1,14 +1,16 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Group.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
 # The contact matrix in Lemma 8.1
@@ -20,6 +22,8 @@ Roots are indexed with multiplicity. No embedding into a space of paths is
 assumed. Cutting at the finitely many distinct depths gives a direct proof of
 positivity for the overlap kernel.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -122,10 +126,10 @@ private theorem tail_nonneg (w : X → ℝ) (s : Finset ℝ) (b : ℝ)
           rcases mem_insert.mp (h i j hi) with heq | hmem
           · exact heq.ge
           · exact (ha _ hmem).le
-        rw [max_eq_left (sub_nonneg.mpr hi.le), if_pos hge, max_eq_left (sub_nonneg.mpr hge)]
+        rw [max_eq_left (sub_nonneg.mpr hi.le), ite_eq_left hge, max_eq_left (sub_nonneg.mpr hge)]
         ring
       · have hlt := (le_of_not_gt hi).trans_lt hba
-        rw [max_eq_right (sub_nonpos.mpr (le_of_not_gt hi)), if_neg (not_le.mpr hlt),
+        rw [max_eq_right (sub_nonpos.mpr (le_of_not_gt hi)), ite_eq_right (not_le.mpr hlt),
           max_eq_right (sub_nonpos.mpr hlt.le)]
         ring
     simp_rw [split, sum_add_distrib, ← mul_sum]

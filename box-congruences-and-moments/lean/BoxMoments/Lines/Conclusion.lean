@@ -1,5 +1,7 @@
-import BoxMoments.Lines.Size
-import BoxMoments.Incidence.Applications
+module
+
+public import BoxMoments.Lines.Size
+public import BoxMoments.Incidence.Applications
 
 /-!
 # A linear piece or a planar parametrization along any usable ray
@@ -8,6 +10,8 @@ A linear piece solves all three original equations. The planar
 parametrization solves the projected equations, and its chosen
 preimages solve the original equations at the nodes only.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Witness.Estimate
-import Mathlib.RingTheory.PowerSeries.Basic
+module
+
+public import BoxMoments.Witness.Estimate
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Coefficientwise order bounds and first differences
@@ -8,6 +10,8 @@ A product of factors of order at least s changes by order at least
 δ plus the sum of the orders if each factor changes by an extra δ.
 This applies to formal series as well as field elements.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.TriangleMoment.Scale
+module
+
+public import BoxMoments.TriangleMoment.Scale
 
 /-!
 # Uniform supplies for the fourth and fifth power estimates
 -/
+
+@[expose] public section
 
 noncomputable section
 

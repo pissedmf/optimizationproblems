@@ -1,5 +1,7 @@
-import BoxMoments.Curves.Transition
-import Mathlib.FieldTheory.Galois.Infinite
+module
+
+public import BoxMoments.Curves.Transition
+public import Mathlib.FieldTheory.Galois.Infinite
 
 /-!
 # Descent of polynomial parameters
@@ -8,6 +10,8 @@ The affine freedom disappears after dividing the differences from two
 fixed sites. The parameters and both coordinate polynomials then descend
 to the ground field.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -54,7 +58,7 @@ theorem normalize_down (hs : (Sites K p q A B).Infinite) (hp : 0 < p.natDegree) 
     rw [add_sub_add_right_eq_sub,add_sub_add_right_eq_sub,← mul_sub,← mul_sub,
       mul_div_mul_left _ _ hm]
   have hi : Function.Injective w := fun x y he =>
-    sub_left_inj.mp ((div_left_inj' hn).mp he)
+    sub_left_inj.mp ((div_left_inj₀ hn).mp he)
   let H := C (b-a)*X+C a
   have hh (t : L) : H.eval (w t) = t := by
     simp only [H,w,eval_add,eval_mul,eval_C,eval_X,mul_div_cancel₀ _ hn,sub_add_cancel]

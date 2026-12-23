@@ -1,4 +1,6 @@
-import BoxMoments.Deformations.Conditions
+module
+
+public import BoxMoments.Deformations.Conditions
 
 /-!
 # The dimension estimate after imposing the fixed conditions
@@ -8,6 +10,8 @@ tangent and obstruction inequality at the amplified map. The height
 theorem is applied on that same affine chart. The contact cost f occurs
 only once, irrespective of the number of targets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

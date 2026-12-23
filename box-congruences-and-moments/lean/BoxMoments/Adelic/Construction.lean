@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Energy
-import BoxMoments.Adelic.Retention
+module
+
+public import BoxMoments.Adelic.Energy
+public import BoxMoments.Adelic.Retention
 
 /-!
 # From retained exponents to a length allocation
@@ -7,6 +9,8 @@ import BoxMoments.Adelic.Retention
 Divide the requested prime powers by the bounded loss at exceptional
 primes, rounding upwards. All subsets use the same allocated lengths.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -65,7 +69,7 @@ theorem request_capacity (hl : Feasible (sides H) (joint (retained F c)) L)
     prod_pos fun _ h => pow_pos (Nat.prime_of_mem_primeFactors h).pos _
   have hz : ∀ i ∈ J, retained F c i ∣ ∏ p ∈ q.primeFactors, p^(J.sup (g p)) :=
     fun i hi => prod_dvd_prod_of_dvd _ _ (fun p _ => pow_dvd_pow p (le_sup hi))
-  have hr := prod_le_prod' (s := q.primeFactors) (fun p h =>
+  have hr := prod_le_prod (s := q.primeFactors) (fun p h =>
     request_le (c := c) (F := F) (hD p h) J)
   rw [prod_mul_distrib] at hr
   refine (hl.subset J).trans ((joint_dvd_le hp hz).trans ((Nat.cast_le.mpr hr).trans ?_))
@@ -117,7 +121,7 @@ theorem design [NeZero q] (hs : ∀ i, s i ⊆ units q (u i) (H i))
   intro J
   rw [volume_cast]
   refine (vol_mono hl.lower (subset_univ J)).trans ?_
-  exact prod_le_prod (fun i _ => zero_le_one.trans (hl.lower i)) (fun i _ => hl.upper i)
+  exact prod_le_prod₀ (fun i _ => zero_le_one.trans (hl.lower i)) (fun i _ => hl.upper i)
 
 def Bound [NeZero q] (F : Finset ℕ) (s : Fin n → Finset ℤ) (H : Fin n → ℕ)
     (c : Fin n → ZMod q) (w : Fin n → ℤ → ℂ) (ε K : ℝ) : Prop :=

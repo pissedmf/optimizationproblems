@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Digits
+module
+
+public import BoxMoments.Triangles.Digits
 
 /-!
 # Bounding a fibre with an extra fixed digit
@@ -6,6 +8,8 @@ import BoxMoments.Triangles.Digits
 Over the smallest prime the first polynomial is nonconstant,
 and the span bound makes all of its retained arguments distinct.
 -/
+
+@[expose] public section
 
 noncomputable section
 

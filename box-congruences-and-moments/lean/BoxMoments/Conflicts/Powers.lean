@@ -1,9 +1,13 @@
-import BoxMoments.Cycles.Combine
-import BoxMoments.Triples.Joint
+module
+
+public import BoxMoments.Cycles.Combine
+public import BoxMoments.Triples.Joint
 
 /-!
 # Three prime powers, one absent input per prime
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Local.Conclusion
+module
+
+public import BoxMoments.Local.Conclusion
 
 /-!
 # Separating integral roots by a Bézout identity
@@ -7,6 +9,8 @@ Suppose an integer Δ belongs to the ideal of P and its derivative.
 At a prime p two roots that agree through vₚ(Δ)+1 digits agree up to
 the precision of the polynomial congruence less vₚ(Δ) digits.
 -/
+
+@[expose] public section
 
 noncomputable section
 

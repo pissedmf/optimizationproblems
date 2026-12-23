@@ -1,10 +1,14 @@
-import BoxMoments.Curves.Descent
-import BoxMoments.Curves.Eliminate
-import BoxMoments.Curves.Projection
+module
+
+public import BoxMoments.Curves.Descent
+public import BoxMoments.Curves.Eliminate
+public import BoxMoments.Curves.Projection
 
 /-!
 # A parameter from a path and a relation
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,12 +1,14 @@
-import BoxMoments.Geometry.Height
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+module
+
+public import BoxMoments.Geometry.Height
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 
 /-!
 # Rational points and the exceptional set in (V)
@@ -18,6 +20,8 @@ local contact sets arise from the geometry of Section 4. These conditions
 are external. The equivalence below deals with the quantifiers, the exceptional
 set, and the passage to the filter used by the rest of the development.
 -/
+
+@[expose] public section
 
 noncomputable section
 

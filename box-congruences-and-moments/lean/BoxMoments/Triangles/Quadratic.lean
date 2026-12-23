@@ -1,4 +1,6 @@
-import BoxMoments.Triangles.Refined
+module
+
+public import BoxMoments.Triangles.Refined
 
 /-!
 # The quadratic coefficient at an outer cube
@@ -6,6 +8,8 @@ import BoxMoments.Triangles.Refined
 Multiply by the conjugate of the linear coefficient of the
 second input. The sole error term has two factors of the prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 

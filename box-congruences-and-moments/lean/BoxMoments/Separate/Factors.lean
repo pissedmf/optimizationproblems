@@ -1,5 +1,7 @@
-import BoxMoments.Separate.Gauss
-import BoxMoments.Local.Factors
+module
+
+public import BoxMoments.Separate.Gauss
+public import BoxMoments.Local.Factors
 
 /-!
 # Costs of a centred patch at one prime
@@ -9,6 +11,8 @@ of dividing the factors by their constants, retain both constant
 valuations in the Gauss norm. This treats ties and unequal orders
 in a single estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,7 +45,7 @@ theorem Clears.high (h : Clears p a A B T P Q) (ht : (p:ℤ)^s ∣ T) :
   have he : (C B + C T * centred P)*(C A + C T * centred Q) =
       C (B*A) + C T * (C A * centred P + C B * centred Q + C T * (centred P * centred Q)) := by
     rw [map_mul]; ring
-  rw [he,coeff_add,coeff_C,if_neg hi.ne',zero_add,coeff_C_mul,add_comm a,pow_add]
+  rw [he,coeff_add,coeff_C,ite_eq_right hi.ne',zero_add,coeff_C_mul,add_comm a,pow_add]
   exact mul_dvd_mul ht (h i)
 
 theorem Clears.bound (h : Clears p a A B T P Q)

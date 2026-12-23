@@ -1,5 +1,7 @@
-import BoxMoments.Counting.Reduced
-import BoxMoments.Analysis.Translations
+module
+
+public import BoxMoments.Counting.Reduced
+public import BoxMoments.Analysis.Translations
 
 /-!
 # Prime-field moments on nonzero pieces
@@ -8,6 +10,8 @@ Above the fixed approximation cutoff the signed subsums are all nonzero,
 so the path estimate counts the fibres. For small primes the full box is
 bounded in terms of the number of lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ theorem pay_ge_one (he : 0 ≤ ε) (hl : ∀ i, 1 ≤ L i) (hh : ∀ i, L i ≤ 
     1 ≤ volume H ^ ε * ∏ i, sides H i / L i :=
   one_le_mul_of_one_le_of_one_le
     (Real.one_le_rpow (vol_one_le (fun i => (hl i).trans (hh i)) univ) he)
-    (one_le_prod fun i _ => (one_le_div (zero_lt_one.trans_le (hl i))).mpr (hh i))
+    (one_le_prod₀ fun i _ => (one_le_div (zero_lt_one.trans_le (hl i))).mpr (hh i))
 
 omit [Nonempty ι] in
 theorem tiny (hp : p ≤ Orientation.limit ι) (hs : ∀ i, s i ⊆ interval (a i) (H i))
@@ -32,7 +36,7 @@ theorem tiny (hp : p ≤ Orientation.limit ι) (hs : ∀ i, s i ⊆ interval (a 
     mixed s z w ≤ Orientation.loss ι * weightMass s w := by
   apply mixed_of_fibres
   intro t
-  have hbox := prod_le_prod' (s := univ) (fun i _ =>
+  have hbox := prod_le_prod (s := univ) (fun i _ =>
     (card_le_card (hs i)).trans ((card_interval _ _).le.trans ((hh i).trans hp)))
   rw [prod_const, card_univ, ← card_box] at hbox
   unfold Orientation.loss
@@ -51,7 +55,7 @@ theorem orient_nonzero (hp : Orientation.limit ι < p)
   refine ⟨σ, fun x hx J hJ he => ?_⟩
   obtain ⟨i, hi⟩ := hJ
   have hh := hσ x hx J i hi
-  rw [if_pos hp, one_mul, he, addOrderOf_zero] at hh
+  rw [ite_eq_left hp, one_mul, he, addOrderOf_zero] at hh
   exact hp'.one_lt.not_ge hh
 
 def primeCost (ι : Type*) [Fintype ι] [DecidableEq ι] (A : ℝ) :=

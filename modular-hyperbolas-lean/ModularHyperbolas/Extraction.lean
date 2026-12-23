@@ -1,5 +1,7 @@
-import ModularHyperbolas.Counting
-import Mathlib.Tactic.Choose
+module
+
+public import ModularHyperbolas.Counting
+public import Mathlib.Tactic.Choose
 
 /-!
 # Sequences contradicting a uniform estimate
@@ -8,6 +10,8 @@ This is the first step of Section 11. The type `α` indexes admissible
 configurations. The argument uses only the size inequalities for the site
 count `N`, the volume `M` and the modulus `q`.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

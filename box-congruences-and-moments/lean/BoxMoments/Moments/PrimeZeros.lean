@@ -1,5 +1,7 @@
-import BoxMoments.Moments.PrimePieces
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import BoxMoments.Moments.PrimePieces
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Zeros of proper rational functions
@@ -8,6 +10,8 @@ A zero of the numerator gets its own singleton piece. On that piece the
 numerator may be replaced by one, since changing the value of the phase
 at the only point just rotates the character sum.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -112,7 +116,7 @@ theorem proper_moment (D : RationalData p r) (hdr : ∀ i, r i ≤ d i)
       rationalCost d A * (volume H ^ ε * ∏ i, sides H i / L i) * weightMass s w := by
   have hc : ((box (labels s D.splitZeros)).card : ℝ) ≤ ∏ i, (d i : ℝ) := by
     rw [card_box]
-    exact_mod_cast prod_le_prod' (s := univ) fun i _ =>
+    exact_mod_cast prod_le_prod (s := univ) fun i _ =>
       (zeroLabel_card (hs i) (hH i) (hn i)).trans ((D.small i).trans_le (hdr i))
   have hm := mixed_combine s (D.phase (fun _ => 1)) w D.splitZeros
     (B := primeCost ι A * (volume H ^ ε * ∏ i, sides H i / L i)) fun v _ => by

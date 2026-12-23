@@ -1,6 +1,8 @@
-import BoxMoments.MapSpaces.Evaluations
-import BoxMoments.MapSpaces.Cartier
-import BoxMoments.Deformations.Estimate
+module
+
+public import BoxMoments.MapSpaces.Evaluations
+public import BoxMoments.MapSpaces.Cartier
+public import BoxMoments.Deformations.Estimate
 
 /-!
 # The affine chart after imposing all three families of equations
@@ -9,6 +11,8 @@ Tangent and obstruction theory and Riemann–Roch apply on the original
 chart. Their input does not mention the equations of the constrained
 locus. The degree of the common divisor is charged just once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

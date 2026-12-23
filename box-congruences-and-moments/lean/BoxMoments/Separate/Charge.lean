@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Sites
+module
+
+public import BoxMoments.Separate.Sites
 
 /-!
 # Local costs for both coordinates of a witness
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Sites
 The first two indices after the modulus exponent are the coefficient
 depths. Interchanging them gives the cost of the second coordinate.
 -/
+
+@[expose] public section
 
 noncomputable section
 

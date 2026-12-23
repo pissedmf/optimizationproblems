@@ -1,6 +1,8 @@
-import BoxMoments.Systems.Identity
-import BoxMoments.Systems.Normalize
-import BoxMoments.Systems.Transfer
+module
+
+public import BoxMoments.Systems.Identity
+public import BoxMoments.Systems.Normalize
+public import BoxMoments.Systems.Transfer
 
 /-!
 # From a large modulus to exact equations in characteristic zero
@@ -9,6 +11,8 @@ The equations are independent of the chosen site. Rigidity in
 characteristic zero is a consequence of local rigidity at one
 prime dividing the modulus. No restriction on its exponent is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -57,7 +61,7 @@ theorem monomials_bound (Λ : Finset (ι → ℕ)) (hM : 1 ≤ M) (h : ∀ i, (x
   change Int.natAbsHom (∏ i, x i ^ j.val i) ≤ _
   rw [map_prod]
   apply le_trans (b := ∏ i, M ^ j.val i)
-  · apply prod_le_prod'
+  · apply prod_le_prod
     intro i _
     rw [map_pow]
     exact Nat.pow_le_pow_left (h i) _

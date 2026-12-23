@@ -1,5 +1,7 @@
-import BoxMoments.Normalization.Section
-import BoxMoments.Scaling.Maximum
+module
+
+public import BoxMoments.Normalization.Section
+public import BoxMoments.Scaling.Maximum
 
 /-!
 # Choosing the valuation and normalizing the base parameter
@@ -8,6 +10,8 @@ Dominate the local ring at the special prime. The surviving
 coordinate and its inverse are both integral. Thus the subsequent
 passage to a real order preserves the normalization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

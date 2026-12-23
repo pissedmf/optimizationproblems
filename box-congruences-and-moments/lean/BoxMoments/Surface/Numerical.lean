@@ -1,6 +1,8 @@
-import BoxMoments.Surface.Horizontal
-import BoxMoments.Surface.Transform
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import BoxMoments.Surface.Horizontal
+public import BoxMoments.Surface.Transform
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Identifying the numerical divisor space
@@ -10,6 +12,8 @@ of principal divisors. Use the equation of each horizontal prime to
 express its class on the boundary. Pushforward and exceptional fibres
 then prove that the eleven strict boundary classes are a basis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

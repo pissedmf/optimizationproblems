@@ -1,4 +1,6 @@
-import BoxMoments.Geometry.Entries
+module
+
+public import BoxMoments.Geometry.Entries
 
 /-!
 # Local contributions of the difference of two minimum divisors
@@ -6,6 +8,8 @@ import BoxMoments.Geometry.Entries
 Use the full common content of the lifted evaluations at the chosen sites.
 Lifts with extra divisibility can only increase the available precision.
 -/
+
+@[expose] public section
 
 noncomputable section
 

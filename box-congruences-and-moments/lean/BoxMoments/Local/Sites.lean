@@ -1,8 +1,12 @@
-import BoxMoments.Local.Levels
+module
+
+public import BoxMoments.Local.Levels
 
 /-!
 # Exact leading and target orders at an active prime
 -/
+
+@[expose] public section
 
 noncomputable section
 

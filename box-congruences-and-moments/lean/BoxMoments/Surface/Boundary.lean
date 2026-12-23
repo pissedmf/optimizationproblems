@@ -1,5 +1,7 @@
-import BoxMoments.Surface.Family
-import Mathlib.Logic.Equiv.Fintype
+module
+
+public import BoxMoments.Surface.Family
+public import Mathlib.Logic.Equiv.Fintype
 
 /-!
 # The eleven boundary components of the resolved pencils
@@ -10,6 +12,8 @@ boundary component put s equal to the inverse local parameter. After a
 permutation use coordinates s, t or st, u or su and minus their sum.
 The indices in the subset are precisely the coordinates with no pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -72,7 +76,7 @@ theorem pole_row (e : Fin 3) (i : Fin 4) :
     (row e i).natDegree = if i ∈ fixed e then 0 else 1 := by
   rcases (show ∀ i : Fin 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 by decide) i with
     rfl|rfl|rfl|rfl
-  · rw [if_neg ((show ∀ e, 0 ∉ fixed e by decide) e)]
+  · rw [ite_eq_right ((show ∀ e, 0 ∉ fixed e by decide) e)]
     exact natDegree_X
   · change (entry e 0).natDegree = _
     simp only [show 1 ∈ fixed e ↔ (0 : Fin 2).val < e.val from
@@ -88,7 +92,7 @@ theorem pole_row (e : Fin 3) (i : Fin 4) :
     split
     · exact natDegree_C _
     · exact natDegree_C_mul_X _ (MvPolynomial.X_ne_zero _)
-  · rw [last,if_neg ((show ∀ e, 3 ∉ fixed e by decide) e)]
+  · rw [last,ite_eq_right ((show ∀ e, 3 ∉ fixed e by decide) e)]
 
 theorem pole (A : Label) (i : Fin 4) :
     (chart A i).natDegree = if i ∈ A.val then 0 else 1 := by

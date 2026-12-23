@@ -1,8 +1,12 @@
-import BoxMoments.Obstruction.Strip
+module
+
+public import BoxMoments.Obstruction.Strip
 
 /-!
 # A common lower bound on the size of every nonzero period
 -/
+
+@[expose] public section
 
 noncomputable section
 

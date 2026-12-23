@@ -1,6 +1,8 @@
-import BoxMoments.Pullbacks.Principal
-import BoxMoments.Pullbacks.Divisor
-import BoxMoments.MapSpaces.Sampling
+module
+
+public import BoxMoments.Pullbacks.Principal
+public import BoxMoments.Pullbacks.Divisor
+public import BoxMoments.MapSpaces.Sampling
 
 /-!
 # Principalizing the sum of two ideals before restricting
@@ -10,6 +12,8 @@ coefficientwise minimum of divisors. Here the two generators divided by
 an equation of the minimum generate the unit ideal at every mark. This
 additional geometric fact is what allows the calculation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import BoxMoments.Cycles.Region
+module
+
+public import BoxMoments.Cycles.Region
 
 /-!
 # The profile estimate inside one choice of the six labels
 -/
+
+@[expose] public section
 
 noncomputable section
 

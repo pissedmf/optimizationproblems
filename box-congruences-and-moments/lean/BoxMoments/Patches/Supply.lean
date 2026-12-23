@@ -1,10 +1,14 @@
-import BoxMoments.Patches.Assemble
-import BoxMoments.Patches.Values
-import BoxMoments.Arithmetic.Subpower
+module
+
+public import BoxMoments.Patches.Assemble
+public import BoxMoments.Patches.Values
+public import BoxMoments.Arithmetic.Subpower
 
 /-!
 # From rational polynomials on integer nodes to integral patches
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Support.Selection
+module
+
+public import BoxMoments.Support.Selection
 
 /-!
 # A fixed collection of equations for a moving support
@@ -8,6 +10,8 @@ points over the field of germs and the existence of a varying coordinate
 are exposed to the geometric input. The sizes of the sets of sites
 play no role in that input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

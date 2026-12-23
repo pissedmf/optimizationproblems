@@ -1,4 +1,6 @@
-import BoxMoments.Asymptotic.Support
+module
+
+public import BoxMoments.Asymptotic.Support
 
 /-!
 # Returning the rational parameters to finite boxes
@@ -8,6 +10,8 @@ a putative sequence of counterexamples. Each element of the ground
 field meets this bound eventually, even if its own exponent depends on
 the chosen sequence of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

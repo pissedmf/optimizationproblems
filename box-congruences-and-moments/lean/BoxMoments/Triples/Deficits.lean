@@ -1,4 +1,6 @@
-import BoxMoments.Triples.Readings
+module
+
+public import BoxMoments.Triples.Readings
 
 /-!
 # Averaging the precision deficits over the readings
@@ -6,6 +8,8 @@ import BoxMoments.Triples.Readings
 For a double tie it suffices that one of the two depths is at most the
 gap plus the dyadic error. No exact comparison of the two depths is needed.
 -/
+
+@[expose] public section
 
 open Finset
 
@@ -18,11 +22,11 @@ theorem bad_count (h : Separated b t δ) : (bad b t δ).card ≤ forbidden b := 
   · simp [he]
   obtain ⟨ha,hc⟩ := active_top h hr
   unfold forbidden
-  rw [if_pos ha]
+  rw [ite_eq_left ha]
   have hu : (tops b).card ≤ 3 := (tops b).card_le_univ.trans (by simp)
   rcases (show (tops b).card = 2 ∨ (tops b).card = 3 by omega) with hd|hd
   · obtain ⟨k,hk⟩ := tops_pair hd
-    rw [if_pos hd]
+    rw [ite_eq_left hd]
     simpa [Ne.symm (mate_ne k r)] using card_le_card (bad_pair h hr hk)
   · have he := eq_univ_of_card (tops b) (by simpa using hd)
     simpa [hd] using card_le_card (bad_single h hr he)
@@ -83,10 +87,10 @@ theorem sum_fee (h : Separated b t δ) :
   obtain ⟨ha,hc⟩ := active_top h hr
   have hu : (tops b).card ≤ 3 := (tops b).card_le_univ.trans (by simp)
   unfold fee
-  rw [if_pos ha]
+  rw [ite_eq_left ha]
   rcases (show (tops b).card = 2 ∨ (tops b).card = 3 by omega) with hd|hd
   · obtain ⟨k,hk⟩ := tops_pair hd
-    rw [if_pos hd]
+    rw [ite_eq_left hd]
     have hm := loss_outside _ (bad_pair h hr hk)
     simp [Ne.symm (mate_ne k r)] at hm
     have hf := pair_fee h hk r
@@ -95,7 +99,7 @@ theorem sum_fee (h : Separated b t δ) :
     have hm := loss_outside _ (bad_single h hr he)
     simp at hm
     have hf := single_fee h he r
-    simp only [hd, show ¬ (3:ℕ) = 2 by decide,if_false,if_true]
+    simp only [hd, show ¬ (3:ℕ) = 2 by decide,ite_false,ite_true]
     omega
 
 end BoxMoments.Triples

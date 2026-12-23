@@ -1,5 +1,7 @@
-import BoxMoments.Discrepancy.Derivative
-import BoxMoments.Incidence.Blowup
+module
+
+public import BoxMoments.Discrepancy.Derivative
+public import BoxMoments.Incidence.Blowup
 
 /-!
 # Local logarithmic discrepancy in Lemma 4.3
@@ -9,6 +11,8 @@ as a unit times a power of the parameter. Pull back ordinary and
 logarithmic differentials and take their determinant. The ordinary
 blowup calculation is the second part of the conclusion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

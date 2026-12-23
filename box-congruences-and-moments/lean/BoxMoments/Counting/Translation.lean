@@ -1,8 +1,12 @@
-import BoxMoments.Polynomial.Shift
+module
+
+public import BoxMoments.Polynomial.Shift
 
 /-!
 # Translating an arbitrary box to the origin
 -/
+
+@[expose] public section
 
 noncomputable section
 

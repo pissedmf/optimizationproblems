@@ -1,4 +1,6 @@
-import BoxMoments.Clustered.Table
+module
+
+public import BoxMoments.Clustered.Table
 
 /-!
 # Equations over the ground field
@@ -7,6 +9,8 @@ The coefficient read from a cleared row is a polynomial function
 of the scalar coordinates. Consequently the same finite order
 conditions hold at every extension point of the locus.
 -/
+
+@[expose] public section
 
 noncomputable section
 

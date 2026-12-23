@@ -1,5 +1,7 @@
-import BoxMoments.Patches.Small
-import Mathlib.Data.Rat.Cast.CharZero
+module
+
+public import BoxMoments.Patches.Small
+public import Mathlib.Data.Rat.Cast.CharZero
 
 /-!
 # Rational values on an integral patch
@@ -7,6 +9,8 @@ import Mathlib.Data.Rat.Cast.CharZero
 Every pair on the patch with nonzero denominator gives the same quotient
 in the rationals. No bound on the number of pairs follows.
 -/
+
+@[expose] public section
 
 noncomputable section
 

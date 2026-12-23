@@ -1,9 +1,11 @@
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Tactic.Ring
 
 /-!
 # Diagonal divisibility in §9
@@ -15,6 +17,8 @@ on the hyperplane and factor directly over the given domain, even when
 different offsets have the same reduction. The geometric application
 still requires the rank hypothesis and polynomial presentation.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -45,6 +49,7 @@ theorem rank_before_quotient [Fintype α] (M : Matrix α β K) (π : (α → K) 
   have h₂ := (Submodule.finrank_mono hk).trans hπ
   rw [Submodule.finrank_map_subtype_eq] at h₂
   have h₃ := f.finrank_range_add_finrank_ker
+  rw [← Matrix.finrank_range_mulVecLin]
   change finrank K W < N
   omega
 
@@ -86,10 +91,10 @@ theorem factor_dvd_sub (p : ι × R) (f : MvPolynomial ι R) :
   | mul_X f i hf =>
     rw [map_mul, restrictTo_X]
     by_cases h : i = p.1
-    · rw [if_pos h, h, show f * X p.1 - restrictTo p f * C p.2 =
+    · rw [ite_eq_left h, h, show f * X p.1 - restrictTo p f * C p.2 =
           f * factor p + (f - restrictTo p f) * C p.2 by unfold factor; ring]
       exact dvd_add (dvd_mul_left _ _) (dvd_mul_of_dvd_left hf _)
-    · rw [if_neg h, ← sub_mul]
+    · rw [ite_eq_right h, ← sub_mul]
       exact dvd_mul_of_dvd_left hf _
 
 theorem factor_dvd_iff (p : ι × R) (f : MvPolynomial ι R) :
@@ -108,10 +113,10 @@ theorem restrictTo_factor_ne_zero {p q : ι × R} (h : p ≠ q) :
     restrictTo p (factor q) ≠ 0 := by
   rw [factor, map_sub, restrictTo_X, restrictTo_C, sub_ne_zero]
   by_cases hq : q.1 = p.1
-  · rw [if_pos hq]
+  · rw [ite_eq_left hq]
     intro he
     exact h (Prod.ext hq.symm ((C_injective ι R) he))
-  · rw [if_neg hq]
+  · rw [ite_eq_right hq]
     intro he
     have h₁ := congrArg (eval (fun _ : ι => (1 : R))) he
     have h₀ := congrArg (eval (fun _ : ι => (0 : R))) he

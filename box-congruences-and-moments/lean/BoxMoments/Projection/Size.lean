@@ -1,4 +1,6 @@
-import BoxMoments.Projection.Rows
+module
+
+public import BoxMoments.Projection.Rows
 
 /-!
 # Weighted norm and the widths of integral linear forms
@@ -6,6 +8,8 @@ import BoxMoments.Projection.Rows
 The integer radius is the norm of a displacement times the volume.
 Using the complementary two widths keeps the estimates integral.
 -/
+
+@[expose] public section
 
 noncomputable section
 

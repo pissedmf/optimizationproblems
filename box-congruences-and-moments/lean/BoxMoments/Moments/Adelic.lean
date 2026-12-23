@@ -1,5 +1,7 @@
-import BoxMoments.Adelic.Alignment
-import BoxMoments.Moments.PrimePower
+module
+
+public import BoxMoments.Adelic.Alignment
+public import BoxMoments.Moments.PrimePower
 
 /-!
 # Arbitrary conductor profiles
@@ -8,6 +10,8 @@ Theorem 8.1, including minimization over all admissible forests and its
 sharp corollaries. The only counting hypothesis is the short, strict
 partial-leading-coefficient estimate for multiaffine restrictions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Counting.Freeze
+module
+
+public import BoxMoments.Counting.Freeze
 
 /-!
 # From the strict partial coefficient estimate to Theorem 1.3
@@ -7,6 +9,8 @@ The choice of large and small boxes is explicit. The short estimate
 on the specialized polynomials is needed only for finitely many
 degree vectors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

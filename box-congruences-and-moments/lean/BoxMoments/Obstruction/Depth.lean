@@ -1,8 +1,12 @@
-import BoxMoments.Obstruction.Signs
+module
+
+public import BoxMoments.Obstruction.Signs
 
 /-!
 # Exact cancellation depths at the diagonal
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,7 +34,7 @@ theorem exact_of_phase {t : ZMod q} {u v : Bool} (hp : 2 < p)
       signedAt' v ((p:ZMod m)-1) := by
     have hh := congrArg (ZMod.castHom hm (ZMod m)) ht
     cases u <;> cases v <;>
-      simpa only [Pairing.red,phase,signedAt,signedAt',Bool.false_eq_true,if_false,if_true,
+      simpa only [Pairing.red,phase,signedAt,signedAt',Bool.false_eq_true,ite_false,ite_true,
         map_add,map_sub,map_natCast,map_one,map_neg] using hh
   have hz : p ∣ t.val ↔ u = v := by
     rw [← ZMod.natCast_eq_zero_iff,he _ (dvd_pow_self _ (by decide))]
@@ -44,7 +48,7 @@ theorem exact_of_phase {t : ZMod q} {u v : Bool} (hp : 2 < p)
   have hu := (ZMod.natCast_eq_zero_iff _ _).mpr hd
   rw [he _ (pow_dvd_pow _ (by decide))] at hu
   apply h₁
-  cases u <;> simp only [signedAt',Bool.false_eq_true,if_false,if_true] at hu
+  cases u <;> simp only [signedAt',Bool.false_eq_true,ite_false,ite_true] at hu
   · linear_combination hu
   linear_combination -hu
 

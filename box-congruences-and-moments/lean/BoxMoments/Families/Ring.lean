@@ -1,4 +1,6 @@
-import BoxMoments.Families.Geometric
+module
+
+public import BoxMoments.Families.Geometric
 
 /-!
 # A small affine presentation
@@ -7,6 +9,8 @@ The support coordinates may be indexed in any universe. Use the small
 copy of the quotient so that its spectrum and the fixed projective pair
 live in the same category of schemes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

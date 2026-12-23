@@ -1,8 +1,12 @@
-import BoxMoments.Pairing.Precision
+module
+
+public import BoxMoments.Pairing.Precision
 
 /-!
 # Area of the reduced rectangle and uniform gain of input digits
 -/
+
+@[expose] public section
 
 noncomputable section
 

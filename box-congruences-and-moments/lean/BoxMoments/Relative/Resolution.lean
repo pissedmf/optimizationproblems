@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Specialize
+module
+
+public import BoxMoments.Relative.Specialize
 
 /-!
 # What is supplied to simultaneous resolution
@@ -8,6 +10,8 @@ including in the case of exact equations where no principalization
 of evaluations is needed. The existence of the smooth model with the
 requested divisor, metric and spreading data is a geometric input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

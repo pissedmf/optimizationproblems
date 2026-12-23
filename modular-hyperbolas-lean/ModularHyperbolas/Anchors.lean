@@ -1,10 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Choosing fixed sites (Lemma 8.2)
@@ -14,6 +16,8 @@ of fixed sites supplies all the partners needed to realize each remaining site
 as a designated member. The proof counts fibres of the map deleting the
 designated member, then iterates the resulting contraction.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas.Anchors
 
@@ -129,7 +133,7 @@ private theorem decay {r A n : ℕ} (hr : 0 < r) (hA : 0 < A)
   have hlog : Real.log r < (n : ℝ) / A := by
     rw [lt_div_iff₀ hA', mul_comm]
     exact hn
-  rw [← Real.exp_nat_mul, mul_neg, ← mul_div_assoc, mul_one]
+  rw [← Real.exp_natCast_mul, mul_neg, ← mul_div_assoc, mul_one]
   calc
     _ < (r : ℝ) * Real.exp (-Real.log r) :=
       mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (neg_lt_neg hlog)) hr'

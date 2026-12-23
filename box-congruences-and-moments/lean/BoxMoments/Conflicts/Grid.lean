@@ -1,8 +1,12 @@
-import BoxMoments.Conflicts.Digits
+module
+
+public import BoxMoments.Conflicts.Digits
 
 /-!
 # The three-link system determined by conductor orders
 -/
+
+@[expose] public section
 
 noncomputable section
 

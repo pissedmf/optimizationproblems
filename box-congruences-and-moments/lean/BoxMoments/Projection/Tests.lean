@@ -1,9 +1,13 @@
-import BoxMoments.Projection.Fibre
-import BoxMoments.Patches.Product
+module
+
+public import BoxMoments.Projection.Fibre
+public import BoxMoments.Patches.Product
 
 /-!
 # Projecting all three edge equations together
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import BoxMoments.Witness.Uniform
+module
+
+public import BoxMoments.Witness.Uniform
 
 /-!
 # The witness estimate of Section 2
@@ -7,6 +9,8 @@ If the base point and equation coefficients have pole bound b,
 and one witness has order at most b, a normalized polynomial path
 cannot solve the equations to order strictly greater than C b.
 -/
+
+@[expose] public section
 
 noncomputable section
 

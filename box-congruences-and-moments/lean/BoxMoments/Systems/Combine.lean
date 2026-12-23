@@ -1,5 +1,7 @@
-import BoxMoments.Systems.Basis
-import BoxMoments.Polynomial.Paths
+module
+
+public import BoxMoments.Systems.Basis
+public import BoxMoments.Polynomial.Paths
 
 /-!
 # Combining local systems by multiplying by complementary factors
@@ -8,6 +10,8 @@ For a prime p dividing q, multiply each row by q divided by the full
 p-part. This factor is invertible modulo p, and converts the equation
 at an integral solution to a global congruence modulo q.
 -/
+
+@[expose] public section
 
 noncomputable section
 

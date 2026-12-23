@@ -1,4 +1,6 @@
-import BoxMoments.Periods.Expansion
+module
+
+public import BoxMoments.Periods.Expansion
 
 /-!
 # Projecting the solution set to two coordinates
@@ -6,6 +8,8 @@ import BoxMoments.Periods.Expansion
 No loss of prime powers occurs when the three projected equations
 are combined. The three cuts have pairwise disjoint supports.
 -/
+
+@[expose] public section
 
 noncomputable section
 

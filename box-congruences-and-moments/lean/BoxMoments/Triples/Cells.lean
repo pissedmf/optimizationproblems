@@ -1,5 +1,7 @@
-import BoxMoments.Triples.Large
-import BoxMoments.Analysis.Contraction
+module
+
+public import BoxMoments.Triples.Large
+public import BoxMoments.Analysis.Contraction
 
 /-!
 # Recovering the final coordinate over a fixed target
@@ -8,6 +10,8 @@ On a pair summing to u and remaining phase z, the record t • z = - t • u
 labels two disjoint families. Inside a cell the total value and the record
 determine z multiplied by gcd(d,t), where d kills the pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 

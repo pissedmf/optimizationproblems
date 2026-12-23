@@ -1,4 +1,6 @@
-import BoxMoments.Pairing.Problem
+module
+
+public import BoxMoments.Pairing.Problem
 
 /-!
 # Certificates at individual points of a fibre
@@ -6,6 +8,8 @@ import BoxMoments.Pairing.Problem
 The parameter zero singles out the point. The two coordinate polynomials
 both vary, because each individual phase is injective on the short interval.
 -/
+
+@[expose] public section
 
 noncomputable section
 

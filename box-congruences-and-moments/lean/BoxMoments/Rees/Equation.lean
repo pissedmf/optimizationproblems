@@ -1,4 +1,6 @@
-import BoxMoments.Rees.Model
+module
+
+public import BoxMoments.Rees.Model
 
 /-!
 # The equation in the Laurent algebra
@@ -7,6 +9,8 @@ The homogeneous evaluation contributes exactly w = deg P copies
 of the third tag. No information about the eventual polynomial P
 is required at the stage of adjoining generators.
 -/
+
+@[expose] public section
 
 noncomputable section
 

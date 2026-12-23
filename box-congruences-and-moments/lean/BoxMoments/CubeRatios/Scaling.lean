@@ -1,8 +1,12 @@
-import BoxMoments.CubeRatios.Pool
+module
+
+public import BoxMoments.CubeRatios.Pool
 
 /-!
 # Removing the two compulsory factors
 -/
+
+@[expose] public section
 
 noncomputable section
 

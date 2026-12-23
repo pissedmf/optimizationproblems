@@ -1,4 +1,6 @@
-import BoxMoments.Separate.Loss
+module
+
+public import BoxMoments.Separate.Loss
 
 /-!
 # Two different lines at the first lost digit
@@ -6,6 +8,8 @@ import BoxMoments.Separate.Loss
 Each identity holds coefficientwise, in particular when T is the
 indeterminate over the integers. Both errors are divisible by p⁶.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Separate
 

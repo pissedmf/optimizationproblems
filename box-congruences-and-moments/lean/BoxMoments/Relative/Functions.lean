@@ -1,6 +1,8 @@
-import BoxMoments.Relative.Coordinates
-import BoxMoments.Relative.Witness
-import BoxMoments.Relative.Cost
+module
+
+public import BoxMoments.Relative.Coordinates
+public import BoxMoments.Relative.Witness
+public import BoxMoments.Relative.Cost
 
 /-!
 # The actual rational functions at the generic point
@@ -9,6 +11,8 @@ Evaluate in the fraction field of the affine coordinate ring. No
 nonvanishing condition on the witnesses needs to be added to the
 ambient family. It follows from the freely varying coefficient grid.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Order.Filter.Ultrafilter.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.Order.Filter.Ultrafilter.Basic
 
 /-!
 # Identifying a plane curve from a least-degree relation
@@ -8,6 +10,8 @@ Clear leading coefficients in division with respect to the second
 variable. This gives the needed comparison of kernels without any
 bound on the denominators of the polynomial paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,7 +63,7 @@ theorem lower (hp : P ≠ 0) (hq : Q ≠ 0) (hd : P.natDegree ≤ Q.natDegree) :
   refine ⟨M,lt_of_lt_of_eq (degree_sub_lt_left ?_ hc ?_) he⟩
   · rw [he,degree_eq_natDegree hq,degree_eq_natDegree (mul_ne_zero hn hp),natDegree_mul hn hp]
     unfold M
-    rw [natDegree_monomial,if_neg hr,Nat.sub_add_cancel hd]
+    rw [natDegree_monomial,ite_eq_right hr,Nat.sub_add_cancel hd]
   · unfold M
     rw [leadingCoeff_mul,leadingCoeff_mul,leadingCoeff_C,leadingCoeff_monomial,mul_comm]
 

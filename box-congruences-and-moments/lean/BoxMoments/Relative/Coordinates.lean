@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Lift
+module
+
+public import BoxMoments.Relative.Lift
 
 /-!
 # Coordinate polarizations of the comparison lists
@@ -7,6 +9,8 @@ Read the pullback of the hyperplane bundle of each coordinate map using
 the usual logarithmic projective height over the rationals. This gives
 the shared base and all weighted site terms on the same open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

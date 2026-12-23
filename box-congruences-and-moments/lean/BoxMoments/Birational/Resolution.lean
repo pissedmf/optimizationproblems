@@ -1,4 +1,6 @@
-import BoxMoments.Birational.Space
+module
+
+public import BoxMoments.Birational.Space
 
 /-!
 # Geometric inputs for a resolved affine presentation
@@ -9,6 +11,8 @@ birational open on a fixed pair, local coordinates at divisors, spreading,
 and the height machine. In particular the hypothesis specifies neither
 a lower bound on the canonical height nor a polynomial inverse.
 -/
+
+@[expose] public section
 
 noncomputable section
 

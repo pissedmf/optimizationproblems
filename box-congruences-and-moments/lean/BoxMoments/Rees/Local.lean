@@ -1,5 +1,7 @@
-import BoxMoments.Divisors.Monic
-import BoxMoments.Ratio.Boundary
+module
+
+public import BoxMoments.Divisors.Monic
+public import BoxMoments.Ratio.Boundary
 
 /-!
 # Keeping both leading terms on one coefficient space
@@ -9,6 +11,8 @@ prime where the product of leading coefficients has insufficient order,
 the local differential argument forces the quotient of the remaining
 two terms to be a unit, whichever way the divisibility initially goes.
 -/
+
+@[expose] public section
 
 noncomputable section
 

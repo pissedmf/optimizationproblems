@@ -1,4 +1,6 @@
-import BoxMoments.Incidence.Model
+module
+
+public import BoxMoments.Incidence.Model
 
 /-!
 # The incidence height bound from (V) on the fixed model
@@ -7,6 +9,8 @@ The exceptional polynomial and all constants are chosen before the
 integer points and modulus. At primes of the modulus we use the
 Jacobian chart supplied by the actual gradient at that prime.
 -/
+
+@[expose] public section
 
 noncomputable section
 

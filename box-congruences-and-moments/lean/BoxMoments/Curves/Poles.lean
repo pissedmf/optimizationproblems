@@ -1,6 +1,8 @@
-import Mathlib.FieldTheory.RatFunc.Luroth
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+module
+
+public import Mathlib.FieldTheory.RatFunc.Luroth
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 
 /-!
 # Recovering a polynomial from a rational function
@@ -9,6 +11,8 @@ A nonconstant polynomial in a rational function can only be polynomial
 when the input has no finite pole. The reciprocal version uses a root
 of the denominator and reverses the translated equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

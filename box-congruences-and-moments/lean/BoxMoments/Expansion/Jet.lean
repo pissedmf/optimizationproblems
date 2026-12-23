@@ -1,4 +1,6 @@
-import BoxMoments.Expansion.Reduction
+module
+
+public import BoxMoments.Expansion.Reduction
 
 /-!
 # Passing from a numerator to the actual jet
@@ -7,6 +9,8 @@ The denominator is a power of the translated variable, an integral
 unit. An extremal coefficient of the numerator forces an extremal
 coefficient of the quotient at the same or an earlier index.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import BoxMoments.Asymptotic.Field
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Data.Finset.Card
+module
+
+public import BoxMoments.Asymptotic.Field
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Data.Finset.Card
 
 /-!
 # Generic choices in growing finite sets
@@ -10,6 +12,8 @@ of sites take a second ultrafilter avoiding every family of bounded
 multiples of the prescribed smaller power. Any relation holding on
 generic choices then holds at more than this many sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import BoxMoments.Relative.Realization
-import BoxMoments.LocalHeights.Counting
+module
+
+public import BoxMoments.Relative.Realization
+public import BoxMoments.LocalHeights.Counting
 
 /-!
 # Counting using the constructed models
@@ -7,6 +9,8 @@ import BoxMoments.LocalHeights.Counting
 The external fixed-pair hypothesis is applied only after constructing
 all models. It is absent from the construction itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 

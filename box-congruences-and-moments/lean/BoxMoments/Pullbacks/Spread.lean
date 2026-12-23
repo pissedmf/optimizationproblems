@@ -1,6 +1,8 @@
-import BoxMoments.Pullbacks.Residual
-import BoxMoments.Relative.Coordinates
-import BoxMoments.MapSpaces.Shared
+module
+
+public import BoxMoments.Pullbacks.Residual
+public import BoxMoments.Relative.Coordinates
+public import BoxMoments.MapSpaces.Shared
 
 /-!
 # Reading the numerical class of a covering curve after reduction
@@ -10,6 +12,8 @@ divisors, the canonical class, and the components of the reduced
 boundary. The class of a comparison list and its degree are computed
 from these data.
 -/
+
+@[expose] public section
 
 noncomputable section
 

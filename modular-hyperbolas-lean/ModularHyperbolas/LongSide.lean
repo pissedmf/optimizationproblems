@@ -1,6 +1,8 @@
-import ModularHyperbolas.Counting
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+
+public import ModularHyperbolas.Counting
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
 /-!
 # Integer multiplicities and the range with a long side
@@ -9,6 +11,8 @@ The first lemma identifies the counting convention literally with the offsets
 in Section 1. We also prove the unit estimate without any geometric hypotheses
 if one side has length at least the modulus.
 -/
+
+@[expose] public section
 
 namespace ModularHyperbolas
 

@@ -1,5 +1,7 @@
-import BoxMoments.Triangles.Leading
-import BoxMoments.Patches.Pair
+module
+
+public import BoxMoments.Triangles.Leading
+public import BoxMoments.Patches.Pair
 
 /-!
 # Planar equations from a single edge
@@ -7,6 +9,8 @@ import BoxMoments.Patches.Pair
 The right input can be rescaled by any factor prime to the
 modulus. The first input can be an arbitrary integral polynomial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

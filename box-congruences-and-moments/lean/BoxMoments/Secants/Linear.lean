@@ -1,6 +1,8 @@
-import BoxMoments.Secants.Area
-import BoxMoments.Pairing.Curve
-import BoxMoments.Pairing.Combine
+module
+
+public import BoxMoments.Secants.Area
+public import BoxMoments.Pairing.Curve
+public import BoxMoments.Pairing.Combine
 
 /-!
 # A reciprocal secant with unit linear terms
@@ -8,6 +10,8 @@ import BoxMoments.Pairing.Combine
 Keep the coefficients integral until the final division. Clearing
 the denominators at the base point makes the two squares visible.
 -/
+
+@[expose] public section
 
 namespace BoxMoments.Secants
 

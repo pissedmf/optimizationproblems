@@ -1,5 +1,7 @@
-import BoxMoments.Poles.Blocks
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import BoxMoments.Poles.Blocks
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # Separating finitely many alternatives by one condition per block
@@ -8,6 +10,8 @@ The evaluations in the successive argument can be arbitrary scalar
 linear forms on the pole spaces. This avoids a generic-point choice on
 the source curve.
 -/
+
+@[expose] public section
 
 noncomputable section
 

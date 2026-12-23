@@ -1,4 +1,6 @@
-import BoxMoments.Families.Tests
+module
+
+public import BoxMoments.Families.Tests
 
 /-!
 # A nonempty smooth open on the small diagonal
@@ -7,6 +9,8 @@ The site conditions and all the linear tests in the shared coefficients
 hold simultaneously somewhere on the diagonal. Variation also gives a
 single coordinate separating any prescribed pair of independent copies.
 -/
+
+@[expose] public section
 
 noncomputable section
 

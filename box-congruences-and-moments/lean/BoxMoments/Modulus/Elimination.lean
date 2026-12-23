@@ -1,8 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.Data.Int.Order.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.Data.Int.Order.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Integral elimination without choosing a minor
@@ -12,6 +14,8 @@ replaces each column by a multiple minus a multiple of the pivot
 column. It kills the selected row, empties one column and keeps the
 identity for u. This needs at most the number of columns many steps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

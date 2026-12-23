@@ -1,4 +1,6 @@
-import BoxMoments.MapSpaces.Affine
+module
+
+public import BoxMoments.MapSpaces.Affine
 
 /-!
 # Determining the map from its coordinates on the recovery chart
@@ -8,6 +10,8 @@ of the source. The affine chart on the target admits rational inverse
 formulas in the shared and site coordinates. Clearing their denominators
 shows that the two groups of coordinates determine that restriction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

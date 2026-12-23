@@ -1,4 +1,6 @@
-import BoxMoments.Surface.GlobalCone
+module
+
+public import BoxMoments.Surface.GlobalCone
 
 /-!
 # The global four-pencil calculation
@@ -8,6 +10,8 @@ boundary and the four rational functions. Then pass to the pullback
 basis for the two successive blowups. The closed effective cone in
 the target is defined using all prime divisors.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +41,7 @@ theorem total (t : ℝ) : B.K + B.D + t • B.H = B.strict (divisor t) := by
     ← sum_add_distrib,← sum_add_distrib]
   apply sum_congr rfl
   intro A _
-  rw [if_pos (all A),divisor,add_smul,add_smul,mul_smul,Finset.sum_smul]
+  rw [ite_eq_left (all A),divisor,add_smul,add_smul,mul_smul,Finset.sum_smul]
 
 def hyperplane := B.lines.pull (B.points.pull 1)
 

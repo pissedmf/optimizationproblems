@@ -1,5 +1,7 @@
-import BoxMoments.Families.Diagonal
-import Mathlib.RingTheory.KrullDimension.Zero
+module
+
+public import BoxMoments.Families.Diagonal
+public import Mathlib.RingTheory.KrullDimension.Zero
 
 /-!
 # Dimension of the small diagonal centre
@@ -9,6 +11,8 @@ a point of its smooth open, take the quotient of the direct sum of the
 relative tangent spaces by the diagonal subspace. The shared base and
 the coefficient variables give no normal directions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

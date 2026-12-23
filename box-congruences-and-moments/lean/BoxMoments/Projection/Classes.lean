@@ -1,9 +1,13 @@
-import BoxMoments.Projection.Marked
-import BoxMoments.EdgeWidths.Rounding
+module
+
+public import BoxMoments.Projection.Marked
+public import BoxMoments.EdgeWidths.Rounding
 
 /-!
 # Projection on an actual class of the three reciprocal lists
 -/
+
+@[expose] public section
 
 noncomputable section
 

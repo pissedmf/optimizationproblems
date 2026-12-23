@@ -1,4 +1,6 @@
-import BoxMoments.Analysis.Mixed
+module
+
+public import BoxMoments.Analysis.Mixed
 
 /-!
 # Partitions chosen before orientation
@@ -6,6 +8,8 @@ import BoxMoments.Analysis.Mixed
 Only occupied labels are counted. The estimates below allow the orientation
 to depend on the chosen tuple of labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 

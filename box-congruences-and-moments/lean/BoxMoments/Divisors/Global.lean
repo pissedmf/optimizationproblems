@@ -1,10 +1,14 @@
-import BoxMoments.Divisors.Associated
-import BoxMoments.Divisors.Exceptions
-import BoxMoments.Divisors.Normalization
+module
+
+public import BoxMoments.Divisors.Associated
+public import BoxMoments.Divisors.Exceptions
+public import BoxMoments.Divisors.Normalization
 
 /-!
 # Uniform divisibility on a normal coefficient space
 -/
+
+@[expose] public section
 
 noncomputable section
 

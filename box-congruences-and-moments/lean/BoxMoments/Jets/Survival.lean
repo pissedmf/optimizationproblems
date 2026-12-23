@@ -1,4 +1,6 @@
-import BoxMoments.Jets.Table
+module
+
+public import BoxMoments.Jets.Table
 
 /-!
 # A positive jet survives
@@ -7,6 +9,8 @@ If every positive coefficient vanished at infinity, the relations
 of weights at most K would force the limiting base vector into the
 joint kernel of the evaluations. This would contradict normalization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

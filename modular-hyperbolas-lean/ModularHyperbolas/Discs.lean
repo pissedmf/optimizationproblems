@@ -1,7 +1,9 @@
-import ModularHyperbolas.Local
-import ModularHyperbolas.GaussContact
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.RingDivision
+module
+
+public import ModularHyperbolas.Local
+public import ModularHyperbolas.GaussContact
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.RingDivision
 
 /-!
 # The root count on normalized discs in Lemma 9.1
@@ -11,6 +13,8 @@ of the closed unit ball. This file proves the root bound, including repeated
 roots, and the polynomial nonvanishing argument after reduction. It does not
 construct maximal integral discs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

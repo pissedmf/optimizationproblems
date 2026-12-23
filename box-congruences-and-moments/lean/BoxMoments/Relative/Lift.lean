@@ -1,4 +1,6 @@
-import BoxMoments.Relative.Diagonal
+module
+
+public import BoxMoments.Relative.Diagonal
 
 /-!
 # Building the arithmetic lift on the resolved family
@@ -7,6 +9,8 @@ Use one inverse polynomial list for all generic conditions. The input
 constant at a bad place is uniform in the integral point and in the
 auxiliary prime. No height inequality enters the construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

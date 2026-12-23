@@ -1,5 +1,7 @@
-import BoxMoments.Jets.Finite
-import BoxMoments.Poles.Divisor
+module
+
+public import BoxMoments.Jets.Finite
+public import BoxMoments.Poles.Divisor
 
 /-!
 # Simultaneous jets of bounded rational functions
@@ -9,6 +11,8 @@ belong to one subalgebra of the function field. The Taylor maps at
 the points are algebra homomorphisms. Vanishing of the first l terms
 of a nonzero function implies order at least l.
 -/
+
+@[expose] public section
 
 noncomputable section
 

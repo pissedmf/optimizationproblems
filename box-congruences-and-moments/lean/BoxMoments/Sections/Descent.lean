@@ -1,6 +1,8 @@
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Nonzero sections and change of scalars
@@ -11,6 +13,8 @@ nonzero solution after scalar extension implies a nonzero solution
 over the ground field. Neither local section space has to be finite
 dimensional.
 -/
+
+@[expose] public section
 
 noncomputable section
 

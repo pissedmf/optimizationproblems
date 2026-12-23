@@ -1,4 +1,6 @@
-import BoxMoments.Families.Open
+module
+
+public import BoxMoments.Families.Open
 
 /-!
 # One fixed coefficient list for all tuple powers
@@ -8,6 +10,8 @@ list and replace each coefficient by the corresponding variable. This
 choice precedes the number of sites, the coefficient grid and the test
 degree of the inverse chart.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +41,7 @@ theorem list (s : Finset (MvPolynomial ι S.source)) :
     ∃ (P : Parameters S) (g : s → Expression P.k ι), ∀ f, specializeBase P (g f) = f.val := by
   classical
   let e := Fintype.equivFin (Terms s)
-  let a : Terms s → S.source := fun t => coeff t.2.val t.1.val
+  let a : Terms s → S.source := fun t => t.1.val.coeff t.2.val
   let P : Parameters S := ⟨Fintype.card (Terms s),a ∘ e.symm⟩
   let g (f : s) : Expression P.k ι :=
     ∑ d : f.val.support, monomial d.val (X (e ⟨f,d⟩))
