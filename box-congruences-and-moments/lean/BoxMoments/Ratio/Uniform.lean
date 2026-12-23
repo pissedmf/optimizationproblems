@@ -46,7 +46,7 @@ theorem directed (hp : p.Prime) (hb : R.width ≤ B) (hc : R.cost ∣ C) (hC : 0
   rw [R.cost_ord] at hcost
   have hprec : t+f+g+ord p R.L ≤ i+j := by unfold t; omega
   have hh (F G : ℤ[X]) (h : Conditions p m n f g i j F G) :=
-    leading_hom hp h R.scale hg hprec (R.bound p f g i j hp F G h)
+    leading_hom hp h R.scale hg hprec (R.bound p f g i j hp F G h hg)
   exact ⟨fun F G => l (leading p f g b c F G),fun F G F' G' h h' =>
     hl _ _ (leading_regular hp b c h) (leading_regular hp b c h') (hh _ _ h) (hh _ _ h')⟩
 

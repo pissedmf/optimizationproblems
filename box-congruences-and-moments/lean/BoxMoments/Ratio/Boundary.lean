@@ -61,12 +61,12 @@ theorem linear_right (m : ℕ) : Identity m 1 (line m) 1 m := by
   exact IntegralOver.of_mem (right_member _ (generic_linear true) _)
 
 def linearLeft (n : ℕ) : Certificate 1 n :=
-  ⟨line n,1,1,Nat.one_pos,Nat.one_pos,line_constant _,line_bezout _,(linear_left n).divides⟩
+  ⟨line n,1,1,Nat.one_pos,Nat.one_pos,line_constant _,line_bezout _,(linear_left n).divides.oriented⟩
 
 def linearRight (m : ℕ) : Certificate m 1 :=
-  ⟨line m,1,1,Nat.one_pos,Nat.one_pos,line_constant _,line_bezout _,(linear_right m).divides⟩
+  ⟨line m,1,1,Nat.one_pos,Nat.one_pos,line_constant _,line_bezout _,(linear_right m).divides.oriented⟩
 
-/-- The universal identity is needed only when both degrees exceed one. -/
+/-- This alternative route reduces the identity to bidegrees above one. -/
 def Higher : Prop :=
   ∀ m n : ℕ, 2 ≤ m → 2 ≤ n → ∃ (P : ℤ[X]) (Δ L e : ℕ), 0 < Δ ∧ 0 < L ∧
     P.coeff 0 ≠ 0 ∧ Bezout P Δ ∧ Identity m n P L e
@@ -78,7 +78,7 @@ theorem all_certificates (h : Higher) : Certificates := by
   by_cases hy : n = 1
   · subst n; exact ⟨linearRight m⟩
   obtain ⟨P,Δ,L,e,hΔ,hL,hp,he,hi⟩ := h m n (by omega) (by omega)
-  exact ⟨⟨P,Δ,L,hΔ,hL,hp,he,hi.divides⟩⟩
+  exact ⟨⟨P,Δ,L,hΔ,hL,hp,he,hi.divides.oriented⟩⟩
 
 theorem integer_leading (h : Higher) : LeadingBound := leading_bound (all_certificates h)
 

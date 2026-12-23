@@ -1,5 +1,5 @@
 import BoxMoments.Widths.Four
-import BoxMoments.Ratio.Boundary
+import BoxMoments.Divisors.Padic
 
 /-!
 # Unit frequencies with constrained widths
@@ -63,10 +63,10 @@ theorem endpoint (h₃ : Ranges 3) (h₄ : Ranges 4) (hp : Pairing.TwoLists)
   · exact second_range a b c (hx.mono (le_max_left _ _))
       (hz.mono ((le_max_right _ _).trans (le_max_right _ _))) (zero_le_one.trans ha) h
 
-theorem from_charts (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
+theorem from_charts (charts : ∀ d, Patch.ChartSupply d)
     (h₂ : Ranges 2) (h₃ : Ranges 3) (h₄ : Ranges 4) (he : 0 < ε) :
     ∃ A, 1 ≤ A ∧ Endpoint ε A :=
-  endpoint h₃ h₄ (Pairing.Local.Ratio.two_moments charts identity h₂) he
+  endpoint h₃ h₄ (Divisors.two_moments charts h₂) he
 
 theorem full_unit (c : ZMod q) (h : addOrderOf c = q) : IsUnit c := by
   rw [conductor,Nat.div_eq_self] at h

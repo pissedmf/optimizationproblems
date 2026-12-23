@@ -125,7 +125,7 @@ theorem values_check (b c : ℕ) (hbc : b.Coprime c) (input : Patch.ChartSupply 
   Patch.values_of_charts hbc input
 
 /-- Two arbitrary supports and coefficients with the four scales written separately. -/
-theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
+theorem pair_check (charts : ∀ d, Patch.ChartSupply d)
     (hc : Leading.StrictRanges (fun _ : Fin 2 => 1)) :
     ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c d : ZMod q) (H K : ℕ), 0 < H → 0 < K →
@@ -136,11 +136,11 @@ theorem pair_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Loc
           max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
             ((H : ℝ) * K / Nat.lcm (addOrderOf c) (addOrderOf d))) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
-  Pairing.Local.Ratio.two_moments charts identity hc
+  Divisors.two_moments charts hc
 
 /-- The full-volume loss in Theorem 11.1. A prime contributes via the
 number of orders divisible by its whole power in the joint conductor. -/
-theorem triple_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
+theorem triple_check (charts : ∀ d, Patch.ChartSupply d)
     (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
     (three : Leading.StrictRanges (fun _ : Fin 3 => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
@@ -159,7 +159,7 @@ theorem triple_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.L
         A * M^ε * max (univ.sup' univ_nonempty (fun J : Finset (Fin 3) =>
           (∏ i ∈ J, (H i : ℝ)) / ((J.lcm m : ℕ) : ℝ))) (M * L / Q) *
         ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Triples.with_star (Triples.from_charts charts identity two three) ε he
+  obtain ⟨A,hA,h⟩ := Triples.with_star (Triples.from_charts charts two three) ε he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hh hs
   have ht := h q c u H s w hh hs
@@ -167,7 +167,7 @@ theorem triple_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.L
   exact ht
 
 /-- Both special-width ranges, with all permutations and the closed boundary. -/
-theorem widths_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.Local.Ratio.Higher)
+theorem widths_check (charts : ∀ d, Patch.ChartSupply d)
     (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
     (three : Leading.StrictRanges (fun _ : Fin 3 => 1))
     (four : Leading.StrictRanges (fun _ : Fin 4 => 1)) (ε : ℝ) (he : 0 < ε) :
@@ -185,12 +185,35 @@ theorem widths_check (charts : ∀ d, Patch.ChartSupply d) (identity : Pairing.L
       (∑ v : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
         ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
         A * M^ε * max 1 (M / q) * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Widths.from_charts charts identity two three four he
+  obtain ⟨A,hA,h⟩ := Widths.from_charts charts two three four he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hc hh hs p X Y Z side hr
   let f : Fin 3 → Widths.Input q := fun i =>
     ⟨⟨c i,u i,H i,hh i,s i,hs i,w i⟩,Widths.full_unit (c i) (hc i)⟩
   exact h.permute f p hr
+
+open Polynomial PadicInt in
+/-- The p-adic leading-ratio bound. The set of unit classes precedes the
+two polynomials and both lower bounds on the coefficient valuations. -/
+theorem ratio_check (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
+    ∃ B D : ℕ, 0 < D ∧ ∀ p [Fact p.Prime], ∀ k : ℕ, 0 < k →
+      ∃ s : Finset (ZMod (p^k)), s.card ≤ B ∧
+      ∀ i j : ℕ, ∀ F G : ℤ_[p][X], ∀ hF : F.leadingCoeff ≠ 0, ∀ hG : G.leadingCoeff ≠ 0,
+      F.natDegree = m → G.natDegree = n → F.coeff 0 = 1 → G.coeff 0 = 1 →
+      (∀ a, 0 < a → (p:ℤ_[p])^i ∣ F.coeff a) →
+      (∀ a, 0 < a → (p:ℤ_[p])^i ∣ G.coeff a) →
+      (∀ a, 0 < a → (p:ℤ_[p])^j ∣ (F*G).coeff a) →
+      k + F.leadingCoeff.valuation + G.leadingCoeff.valuation + D.factorization p ≤ i+j →
+      toZModPow k ↑(unitCoeff hF) ^ (n / Nat.gcd n m) *
+      (toZModPow k ↑(unitCoeff hG) ^ (m / Nat.gcd n m))⁻¹ ∈ s := by
+  obtain ⟨B,D,hD,h⟩ := Divisors.ratio_classes m n hm hn
+  refine ⟨B,D,hD,?_⟩
+  intro p hp k hk
+  obtain ⟨s,hs,hr⟩ := h p k hk
+  refine ⟨s,hs,?_⟩
+  intro i j F G hF hG hm' hn' hf hg ha hb hc he
+  simpa only [Divisors.unitPart,dif_pos hF,dif_pos hG] using
+    hr i j F G hm' hn' hf hg ha hb hc he
 
 end Audit
 
@@ -204,6 +227,7 @@ end Audit
 #print axioms Audit.pair_check
 #print axioms Audit.triple_check
 #print axioms Audit.widths_check
+#print axioms Audit.ratio_check
 
 open Lean in
 set_option maxHeartbeats 0 in

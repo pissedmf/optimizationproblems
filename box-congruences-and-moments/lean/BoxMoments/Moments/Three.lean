@@ -1,5 +1,5 @@
 import BoxMoments.Triples.Tiling
-import BoxMoments.Ratio.Boundary
+import BoxMoments.Divisors.Padic
 
 /-!
 # The three-list bound and the sharp cases of Theorem 11.1
@@ -30,10 +30,9 @@ theorem three_lists (input : Leading.StrictRanges (fun _ : Index => 1))
     fun _ _ c _ _ _ w hh hs => tiled hb hK he.le c hh hs w⟩
 
 theorem from_charts (charts : ∀ d, Patch.ChartSupply d)
-    (identity : Pairing.Local.Ratio.Higher)
     (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
     (three : Leading.StrictRanges (fun _ : Fin 3 => 1)) : ThreeLists loss :=
-  three_lists three (Pairing.Local.Ratio.two_moments charts identity two)
+  three_lists three (Divisors.two_moments charts two)
 
 theorem with_star (h : ThreeLists loss) : ThreeLists lossStar := by
   intro ε he

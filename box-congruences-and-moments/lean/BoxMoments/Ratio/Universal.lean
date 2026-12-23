@@ -55,7 +55,7 @@ theorem element_eval (φ : R →+* ℤ) (P : ℤ[X]) (F G : R[X]) (b c L e : ℕ
   simp only [element,topPair,full,leadingCoeff,hm,hn,_root_.map_mul,_root_.map_pow,
     _root_.map_natCast,hom_map,coeff_map]
 
-/-- The remaining geometric statement in Lemma 10.3, in terms of
+/-- The alternative geometric argument of §10.8 uses
 integral dependence on an ideal in an integer polynomial ring. -/
 def Identity (m n : ℕ) (P : ℤ[X]) (L e : ℕ) : Prop :=
   let b := n / Nat.gcd n m

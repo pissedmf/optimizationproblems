@@ -24,6 +24,18 @@ def Divisibility (m n : ℕ) (P : ℤ[X]) (L : ℕ) : Prop :=
     (p : ℤ)^(i+j + min (f*b) (g*c) * P.natDegree) ∣
       L * F.leadingCoeff * G.leadingCoeff * hom P (full b c F G).1 (full b c F G).2
 
+/-- Only the integral orientation is needed for root separation. -/
+def Oriented (m n : ℕ) (P : ℤ[X]) (L : ℕ) : Prop :=
+  let b := n / Nat.gcd n m
+  let c := m / Nat.gcd n m
+  ∀ p f g i j : ℕ, p.Prime → ∀ F G : ℤ[X], Conditions p m n f g i j F G →
+    g*c ≤ f*b →
+    (p : ℤ)^(i+j + min (f*b) (g*c) * P.natDegree) ∣
+      L * F.leadingCoeff * G.leadingCoeff * hom P (full b c F G).1 (full b c F G).2
+
+theorem Divisibility.oriented {m n : ℕ} {P : ℤ[X]} {L : ℕ} (h : Divisibility m n P L) :
+    Oriented m n P L := fun p f g i j hp F G hh _ => h p f g i j hp F G hh
+
 structure Certificate (m n : ℕ) where
   P : ℤ[X]
   Δ : ℕ
@@ -32,7 +44,7 @@ structure Certificate (m n : ℕ) where
   scale : 0 < L
   constant : P.coeff 0 ≠ 0
   bezout : Bezout P Δ
-  bound : Divisibility m n P L
+  bound : Oriented m n P L
 
 variable {m n b c p f g i j k L : ℕ} {F G P : ℤ[X]}
 
