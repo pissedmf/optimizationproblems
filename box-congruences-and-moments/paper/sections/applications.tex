@@ -55,6 +55,35 @@ discrepancies are two and one. Therefore
 Pairing with $(\pi^*B_0)^2$ excludes pseudo-effectivity for $t<3/4$.
 At $3/4$ the representative is effective.
 
+\lead{Checking the coefficients directly}
+Label a boundary prime by the set of pencils that stay finite there.
+There are $e=0,1,2$ such indices at the plane, a line and an intersection
+respectively. Near its generic point use $s=1/v$ for a uniformizer $v$.
+After reordering, the four coordinates are
+\[
+ s,\quad s^{\epsilon_1}u,\quad s^{\epsilon_2}w,\quad
+ -s-s^{\epsilon_1}u-s^{\epsilon_2}w,\qquad
+ \epsilon_i\in\{0,1\},\quad \epsilon_1+\epsilon_2=2-e .
+\]
+These are the ordinary charts above, with a moving pencil used to
+dehomogenize. The variables $u,w$ here are independent residue coordinates.
+The Jacobian in $s,u,w$ is $s^{2-e}$ and $ds=-s^2\,dv$. Thus a volume
+form on the affine hyperplane has pole order $4-e$, also the coefficient
+of $H$. Adding the reduced boundary gives $-3+4t+(1-t)e$ for the log
+canonical class plus $tH$.
+
+Every prime divisor meeting the affine three-space is cut out there by
+a polynomial. Substitution in the displayed chart gives a polynomial
+in $s$ over $\C(u,w)$, so the class of its closure is represented on the
+boundary by nonnegative pole orders. These boundary classes are independent
+in the numerical space. Indeed the hyperplane pullback and the successive
+exceptional classes form a basis by the blowup formula, or one can
+test against a general line and lines in the successive exceptional
+fibres in reverse order. Passing to strict transforms is triangular.
+Hence the closed effective cone in these coordinates is the nonnegative
+orthant. The empty label already forces $t\ge3/4$.
+
+\lead{Curves}
 For a polynomial curve interpolating $a\ge2$ independently general points,
 normalize two marks to $0,1$. Degrees $e_1,e_2$ and the remaining marks
 supply $e_1+e_2+a$ parameters for $2a$ general plane coordinates, so
@@ -76,6 +105,17 @@ $(\zeta^2)$ recover $1+t$ and $t^bz$ and the image is a surface.
 In Lemma~\ref{lem:cluster} replacing $1-\rho$ by $1+\tau$ for fixed
 $\tau>0$ would fail. Take $c=\floor{\tau b/2}$ and
 $\delta<\min(1,\tau/32)$, so $c+1>16\delta b+4$ for large $b$.
+Indeed the coefficients of degrees $b$ through $b+c$ in $x_1-(1+t)$
+recover every parameter linearly. The budget satisfies
+$4(b+c)<(1+\tau)4b$.
+
+\lead{The coefficient correction}
+In Lemma~\ref{lem:monicsurface} the correction by $A$ can also be sharp.
+Take $a,b>0$, $P(X)=X+t^{-a}$, $c=t^{-a}$ and $x=zt^b$, with constant
+parameter $z$. Then $P(x)/c-1=zt^{a+b}$. The pole coefficient of order
+$-a$ is fixed while the contact exceeds the pole bound for $x$ by $a$.
+Subtracting $a[0]$ restores equality. This correction vanishes at the
+arithmetic primes where all lifted coefficients are integral.
 
 \subsection{Rational phases over a prime field}
 \begin{theorem}\label{th:rational}

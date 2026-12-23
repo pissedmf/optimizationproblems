@@ -10,7 +10,7 @@ The [53-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 
 The finite path test, its uniform order estimate and the passage from a large composite modulus to exact equations are unconditional. For interpolation the geometric input supplies moving families, their pole data and local expansions. Lean then proves the dimension bounds, makes the simultaneous comparison and derives the strict counts and their endpoints. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
 
-For the parametrization in §9 the library proves smoothness on the incidence charts and the height inequality on page 28 from (V) and resolution data. Combined with the path estimate this gives rational parameters of bounded height, integral patches for simultaneous tests with arbitrary p-adic coefficients, and a bound for the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
+For the parametrization in §9 the library proves smoothness on the incidence charts and the height inequality on page 28 from (V) and resolution data. Combined with the path estimate this gives rational parameters of bounded height, integral patches for simultaneous tests with arbitrary p-adic coefficients, and a bound for the number of distinct rational quotients. The p-adic leading-ratio lemma and the universal integral identity in §§10.8–10.9 are unconditional in all positive bidegrees.
 
 The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
@@ -27,6 +27,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Selecting sites](lean/BoxMoments/Support) | Prime ideals of relations, large residue classes, distinct tuples and integral coefficient lifts. |
 | [Counting endpoints](lean/BoxMoments/Counting) | The strict hypotheses and their consequences for shifted integer boxes. |
 | [Polynomial methods](lean/BoxMoments/Polynomial) | Specialization to large primes, path rigidity, partial coefficients and finite extensions. |
+| [Four-variable comparison](lean/BoxMoments/Surface) | The sharp interpolation rate for curves, the dimension-two example and the threshold in boundary coordinates. |
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
 | [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
 | [Incidence charts](lean/BoxMoments/Incidence) | Smoothness, the blowup Jacobian, the height estimate and its consequences for list estimates. |
@@ -39,6 +40,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Two lists](lean/BoxMoments/Pairing) | Reduction to the joint conductor, the two readings of a collision, grouping by leading coefficients and iteration. |
 | [Local congruences](lean/BoxMoments/Local) | Turning leading ratios into compatible labels and recovering the input digits at every prime. |
 | [Leading ratios](lean/BoxMoments/Divisors) | A proof of Lemma 10.3 via discrete valuation rings, truncated derivations, monic equations and approximation in the p-adic integers. |
+| [Integral identity](lean/BoxMoments/Rees) | The monic equation over the universal integer coefficient ring, in all positive degrees. |
 | [Root separation](lean/BoxMoments/Ratio) | Uniform counting of approximate roots and the alternative integral identity when one factor is linear. |
 | [Three lists](lean/BoxMoments/Triples) | The four signed readings, recovery from a weak pair test and the bound on the full-volume loss. |
 | [Unit frequencies](lean/BoxMoments/Widths) | Averaging over local dilations, controlling the failing subsets and combining the two repeated-list estimates. |

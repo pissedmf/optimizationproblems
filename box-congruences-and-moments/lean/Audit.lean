@@ -343,6 +343,44 @@ theorem local_patch_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
             ![W.P.map (Int.castRingHom ℚ_[p]), W.Q.map (Int.castRingHom ℚ_[p])] t.G).coeff i‖ ≤ t.B :=
   AdicTests.patches hv hp hi γ α hg ha
 
+open Pairing.Local.Ratio Polynomial in
+/-- A universal identity before any specialization, including the
+homogenization, the constant-term correction and the ideal powers. -/
+theorem identity_check (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
+    ∃ (P : ℤ[X]) (Δ L e : ℕ), 0 < Δ ∧ 0 < L ∧ P.coeff 0 ≠ 0 ∧
+      (∃ U V : ℤ[X], P * U + derivative P * V = C (Δ : ℤ)) ∧
+      let b := n / Nat.gcd n m
+      let c := m / Nat.gcd n m
+      let F := genericPoly false m
+      let G := genericPoly true n
+      let A := F.coeff m ^ b * G.coeff 0 ^ c
+      let B := G.coeff n ^ c * F.coeff 0 ^ b
+      let I := (changes F ⊔ changes G) * changes (F*G) * (Ideal.span {A,B})^P.natDegree
+      let Z := (F.coeff 0 * G.coeff 0)^e * (L * F.coeff m * G.coeff n *
+        ∑ i ∈ range (P.natDegree+1), (P.coeff i : CoeffRing) * A^i * B^(P.natDegree-i))
+      ∃ N : ℕ, 0 < N ∧ ∃ a : ℕ → CoeffRing,
+        (∀ j < N, a j ∈ I^(N-j)) ∧ Z^N = ∑ j ∈ range N, a j * Z^j :=
+  Rees.identity hm hn
+
+open Surface Polynomial in
+/-- General points for both coordinate pairs impose the curve bound. -/
+theorem curve_check {L : Type} [Field L] [Algebra ℂ L] (a : ℕ)
+    (P : Fin 4 → L[X]) (t : Fin a → L) (hp : ∑ i, P i = 0)
+    (hm : ∃ i, 0 < (P i).natDegree)
+    (hx : AlgebraicIndependent ℂ (Sum.elim (fun i => (P 0).eval (t i)) (fun i => (P 1).eval (t i))))
+    (hy : AlgebraicIndependent ℂ (Sum.elim (fun i => (P 2).eval (t i)) (fun i => (P 3).eval (t i)))) :
+    2*a ≤ ∑ i, (P i).natDegree := by
+  simpa using curve (K := ℂ) P t hp hm ⟨hx,hy⟩
+
+open Surface Polynomial in
+/-- The four-coordinate surface, with no height conjecture. -/
+theorem surface_check (b : ℕ) {L : Type} [Field L] [CharZero L] [Algebra ℂ L]
+    (x : Fin 2 → L) (h : AlgebraicIndependent ℂ x) (z : ℂ[X]) :
+    Algebra.trdeg ℂ (IntermediateField.adjoin ℂ (Set.range (surface b x))) = 2 ∧
+    (∑ i, family b z i) = 0 ∧ (∏ i, family b z i) + (1+X)^4 = X^(4*b)*z^4 ∧
+    ∀ t : ℝ, Boundary.divisor t ∈ closure Boundary.effective ↔ 3/4 ≤ t :=
+  ⟨dimension b h,sum_four _ _,contact b z,Boundary.threshold⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -363,6 +401,9 @@ end Audit
 #print axioms Audit.witness_check
 #print axioms Audit.incidence_check
 #print axioms Audit.local_patch_check
+#print axioms Audit.identity_check
+#print axioms Audit.curve_check
+#print axioms Audit.surface_check
 
 open Lean in
 set_option maxHeartbeats 0 in
