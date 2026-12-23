@@ -12,7 +12,7 @@ The finite path test, its uniform order estimate and the passage from a large co
 
 For the parametrization in §9 the library proves smoothness on the incidence charts and the height inequality on page 28 from (V) and resolution data. Combined with the path estimate this gives rational parameters of bounded height, integral patches for simultaneous tests with arbitrary p-adic coefficients, and a bound for the number of distinct rational quotients. The p-adic leading-ratio lemma and the universal integral identity in §§10.8–10.9 are unconditional in all positive bidegrees.
 
-The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. For conductor triangles the library proves [Theorem 12.1 and Proposition 13.1](lean/BoxMoments/TriangleMoment/Sharp.lean). Only the former gives a full moment estimate for unrestricted lengths. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. For conductor triangles the library proves [Theorem 12.1 and Proposition 13.1](lean/BoxMoments/TriangleMoment/Sharp.lean). Only the former gives a full moment estimate for unrestricted lengths. [Proposition 13.2](lean/BoxMoments/Obstruction/Conclusion.lean) constructs an unconditional family where three possible projections fail. It gives no counterexample to the moment estimate. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
@@ -52,6 +52,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Reduced triangle estimates](lean/BoxMoments/Triangles) | Bounds for the reduced fourth- and fifth-power systems, cubic degree patterns and the extra-digit argument. |
 | [Triangle projections](lean/BoxMoments/Periods/Wide.lean) | Lemma 12.2 on projection and integral recovery, including the case of overlapping prime factors. |
 | [Unit frequencies](lean/BoxMoments/Widths) | Averaging over local dilations, controlling the failing subsets and combining the two repeated-list estimates. |
+| [Fifth-power obstruction](lean/BoxMoments/Obstruction) | Actual reciprocal collisions and lower bounds for period lengths and pair areas in Proposition 13.2. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
 
 ## Reproduce the results

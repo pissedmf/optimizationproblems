@@ -3,6 +3,7 @@ import BoxMoments.Counting.AffinePairs
 import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Moments.Bilinear
+import BoxMoments.Obstruction.Example
 import BoxMoments.Rees.Identity
 import BoxMoments.Secants.Conclusion
 import BoxMoments.Separate.Conclusion

@@ -79,36 +79,43 @@ $\lambda(w)/(N/V)\gg P^{1/12}$ with $N=(prs)^4$. All pair areas exceed
 their edge moduli by powers of $P$.
 \end{proposition}
 \begin{proof}
-Choose base units $x_i^0\bmod Q$ independently uniformly and intervals
-containing representatives. At each ordered edge $\ell=ij$ prescribe
-phases $1,-1+\ell\bmod\ell^5$, with zero for the third list. Multiplying
-by the inputs and using CRT gives the required conductors. Two copies
-of the site have parallel cancellation to depth one and a unit crossed
-sum at each edge.
+Let $P\le p,r,s\le CP$ be distinct, $T=\ceil{P^{1/4}}$ and
+$H=\floor{P^{5-1/12}}$. For example $C=8$ suffices for existence by
+Bertrand's postulate on three consecutive dyadic intervals.
+Orient the edges $12,23,31$ cyclically. At $p^5$ take input residues
+$(a,1,1)$ and coefficient residues $(a,p-1,0)$, where $1\le a<P$.
+Use the cyclic versions with $b,c$ at $r^5,s^5$. CRT gives unit inputs
+and the required three conductors. Start each interval immediately
+before its chosen representative. The two copies are identical.
+The phases at $p$ are $1,p-1,0$, so equal signs give depth one and
+opposite signs depth zero. The same holds cyclically.
 
-Fix one reading with cancellation at $p$. Use one digit per edge and
-$n_\ell=4$, $\nu_p=2$, $\nu_r=\nu_s=1$. After dividing the linear
-period condition by $\ell^{4-\nu_\ell}$, its slope modulo $\ell^{\nu_\ell}$
-is uniform among units. The derivative ratio is a fixed phase ratio
-times $(D_i/\ell)/(D_j/\ell)$ times $x_j^0/x_i^0$. Slopes at different
-primes are independent by CRT. A period with entries at most $P^{6+\beta}$,
-$\beta=1/4$, must be
+Consider the reading with cancellation at $p$. On each edge normalize
+the first sign to $+1$ and call the relative sign $\sigma$. At $p$
+the reduced equation, after dividing by one $p$, is
 \[
- (p^2s^3 u,p^2r^3 v,r^3s^3 t),\qquad |u|,|v|\ll P^{1+\beta},
- \quad |t|\ll P^\beta .
+ -sX-\sigma(p-1)arY-p(1+\sigma(p-1))srXY=0\bmod p^4 .
 \]
-Absorbing unit factors, the tests are
-$u=\alpha v\bmod p^2$, $v=\xi t\bmod r$, $u=\zeta t\bmod s$.
-For $t\ne0$ the last two tests cost $O(P^{-2})$ in probability and
-force $u,v\ne0$. For $p$-units $u,v$ the first costs $O(P^{-2})$ on
-$O(P^{2+3\beta})$ triples. If both are divisible by $p$, their valuations
-are one, costing $O(P^{-1})$ on $O(P^{3\beta})$ triples. Unequal
-valuations cannot work. If $t=0$ one needs $s\mid u,r\mid v$ and a
-nonzero feasible pair consists of two $p$-units since their quotients
-have size $O(P^\beta)$. The total probability here is $O(P^{2\beta-2})$.
-All bounds tend to zero even summed over three readings. Finally
-$L_i\asymp P^{3-1/12}$ and $N/V\asymp P^{3+3/12}$. Dividing the entry
-bound by the largest $L_i$ and by $N/V$ gives the claim.
+Use $\sigma=1$ here and $-1$ at both cyclic variants. If all entries
+of a nonzero period have magnitude at most $P^6 T$, \eqref{eq:period}
+forces $(p^2s^3u,p^2r^3v,r^3s^3t)$ with
+$|u|,|v|\le PT$, $|t|\le T$. The remaining tests are
+\[
+ s^4u=(1-p)ar^4v\bmod p^2,\quad
+ p^3v=-bs^4t\bmod r,\quad cp^3u=-r^4t\bmod s .
+\]
+Fix $b,c$. There are at most $(2T+1)^3$ candidates:
+$t,\floor{u/P},\floor{v/P}$ determine $u,v$ by the last two tests.
+Each nonzero candidate forbids at most one $a$. Indeed the difference
+of two choices is a unit at $p$, so $p^2\mid v,u$, forcing $v=u=0$
+since $T<P$. The outer tests then force $t=0$. Even summing over
+the three readings excludes at most $3(P-1)^2(2T+1)^3<(P-1)^3$
+choices for large $P$.
+
+Now $L_i\le H/P^2$, $V=H^3/(prs)^2$ and $H\ge P^{59/12}/2$.
+Thus $\lambda(w)V/N>P^8 T H^2/(prs)^6\ge P^{1/12}/(4C^{18})$.
+Each pair area divided by its edge modulus is at least
+$H^2/(CP)^8\ge P^{11/6}/(4C^8)$.
 \end{proof}
 
 For $X-Y-p^2XY\bmod p^4$, taking $X=Y=pT$ gives a coefficientwise

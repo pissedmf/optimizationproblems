@@ -571,6 +571,28 @@ theorem fifth_check {pairs : Geometry.FixedPair → Prop}
   exact ⟨C,hC,fun q inst c N D H z s hm hq ho ha hb hd =>
     h q c N D H z s hm hq ⟨ho,ha,hb,hd⟩⟩
 
+open Triples Adelic Obstruction Filter in
+/-- Proposition 13.2. The family includes actual units, coefficient orders,
+a diagonal pair and uniform margins for all three nonzero readings. -/
+theorem obstruction_check :
+    ∀ᶠ P : ℕ in atTop, ∃ p r s q : ℕ, ∃ (a : Parameters) (S : Site q p r s a),
+      Primes P p r s ∧ Comparable P p r s 8 ∧ q = p^5*r^5*s^5 ∧
+      addOrderOf (S.c 0) = p^5*s^5 ∧ addOrderOf (S.c 1) = r^5*p^5 ∧
+      addOrderOf (S.c 2) = s^5*r^5 ∧
+      (S.x,S.x) ∈ equalPairs (box (S.lists (width P))) (part S.c univ) ∧
+      S.Corresponds ∧ S.turn.Corresponds ∧ S.turn.turn.Corresponds ∧
+      (∀ t : Reading, Site.Exact p (S.target t) (sign t 0) (sign t 1) ∧
+        Site.Exact r (S.target t) (sign t 1) (sign t 2) ∧
+        Site.Exact s (S.target t) (sign t 2) (sign t 0)) ∧
+      (∀ t : Reading, t ≠ 0 → ∀ w, w ≠ 0 → SignedPeriod p r s a t w →
+        (P:ℝ)^((1:ℝ)/12) / (4*8^18) ≤ ratio (width P) p r s w) ∧
+      ∀ u ∈ ({areaRatio (width P) p r s,areaRatio (width P) r s p,
+        areaRatio (width P) s p r} : Set ℝ), (P:ℝ)^((11:ℝ)/6)/(4*8^8) ≤ u := by
+  filter_upwards [family] with P h
+  obtain ⟨p,r,s,q,a,S,h⟩ := h
+  exact ⟨p,r,s,q,a,S,h.primes,h.comparable,h.modulus,S.first.order,
+    S.second.order,S.third.order,h.diagonal,h.localP,h.localR,h.localS,h.depths,h.lower,h.areas⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -602,6 +624,7 @@ end Audit
 #print axioms Audit.classes_check
 #print axioms Audit.triangle_check
 #print axioms Audit.fifth_check
+#print axioms Audit.obstruction_check
 
 open Lean in
 set_option maxHeartbeats 0 in
