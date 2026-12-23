@@ -593,6 +593,37 @@ theorem obstruction_check :
   exact ⟨p,r,s,q,a,S,h.primes,h.comparable,h.modulus,S.first.order,
     S.second.order,S.third.order,h.diagonal,h.localP,h.localR,h.localS,h.depths,h.lower,h.areas⟩
 
+open Projection Periods Patch in
+/-- The unconditional cubic area bound and all projected tests. -/
+theorem projection_check (J : Projection.System) (S : Size) (E : Points)
+    (h : J.On E) (hb : Box E S.X S.Y S.Z) :
+    ∃ (v : Triple) (g : ℕ) (D : Projection.Basis v), 0 < g ∧
+      J.Minimum S (Projection.scale g v) ∧ g * J.projected g = J.N ∧
+      (S.width D.a * S.width D.b * g)^3 ≤ 6^3*(J.N*J.K*S.volume^2) ∧
+      (∀ x p, D.project x = p ↔ ∃! k, D.lift p k = x) ∧
+      Spread (E.image D.project) Prod.fst (S.width D.a) ∧
+      Spread (E.image D.project) Prod.snd (S.width D.b) ∧
+      Batch (J.projected g) 3 (E.image D.project) (J.tests D g) := by
+  obtain ⟨Q⟩ := J.reduce S
+  have hm := Projection.Size.image (S := S) Q.D hb
+  exact ⟨Q.v,Q.g,Q.D,Q.positive,Q.minimum,Q.account,Q.area,Q.D.fibre,hm.1,hm.2,
+    h.batch Q.D Q.minimum.period⟩
+
+open Triples Adelic Cycles Conflicts EdgeWidths Projection Filter in
+/-- The fourth reading on a strict tile, conditional on the geometric data. -/
+theorem fourth_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : Incidence.Models pairs 3) {γ α : ℝ} (hg : 0 < γ) (ha : 0 < α) :
+    ∃ (d : ℕ) (β : ℝ), 1 ≤ d ∧ 0 < β ∧ ∀ᶠ q : ℕ in atTop,
+      ∀ [NeZero q] (c : Index → ZMod q) (N : Powers) (D : Layout) (H : Index → ℕ)
+        (z : Index → ℤ) (s : Index → Finset ℤ) (e : Copies),
+        N.Orders D (indices c) → q = N.Q → Five N → (∀ i, 0 < H i) →
+        (∀ i, H i ≤ addOrderOf (c i)) → (∏ i, (H i:ℝ)) * (q:ℝ)^γ ≤ q →
+        (∀ i, s i ⊆ units q (z i) (H i)) → Uniform c s →
+        e ∈ equalPairs (box s) (part c univ) → Conflict N c e →
+        Conclusion N D s c e H ⌈(q:ℝ)^(γ/100)⌉₊ d α β :=
+  fourth_projection hv hp hi hg ha
+
 end Audit
 
 #print axioms Audit.power_check
@@ -625,6 +656,8 @@ end Audit
 #print axioms Audit.triangle_check
 #print axioms Audit.fifth_check
 #print axioms Audit.obstruction_check
+#print axioms Audit.projection_check
+#print axioms Audit.fourth_check
 
 open Lean in
 set_option maxHeartbeats 0 in

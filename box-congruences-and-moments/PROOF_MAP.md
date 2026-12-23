@@ -214,8 +214,16 @@ The [two conclusions](lean/BoxMoments/TriangleMoment/Sharp.lean) assume (V) and 
 * [CRT](lean/BoxMoments/Obstruction/CRT.lean) produces the [site](lean/BoxMoments/Obstruction/Site.lean). The [signed targets](lean/BoxMoments/Obstruction/Depth.lean) have the specified depths. The [local equations](lean/BoxMoments/Obstruction/Reciprocal.lean) come from clearing the actual inverses. [All three readings](lean/BoxMoments/Obstruction/Readings.lean) obey the explicit [margins](lean/BoxMoments/Obstruction/Margins.lean).
 * [The local leading example](lean/BoxMoments/Obstruction/Example.lean) verifies polynomial divisibility and both leading valuations. The obstruction concerns a projection test. It does not imply an excess moment.
 
+## One projection in §13.2
+
+[Lemma 13.3](lean/BoxMoments/Projection/Bound.lean) and `Audit.projection_check` are unconditional. For pairwise coprime edge moduli the library controls the shortest period, the two form widths, the full quotient map and all three polynomial tests.
+
+* The [exact local records](lean/BoxMoments/Projection/Index.lean) and [integer grid](lean/BoxMoments/Projection/Packing.lean) give the [cubic bound](lean/BoxMoments/Projection/System.lean). [Bézout completion](lean/BoxMoments/Projection/Rows.lean), the [Gram determinant](lean/BoxMoments/Projection/Gram.lean) and [basis reduction](lean/BoxMoments/Projection/Reduction.lean) give the constant six.
+* The [content calculation](lean/BoxMoments/Projection/Content.lean) gives the exact remaining modulus. [Independence of the third coordinate](lean/BoxMoments/Projection/Plane.lean), [surviving gradient](lean/BoxMoments/Projection/Gradient.lean) and [integral fibres](lean/BoxMoments/Projection/Fibre.lean) yield the [planar tests](lean/BoxMoments/Projection/Tests.lean).
+* [Projection.fourth_projection](lean/BoxMoments/Projection/Conclusion.lean) and `Audit.fourth_check` use (V), the plane models and the incidence model for test bound three. For each conflict they [choose the fourth reading](lean/BoxMoments/Projection/Signs.lean), [mark one digit](lean/BoxMoments/Projection/Marked.lean) and treat [every large class](lean/BoxMoments/Projection/Classes.lean) at that signed target. The alternatives are a fixed coordinate, a large fibre or a polynomial piece on the projection. The paper leaves lifting that piece and comparing the three leading terms unresolved for the remaining depth patterns.
+
 ## Remaining proof boundary
 
-The construction of the geometric models in §§2–5 and §9.1, the global numerical identification in §6.2 and the fourth reading and quotient projection following Proposition 13.2 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
+The construction of the geometric models in §§2–5 and §9.1 and the global numerical identification in §6.2 are outside the verified chains listed above. In particular, the library does not claim a formal proof of (V), a proof of the full paper from (V) alone, or an unconditional solution of the general mixed problem.
 
 The [verification script](lean/scripts/verify.py) compares the set of library files with both the axiom audit and the kernel replay. The audit examines every imported project declaration, rejects project axioms and accepts dependencies only on `propext`, `Classical.choice` and `Quot.sound`. The number of declarations in Lean includes generated lemmas. The script reports the source count separately.

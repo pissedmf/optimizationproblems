@@ -122,37 +122,100 @@ For $X-Y-p^2XY\bmod p^4$, taking $X=Y=pT$ gives a coefficientwise
 solution with leading valuation sum two, one below the desired three.
 The preceding proposition concerns a projection criterion, and this
 example concerns a local leading term. Neither supplies excess moment.
-The fourth reading also matters. In a conflict the three forbidden
-relative signs have product $+1$, so all cancellations can be selected
-at once. Marking one digit at each edge then gives $n_\ell=4$ and
-$\nu_\ell=1+h_\ell\ge2$. The period index is at most $N(prs)^2$, and
-$V\le(prs)^3Q^{-\gamma}$. Therefore
+
+\subsection{What the fourth reading gives}\label{sec:fourth}
+In a conflict one can realize all three cancellations at the same time.
+Start with cancellation at $12$ alone. Changing the sign at vertex $3$
+leaves that depth fixed. Changing instead at $1$ would give units at $12$
+and $23$, hence cancellation at $31$ by conflict. This last depth is
+unchanged if we also switch vertex $2$, giving the original change at
+$3$ up to overall sign. The argument at $23$ is identical.
+
+Mark one digit at each edge. On a class of a fixed signed target,
+subtract one solution and divide the three differences by $ps,pr,rs$.
+The new moduli are $\ell^4$. The linear coefficients are units, and
+the mixed coefficients are divisible by $\ell^2$, since the target
+already contains one factor $\ell$. Put $N=(prs)^4$. For the unrounded
+lengths $L_i$ of this class let $V=\prod L_i$. Then $V\le(prs)^3Q^{-\gamma}$
+on \eqref{eq:tristrict}. Each local index is at most $\ell^6$. Thus the
+minimum nonzero period in the weighted norm satisfies
 \[
- (\lambda_1V/N)^3\ll(prs)^2V^2/N^2\le Q^{-2\gamma}.
+  (\lambda_1 V/N)^3\le (prs)^6 V^2/N^3\le Q^{-2\gamma}.
 \]
-Here $\lambda_1$ is the minimum nonzero $\lambda(w)$.
-The inequality follows by pigeonholing the integer points of
-$\prod_i[0,t L_i]$ modulo the period lattice with $t=(\text{index}/V)^{1/3}$.
+Indeed set $t=((prs)^6/V)^{1/3}$. The integer points in
+$\prod_i[0,t L_i]$ number strictly more than $(prs)^6$, and two with
+identical local records differ by a period. The next lemma gives the
+integral version used for a polynomial piece.
 
-For completeness this still gives one small projection. Write a
-shortest period $w=gv$ with $v$ primitive. Complete $v$ to a
-unimodular basis. Two integral linear forms annihilating $v$ give
-coordinates on the quotient. After scaling their entries by the
-$L_i$ the area of a basis parallelogram is
-$V\norm{(v_i/L_i)_i}_2$, by the cross product formula. Choose a
-shortest vector of this rank-two lattice as the first basis element
-and reduce the component of the second along it to at most half
-the first length. The sine of the angle is at least $\sqrt3/2$.
-Hence the product of the two form widths is $O(V\lambda_1/g)$.
-At an edge $\ell$, writing $f=v_\ell(g)$, translation by $gv$
-and \eqref{eq:period} show the projected equation is independent
-of the last coordinate modulo $\ell^{4-f}$. Here $g\mid N$ since
-the least multiplier on the ray divides $N$. A surviving gradient
-is nonzero by unimodularity. Thus the projected modulus is $N/g$
-and the area has a power saving. Either a projection fibre already
-has power size or the patch lemma gives a curve on the projection.
+\clearpage
+\begin{lemma}[An integral quotient plane]\label{lem:quotient}
+On the three edges let the moduli $m_e$ be pairwise coprime, the two
+linear coefficients units, and $C_e$ the mixed coefficient, divisible
+by every prime of $m_e$. Write
+\[
+ N=\prod m_e,\qquad K=\prod_e\frac{m_e}{\gcd(m_e,C_e)}.
+\]
+Use positive integer side lengths $X_i$, set $U=\prod X_i$ and
+$R(w)=\max_i |w_i|U/X_i$. There is a shortest nonzero period $gv$,
+with $v$ primitive and $g\mid N$, and two integral forms $a,b$ on the
+quotient by $\Z v$ giving coordinates on $\Z^2$. Their widths
+$W(a)=\sum_i|a_i|X_i$ and $W(b)$ satisfy
+\[
+ R(gv)^3\le NKU^2,\qquad g W(a)W(b)\le6R(gv).
+\]
+The projected equations have combined modulus $N/g$, degree at most
+two and a nonzero gradient at each surviving prime.
+\end{lemma}
+\begin{proof}
+For edge $ij$ of modulus $m$ record $x_i\bmod m/\gcd(m,C)$ and
+$Ax_i+Bx_j\bmod m$. Equal records are equivalent to a period difference
+by \eqref{eq:period} and invertibility of $B$. Thus at most $NK$ records
+occur. Minimize the positive integer $R=R(gv)$. The grid with
+$\ceil{RX_i/U}$ consecutive integers in coordinate $i$ has distinct
+records. Its size is at least $R^3/U^2$. Also $Nv$ is a period, so
+$\gcd(g,N)v$ is one too. Minimality gives $g\mid N$.
 
-Lifting it and comparing leading coefficients
+Complete $v$ to a unimodular basis by two B\'ezout identities.
+Choose two rows with $a\times b=v$ and a third row $c$ with $c\cdot v=1$.
+The inverse matrix has last column $v$. Scale each row entry by $X_i$
+and denote the first two scaled rows by $a',b'$. Among the allowed
+pairs minimize $\|a'\|^2+\|b'\|^2$. Adding or subtracting a row from
+the other shows that $2|a'\cdot b'|$ is at most each squared length.
+The cross product has entries $v_i U/X_i$, so
+\[
+ \tfrac34\|a'\|^2\|b'\|^2\le \|a'\times b'\|^2\le 3R(v)^2.
+\]
+As $W(a)\le\sqrt3\|a'\|$, and likewise for $b$, the width bound follows.
+
+At modulus $m$ divide the period tests by $\gcd(m,g)$. They say that
+$v$ is a period modulo $m/\gcd(m,g)$. Substitution of an arbitrary
+multiple of $v$ preserves the equation coefficientwise. Its last
+derivative is therefore zero in the new coordinates, so one of the first
+two survives at every remaining prime by unimodularity. The reduced
+moduli multiply to $N/g$.
+\end{proof}
+
+\lead{Application to the fourth reading}
+If $L_i\le1$ the class fixes that coordinate. Otherwise $X_i=\ceil{L_i}$
+gives $U\le8V$, $K\le(prs)^2$. With $G=\ceil{Q^{\gamma/100}}$ we have
+\[
+ \frac{KU^2(6G)^3}{N^2}\le 64(6G)^3 Q^{-2\gamma}\le1
+\]
+for large $Q$. The lemma gives $W(a)W(b)G\le N/g$. For a class of size
+at least $G^\alpha$, a fibre has more than $G^{\alpha/2}$ points or the
+image has at least that many. In the first case all those points lie on
+a single integral line, with direction $v$.
+
+In the second case write $M=N/g$. Since $G\le M\le Q\le G^k$ for a
+fixed $k>100/\gamma$, the projected width product is at most
+$M^{1-1/k}$ and there are at least $M^{\alpha/(2k)}$ distinct sites.
+The regular equation can be chosen separately at each prime of $M$.
+Under \V, Lemma~\ref{lem:patch} therefore gives a bounded-degree
+integral parametrization with a power of $G$ distinct nodes. The three
+projected equations hold coefficientwise at their respective moduli.
+
+\lead{Remaining question}
+Lifting this curve and comparing leading coefficients
 at three cancelling edges remain unresolved here for the patterns
 $(1,1,1)$ and $(1,1,2)$ up to permutation. More generally four distinct
 prime cubes with unit coefficients and unequal lengths near the volume

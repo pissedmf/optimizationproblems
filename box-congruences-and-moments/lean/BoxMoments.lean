@@ -4,6 +4,7 @@ import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Obstruction.Example
+import BoxMoments.Projection.Conclusion
 import BoxMoments.Rees.Identity
 import BoxMoments.Secants.Conclusion
 import BoxMoments.Separate.Conclusion
