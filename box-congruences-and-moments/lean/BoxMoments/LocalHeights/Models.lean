@@ -9,8 +9,9 @@ The models below require a shared list of bounded-height germs, an
 inverse map in homogeneous coordinates and the metric and section data
 of the comparison. The bounds are obtained uniformly in the input
 tuples. The partial case uses the affine charts of the reduced maps.
-The identity case uses Taylor maps at regular points. Clustered
-contacts use the normalized expansion data.
+The identity case uses Taylor maps at regular points. For clustered
+contacts the expansion is constructed from the projected pole spaces,
+marked parameters and contact equations.
 -/
 
 noncomputable section

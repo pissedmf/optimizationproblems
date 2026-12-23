@@ -318,7 +318,7 @@ theorem witness_check {n : ℕ} (Λ : Finset (Fin n → ℕ)) (K : ℕ) :
 open Smooth Asymptotic Patch in
 /-- The incidence estimate, including the r-1 discrepancy. -/
 theorem incidence_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
-    (hv : ∀ X, pairs X → X.inequality) (hi : Incidence.Models pairs d)
+    (hv : ∀ X, pairs X → X.inequality) (hi : Birational.SmoothBlowups pairs)
     (r : ℕ) (hr : 3 ≤ r) (δ : ℝ) (hδ : 0 < δ) :
     ∃ (P : MvPolynomial (Variables (Slot d) (Fin r)) Geo) (C : ℝ), P ≠ 0 ∧
     ∀ (N : ℕ), 1 < N → ∀ (c : Slot d → ℤ) (x : Fin r → ℤ × ℤ),
@@ -326,7 +326,7 @@ theorem incidence_check {pairs : Geometry.FixedPair → Prop} {d : ℕ}
       value P (fun j => c j) (Smooth.point ∘ x) ≠ 0 →
       (r-1:ℝ) * Real.log N ≤ (1+δ) * ((∑ j, height (c j)) +
         ∑ i, (height (x i).1 + height (x i).2)) + C :=
-  Incidence.height hv hi r hr δ hδ
+  Incidence.resolved hv hi d r hr δ hδ
 
 open AdicTests Patch in
 /-- All the extra tests use the same parameters, including at bad primes. -/
@@ -769,6 +769,12 @@ theorem clustered_comparison_check {ι : Type*} [Fintype ι] [DecidableEq ι]
       (∀ i ∈ s, 0 ≤ w i) ∧ ∑ i ∈ s, w i = 1 ∧ (∑ i ∈ s, w i • Y.cls i) ∈ Y.eff :=
   D.comparison P hk hr hr' hd hΛ
 
+/-- The universal equations give the arithmetic models without (V). -/
+theorem incidence_model_check {pairs : Geometry.FixedPair → Prop}
+    (h : Birational.SmoothBlowups pairs) :
+    ∀ d n : ℕ, 2 ≤ n → Nonempty (Incidence.Model pairs d n) :=
+  Incidence.models h
+
 end Audit
 
 #print axioms Audit.power_check
@@ -815,6 +821,7 @@ end Audit
 #print axioms Audit.exact_comparison_check
 #print axioms Audit.cluster_check
 #print axioms Audit.clustered_comparison_check
+#print axioms Audit.incidence_model_check
 
 open Lean in
 set_option maxHeartbeats 0 in

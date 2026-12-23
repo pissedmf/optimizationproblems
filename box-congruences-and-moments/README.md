@@ -12,6 +12,8 @@ The project builds on **(V)** and the cited geometric results. These are explici
 
 The finite path criterion, the large-modulus passage to exact equations, the leading-ratio bound in every positive bidegree and the fifth-power obstruction are unconditional. In the interpolation arguments Lean proves the local dimension bounds for separate factors, general polynomials and exact equations. For [clustered contacts](lean/BoxMoments/Clustered/Conclusion.lean) Lean constructs the normalization and Taylor expansions from a basis of bounded sections, the product formula and local parameters at the marks. The [simultaneous proof](lean/BoxMoments/Normalization/Simultaneous.lean) counts the fixed equations once.
 
+For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is constructed in Lean from [general resolution and metric data](PROOF_MAP.md#the-smooth-incidence-inequality). This step is independent of (V). The height estimate then uses (V) on the resulting fixed pair.
+
 ## Find a manuscript
 
 | Source | In the paper | Lean entry points |
@@ -20,7 +22,7 @@ The finite path criterion, the large-modulus passage to exact equations, the lea
 | Polynomial Congruences | §§1–6 | [Path criterion](lean/BoxMoments/Witness) · [Identity interpolation](lean/BoxMoments/Jets/Conclusion.lean) · [Counting](lean/BoxMoments/PathGeometry/Applications.lean) |
 | Reciprocal Moments | §§1–3, 7–8 | [Successive poles](lean/BoxMoments/Poles/Conclusion.lean) · [Prime powers](lean/BoxMoments/Moments/PrimePower.lean) · [Bilinear estimate](lean/BoxMoments/Moments/Bilinear.lean) |
 | Adelic Moments | §§7–10 | [Local tests](lean/BoxMoments/Adelic) · [Arbitrary conductor](lean/BoxMoments/Moments/Adelic.lean) |
-| Joint Collisions | §§9–10 | [Incidence bound](lean/BoxMoments/Incidence/Height.lean) · [Leading ratios](lean/BoxMoments/Divisors/Padic.lean) · [Two lists](lean/BoxMoments/Incidence/Applications.lean) |
+| Joint Collisions | §§9–10 | [Incidence model and bound](lean/BoxMoments/Incidence/Realization.lean) · [Leading ratios](lean/BoxMoments/Divisors/Padic.lean) · [Two lists](lean/BoxMoments/Incidence/Applications.lean) |
 | Three Lists | §§11–13 | [Three lists](lean/BoxMoments/Incidence/Applications.lean) · [Triangles](lean/BoxMoments/TriangleMoment/Sharp.lean) · [Obstruction](lean/BoxMoments/Obstruction/Conclusion.lean) |
 
 <details>
@@ -47,6 +49,7 @@ The finite path criterion, the large-modulus passage to exact equations, the lea
 | [Four-variable comparison](lean/BoxMoments/Surface) | The sharp interpolation rate for curves, the dimension-two example and the threshold in boundary coordinates. |
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
 | [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
+| [Birational geometry](lean/BoxMoments/Birational) | Generic opens, projective heights over ℚ, and divisor comparisons from smooth-centre resolution and metric data. |
 | [Incidence charts](lean/BoxMoments/Incidence) | Smoothness, the blowup Jacobian, the height estimate and its consequences for list estimates. |
 | [Local heights](lean/BoxMoments/Metrics) | Control of all primes in the exceptional height and a bound for projective images. |
 | [Smooth equations](lean/BoxMoments/Smooth) | Deriving a bounded-degree equation from the incidence height inequality and stating the resulting moment theorems. |
