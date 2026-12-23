@@ -1,0 +1,121 @@
+\subsection{An integral alternative to changing the modulus}\label{sec:integerchange}
+Here is a second proof of Lemma~\ref{lem:modulus}. Its bound works even
+when the number of test rows is unrestricted. We also give a different
+construction of the support and lifts. These versions are used in the
+formalization.
+
+Take a positive integer $B$ bounding the absolute entries of all equation
+and test rows in $\Z^l$ and all requested lower bounds for conductors.
+After translation take $B=M^{\sum d_i+\ceil\gamma}$. Write $u$ for the
+integral coefficient column. Every equation row $a$ satisfies $q\mid au$.
+Construct integral data
+\[
+ d u=q y+Ru,\qquad d\ne0,\qquad aR=0\quad\text{for every equation row }a,
+\]
+where $d$ here is a scalar and $R$ is an $l$ by $l$ matrix. Only $d$ and
+$R$ need bounds.
+
+Start with $(d,y,R)=(1,0,I)$. While some equation row has $aR\ne0$,
+choose such a row and a column $R_j$ with $h=aR_j\ne0$. Write $au=qz$.
+Replace
+\[
+ d\longmapsto hd,\qquad
+ y\longmapsto hy+(dz-ay)R_j,\qquad
+ R_k\longmapsto hR_k-(aR_k)R_j .
+\]
+Indeed $aRu=q(dz-ay)$, so the identity persists. The new matrix
+annihilates the chosen row on the left. Every zero column stays zero and
+column $j$ becomes zero. There are at most $l$ steps. If $C\ge1+2lB$
+bounds the old scalar and entries, $C^3$ bounds the new ones. Thus
+$M_0=(1+2lB)^{3^l}$ suffices.
+
+Put $U=lBM_0$. The column $w$ of successive powers of $U+1$, starting
+with one, satisfies $bw\ne0$ for every nonzero integral row $b$ with
+entries of absolute value at most $U$. Reduce modulo $U+1$ to see that
+the first entry of a row with $bw=0$ must be zero. Divide out the base and
+continue. Set
+\[
+ D=2+BlU(U+1)^l,\qquad N=D|d|,\qquad v=Dy+Rw .
+\]
+For a test row $a$ with $aR=0$, the rational numbers $av/N$ and $au/q$
+agree up to the common sign of $d$. This preserves the order exactly
+and applies to every equation row. Otherwise $0<|aRw|\le lU(U+1)^l$.
+If $N\mid t av$ with $1\le t\le B$, then $D\mid t aRw$, impossible.
+All the inequalities persist and $N$ has the required polynomial bound.
+
+\subsection{Selecting sites by the height of a prime ideal}\label{sec:primeheight}
+All growth rates now refer to a sequence $M_i\to\infty$. Use a free
+ultrafilter on its indices. The word \emph{eventually} means membership
+in this ultrafilter. A finite list of eventual properties has a common index.
+For the count assume failures with cardinality divided by $M_i^\alpha$
+tending to infinity, as one may if there is no uniform constant.
+
+\lead{The field}
+Identify sequences that agree eventually. Integer sequences of size
+$M_i^{O(1)}$ form an integral domain. Write $K$ for its fraction field.
+For a family $T=(T_i)$ of finite sets of translated sites, let
+$I(T)\subset K[X_1,\ldots,X_n]$ be the ideal vanishing on all choices
+$x=(x_i)$ with $x_i\in T_i$ eventually. After clearing denominators,
+a polynomial belongs to $I(T)$ exactly when the resulting integral
+equation holds on all of $T_i$ eventually. Otherwise choose a violating
+site at each index of failure.
+
+Call $T$ large at $t$ if $|T_i|/M_i^t$ tends to infinity along the
+ultrafilter. In a binary partition of a large family one part is large at
+the same level. By Noetherianity, among large subfamilies choose one
+whose ideal of relations is maximal under inclusion. This ideal is prime.
+Indeed, if a product vanishes, partition by the vanishing of the first
+factor and use maximality on a large part. When $t\ge0$, two distinct
+choices of sites exist. The prime is strictly contained in a point ideal,
+so its height is less than $n$.
+
+\lead{The gap}
+Set $\beta=\alpha/n$. Take the greatest $k\in\{0,\ldots,n\}$ for which
+some $T$ large at $\alpha-k\beta$ has $I(T)$ prime of height at least
+$k$. The preceding paragraph gives $0\le k<n$. For
+$t=\alpha-(k+1)\beta$ every subfamily of $T$ large at $t$ has the same
+ideal. Otherwise choose an ideal maximal under inclusion at that level
+inside the subfamily. Its height is at least $k+1$, a contradiction.
+Clear a finite set of generators of $I(T)$. Their coefficients have
+polynomial size before any tuple power is fixed. The $K$-points are
+dense by definition. The resulting integral variety is geometrically
+integral in characteristic zero, since its rational points are dense
+even after extending scalars, by expansion in a basis.
+
+For the family over $\Q$, take the locus of the coefficient tuple defined
+by all its polynomial relations over $\Q$. Its function field embeds
+in $K$. The generic support becomes the chosen variety over $K$.
+The shrinking and model construction of Sections~\ref{sec:comparison}
+and~\ref{sec:height} apply as before. Every fixed nonvanishing condition
+on the parameter tuple holds eventually.
+
+\lead{The prime and the sites}
+Remove the zero set of a chart polynomial outside $I(T)$. The remainder
+is still large at $t+\beta$. Incorporate into the chart value the modulus
+when present and the fixed bad primes. The absolute values are now
+between one and $X^D$ for some fixed $D$, $X=\ceil{M_i^\sigma}$.
+Bertrand's postulate in successive dyadic intervals gives $2D+1$ primes
+between $X$ and $2^{2D+1}X$. At most $D$ divide any one value. One prime
+retains at least half the points. One residue class is still large at $t$
+because $n\sigma<\beta$.
+For a polynomial open on the tuple space, replace the sites one at a time
+as in Lemma~\ref{lem:tensor}. Finitely many previous choices can be
+excluded by multiplying by differences in a varying coordinate. These
+linear factors stay outside the prime ideal. This yields distinct sites
+in the same class.
+
+\lead{The lifts}
+Keep the sites fixed. In each coefficient the choices $a_j+qk_j$ for
+ordinary $k_j\in\N$ give an infinite subset of $K$. Polynomial
+interpolation permits a choice off the exception. Impose the finitely
+many nonvanishing linear tests at the auxiliary prime successively.
+For a new test change one coefficient by $qu$, using a coordinate with
+coefficient one in that test. Two distinct fixed integers $u$ cannot
+both fail eventually, since the primes tend to infinity and do not divide
+$q$. A previously satisfied test also excludes at most one fixed integer.
+In fact, if two choices fail then the slope and constant both vanish on
+reduction, which contradicts the test at $u=0$. The exceptional polynomial
+excludes finitely many integers along the same line, as its value at zero
+is nonzero in $K$. All multipliers are therefore fixed ordinary integers.
+Only the additive height errors depend on their sizes. This completes the
+alternative selection with the same height slopes.

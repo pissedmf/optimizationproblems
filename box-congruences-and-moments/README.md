@@ -4,11 +4,13 @@
 
 How many points in a translated integer box can give the same product, or the same sum of reciprocals, modulo an integer? In the reciprocal problem each subset of the lists can force an obstruction. This collection develops the two counting tests, derives their applications to moments and studies the interaction of these obstructions at different primes.
 
-The [51-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
+The [53-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors.
+**Formalization status.** The Lean 4 library verifies the partial-coefficient theorem and the arbitrary-conductor moment estimate from (V) and explicit geometric assumptions. These include the construction of fixed projective models, their height comparisons and the geometric data for moving curves. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
 
-For the parametrization in Lemma 9.1 the library uses the two-variable path estimate and the incidence height inequality stated on page 26. It proves the uniform degree and height bounds, constructs integral patches for the integer congruence tests and bounds the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
+A second set of results starts from the strict path count. These include its endpoint, product and system estimates and the prime-field moment bound. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
+
+For the parametrization in Lemma 9.1 the library uses the two-variable path estimate and the incidence height inequality stated on page 28. It proves the uniform degree and height bounds, constructs integral patches for the integer congruence tests and bounds the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
 
 The sharp two-list estimate and the four-input corollary use the inputs to Lemma 9.1 and the two-dimensional partial-coefficient count. For three lists the library proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. It also proves both special-width estimates in Theorem 11.2 with the additional dimension-four count. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
@@ -16,6 +18,9 @@ The sharp two-list estimate and the four-input corollary use the inputs to Lemma
 
 | Start here | What it gives |
 | --- | --- |
+| [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
+| [Changing the modulus](lean/BoxMoments/Modulus) | Integral elimination and preservation of all required order inequalities. |
+| [Selecting sites](lean/BoxMoments/Support) | Prime ideals of relations, large residue classes, distinct tuples and integral coefficient lifts. |
 | [Counting endpoints](lean/BoxMoments/Counting) | The strict hypotheses and their consequences for shifted integer boxes. |
 | [Polynomial methods](lean/BoxMoments/Polynomial) | Specialization to large primes, path rigidity, partial coefficients and finite extensions. |
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |

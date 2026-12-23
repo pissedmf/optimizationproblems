@@ -234,6 +234,36 @@ theorem parameters_check (d : ℕ) (plane : Smooth.PlaneRanges)
             (Q.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.2 :=
   Smooth.rational_parameters plane height hg ha
 
+/-- The full real-length estimate, starting with fixed projective pairs.
+There is no counting assumption. The models remain explicit. -/
+theorem geometry_check {n : ℕ} [NeZero n] {d : Fin n → ℕ}
+    (pairs : Geometry.FixedPair → Prop)
+    (hv : ∀ X, pairs X → X.inequality)
+    (hm : Geometry.Restrictions (Geometry.FixedPair.dataOf pairs) d)
+    (hd : ∀ j, 0 < d j) {C ε : ℝ} (hc : 1 ≤ C) (he : 0 < ε) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ q : ℕ, 1 < q → ∀ (c : Coeff (Fin n) (ZMod q)) (a : Fin n → ℤ)
+      (H : Fin n → ℕ) (L : Fin n → ℝ), (∀ i, 1 ≤ L i) → (∀ i, L i ≤ H i) →
+      ∀ E ⊆ Fintype.piFinset (fun i => Ico (a i + 1) (a i + 1 + (H i : ℤ))),
+      (∀ x ∈ E, Grid.top d c ∅ (fun i => (x i : ZMod q)) = 0 ∧
+        ∀ J : Finset (Fin n), J.Nonempty → (∏ i ∈ J, L i ^ d i) ≤
+          C * (addOrderOf (Grid.top d c J (fun i => (x i : ZMod q))) : ℝ)) →
+      (E.card : ℝ) ≤ K * (∏ i, (H i : ℝ))^ε * ∏ i, (H i : ℝ) / L i := by
+  obtain ⟨K,hK⟩ := Geometry.leading hv hm hd hc he
+  exact ⟨K,hK.nonneg,hK.bound⟩
+
+/-- Uniformly changing the modulus without geometric assumptions. -/
+theorem modulus_check {n : ℕ} (d : Fin n → ℕ) (γ : ℝ) :
+    ∃ b : ℕ, ∀ q : ℕ, 1 < q → ∀ (c : Coeff (Fin n) (ZMod q)) (H : Fin n → ℕ),
+      (∀ i, 0 < H i) → 2 ≤ ∏ i, H i → ∀ E ⊆ sites 0 H,
+      (∀ x ∈ E, Leading.Strong d c H γ x) →
+      ∃ N : ℕ, 1 < N ∧ N ≤ (∏ i, H i)^b ∧
+        ∃ v : Coeff (Fin n) (ZMod N), ∀ x ∈ E, Leading.Strong d v H γ x := by
+  obtain ⟨b,hb⟩ := Modulus.reduce d γ
+  refine ⟨b,?_⟩
+  intro q hq c H hH hM E he hs
+  obtain ⟨N,hn,hu,v,hv⟩ := hb q hq c H hH hM E he hs
+  exact ⟨N,hn,hu,Modulus.extend d v,hv⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -248,6 +278,8 @@ end Audit
 #print axioms Audit.widths_check
 #print axioms Audit.ratio_check
 #print axioms Audit.parameters_check
+#print axioms Audit.geometry_check
+#print axioms Audit.modulus_check
 
 open Lean in
 set_option maxHeartbeats 0 in
