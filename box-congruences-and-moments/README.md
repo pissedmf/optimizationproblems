@@ -39,6 +39,7 @@ For §9.1 the [incidence model](lean/BoxMoments/Incidence/Realization.lean) is c
 | [Taylor coefficients](lean/BoxMoments/Jets/Conclusion.lean) | Lemma 2.5 with a joint table of Taylor coefficients, followed by the [exact comparison](lean/BoxMoments/Deformations/ExactComparison.lean). |
 | [Clustered interpolation](lean/BoxMoments/Clustered) | Lemma 2.4 from [finite approximations](lean/BoxMoments/Parameters), [a normalized deformation](lean/BoxMoments/Normalization) and [an actual jet](lean/BoxMoments/Expansion), followed by the [comparison](lean/BoxMoments/Deformations/ClusterComparison.lean). |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
+| [Relative family](lean/BoxMoments/Families) | Shared equations, geometric integrality, specialization, rational points in the required opens and the certificate for exact equations. |
 | [Counting from local data](lean/BoxMoments/LocalHeights/Counting.lean) | Both counting theorems using local frames and a rational inverse map, with the remaining geometric hypotheses [listed here](PROOF_MAP.md). |
 | [Heights and curves](lean/BoxMoments/Sections/Height.lean) | Common open from cone duality, density and the gluing and metric data for rational big classes. |
 | [Local discrepancy](lean/BoxMoments/Discrepancy/Log.lean) | The determinant of the pulled-back logarithmic forms and the ordinary blowup contribution in Lemma 4.3. |

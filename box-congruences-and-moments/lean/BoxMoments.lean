@@ -3,6 +3,8 @@ import BoxMoments.Counting.AffinePairs
 import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Factors.Conclusion
+import BoxMoments.Families.Exact
+import BoxMoments.Families.Normal
 import BoxMoments.FourCubes.Conclusion
 import BoxMoments.Incidence.Realization
 import BoxMoments.Lines.Conclusion

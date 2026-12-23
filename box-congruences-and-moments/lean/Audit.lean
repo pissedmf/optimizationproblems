@@ -775,6 +775,39 @@ theorem incidence_model_check {pairs : Geometry.FixedPair → Prop}
     ∀ d n : ℕ, 2 ≤ n → Nonempty (Incidence.Model pairs d n) :=
   Incidence.models h
 
+/-- Scalar extension of the total family, with arbitrary free coordinates. -/
+theorem affine_family_check {ι : Type*} [Finite ι] {S : Asymptotic.Scale}
+    (V : Geometry.Fibre S ι) (P : LocalHeights.Parameters S) (r : ℕ) (κ : Type*) [Finite κ]
+    (L : Type*) [Field L] [Algebra ℚ L] :
+    Families.RationallyDense (Families.relations V P r κ) ∧
+      ((Families.relations V P r κ).map (MvPolynomial.map (algebraMap ℚ L))).IsPrime :=
+  ⟨Families.dense V P r κ,Families.integral V P r κ⟩
+
+open Filter in
+/-- One tuple polynomial works simultaneously on a large set of indices. -/
+theorem rational_lift_check {ι κ J : Type*} [Finite ι] [Fintype κ]
+    {S : Asymptotic.Scale} {V : Geometry.Fibre S ι} {P : LocalHeights.Parameters S}
+    {r : ℕ} {Y : Geometry.FixedPair} (M : Families.Model V P r κ)
+    (B : Birational.Chart Y M.R) (T : Support.Tests ι κ J)
+    {w : MvPolynomial ι S.source} (hw : MvPolynomial.map S.reduce w ∉ V.ideal)
+    {O : Y.datum.Point → Prop} (hO : ∀ᶠ y in Y.datum.generic, O y) :
+    ∃ Q : LocalHeights.Chart V r T, Q.W.chart = w ∧
+      ∃ u : LocalHeights.Site Q → B.Point, ∀ z,
+        M.A.Represents (u z).val (P.coordinates z.i z.x z.c) ∧ O (B.point (u z)) := by
+  obtain ⟨D⟩ := M.lift B T hw hO
+  exact ⟨D.Q,D.fixed,D.u,fun z => ⟨D.coordinates z,D.inside z⟩⟩
+
+/-- The same integral path certificate works over every field on its open. -/
+theorem rigidity_check {ι : Type*} [Fintype ι] {S : Asymptotic.Scale}
+    {V : Geometry.Fibre S ι} {K : ℕ} (h : PathGeometry.Free V K)
+    (E : Families.Encoding V) (L : Type*) [Field L] :
+    ∃ w : Families.Expression E.P.k ι,
+      MvPolynomial.map S.reduce (Families.specializeBase E.P w) ∉ V.ideal ∧
+      ∀ b : MvPolynomial (Fin E.P.k) ℤ →+* L, ∀ x : ι → L,
+        MvPolynomial.eval₂Hom b x w ≠ 0 → Families.Rigid E.equation K b x := by
+  obtain ⟨C⟩ := Families.certificate E h
+  exact ⟨C.w,C.survives,C.rigid⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -822,6 +855,9 @@ end Audit
 #print axioms Audit.cluster_check
 #print axioms Audit.clustered_comparison_check
 #print axioms Audit.incidence_model_check
+#print axioms Audit.affine_family_check
+#print axioms Audit.rational_lift_check
+#print axioms Audit.rigidity_check
 
 open Lean in
 set_option maxHeartbeats 0 in
