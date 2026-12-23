@@ -673,6 +673,19 @@ theorem discrepancy_check {k R K I : Type*} [CommRing k] [CommRing R] [Algebra k
     ((∀ i, Discrepancy.order (f i) = 0) → ∃ a : R, (Discrepancy.jac φ D t f).det = φ a) :=
   ⟨Discrepancy.at_boundary φ D t f ht,Discrepancy.away φ D t f ht⟩
 
+/-- The contact locus in Lemma 2.2, with local dimension read in its coordinate ring. -/
+theorem successive_check {k F α ι : Type*} [Field k] [Field F] [Algebra k F] [IsAlgClosed k]
+    [Fintype ι] [DecidableEq ι] {d : ι → ℕ} (D : Poles.Problem k F α d)
+    (ha : ∀ p, Grid.top d D.c ∅ (Poles.value D.b D.initial) ∈ (D.C.place (D.q p)).vanish (D.m p))
+    (hs : ∀ J : Finset ι, J.Nonempty →
+      ∑ i ∈ J, d i * Poles.Curve.degree (D.B i) <
+        ∑ p, (D.m p - (D.C.place (D.q p)).cap (D.m p)
+          (Grid.top d D.c J (Poles.value D.b D.initial)))) :
+    (Dimension.atIdeal
+      (MvPolynomial.vanishingIdeal k (Dimension.pack '' D.solutions))
+      (Dimension.pack D.initial)).height ≤ (Fintype.card ι:ℕ∞)^2 :=
+  D.successive ha hs
+
 end Audit
 
 #print axioms Audit.power_check
@@ -711,6 +724,7 @@ end Audit
 #print axioms Audit.cubes_check
 #print axioms Audit.section_check
 #print axioms Audit.discrepancy_check
+#print axioms Audit.successive_check
 
 open Lean in
 set_option maxHeartbeats 0 in
