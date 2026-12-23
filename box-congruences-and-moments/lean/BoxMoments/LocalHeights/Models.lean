@@ -9,7 +9,8 @@ The models below require a shared list of bounded-height germs, an
 inverse map in homogeneous coordinates and the metric and section data
 of the comparison. The bounds are obtained uniformly in the input
 tuples. The partial case uses the affine charts of the reduced maps.
-The two path cases use separate moving-family data.
+The identity case uses Taylor maps at regular points. Clustered
+contacts use the normalized expansion data.
 -/
 
 noncomputable section
@@ -72,7 +73,7 @@ structure IdentityModel (pairs : Datum → Prop) (V : Fibre S ι) (P : Parameter
     (K r : ℕ) where
   H : Sections.Model pairs (Option Empty)
   R : Inverse P r ι Empty
-  moving : FixedMoving ι K r H.num
+  reductions : Deformations.ExactReductions ι K r H.num
   charts : ∀ O : H.Y.Point → Prop, (∀ᶠ y in H.Y.generic, O y) → Nonempty (Identities V K R H O)
 
 def PathModel.realize (D : PathModel pairs V P hz K N ρ r) (hr : 3 ≤ r) :
@@ -88,7 +89,7 @@ def PathModel.realize (D : PathModel pairs V P hz K N ρ r) (hr : 3 ≤ r) :
 def IdentityModel.realize (D : IdentityModel pairs V P K r) (hr : 3 ≤ r) :
     PathGeometry.IdentityModel pairs V K r P.slope where
   H := D.H.heights
-  movement := D.moving
+  movement := D.reductions
   A := D.R.slope 1
   positive := D.R.one_le 1
   lift O h := by

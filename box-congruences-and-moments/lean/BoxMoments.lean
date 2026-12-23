@@ -3,6 +3,7 @@ import BoxMoments.Counting.AffinePairs
 import BoxMoments.Counting.Extensions
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Discrepancy.Log
+import BoxMoments.Factors.Conclusion
 import BoxMoments.FourCubes.Conclusion
 import BoxMoments.Lines.Conclusion
 import BoxMoments.LocalHeights.Counting

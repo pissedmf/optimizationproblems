@@ -31,34 +31,32 @@ For an exact product identity over a finite extension of $k(C)$ the
 dimension is at most $n$ without an inequality.
 \end{lemma}
 \begin{proof}
-Fix at each $P$ the nonzero Laurent coefficient of $P_j(x_j)$ at
-$b_{jP}=\ord_P P_j(x^0_j)$. These orders are finite, their sum is
-$\ord_P c$, and $b_{jP}\ge-d_j B_j(P)-\sum_l(a_{jl})_\infty(P)$.
-If the dimension bound fails, the principal ideal theorem leaves a curve
-of solutions with these coefficients frozen. Normalize its projective
-completion $Z$. The family now consists of functions on $C\times Z$.
+At each $P$ in the support, fix one Laurent coefficient of each
+$P_j(x_j)$ at $b_{jP}=\ord_P P_j(x^0_j)$. These coefficients are nonzero,
+$\sum_j b_{jP}=\ord_P c$ by positive contact, and
+$b_{jP}\ge-d_j B_j(P)-\sum_l(a_{jl})_\infty(P)$.
+If the bound fails, the cut by these $n|\supp F|$ equations is infinite
+by Krull's height theorem. Take a boundary point $(s_j,X_j)_j$ in the
+product of the projective completions of the pole spaces. Both steps are
+justified in detail in the next proof. Put $J=\{j:s_j=0\}\ne\varnothing$.
 
-At a pole on $Z$ of a scalar coordinate let $s$ be a uniformizer, $g_j$ the
-maximum pole order in a basis of $L(B_j)$ or zero, and $J=\{j:g_j>0\}$.
-For $j\in J$ the leading function $X_j=(s^{g_j}x_j)|_{s=0}$ is nonzero.
-The other coordinates specialize to $y_j$ with
-$\ord_P P_j(y_j)\le b_{jP}$ by the frozen coefficients. Multiply the
-product minus $c$ by $s^{\sum d_jg_j}$ and specialize. Monicity gives
-the nonzero function
+Off $J$ the functions $y_j=X_j/s_j$ have $\ord_P P_j(y_j)\le b_{jP}$
+by homogenizing the frozen coefficients in their own blocks. Homogenize
+$\prod_j P_j-c$ to degree $d_j$ in each block. After removal of nonzero
+scalars its value is the nonzero function
 \[
- \prod_{j\in J}X_j^{d_j}\prod_{j\notin J}P_j(y_j)
+ \prod_{j\in J}X_j^{d_j}\prod_{j\notin J}P_j(y_j).
 \]
-of order at least $m_P+\ord_P c$. Hence
-$(m_P-A(P))^+\le\sum_{j\in J}d_j(\ord_P X_j+B_j(P))$.
-The divisors $\divi X_j+B_j$ are effective of degree $h_j$. Summing
-contradicts the strict inequality.
+Its order is at least $m_P+\ord_P c$, by the linear subspace condition.
+Thus $(m_P-A(P))^+\le\sum_{j\in J}d_j(\ord_P X_j+B_j(P))$.
+Each $\divi X_j+B_j$ on the right is effective of degree $h_j$.
+Summation gives the contradiction.
 
-For an identity work on the normal projective curve of the extension.
-Bound the poles of each $P_j(x_j)$ by a fixed $B'_j$. The effective
-divisors $\divi P_j(x_j)+B'_j$ sum to $\divi c+\sum B'_j$. There are only
-finitely many splittings. Each divisor determines a function up to a scalar,
-and the polynomial evaluation map has finite fibres even in inseparable
-characteristic. This proves the second assertion.
+For an exact identity, take any finite-dimensional coordinate spaces
+in the extension field. For each $j$ choose a $k$-linear functional
+nonzero on $P_j(x_j^0)$ and freeze its value on $P_j(x_j)$. With these
+$n$ tests, every finite block still gives a nonzero factor. At infinity
+the displayed product must now be zero, which is impossible.
 \end{proof}
 
 \subsection{Successive poles for a general polynomial}
@@ -223,13 +221,12 @@ coordinate equal to its original value at
  t_P=c_b s^{\lambda_P},\qquad
  \lambda_P=R/m_P,\qquad 1\le b\le\ceil{\delta m_P},
 \]
-with distinct nonzero $c_b\in k$ for each $P$. These evaluations on the
-bases of $L(B_j)$ lie in a common finite extension of $k(s)$, by finiteness
-over $k(t_P)$ and the common denominator of the exponents. Use the valuation
-from the Laurent series in a root of $s$. The linear conditions cost at most
-the asserted dimension. If it is exceeded, \eqref{eq:normalize} applies
-to $y_j=x_j-x^0_j$ on the remaining positive-dimensional locus. Every
-Laurent coefficient of $y_j$ has valuation $\ge-g_j$. By the support
+with distinct nonzero $c_b\in k$ for each $P$. The basis evaluations lie in a finite extension of $k(s)$,
+since $k(C)/k(t_P)$ is finite and the exponents have a common denominator.
+Use the Laurent valuation in a root of $s$. The linear conditions cost
+at most $n\sum_{P\in\supp E}\ceil{\delta m_P}\le n\delta\deg F+n|\supp F|$.
+If the dimension exceeds this, \eqref{eq:normalize} applies to $y_j=x_j-x^0_j$.
+Every Laurent coefficient of $y_j$ has valuation $\ge-g_j$. By the support
 condition every Laurent coefficient of $G_h(a,x)$ has valuation $\ge-1$.
 
 \lead{Find a point of growth}
@@ -258,18 +255,16 @@ $(g_{j'}-g)/\lambda+B_{j'}(P)\le 2m$. All the $c_b$ are roots.
 Some $c=c_b$ has multiplicity $b'\le2/\delta\le K$.
 Expand each displacement in $\tau-c$ with coefficients $u_{jh}$. The
 constant terms vanish, all valuations are at least $-g$ and
-$v(u_{j'b'})=-g$. This follows by expanding at the unit $c$, where the
-clearing monomial is a unit, the negative Laurent powers have integral
-binomial coefficients, and the positive tail converges coefficientwise.
+$v(u_{j'b'})=-g$. Indeed $\tau$ is a unit at $c$, binomial coefficients
+are integral and the positive tail converges coefficientwise.
 
 Normalize the first $K$ positive coefficients by the root construction
 of Section~2.3. Thus $\tau=c+\pi T$ with $\Delta=v(\pi)$ makes those
 coefficients integral and one a unit. Since $v(u_{j'b'})=-g$, we have
 $\Delta\ge g/b'\ge g/K>\eta/K$. All terms with $h>K$ have valuation
 at least $h\Delta-g\ge g/K$. Truncate at $K$ to obtain $P(T)$.
-The full expansion at $c$ of each equation still has coefficient orders
-at least $\rho/4$ after the substitution. Indeed the binomial coefficients
-are integral and the tail valuations tend to infinity.
+For the same binomial and convergence reasons the
+rescaled equations still have coefficient orders $\ge\rho/4$.
 
 \lead{Freeze the coefficients}
 Evaluate $a,x^0$ at $t_P=cs^\lambda$ to obtain $a^*,x^*$. Their entries have
@@ -280,30 +275,32 @@ Telescoping the products of at most $D_*+1$ factors gives
  \min_{h,u}v(C_{hu}(a^*,x^*,P))\ge
  \min\{\rho/4,g/K-(D_*+1)\beta'\}.
 \]
-The chosen $B_v(a,x^0)$ has valuation at $cs^\lambda$ equal to $\lambda$
-times its order, hence at most $\beta'$. Now \eqref{eq:witness} contradicts
-\eqref{eq:chooseN}. The use of $\ceil{\delta m}$ points is essential to
-this degree bound. A single evaluation could leave multiplicity of order $m$.
+At $cs^\lambda$ the chosen witness has valuation $\lambda\ord_P B_v\le\beta'$,
+so \eqref{eq:witness} contradicts \eqref{eq:chooseN}. A single evaluation
+could leave multiplicity of order $m$.
 \end{proof}
 
 \begin{lemma}[Identities]\label{lem:exact}
-For fixed equations over $k(C)$ vanishing identically at $x^0$, suppose
+For $K\ge1$ and equations over $k(C)$ vanishing identically at $x^0$, suppose
 there is no nonconstant degree-$\le K$ polynomial path through the
 specialized point on a nonempty open of $C$. The local dimension of the
 identity locus is at most $n(\floor{(\sum_j h_j)/K}+1)$.
 \end{lemma}
 \begin{proof}
-Fix all coordinates at $\floor{(\sum h_j)/K}+1$ distinct good points
-away from poles. If a curve remains, take a parameter pole, and use $g_j$
-and $X_j$ for the escaping displacements. At one chosen point $P$,
-$\sum_{g_j>0}\ord_P X_j\le K$, with each term positive. Expand
-$x_j-x_j^0=\sum_{h>0}u_{jh}t^h$ in a uniformizer at $P$.
-Write $g=\max g_j>0$. Every coefficient has valuation at least $-g$.
-For a coordinate of maximal pole, one of the first $K$ positive
-coefficients has valuation $-g$ by the order bound at $P$. Normalize
-these first $K$ levels across all coordinates exactly as above, writing
-$t=\pi T$. Then $v(\pi)\ge g/K>0$. All higher terms vanish on reduction,
-one positive-degree coefficient remains one and the coefficients of the
-original equations specialize to their values at $P$. This gives the
-forbidden path.
+Fix all coordinates at $m$ distinct good points off the poles, with
+$m(K+1)>\max_j h_j$. The stated choice suffices. If the cut is infinite, record for $x-x^0$
+its basis coordinates with weight $K$ and its Taylor coefficients of
+orders $1\le l\le K$ at all marks with weight $l$. For every entry of weight
+$w$ take a $w$th root. Specializing this block at infinity as in
+Lemma~\ref{lem:successive} and raising back gives a nonzero limiting table
+of entries scaled by $s^w$, with $s=0$ on the boundary.
+
+Some Taylor entry survives. Otherwise the limiting sections vanish to
+order at least $K+1$ at every mark by linearity, multiplying each scaled
+$l$th coefficient by $s^{K-l}$. The degree bound forces them to be zero.
+At a surviving point substitute $t=sT$ in the local parameter. Terms of
+order $l>K$ in the displacement vanish since they use the scaled basis
+vector times $s^{l-K}$. Each coefficient of each identity is a polynomial
+relation, so survives specialization. The parameters and $x^0$ specialize
+to constants, giving the forbidden path.
 \end{proof}

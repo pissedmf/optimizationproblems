@@ -6,15 +6,25 @@ How many points in a translated integer box can give the same product, or the sa
 
 The [55-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The Lean 4 library derives both counting theorems, the product estimate and the prime-field and arbitrary-conductor moment bounds from (V) and explicit geometric assumptions. These include fixed projective models, local metric and section data and the geometric data for moving curves. Lean derives the height bounds used on the lifted tuples. The change of modulus, selection of sites and lifts, and the numerical arguments use no further conjecture.
+## What Lean verifies
 
-The finite path test, its uniform order estimate and the passage from a large composite modulus to exact equations are unconditional. For interpolation the geometric input supplies moving families, their pole data and local expansions. Lean then proves the dimension bounds, makes the simultaneous comparison and derives the strict counts and their endpoints. The prime-power and repeated moment bounds and the bilinear estimate use the partial-coefficient count.
+The project builds on **(V)** and the cited geometric results. These are explicit inputs. The main counting and moment estimates also require geometric model data, including local expansions for clustered contacts and the realization of the charts and lifts. The [proof map](PROOF_MAP.md#remaining-proof-boundary) distinguishes those inputs from the deductions checked in Lean. [Audit.lean](lean/Audit.lean) checks the principal statements with their hypotheses visible.
 
-For the parametrization in §9 the library proves smoothness on the incidence charts and the height inequality on page 28 from (V) and resolution data. Combined with the path estimate this gives rational parameters of bounded height, integral patches for simultaneous tests with arbitrary p-adic coefficients, and a bound for the number of distinct rational quotients. The p-adic leading-ratio lemma and the universal integral identity in §§10.8–10.9 are unconditional in all positive bidegrees.
+The finite path criterion, the large-modulus passage to exact equations, the leading-ratio bound in every positive bidegree and the fifth-power obstruction are unconditional. In the interpolation arguments Lean proves the local dimension bounds for separate factors, general polynomials and exact equations. The clustered contact bound uses [specified expansion data](lean/BoxMoments/Cluster/Packet.lean).
 
-The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. For conductor triangles the library proves [Theorem 12.1 and Proposition 13.1](lean/BoxMoments/TriangleMoment/Sharp.lean). Only the former gives a full moment estimate for unrestricted lengths. [Proposition 13.2](lean/BoxMoments/Obstruction/Conclusion.lean) constructs an unconditional family where three possible projections fail. It gives no counterexample to the moment estimate. The [fourth reading](lean/BoxMoments/Projection/Conclusion.lean) gives a line or a projected curve in each large class with no fixed coordinate. Lifting that curve remains open. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+## Find a manuscript
 
-## Reading the proofs
+| Source | In the paper | Lean entry points |
+| --- | --- | --- |
+| Interpolating Surfaces | §§1–2, 6 | [Separate factors](lean/BoxMoments/Factors/Conclusion.lean) · [Product estimate](lean/BoxMoments/Counting/Products.lean) · [Four-variable example](lean/BoxMoments/Surface) |
+| Polynomial Congruences | §§1–6 | [Path criterion](lean/BoxMoments/Witness) · [Identity interpolation](lean/BoxMoments/Jets/Conclusion.lean) · [Counting](lean/BoxMoments/PathGeometry/Applications.lean) |
+| Reciprocal Moments | §§1–3, 7–8 | [Successive poles](lean/BoxMoments/Poles/Conclusion.lean) · [Prime powers](lean/BoxMoments/Moments/PrimePower.lean) · [Bilinear estimate](lean/BoxMoments/Moments/Bilinear.lean) |
+| Adelic Moments | §§7–10 | [Local tests](lean/BoxMoments/Adelic) · [Arbitrary conductor](lean/BoxMoments/Moments/Adelic.lean) |
+| Joint Collisions | §§9–10 | [Incidence bound](lean/BoxMoments/Incidence/Height.lean) · [Leading ratios](lean/BoxMoments/Divisors/Padic.lean) · [Two lists](lean/BoxMoments/Incidence/Applications.lean) |
+| Three Lists | §§11–13 | [Three lists](lean/BoxMoments/Incidence/Applications.lean) · [Triangles](lean/BoxMoments/TriangleMoment/Sharp.lean) · [Obstruction](lean/BoxMoments/Obstruction/Conclusion.lean) |
+
+<details>
+<summary>Full guide to the proof modules</summary>
 
 | Start here | What it gives |
 | --- | --- |
@@ -22,7 +32,9 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Systems](lean/BoxMoments/Systems) | A common square system and the exact equations at large moduli. |
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
 | [Maps of curves](lean/BoxMoments/Deformations/Reduction.lean) | Partial-coefficient comparison in Theorem 3.1 from reductions, local equations, evaluation and tangent data, and the stated cone hypotheses. |
+| [Separate factors](lean/BoxMoments/Factors/Conclusion.lean) | Both parts of Lemma 2.1, including [exact identities](lean/BoxMoments/Factors/Exact.lean) over arbitrary field extensions. |
 | [Successive poles](lean/BoxMoments/Poles/Conclusion.lean) | Lemma 2.2 with Krull local dimension, using the product formula on the source curve and the pole bounds. |
+| [Taylor coefficients](lean/BoxMoments/Jets/Conclusion.lean) | Lemma 2.5 with a joint table of Taylor coefficients, followed by the [exact comparison](lean/BoxMoments/Deformations/ExactComparison.lean). |
 | [Clustered interpolation](lean/BoxMoments/Cluster) | The normalization, multiplicity count and formal series argument in Lemmas 2.4 and 2.5. |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |
 | [Counting from local data](lean/BoxMoments/LocalHeights/Counting.lean) | Both counting theorems using local frames and a rational inverse map, with the remaining geometric hypotheses [listed here](PROOF_MAP.md). |
@@ -62,6 +74,8 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Prescribed directions](lean/BoxMoments/Lines/Conclusion.lean) | Corollary 13.4, with a linear piece on a large fibre or bounded parameters for a projected curve. |
 | [Four prime cubes](lean/BoxMoments/FourCubes/Conclusion.lean) | An unconditional limit to the four-reading counting argument at the volume boundary. |
 | [Statement checks](lean/Audit.lean) | Expanded versions of the estimates that make all normalizations visible. |
+
+</details>
 
 ## Reproduce the results
 

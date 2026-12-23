@@ -1,4 +1,4 @@
-import BoxMoments.PathGeometry.Movement
+import BoxMoments.Deformations.ExactComparison
 import BoxMoments.PathGeometry.Gain
 import BoxMoments.PathGeometry.Equations
 import BoxMoments.Geometry.Diagonal
@@ -61,7 +61,7 @@ structure Model (pairs : Datum → Prop) (V : Fibre S ι) (Λ : Finset (ι → �
 
 structure IdentityModel (pairs : Datum → Prop) (V : Fibre S ι) (K r : ℕ) (C₀ : ℝ) where
   H : Heights pairs (Option Empty)
-  movement : FixedMoving ι K r H.num
+  movement : Deformations.ExactReductions ι K r H.num
   A : ℝ
   positive : 1 ≤ A
   lift : ∀ O : H.Y.Point → Prop, (∀ᶠ y in H.Y.generic, O y) →

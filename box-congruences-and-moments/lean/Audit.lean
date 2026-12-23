@@ -696,6 +696,54 @@ theorem partial_comparison_check {ι : Type*} [Fintype ι] [DecidableEq ι]
         closure (PointedCone.hull ℝ N.effective : Set (Fin N.dim → ℝ)) :=
   Deformations.comparison h
 
+/-- Contacts in Lemma 2.1. The support is indexed by Fin M.s. -/
+theorem monic_contact_check {k F ι α : Type*} [Field k] [Field F] [Algebra k F]
+    [IsAlgClosed k] [Fintype ι] [DecidableEq ι] (D : Factors.Family k F ι)
+    (M : Factors.Marks D α)
+    (ha : ∀ p, ((M.m p:ℤ):WithTop ℤ) ≤ (M.P p).v
+      (D.c⁻¹ * (∏ i, (D.P i).eval (Poles.value D.b D.initial i)) - 1))
+    (h : ∑ i, (D.P i).natDegree * Poles.Curve.degree (M.B i) <
+      ∑ p, (M.m p - ∑ i, ∑ l ∈ Finset.range (D.P i).natDegree,
+        (-(M.P p).ord ((D.P i).coeff l)).toNat)) :
+    Dimension.localDim (Dimension.pack '' M.locus) (Dimension.pack D.initial) ≤
+      (Fintype.card ι:ℕ∞) * M.s :=
+  M.contact ha h
+
+/-- Exact identities in arbitrary field extensions. -/
+theorem monic_exact_check {k F ι : Type*} [Field k] [Field F] [Algebra k F]
+    [IsAlgClosed k] [Fintype ι] [DecidableEq ι] (D : Factors.Family k F ι)
+    (h : (∏ i, (D.P i).eval (Poles.value D.b D.initial i)) = D.c) :
+    Dimension.localDim (Dimension.pack '' {x : Poles.Vector D.n k |
+      (∏ i, (D.P i).eval (Poles.value D.b x i)) = D.c}) (Dimension.pack D.initial) ≤
+      Fintype.card ι := by
+  simpa [Factors.Family.dimension,Factors.Family.solutions,Factors.Family.term,
+    sub_eq_zero] using D.exact_product h
+
+/-- The joint Taylor argument in Lemma 2.5, allowing fewer marks. -/
+theorem jet_check {k F ι α : Type*} [Field k] [Field F] [Algebra k F]
+    [IsAlgClosed k] [Fintype ι] (D : Jets.CurveData k F α ι) {K : ℕ} (hk : 0 < K)
+    (ha : ∀ j, MvPolynomial.eval (D.sections D.a) (D.E j) = 0)
+    (hm : ∀ i, Poles.Curve.degree (D.B i) < D.m * (K+1))
+    (hf : ∀ (p : Fin D.m) (u : ι → Polynomial k), (∀ i, (u i).natDegree ≤ K) →
+      (∀ i, (u i).eval 0 = PowerSeries.constantCoeff (D.expansion p (D.sections D.a i))) →
+      (∀ j, MvPolynomial.eval₂Hom ((Polynomial.C.comp PowerSeries.constantCoeff).comp
+        (D.expansion p).toRingHom) u (D.E j) = 0) → ∀ i, (u i).natDegree = 0) :
+    Dimension.localDim {z | ∀ j, MvPolynomial.eval (D.sections z) (D.E j) = 0} D.a ≤
+      (Fintype.card ι:ℕ∞) * D.m :=
+  D.of_detects hk hf (D.detect hm) ha
+
+/-- The identity comparison in Theorem 3.1, from charts of reduced maps. -/
+theorem exact_comparison_check {ι : Type*} [Fintype ι] (K r : ℕ) (hk : 0 < K)
+    (Y : Geometry.Numerical (Option Empty)) (D : Deformations.ExactReductions ι K r Y) :
+    Y.cls none ∈ Y.eff := by
+  obtain ⟨s,w,_,hw,he⟩ := D.comparison hk
+  have hz (i : Option Empty) : Y.cls i = Y.cls none := by
+    cases i with
+    | none => rfl
+    | some e => exact e.elim
+  rw [Finset.sum_congr rfl (fun i _ => congrArg (w i • ·) (hz i))] at he
+  rwa [← Finset.sum_smul,hw,one_smul] at he
+
 end Audit
 
 #print axioms Audit.power_check
@@ -736,6 +784,10 @@ end Audit
 #print axioms Audit.discrepancy_check
 #print axioms Audit.successive_check
 #print axioms Audit.partial_comparison_check
+#print axioms Audit.monic_contact_check
+#print axioms Audit.monic_exact_check
+#print axioms Audit.jet_check
+#print axioms Audit.exact_comparison_check
 
 open Lean in
 set_option maxHeartbeats 0 in
