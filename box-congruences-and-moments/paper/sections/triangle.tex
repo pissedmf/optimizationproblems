@@ -11,13 +11,14 @@ Then $\cM\ll_\ep M^\ep W\max(1,H_1/m_1,H_2/m_2,H_3/m_3,M/Q)$.
 The three lengths are independent.
 \end{theorem}
 Label edges $12,23,31$ by $p,r,s$. Each pair order is $Q$.
-Tile with $L=1$ as in \eqref{eq:tripletile}. The large-modulus argument
-handles $Q>M^3$. Otherwise tile further at cost $O(Q^\gamma)$, with
-$\gamma>0$ arbitrarily small, to obtain
+Use \eqref{eq:tripletile} with $L=1$ if $Q\ge M^2$, then apply
+the large-modulus argument. Otherwise take $L=Q^\gamma$, with
+$0<\gamma<1$ arbitrarily small. The cost rises by at most $Q^\gamma$
+and the new lengths satisfy
 \begin{equation}\label{eq:tristrict}
  M\le Q^{1-\gamma},\qquad H_i\le m_i .
 \end{equation}
-Here $Q\le M^3$ refers to volume before the final tiling. It suffices to
+Here $Q\le M^2$ refers to volume before the final tiling. It suffices to
 prove a $Q^{o(1)}$ bound times $W$ on these tiles.
 
 \subsection{Six copies and three equations}
@@ -192,7 +193,8 @@ lists one and two, using the refined fibre bound. Let $\alpha$ decrease
 and recombine the six classes. This proves the cube case.
 
 \subsection{From short pairs to a single period}\label{sec:wide}
-Write $G=\floor{Q^{\gamma/100}}$. For the fourth-power case, cancel
+Write $G=\ceil{Q^{\gamma/100}}$, so $8G^4\le Q^\gamma$ for large $Q$.
+For the fourth-power case, cancel
 at an edge of exponent four. Use integer widths $\ceil{L_i}$ after
 fixing the matched classes. These lie between $L_i$ and $2L_i$ and
 are at most the product of the two incident reduced moduli. Their

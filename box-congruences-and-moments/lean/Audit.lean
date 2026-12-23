@@ -523,6 +523,54 @@ theorem classes_check {pairs : Geometry.FixedPair → Prop}
   intro q inst a b c g E X Y Z A I J K w v u hf hn hb hh hu ht he
   exact hh.profile hr hn hb hf hu ht he w v u
 
+/-- The five-term density in Theorem 12.1, with three independent lengths. -/
+theorem triangle_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d) (two : Incidence.LeadingModels pairs 2)
+    (three : Incidence.LeadingModels pairs 3) (ε : ℝ) (he : 0 < ε) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q] (p s r a b d : ℕ),
+      p.Prime → s.Prime → r.Prime → p ≠ s → p ≠ r → s ≠ r →
+      (a = 3 ∨ a = 4) → (b = 3 ∨ b = 4) → (d = 3 ∨ d = 4) →
+      ∀ (c : Fin 3 → ZMod q) (z : Fin 3 → ℤ) (H : Fin 3 → ℕ)
+        (U : Fin 3 → Finset ℤ) (w : Fin 3 → ℤ → ℂ),
+      addOrderOf (c 0) = p^a*s^b → addOrderOf (c 1) = p^a*r^d →
+      addOrderOf (c 2) = s^b*r^d → (∀ i, 0 < H i) → (∀ i, U i ⊆ units q (z i) (H i)) →
+      let M := ∏ i, (H i : ℝ)
+      (∑ v : ZMod q, ∏ i, ‖∑ x ∈ U i, w i x *
+        ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
+        A * M^ε * max 1 (max ((H 0:ℝ)/(p^a*s^b:ℕ)) (max ((H 1:ℝ)/(p^a*r^d:ℕ))
+          (max ((H 2:ℝ)/(s^b*r^d:ℕ)) (M/(p^a*s^b*r^d:ℕ))))) *
+          ∏ i, ∑ x ∈ U i, ‖w i x‖^2 := by
+  obtain ⟨A,ha,h⟩ := TriangleMoment.triangle hv hp hi two three he
+  refine ⟨A,ha,?_⟩
+  intro q inst p s r a b d h₁ h₂ h₃ hps hpr hsr ha hb hd c z H U w hi hj hk hh hs
+  let D : Cycles.Layout := ⟨0,1,2,by decide,by decide,by decide⟩
+  let N : Conflicts.Powers :=
+    ⟨p,s,r,a,b,d,h₁,h₂,h₃,hps,hpr,hsr,by omega,by omega,by omega⟩
+  have ht := h q c N D H z U ⟨hi,hj,hk⟩ ⟨ha,hb,hd⟩ hh hs w
+  rw [mixed_eq] at ht
+  exact ht
+
+open Triples Adelic in
+/-- Proposition 13.1 for the union of all eligible fifth-power patterns. -/
+theorem fifth_check {pairs : Geometry.FixedPair → Prop}
+    (hv : ∀ X, pairs X → X.inequality) (hp : PathGeometry.PlaneModels pairs)
+    (hi : ∀ d, Incidence.Models pairs d) (two : Incidence.LeadingModels pairs 2)
+    {γ ε : ℝ} (hg : 0 < γ) (he : 0 < ε) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (q : ℕ) [NeZero q] (c : Fin 3 → ZMod q)
+      (N : Conflicts.Powers) (D : Cycles.Layout) (H : Fin 3 → ℕ)
+      (z : Fin 3 → ℤ) (s : Fin 3 → Finset ℤ),
+      N.Orders D (indices c) → q = N.Q → N.Odd → N.a = 5 → N.b = 5 → N.d = 5 →
+      (∀ i, 0 < H i) → (∀ i, H i ≤ addOrderOf (c i)) →
+      (∏ i, (H i:ℝ)) * (q:ℝ)^γ ≤ q → (∀ i, s i ⊆ units q (z i) (H i)) →
+      Uniform c s → ∀ F ⊆ equalPairs (box s) (part c univ),
+      (∀ e ∈ F, EdgeWidths.TwoDeep N c e) → ∀ w : Fin 3 → ℤ → ℂ,
+      (∑ e ∈ F, ‖∏ i, w i (e.1 i)‖ * ‖∏ i, w i (e.2 i)‖) ≤
+        C * (q:ℝ)^ε * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
+  obtain ⟨C,hC,h⟩ := TriangleMoment.deeper hv hp hi two hg he
+  exact ⟨C,hC,fun q inst c N D H z s hm hq ho ha hb hd =>
+    h q c N D H z s hm hq ⟨ho,ha,hb,hd⟩⟩
+
 end Audit
 
 #print axioms Audit.power_check
@@ -552,6 +600,8 @@ end Audit
 #print axioms Audit.wide_check
 #print axioms Audit.reduced_check
 #print axioms Audit.classes_check
+#print axioms Audit.triangle_check
+#print axioms Audit.fifth_check
 
 open Lean in
 set_option maxHeartbeats 0 in

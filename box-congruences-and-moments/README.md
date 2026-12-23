@@ -12,7 +12,7 @@ The finite path test, its uniform order estimate and the passage from a large co
 
 For the parametrization in §9 the library proves smoothness on the incidence charts and the height inequality on page 28 from (V) and resolution data. Combined with the path estimate this gives rational parameters of bounded height, integral patches for simultaneous tests with arbitrary p-adic coefficients, and a bound for the number of distinct rational quotients. The p-adic leading-ratio lemma and the universal integral identity in §§10.8–10.9 are unconditional in all positive bidegrees.
 
-The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) now start with (V) and the specified models. The dimension-two comparison gives the sharp two-list estimate and the four-input corollary. Dimension three gives Theorem 11.1, including both criteria that remove the loss. Dimension four gives both special-width estimates in Theorem 11.2. For conductor triangles the library proves [Theorem 12.1 and Proposition 13.1](lean/BoxMoments/TriangleMoment/Sharp.lean). Only the former gives a full moment estimate for unrestricted lengths. The finite harmonic analysis, arithmetic interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
@@ -45,6 +45,9 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Integral identity](lean/BoxMoments/Rees) | The monic equation over the universal integer coefficient ring, in all positive degrees. |
 | [Root separation](lean/BoxMoments/Ratio) | Uniform counting of approximate roots and the alternative integral identity when one factor is linear. |
 | [Three lists](lean/BoxMoments/Triples) | The four signed readings, recovery from a weak pair test and the bound on the full-volume loss. |
+| [Conductor triangles](lean/BoxMoments/TriangleMoment/Sharp.lean) | The five-term density for cubes and fourth powers, and the two-deep cancellation event at fifth powers. |
+| [Six copies](lean/BoxMoments/Cycles/Combine.lean) | The two triangle sums and recombination of matched classes. |
+| [Sign conflicts](lean/BoxMoments/Conflicts/Selection.lean) | Selecting the cancelling edge and proving the order and label tests. |
 | [Fixed classes](lean/BoxMoments/Reductions/Profiles.lean) | Three weighted estimates at actual reciprocal frequencies, including the three-cube case. |
 | [Reduced triangle estimates](lean/BoxMoments/Triangles) | Bounds for the reduced fourth- and fifth-power systems, cubic degree patterns and the extra-digit argument. |
 | [Triangle projections](lean/BoxMoments/Periods/Wide.lean) | Lemma 12.2 on projection and integral recovery, including the case of overlapping prime factors. |
