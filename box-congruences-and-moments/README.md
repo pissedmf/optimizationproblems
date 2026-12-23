@@ -21,6 +21,7 @@ The [two- and three-list theorems](lean/BoxMoments/Incidence/Applications.lean) 
 | [Path counts](lean/BoxMoments/PathGeometry/Applications.lean) | Theorems 1.1, 1.2 and 6.1 with the [path model assumptions](lean/BoxMoments/PathGeometry/Model.lean). |
 | [Systems](lean/BoxMoments/Systems) | A common square system and the exact equations at large moduli. |
 | [Finite path tests](lean/BoxMoments/Witness) | Closedness over the integers, chart identities and a uniform order estimate. |
+| [Maps of curves](lean/BoxMoments/Deformations/Reduction.lean) | Partial-coefficient comparison in Theorem 3.1 from reductions, local equations, evaluation and tangent data, and the stated cone hypotheses. |
 | [Successive poles](lean/BoxMoments/Poles/Conclusion.lean) | Lemma 2.2 with Krull local dimension, using the product formula on the source curve and the pole bounds. |
 | [Clustered interpolation](lean/BoxMoments/Cluster) | The normalization, multiplicity count and formal series argument in Lemmas 2.4 and 2.5. |
 | [Geometric reduction](lean/BoxMoments/Geometry/Applications.lean) | Theorems 1.3 and 8.1 with the [model assumptions](lean/BoxMoments/Geometry/Model.lean) and [fixed-pair inequality](lean/BoxMoments/Geometry/Fixed.lean) visible. |

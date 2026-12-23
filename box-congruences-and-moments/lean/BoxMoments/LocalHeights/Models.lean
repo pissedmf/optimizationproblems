@@ -1,5 +1,6 @@
 import BoxMoments.LocalHeights.Leading
 import BoxMoments.LocalHeights.Identity
+import BoxMoments.Deformations.Reduction
 
 /-!
 # Building all three height inputs
@@ -7,7 +8,8 @@ import BoxMoments.LocalHeights.Identity
 The models below require a shared list of bounded-height germs, an
 inverse map in homogeneous coordinates and the metric and section data
 of the comparison. The bounds are obtained uniformly in the input
-tuples. The moving families are separate geometric inputs.
+tuples. The partial case uses the affine charts of the reduced maps.
+The two path cases use separate moving-family data.
 -/
 
 noncomputable section
@@ -29,13 +31,13 @@ structure LeadingModel (pairs : Datum → Prop) (V : Fibre S ι) (P : Parameters
     (d : ι → ℕ) (r : ℕ) where
   H : Sections.Model pairs (Option (Blocks ι r))
   R : Inverse P r ι (Grid.rect d)
-  moving : Geometry.Moving d r H.num
+  reductions : Deformations.Reductions d r H.classes
   charts : ∀ O : H.Y.Point → Prop, (∀ᶠ y in H.Y.generic, O y) → Nonempty (Leading V d R H O)
 
 def LeadingModel.realize (D : LeadingModel pairs V P d r) (hr : 3 ≤ r) (b : ℕ) :
     Geometry.Model pairs V d b r P.slope where
   H := D.H.heights
-  movement := D.moving
+  movement := Deformations.moving D.reductions
   A := D.R.slope b
   positive := D.R.one_le b
   lift O h := by

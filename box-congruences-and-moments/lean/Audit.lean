@@ -686,6 +686,16 @@ theorem successive_check {k F α ι : Type*} [Field k] [Field F] [Algebra k F] [
       (Dimension.pack D.initial)).height ≤ (Fintype.card ι:ℕ∞)^2 :=
   D.successive ha hs
 
+/-- Simultaneous comparison for the partial-coefficient list. -/
+theorem partial_comparison_check {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (d : ι → ℕ) (r : ℕ) (N : Sections.Classes (Option (Geometry.Blocks ι r)))
+    (h : Deformations.Reductions d r N) :
+    ∃ (s : Finset (Option (Geometry.Blocks ι r))) (w : Option (Geometry.Blocks ι r) → ℝ),
+      (∀ i ∈ s, 0 ≤ w i) ∧ (∑ i ∈ s, w i) = 1 ∧
+      (∑ i ∈ s, w i • N.list i) ∈
+        closure (PointedCone.hull ℝ N.effective : Set (Fin N.dim → ℝ)) :=
+  Deformations.comparison h
+
 end Audit
 
 #print axioms Audit.power_check
@@ -725,6 +735,7 @@ end Audit
 #print axioms Audit.section_check
 #print axioms Audit.discrepancy_check
 #print axioms Audit.successive_check
+#print axioms Audit.partial_comparison_check
 
 open Lean in
 set_option maxHeartbeats 0 in

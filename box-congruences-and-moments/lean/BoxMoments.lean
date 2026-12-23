@@ -8,7 +8,6 @@ import BoxMoments.Lines.Conclusion
 import BoxMoments.LocalHeights.Counting
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Obstruction.Example
-import BoxMoments.Poles.Conclusion
 import BoxMoments.Projection.Conclusion
 import BoxMoments.Rees.Identity
 import BoxMoments.Secants.Conclusion
