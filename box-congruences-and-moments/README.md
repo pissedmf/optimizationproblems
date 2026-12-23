@@ -4,9 +4,13 @@
 
 How many points in a translated integer box can give the same product, or the same sum of reciprocals, modulo an integer? In the reciprocal problem each subset of the lists can force an obstruction. This collection develops the two counting tests, derives their applications to moments and studies the interaction of these obstructions at different primes.
 
-The [49-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
+The [51-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It uses one notation throughout, gives a dependency diagram on page 2 and locates the original theorem numbers in the closing concordance. The counting estimates derived from geometry assume the fixed-pair truncated height inequality **(V)** on page 3. The general mixed problem retains a possible loss.
 
-**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors. Starting from rational parametrizations, it also constructs integral patches and proves the subpower bound on distinct rational quotients. It proves the p-adic leading-ratio lemma in all positive degrees, using the algebraic argument in §10.9. The sharp two-list estimate and the four-input corollary follow from the two-dimensional count and the chart hypothesis. For three lists it proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. It also proves both special-width estimates in Theorem 11.2 with the additional dimension-four count. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
+**Formalization status.** The accompanying Lean 4 library proves selected parts of the argument, with explicit hypotheses for the deeper inputs. From strict counts in ordinary boxes, the library derives both counting endpoints, the product and system estimates, the prime-field, prime-power and repeated moment bounds, the bilinear estimate and Theorem 8.1 for arbitrary conductors.
+
+For the parametrization in Lemma 9.1 the library uses the two-variable path estimate and the incidence height inequality stated on page 26. It proves the uniform degree and height bounds, constructs integral patches for the integer congruence tests and bounds the number of distinct rational quotients. It also proves the p-adic leading-ratio lemma unconditionally in all positive degrees by the algebraic argument in §10.9.
+
+The sharp two-list estimate and the four-input corollary use the inputs to Lemma 9.1 and the two-dimensional partial-coefficient count. For three lists the library proves Theorem 11.1 from the two-list theorem and the dimension-three counting input, including both criteria that remove the extra loss. It also proves both special-width estimates in Theorem 11.2 with the additional dimension-four count. The finite harmonic analysis, interpolation, record polynomials and graph arguments are unconditional. [The proof map](PROOF_MAP.md) lists the precise boundary. The full geometric deduction from (V) remains open in Lean.
 
 ## Reading the proofs
 
@@ -16,7 +20,10 @@ The [49-page writeup](paper/BoxCongruences.pdf) integrates six manuscripts. It u
 | [Polynomial methods](lean/BoxMoments/Polynomial) | Specialization to large primes, path rigidity, partial coefficients and finite extensions. |
 | [Moment estimates](lean/BoxMoments/Moments) | The main conditional theorems, including the minimum over forests. |
 | [Local tests and averaging](lean/BoxMoments/Adelic) | The proof of the arbitrary-conductor estimate, from prime-power projections through the global count. |
-| [Parametrizations](lean/BoxMoments/Patches) | A common interpolation argument for the real and finite places, integral patches and rational values. |
+| [Smooth equations](lean/BoxMoments/Smooth) | Deriving a bounded-degree equation from the incidence height inequality and stating the resulting moment theorems. |
+| [Polynomial parametrization](lean/BoxMoments/Curves) | Lüroth’s theorem, a rational inverse and descent of the parameter to the ground field. |
+| [Uniform bounds](lean/BoxMoments/Asymptotic) | Passing between growing finite boxes and a field of sequences with controlled height. |
+| [Integral patches](lean/BoxMoments/Patches) | Interpolation at the real and finite places, integral coefficients and rational values. |
 | [Two lists](lean/BoxMoments/Pairing) | Reduction to the joint conductor, the two readings of a collision, grouping by leading coefficients and iteration. |
 | [Local congruences](lean/BoxMoments/Local) | Turning leading ratios into compatible labels and recovering the input digits at every prime. |
 | [Leading ratios](lean/BoxMoments/Divisors) | A proof of Lemma 10.3 via discrete valuation rings, truncated derivations, monic equations and approximation in the p-adic integers. |

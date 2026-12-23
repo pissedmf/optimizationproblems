@@ -43,7 +43,8 @@ def main():
         "pair_check",
         "triple_check",
         "widths_check",
-        "ratio_check"
+        "ratio_check",
+        "parameters_check"
     }:
         raise SystemExit(f"Missing independent checks\n{audit}")
     for name, axioms in reports:

@@ -1,0 +1,128 @@
+\subsection{Uniform parameters by polynomial descent}\label{sec:descent}
+Here is the alternative argument used in the formalization of
+Lemma~\ref{lem:rational}. It proves a uniform version for all sufficiently
+large $N$. Its two inputs are the path estimate for rectangular supports
+in two variables and the height inequality for the smooth incidence in
+the first paragraph of that proof.
+
+\lead{The precise height input}
+Allow every monomial of bidegree at most $(d,d)$, so $k=(d+1)^2$.
+For an integer $a$ put $h(a)=\log\max(1,|a|)$. For each $l\ge3$ and
+$\delta>0$, take a nonzero polynomial $\Psi$ in the coefficients $z$
+and the $l$ sites, and a constant $C$. Off its zero set, for the smooth
+solutions modulo $N$ as above, the input is
+\[
+ (l-1)\log N\le (1+\delta)
+ \left(\sum_j h(z_j)+\sum_{i=1}^l(h(x_i)+h(y_i))\right)+C .
+\]
+The fixed-pair argument above gives this form before imposing the box
+bounds. One may first take a smaller rational error. Translate the box
+to $[1,L]\times[1,K]$, shifting the equation as well. Put
+$\delta=\gamma/2$ and choose $l$ so that
+$(1+\delta)(k+l(1-\gamma))+1\le l-1$. If $D$ bounds the degrees of
+the restrictions of $\Psi$ to a coefficient line or a site plane,
+each coefficient has $D+1$ distinct lifts of size at most $(D+1)N$.
+If the sites satisfy no nonzero equation of bidegree at most $(D,D)$,
+start at any point where $\Psi\ne0$ and replace one coefficient or
+one site at a time, retaining nonvanishing. Each replacement exists
+by the degree bound. This gives $\log N\le (1+\delta)k\log(D+1)+C$,
+which is impossible for large $N$. Thus the sites lie on a curve of
+bounded bidegree. Its coefficient heights will play no role.
+
+\lead{A field encoding the height budget}
+Suppose uniformity fails. For each $n$ take $N_n\ge\max(2,n)$ and a
+counterexample $E_n$ of at least $N_n^\alpha$ sites. Forbid a
+parametrization of at least $N_n^{\alpha/2}$ sites by two rational
+polynomials of degree at most $n$, with positive common denominator
+and absolute integral numerator coefficients at most $N_n^n$, and
+with every rational parameter a quotient of integers of absolute
+value at most $N_n^n$.
+
+Fix a free ultrafilter $\mathcal U$ on the indices. Identify sequences
+agreeing on a set in $\mathcal U$ and call such a set large. The
+resulting ring of sequences in $\overline{\Q}$ is a field, by inverting
+term by term where nonzero. Let $k_0$ be its subfield of rational
+sequences whose numerators and denominators have size $N_n^{O(1)}$ on
+a large set. We may clear finitely many such denominators at once
+without leaving this size range. All equations of bounded degree
+transfer by taking coefficients, because each identity tests only
+finitely many equalities.
+
+Take a second ultrafilter $\mathcal W$ on sequences of sites
+$(x_n,y_n)\in E_n$ for $\mathcal U$-large $n$. Require it to avoid each
+family $T_n$ of size $O(N_n^{\alpha/2})$ in the sense that a generic
+sequence lies outside $T_n$ for $\mathcal U$-large $n$. This is possible
+since any finite union of such families still leaves a choice at each
+sufficiently large index. Thus a property holding for $\mathcal W$-generic
+sequences on $\mathcal U$-large indices holds at at least $N_n^{\alpha/2}$
+sites for $\mathcal U$-large $n$. Otherwise use its own solution sets as
+$T_n$ on the large set of contrary indices and the empty set elsewhere.
+
+\lead{A moving path}
+Write $x,y\in k_0$ for the coordinates of a sequence. If $x$ is
+generically constant use $y$ as parameter. Otherwise $x$ generically
+avoids every fixed finite set. A nonzero relation $F(x,y)=0$ holds
+generically, by taking the supporting equations coefficientwise.
+Initially its coefficients may lie in the larger field. Apply a
+$k_0$-linear functional detecting one nonzero coefficient to obtain
+a relation over $k_0$. Minimize the $Y$-degree among such relations.
+It is positive. The same projection argument shows that this minimum
+cannot decrease over $k_1=\overline{k_0}$.
+
+Clear $F$ to integer polynomials $F_n$ of uniformly bounded bidegree.
+The leading coefficient in $Y$ evaluated at $x$ is generically nonzero.
+Hence at least $N_n^{\alpha/2}$ sites satisfy the equation and this
+nonvanishing condition for $\mathcal U$-large $n$. The integral path
+test with exponent $\alpha/4$ gives a nonconstant path of uniformly
+bounded degree through one such site, since $LK\le N_n$. Its first
+coordinate must move. Otherwise the second coordinate satisfies a
+nonzero univariate equation. Taking coefficients gives a path on $F$
+over the larger field, still moving in the first coordinate. Adjoin to
+$k_0$ the finitely many path coefficients and the inverse of a nonzero
+positive-degree coefficient of the first coordinate. A maximal ideal
+has finite residue extension by Zariski's lemma. Embedding it in $k_1$
+gives a path $(u,v)$ over $k_1$ with $u$ nonconstant.
+
+The generic sites and the path now have the same polynomial relations
+over $k_1$. To see this, both kernels are prime, avoid nonzero elements
+of $k_1[X]$ and contain $F$. Over $k_1(X)$ each becomes a nonzero prime
+ideal of $k_1(X)[Y]$. Minimality makes $F$ a generator of the first,
+hence irreducible there. Both ideals therefore coincide and contraction
+proves the claim. Equivalently one can use division in $Y$ after clearing
+powers of the leading coefficient.
+
+\lead{The polynomial parameter}
+The field $k_1(u,v)\subset k_1(T)$ has a polynomial generator $r$ and
+$u=p(r),v=q(r)$ with $p,q$ polynomials. Here is a short justification.
+Let $M(Z)$ be the monic minimal polynomial of $T$ over $k_1(u,v)$, of
+degree $e$. It divides $u(Z)-u(T)$, and its coefficients are integral
+over $k_1[T]$, hence polynomials in $T$. The quotient also has polynomial
+coefficients. The total degree and the $Z$-degree of the product agree,
+so they agree for each factor. Some coefficient $r(T)$ of $M$ is
+nonconstant, of degree at most $e$. Since $[k_1(T):k_1(r)]=\deg r$,
+the tower law gives equality and $k_1(r)=k_1(u,v)$. The degree formula
+follows from independence of $1,T,\ldots,T^{\deg r-1}$ over $k_1(r)$
+by distinct leading degrees after clearing denominators. A reduced
+rational function of $r$ which is a polynomial in $T$ has constant
+denominator, by B\'ezout after composition. This proves the assertion.
+
+\lead{Descent and the finite conclusion}
+Write $r=A(u,v)/B(u,v)$ with $B(u,v)\ne0$. Equality of the kernels
+shows that generically $t=A(x,y)/B(x,y)$ satisfies $p(t)=x,q(t)=y$.
+These parameters take infinitely many values. For every automorphism
+$\sigma$ of $k_1/k_0$, the rational function
+$H=A^\sigma(p,q)/B^\sigma(p,q)$ takes $t$ to $\sigma t$ on all such
+sites. Thus $p^\sigma(H)=p$ identically. Since $p$ is nonconstant,
+$H$ is integral over $k_1[T]$, hence polynomial, and comparison of
+degrees makes it affine. Fix two distinct parameters $a,b$. The ratio
+$(t-a)/(b-a)$ is fixed by every $\sigma$ and belongs to $k_0$. The
+reparametrized coordinate polynomials also descend to $k_0$, by
+evaluation on infinitely many of these parameters.
+
+Clear their coefficients together. Each generic site sequence has a
+rational parameter of height $O(\log N_n)$, with a constant allowed to
+depend on the sequence. The growing bound $N_n^n$ therefore suffices on
+a large set for each sequence. The defining property of $\mathcal W$
+now gives the forbidden number of sites within the same finite bounds.
+Distinct sites have distinct parameters. This contradiction proves
+uniformity.

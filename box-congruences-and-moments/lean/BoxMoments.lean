@@ -4,7 +4,7 @@ import BoxMoments.Counting.Products
 import BoxMoments.Counting.RationalZeros
 import BoxMoments.Moments.Bilinear
 import BoxMoments.Moments.PrimeField
-import BoxMoments.Widths.Conclusion
+import BoxMoments.Smooth.Conclusion
 
 /-!
 # Box congruences and reciprocal moments

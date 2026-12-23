@@ -115,17 +115,18 @@ theorem field_check (n : ℕ) [NeZero n] (d : Fin n → ℕ) (ε A : ℝ)
 
 /-- Distinct rational values in a signed box. A single representative per
 quotient is needed. No multiplicity bound on the pairs is asserted. -/
-theorem values_check (b c : ℕ) (hbc : b.Coprime c) (input : Patch.ChartSupply (max b c)) :
+theorem values_check (b c : ℕ) (hbc : b.Coprime c) (plane : Smooth.PlaneRanges)
+    (input : Smooth.IncidenceHeight (max b c)) :
     ∀ η ε : ℝ, 0 < η → 0 < ε → ∃ M : ℕ, ∀ N U V : ℕ, M ≤ N →
       (U : ℝ) * V ≤ (N : ℝ)^(1-η) → ∀ u : ℤ, IsUnit (u : ZMod N) →
       ∀ s : Finset (ℤ × ℤ), (∀ z ∈ s, z.1.natAbs ≤ U ∧ z.2.natAbs ≤ V ∧
         IsUnit (z.1 : ZMod N) ∧ IsUnit (z.2 : ZMod N) ∧
         (z.1 : ZMod N)^b = (u : ZMod N) * (z.2 : ZMod N)^c) →
       ((s.image (fun z => (z.1 : ℚ)^b / (z.2 : ℚ)^c)).card : ℝ) < (N : ℝ)^ε :=
-  Patch.values_of_charts hbc input
+  Smooth.values hbc plane input
 
 /-- Two arbitrary supports and coefficients with the four scales written separately. -/
-theorem pair_check (charts : ∀ d, Patch.ChartSupply d)
+theorem pair_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.IncidenceHeight d)
     (hc : Leading.StrictRanges (fun _ : Fin 2 => 1)) :
     ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
       ∀ (c d : ZMod q) (H K : ℕ), 0 < H → 0 < K →
@@ -136,11 +137,11 @@ theorem pair_check (charts : ∀ d, Patch.ChartSupply d)
           max (max 1 ((H : ℝ) / addOrderOf c)) (max ((K : ℝ) / addOrderOf d)
             ((H : ℝ) * K / Nat.lcm (addOrderOf c) (addOrderOf d))) *
           ((∑ x ∈ s, ‖w x‖^2) * ∑ y ∈ t, ‖v y‖^2) :=
-  Divisors.two_moments charts hc
+  Smooth.two_lists plane height hc
 
 /-- The full-volume loss in Theorem 11.1. A prime contributes via the
 number of orders divisible by its whole power in the joint conductor. -/
-theorem triple_check (charts : ∀ d, Patch.ChartSupply d)
+theorem triple_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.IncidenceHeight d)
     (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
     (three : Leading.StrictRanges (fun _ : Fin 3 => 1)) (ε : ℝ) (he : 0 < ε) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ (q : ℕ) [NeZero q],
@@ -159,7 +160,7 @@ theorem triple_check (charts : ∀ d, Patch.ChartSupply d)
         A * M^ε * max (univ.sup' univ_nonempty (fun J : Finset (Fin 3) =>
           (∏ i ∈ J, (H i : ℝ)) / ((J.lcm m : ℕ) : ℝ))) (M * L / Q) *
         ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Triples.with_star (Triples.from_charts charts two three) ε he
+  obtain ⟨A,hA,h⟩ := Triples.with_star (Smooth.three_lists plane height two three) ε he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hh hs
   have ht := h q c u H s w hh hs
@@ -167,7 +168,7 @@ theorem triple_check (charts : ∀ d, Patch.ChartSupply d)
   exact ht
 
 /-- Both special-width ranges, with all permutations and the closed boundary. -/
-theorem widths_check (charts : ∀ d, Patch.ChartSupply d)
+theorem widths_check (plane : Smooth.PlaneRanges) (height : ∀ d, Smooth.IncidenceHeight d)
     (two : Leading.StrictRanges (fun _ : Fin 2 => 1))
     (three : Leading.StrictRanges (fun _ : Fin 3 => 1))
     (four : Leading.StrictRanges (fun _ : Fin 4 => 1)) (ε : ℝ) (he : 0 < ε) :
@@ -185,7 +186,7 @@ theorem widths_check (charts : ∀ d, Patch.ChartSupply d)
       (∑ v : ZMod q, ∏ i, ‖∑ x ∈ s i, w i x *
         ZMod.stdAddChar (c i * (x : ZMod q)⁻¹ * v)‖ ^ 2) / (q : ℝ) ≤
         A * M^ε * max 1 (M / q) * ∏ i, ∑ x ∈ s i, ‖w i x‖^2 := by
-  obtain ⟨A,hA,h⟩ := Widths.from_charts charts two three four he
+  obtain ⟨A,hA,h⟩ := Smooth.widths plane height two three four he
   refine ⟨A,hA,?_⟩
   intro q inst c u H s w hc hh hs p X Y Z side hr
   let f : Fin 3 → Widths.Input q := fun i =>
@@ -215,6 +216,24 @@ theorem ratio_check (m n : ℕ) (hm : 0 < m) (hn : 0 < n) :
   simpa only [Divisors.unitPart,dif_pos hF,dif_pos hG] using
     hr i j F G hm' hn' hf hg ha hb hc he
 
+open Polynomial in
+/-- Lemma 9.1. Parameters and coefficients have bounded logarithmic height
+in the translated coordinates. The two polynomials and the common
+denominator are chosen before the sites. -/
+theorem parameters_check (d : ℕ) (plane : Smooth.PlaneRanges)
+    (height : Smooth.IncidenceHeight d) (γ α : ℝ) (hg : 0 < γ) (ha : 0 < α) :
+    ∃ C A N₀ : ℕ, ∀ B : Patch.Problem, N₀ ≤ B.N → B.Valid d γ →
+      (B.N : ℝ)^α ≤ B.E.card →
+      ∃ (P Q : ℤ[X]) (m : ℤ), 0 < m ∧ m.natAbs ≤ B.N^A ∧
+        P.natDegree ≤ C ∧ Q.natDegree ≤ C ∧
+        (∀ j, (P.coeff j).natAbs ≤ B.N^A) ∧ (∀ j, (Q.coeff j).natAbs ≤ B.N^A) ∧
+        ∃ s ⊆ B.E.image (fun z => (z.1-B.a,z.2-B.b)), (B.N : ℝ)^(α/2) ≤ s.card ∧
+          ∀ z ∈ s, ∃ t : ℚ, (∃ a b : ℤ, b ≠ 0 ∧ a.natAbs ≤ B.N^A ∧ b.natAbs ≤ B.N^A ∧
+            t = (a:ℚ) / b) ∧
+            (P.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.1 ∧
+            (Q.map (Int.castRingHom ℚ)).eval t = (m:ℚ)*z.2 :=
+  Smooth.rational_parameters plane height hg ha
+
 end Audit
 
 #print axioms Audit.power_check
@@ -228,6 +247,7 @@ end Audit
 #print axioms Audit.triple_check
 #print axioms Audit.widths_check
 #print axioms Audit.ratio_check
+#print axioms Audit.parameters_check
 
 open Lean in
 set_option maxHeartbeats 0 in
